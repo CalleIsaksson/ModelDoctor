@@ -1,0 +1,35 @@
+[
+  {
+    "seed": 7,
+    "api_version": 1,
+    "reference_run_id": "accepted_fix-7",
+    "target_run_id": "reported-7",
+    "status": "suggestion",
+    "category": "hyperparameter_fault",
+    "source": "catboost",
+    "mode": "hybrid",
+    "note": "Experimentellt modellf\u00f6rslag. En utebliven diagnos bekr\u00e4ftar inte felfri tr\u00e4ning."
+  },
+  {
+    "seed": 42,
+    "api_version": 1,
+    "reference_run_id": "accepted_fix-42",
+    "target_run_id": "reported-42",
+    "status": "suggestion",
+    "category": "hyperparameter_fault",
+    "source": "catboost",
+    "mode": "hybrid",
+    "note": "Experimentellt modellf\u00f6rslag. En utebliven diagnos bekr\u00e4ftar inte felfri tr\u00e4ning."
+  },
+  {
+    "seed": 113,
+    "api_version": 1,
+    "reference_run_id": "accepted_fix-113",
+    "target_run_id": "reported-113",
+    "status": "suggestion",
+    "category": "hyperparameter_fault",
+    "source": "catboost",
+    "mode": "hybrid",
+    "note": "Experimentellt modellf\u00f6rslag. En utebliven diagnos bekr\u00e4ftar inte felfri tr\u00e4ning."
+  }
+]

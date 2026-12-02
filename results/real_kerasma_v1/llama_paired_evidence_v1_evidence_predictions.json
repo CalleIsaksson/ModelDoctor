@@ -1,0 +1,46 @@
+{
+  "inputs": "Before and after curves from the same restart. The later revision is supplied as a reference, although its score only improved on one of the three seeds. No code change is shown.",
+  "observed_differences": true,
+  "models": {
+    "llama_replay_matched_v1": {
+      "sha256": "c46a716934737d43f0d8caf04755d6483b034d3f4fddff9ac7d99c2094107888",
+      "answers": [
+        {
+          "seed": 7,
+          "side": "before",
+          "top_6_guess": "optimization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "before",
+          "top_6_guess": "loss_fault"
+        },
+        {
+          "seed": 113,
+          "side": "before",
+          "top_6_guess": "optimization_fault"
+        }
+      ]
+    },
+    "llama_paired_evidence_v1": {
+      "sha256": "8507941f99cf00781966cf7bba9530f9929cc74e84d8802efa50952a21cb1e65",
+      "answers": [
+        {
+          "seed": 7,
+          "side": "before",
+          "top_6_guess": "optimization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "before",
+          "top_6_guess": "loss_fault"
+        },
+        {
+          "seed": 113,
+          "side": "before",
+          "top_6_guess": "optimization_fault"
+        }
+      ]
+    }
+  }
+}

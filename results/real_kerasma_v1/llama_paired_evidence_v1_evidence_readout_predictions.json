@@ -1,0 +1,260 @@
+{
+  "inputs": "Before and after curves from the same restart. The later revision is supplied as a reference, although its score only improved on one of the three seeds. No code change is shown.",
+  "observed_differences": true,
+  "models": {
+    "llama_replay_matched_v1": {
+      "sha256": "c46a716934737d43f0d8caf04755d6483b034d3f4fddff9ac7d99c2094107888",
+      "answers": [
+        {
+          "seed": 7,
+          "side": "before",
+          "top_6_guess": "optimization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "before",
+          "top_6_guess": "loss_fault"
+        },
+        {
+          "seed": 113,
+          "side": "before",
+          "top_6_guess": "optimization_fault"
+        }
+      ]
+    },
+    "llama_paired_evidence_v1": {
+      "sha256": "8507941f99cf00781966cf7bba9530f9929cc74e84d8802efa50952a21cb1e65",
+      "answers": [
+        {
+          "seed": 7,
+          "side": "before",
+          "top_6_guess": "optimization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "before",
+          "top_6_guess": "loss_fault"
+        },
+        {
+          "seed": 113,
+          "side": "before",
+          "top_6_guess": "optimization_fault"
+        }
+      ]
+    },
+    "continued_readout": {
+      "adapter": "llama_paired_evidence_v1",
+      "head": "llama_with_measurements",
+      "metrics": {
+        "examples": 3,
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.5,
+        "balanced_accuracy": 0.3333333333333333,
+        "parsed_rate": 1.0,
+        "per_label": {
+          "no_injected_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "hyperparameter_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "layer_fault": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "loss_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "activation_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "optimization_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "weight_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "regularization_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "no_injected_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "hyperparameter_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "layer_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 1,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 2,
+            "unparsed": 0
+          },
+          "loss_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "activation_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "optimization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "weight_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "regularization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          }
+        },
+        "by_program": {
+          "kerasma": {
+            "examples": 3,
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.5
+          }
+        },
+        "degraded_5pp": null
+      },
+      "selective": {
+        "threshold": 0.45,
+        "suggestions": 1,
+        "correct": 1,
+        "precision": 1.0,
+        "coverage": 0.3333333333333333,
+        "correct_programs": 1
+      },
+      "predictions": [
+        {
+          "example_id": "7",
+          "source_group": "kerasma",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.2824288606643677,
+          "scores": [
+            0.1087883785367012,
+            0.23320667445659637,
+            0.1970212608575821,
+            0.13556475937366486,
+            0.04299011081457138,
+            0.2824288606643677
+          ]
+        },
+        {
+          "example_id": "42",
+          "source_group": "kerasma",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3186713457107544,
+          "scores": [
+            0.13244378566741943,
+            0.19918209314346313,
+            0.1856735348701477,
+            0.10929835587739944,
+            0.05473092198371887,
+            0.3186713457107544
+          ]
+        },
+        {
+          "example_id": "113",
+          "source_group": "kerasma",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.5412855744361877,
+          "scores": [
+            0.04051518440246582,
+            0.5412855744361877,
+            0.07205986976623535,
+            0.17883804440498352,
+            0.037555236369371414,
+            0.12974607944488525
+          ]
+        }
+      ]
+    }
+  }
+}

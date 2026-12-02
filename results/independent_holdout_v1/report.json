@@ -1,0 +1,231 @@
+{
+  "test_csv_sha256": "3d648bc1e3dccaa35dbe38da0c9d89fb527dcfd579d83948b4b07e47a5c3c0a5",
+  "frozen_model_sha256": "db6e919b110a9b6066a8bf0e6a0a2f2eda40f74792d653066497e4d604dc1988",
+  "test_examples_total": 2139,
+  "test_programs_total": 9,
+  "excluded_no_known_reference": 0,
+  "excluded_insufficient_measurements": 430,
+  "eligible_examples": 1709,
+  "eligible_programs": 7,
+  "raw_eight_category": {
+    "examples": 1709,
+    "accuracy": 0.5090696313633704,
+    "macro_f1": 0.360281480539609,
+    "balanced_accuracy": 0.3583621179479437,
+    "parsed_rate": 1.0,
+    "per_label": {
+      "no_injected_fault": {
+        "support": 565,
+        "precision": 0.45060483870967744,
+        "recall": 0.7911504424778761,
+        "f1": 0.5741811175337187
+      },
+      "hyperparameter_fault": {
+        "support": 159,
+        "precision": 0.057692307692307696,
+        "recall": 0.018867924528301886,
+        "f1": 0.02843601895734597
+      },
+      "layer_fault": {
+        "support": 166,
+        "precision": 0.08496732026143791,
+        "recall": 0.0783132530120482,
+        "f1": 0.08150470219435736
+      },
+      "loss_fault": {
+        "support": 200,
+        "precision": 0.6460176991150443,
+        "recall": 0.73,
+        "f1": 0.6854460093896715
+      },
+      "activation_fault": {
+        "support": 142,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "optimization_fault": {
+        "support": 180,
+        "precision": 0.3783783783783784,
+        "recall": 0.07777777777777778,
+        "f1": 0.12903225806451613
+      },
+      "weight_fault": {
+        "support": 273,
+        "precision": 0.9917355371900827,
+        "recall": 0.8791208791208791,
+        "f1": 0.9320388349514562
+      },
+      "regularization_fault": {
+        "support": 24,
+        "precision": 1.0,
+        "recall": 0.2916666666666667,
+        "f1": 0.45161290322580644
+      }
+    },
+    "confusion_matrix": {
+      "no_injected_fault": {
+        "no_injected_fault": 447,
+        "hyperparameter_fault": 5,
+        "layer_fault": 110,
+        "loss_fault": 3,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 0,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "hyperparameter_fault": {
+        "no_injected_fault": 149,
+        "hyperparameter_fault": 3,
+        "layer_fault": 5,
+        "loss_fault": 2,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 0,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "layer_fault": {
+        "no_injected_fault": 148,
+        "hyperparameter_fault": 2,
+        "layer_fault": 13,
+        "loss_fault": 3,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 0,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "loss_fault": {
+        "no_injected_fault": 43,
+        "hyperparameter_fault": 2,
+        "layer_fault": 6,
+        "loss_fault": 146,
+        "activation_fault": 0,
+        "optimization_fault": 2,
+        "weight_fault": 1,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "activation_fault": {
+        "no_injected_fault": 41,
+        "hyperparameter_fault": 2,
+        "layer_fault": 13,
+        "loss_fault": 65,
+        "activation_fault": 0,
+        "optimization_fault": 21,
+        "weight_fault": 0,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "optimization_fault": {
+        "no_injected_fault": 154,
+        "hyperparameter_fault": 5,
+        "layer_fault": 5,
+        "loss_fault": 2,
+        "activation_fault": 0,
+        "optimization_fault": 14,
+        "weight_fault": 0,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "weight_fault": {
+        "no_injected_fault": 1,
+        "hyperparameter_fault": 32,
+        "layer_fault": 0,
+        "loss_fault": 0,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 240,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "regularization_fault": {
+        "no_injected_fault": 9,
+        "hyperparameter_fault": 1,
+        "layer_fault": 1,
+        "loss_fault": 5,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 1,
+        "regularization_fault": 7,
+        "unparsed": 0
+      }
+    }
+  },
+  "selective_app_policy": {
+    "accepted": 263,
+    "correct": 261,
+    "coverage_among_eligible": 0.15389116442363956,
+    "coverage_among_all_test_examples": 0.12295465170640486,
+    "precision_among_accepted": 0.9923954372623575,
+    "per_category": {
+      "loss_fault": {
+        "accepted": 21,
+        "correct": 21,
+        "precision": 1.0,
+        "programs": 1
+      },
+      "weight_fault": {
+        "accepted": 242,
+        "correct": 240,
+        "precision": 0.9917355371900827,
+        "programs": 5
+      }
+    }
+  },
+  "per_program": {
+    "31556268": {
+      "examples": 587,
+      "accepted": 95,
+      "correct": 93,
+      "coverage": 0.16183986371379896,
+      "precision_among_accepted": 0.9789473684210527
+    },
+    "50306988": {
+      "examples": 140,
+      "accepted": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "precision_among_accepted": null
+    },
+    "51981187": {
+      "examples": 3,
+      "accepted": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "precision_among_accepted": null
+    },
+    "67155624": {
+      "examples": 170,
+      "accepted": 19,
+      "correct": 19,
+      "coverage": 0.11176470588235295,
+      "precision_among_accepted": 1.0
+    },
+    "67590787": {
+      "examples": 317,
+      "accepted": 50,
+      "correct": 50,
+      "coverage": 0.15772870662460567,
+      "precision_among_accepted": 1.0
+    },
+    "68692047": {
+      "examples": 254,
+      "accepted": 49,
+      "correct": 49,
+      "coverage": 0.19291338582677164,
+      "precision_among_accepted": 1.0
+    },
+    "73146829": {
+      "examples": 238,
+      "accepted": 50,
+      "correct": 50,
+      "coverage": 0.21008403361344538,
+      "precision_among_accepted": 1.0
+    }
+  },
+  "batch_matches_app_inference_first_16": true,
+  "note": "Previously held-out source programs from Deep4ge with known same-program references. The reference is an additional input. Mutation labels are not verified real-world causes. Only eligible cases are classified. This test must not guide changes if it is to remain independent."
+}

@@ -1,0 +1,359 @@
+{
+  "adapter_sha256": "8507941f99cf00781966cf7bba9530f9929cc74e84d8802efa50952a21cb1e65",
+  "steps": 120,
+  "focus": [],
+  "reference_curves": false,
+  "matched_references": false,
+  "paired_training_sha256": "2134fb4902f508537e0dae41d8cb49e30df92f905be583077d8bd70ffa3cf97b",
+  "learning_rates": [
+    9e-06,
+    3.0000000000000004e-05
+  ],
+  "baseline": {
+    "full_telemetry": {
+      "examples": 120,
+      "accuracy": 0.49166666666666664,
+      "macro_f1": 0.45360301184047164,
+      "per_label": {
+        "no_injected_fault": {
+          "support": 20,
+          "precision": 0.3,
+          "recall": 0.3,
+          "f1": 0.3
+        },
+        "hyperparameter_fault": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "layer_fault": {
+          "support": 20,
+          "precision": 0.16666666666666666,
+          "recall": 0.05,
+          "f1": 0.07692307692307691
+        },
+        "loss_fault": {
+          "support": 20,
+          "precision": 0.5714285714285714,
+          "recall": 0.6,
+          "f1": 0.5853658536585366
+        },
+        "activation_fault": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "optimization_fault": {
+          "support": 20,
+          "precision": 0.4666666666666667,
+          "recall": 0.35,
+          "f1": 0.4
+        },
+        "weight_fault": {
+          "support": 20,
+          "precision": 0.68,
+          "recall": 0.85,
+          "f1": 0.7555555555555556
+        },
+        "regularization_fault": {
+          "support": 20,
+          "precision": 0.48484848484848486,
+          "recall": 0.8,
+          "f1": 0.6037735849056605
+        }
+      }
+    },
+    "curves_only": {
+      "examples": 120,
+      "accuracy": 0.4666666666666667,
+      "macro_f1": 0.424405727203162,
+      "per_label": {
+        "no_injected_fault": {
+          "support": 20,
+          "precision": 0.25,
+          "recall": 0.25,
+          "f1": 0.25
+        },
+        "hyperparameter_fault": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "layer_fault": {
+          "support": 20,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "loss_fault": {
+          "support": 20,
+          "precision": 0.4838709677419355,
+          "recall": 0.75,
+          "f1": 0.5882352941176471
+        },
+        "activation_fault": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "optimization_fault": {
+          "support": 20,
+          "precision": 0.3103448275862069,
+          "recall": 0.45,
+          "f1": 0.3673469387755102
+        },
+        "weight_fault": {
+          "support": 20,
+          "precision": 0.7272727272727273,
+          "recall": 0.8,
+          "f1": 0.761904761904762
+        },
+        "regularization_fault": {
+          "support": 20,
+          "precision": 0.6111111111111112,
+          "recall": 0.55,
+          "f1": 0.5789473684210527
+        }
+      }
+    }
+  },
+  "candidate": {
+    "full_telemetry": {
+      "examples": 120,
+      "accuracy": 0.5333333333333333,
+      "macro_f1": 0.5144071120753831,
+      "per_label": {
+        "no_injected_fault": {
+          "support": 20,
+          "precision": 0.4444444444444444,
+          "recall": 0.2,
+          "f1": 0.2758620689655173
+        },
+        "hyperparameter_fault": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "layer_fault": {
+          "support": 20,
+          "precision": 0.4375,
+          "recall": 0.35,
+          "f1": 0.38888888888888884
+        },
+        "loss_fault": {
+          "support": 20,
+          "precision": 0.46153846153846156,
+          "recall": 0.6,
+          "f1": 0.5217391304347826
+        },
+        "activation_fault": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "optimization_fault": {
+          "support": 20,
+          "precision": 0.3888888888888889,
+          "recall": 0.35,
+          "f1": 0.36842105263157887
+        },
+        "weight_fault": {
+          "support": 20,
+          "precision": 0.9411764705882353,
+          "recall": 0.8,
+          "f1": 0.8648648648648648
+        },
+        "regularization_fault": {
+          "support": 20,
+          "precision": 0.5294117647058824,
+          "recall": 0.9,
+          "f1": 0.6666666666666667
+        }
+      }
+    },
+    "curves_only": {
+      "examples": 120,
+      "accuracy": 0.4166666666666667,
+      "macro_f1": 0.4022773253804603,
+      "per_label": {
+        "no_injected_fault": {
+          "support": 20,
+          "precision": 0.16666666666666666,
+          "recall": 0.05,
+          "f1": 0.07692307692307691
+        },
+        "hyperparameter_fault": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "layer_fault": {
+          "support": 20,
+          "precision": 0.21568627450980393,
+          "recall": 0.55,
+          "f1": 0.30985915492957744
+        },
+        "loss_fault": {
+          "support": 20,
+          "precision": 0.5714285714285714,
+          "recall": 0.8,
+          "f1": 0.6666666666666666
+        },
+        "activation_fault": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "optimization_fault": {
+          "support": 20,
+          "precision": 0.2727272727272727,
+          "recall": 0.15,
+          "f1": 0.19354838709677416
+        },
+        "weight_fault": {
+          "support": 20,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665
+        },
+        "regularization_fault": {
+          "support": 20,
+          "precision": 0.875,
+          "recall": 0.35,
+          "f1": 0.4999999999999999
+        }
+      }
+    }
+  },
+  "validation": "Fixed 20 rows per assigned category from reused, program-disjoint development. Same rows before and after a fresh adapter reload. No real incident used for fitting or selection.",
+  "validation_ids": [
+    "deep4ge_10456",
+    "deep4ge_14111",
+    "deep4ge_10012",
+    "deep4ge_10742",
+    "deep4ge_12120",
+    "deep4ge_11380",
+    "deep4ge_13388",
+    "deep4ge_12281",
+    "deep4ge_10460",
+    "deep4ge_14015",
+    "deep4ge_09993",
+    "deep4ge_10744",
+    "deep4ge_12058",
+    "deep4ge_11382",
+    "deep4ge_13419",
+    "deep4ge_12238",
+    "deep4ge_10455",
+    "deep4ge_14039",
+    "deep4ge_09985",
+    "deep4ge_10768",
+    "deep4ge_02008",
+    "deep4ge_04715",
+    "deep4ge_09055",
+    "deep4ge_04345",
+    "deep4ge_07393",
+    "deep4ge_03247",
+    "deep4ge_02696",
+    "deep4ge_00483",
+    "deep4ge_02007",
+    "deep4ge_04729",
+    "deep4ge_09066",
+    "deep4ge_04338",
+    "deep4ge_07382",
+    "deep4ge_03246",
+    "deep4ge_02720",
+    "deep4ge_00503",
+    "deep4ge_04723",
+    "deep4ge_09083",
+    "deep4ge_04346",
+    "deep4ge_07396",
+    "deep4ge_09211",
+    "deep4ge_04458",
+    "deep4ge_09175",
+    "deep4ge_04395",
+    "deep4ge_09237",
+    "deep4ge_04447",
+    "deep4ge_09163",
+    "deep4ge_04485",
+    "deep4ge_09173",
+    "deep4ge_04428",
+    "deep4ge_09127",
+    "deep4ge_04438",
+    "deep4ge_09104",
+    "deep4ge_04439",
+    "deep4ge_09239",
+    "deep4ge_04470",
+    "deep4ge_09148",
+    "deep4ge_04404",
+    "deep4ge_09231",
+    "deep4ge_04440",
+    "deep4ge_09287",
+    "deep4ge_04515",
+    "deep4ge_09273",
+    "deep4ge_04511",
+    "deep4ge_09303",
+    "deep4ge_04545",
+    "deep4ge_09269",
+    "deep4ge_04504",
+    "deep4ge_09293",
+    "deep4ge_04516",
+    "deep4ge_09310",
+    "deep4ge_04562",
+    "deep4ge_09336",
+    "deep4ge_04507",
+    "deep4ge_09323",
+    "deep4ge_04557",
+    "deep4ge_09329",
+    "deep4ge_04524",
+    "deep4ge_09327",
+    "deep4ge_04554",
+    "deep4ge_04613",
+    "deep4ge_07417",
+    "deep4ge_00564",
+    "deep4ge_03271",
+    "deep4ge_09355",
+    "deep4ge_04762",
+    "deep4ge_04612",
+    "deep4ge_07414",
+    "deep4ge_00562",
+    "deep4ge_03277",
+    "deep4ge_09404",
+    "deep4ge_04756",
+    "deep4ge_04621",
+    "deep4ge_07423",
+    "deep4ge_00547",
+    "deep4ge_03273",
+    "deep4ge_09409",
+    "deep4ge_04789",
+    "deep4ge_04638",
+    "deep4ge_07421",
+    "deep4ge_00518",
+    "deep4ge_04739",
+    "deep4ge_03258",
+    "deep4ge_00529",
+    "deep4ge_04736",
+    "deep4ge_03257",
+    "deep4ge_00516",
+    "deep4ge_04731",
+    "deep4ge_03253",
+    "deep4ge_00533",
+    "deep4ge_04730",
+    "deep4ge_03256",
+    "deep4ge_00526",
+    "deep4ge_04734",
+    "deep4ge_03255",
+    "deep4ge_00530",
+    "deep4ge_04733",
+    "deep4ge_03254",
+    "deep4ge_00525",
+    "deep4ge_04738"
+  ]
+}

@@ -7,12 +7,14 @@ import json
 from pathlib import Path
 import tempfile
 import threading
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 from fault_data import CURVES, DYNAMIC_FEATURES, INPUT_COLUMNS, log_to_input, read_log
 from web_server import Handler
 from web_service import ModelDoctorService, prepare_upload
+from build_paired_policy import make_policy
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +22,154 @@ CSV = (ROOT / "web" / "dist" / "examples" / "rnn_training_log.csv").read_text(en
 
 
 class WebServiceTests(unittest.TestCase):
+    def test_logged_activation_and_learning_rate_evidence_survives_api_conversion(self):
+        reader = csv.DictReader(io.StringIO(CSV))
+        rows = list(reader)
+        self.assertGreaterEqual(len(rows), 3)
+        for row in rows[-3:]:
+            row.update(dying_relu='1', gradient_vanish='1', adjusted_lr='0')
+        stream = io.StringIO(newline='')
+        writer = csv.DictWriter(stream, fieldnames=reader.fieldnames)
+        writer.writeheader(); writer.writerows(rows)
+        result = ModelDoctorService(inference_enabled=False).analyze(stream.getvalue(), 'RNN')
+        findings = {item['id']: item for item in result['inspection']['findings']}
+        self.assertIn('logged_dying_relu', findings)
+        self.assertIn('logged_gradient_vanish', findings)
+        self.assertIn('logged_zero_lr', findings)
+        self.assertIsNone(result['diagnosis'])
+        self.assertFalse(findings['logged_dying_relu']['evidence']['definition_verified'])
+
+    def test_legacy_single_log_model_requires_explicit_selection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            adapter = root / "models/modeldoctor_deep4ge"
+            adapter.mkdir(parents=True)
+            (adapter / "modeldoctor_config.json").write_text(json.dumps({"task": "deep4ge_fault_category", "labels": list(__import__('fault_data').FAULT_LABELS)}), encoding="utf-8")
+            (adapter / "adapter_model.safetensors").write_bytes(b"fixture")
+            with patch("web_service.PROJECT_DIR", root):
+                self.assertFalse(ModelDoctorService().status()["available"])
+                self.assertTrue(ModelDoctorService(adapter).status()["available"])
+
+    def test_policy_never_certifies_healthy_and_excludes_unsupported_categories(self):
+        def metric(accepted, correct, programs):
+            return {"accepted": accepted, "correct": correct, "programs": programs,
+                    "precision": correct / accepted if accepted else None}
+        report = {"model": {"model_sha256": "fixture"}, "validation": {"examples": 100},
+                  "thresholds": {"no_injected_fault": 0.5, "loss_fault": 0.9, "activation_fault": 0.8},
+                  "validation_triage": {"per_label": {"no_injected_fault": metric(40, 40, 3),
+                      "loss_fault": metric(25, 23, 3), "activation_fault": metric(0, 0, 0)}}}
+        policy = make_policy(report, "fixture")
+        self.assertEqual(set(policy["categories"]), {"loss_fault"})
+        self.assertEqual(policy["validation_coverage"], 0.25)
+        self.assertEqual(policy["validation_accuracy_among_accepted"], 23 / 25)
+        self.assertFalse(policy["independent_final_test_evaluated"])
+
+    def paired_fixture(self, directory):
+        model_dir = Path(directory) / "paired"
+        model_dir.mkdir()
+        for name in ("modeldoctor_config.json", "triage_policy.json", "model.cbm"):
+            (model_dir / name).write_bytes(b"fixture")
+        reader = csv.DictReader(io.StringIO(CSV))
+        rows = list(reader)
+        rows[-1]["train_loss"] = str(float(rows[-1]["train_loss"]) + 0.01)
+        output = io.StringIO(newline="")
+        writer = csv.DictWriter(output, fieldnames=reader.fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+        common = {"status": "completed", "project": "project-1", "dataset": "v1",
+                  "architecture": "RNN", "metric_name": "accuracy"}
+        runs = {"reference": {**common, "csv": CSV}, "target": {**common, "csv": output.getvalue()}}
+        store = SimpleNamespace(get=lambda run_id: runs[run_id])
+        return ModelDoctorService(Path(directory) / "missing_adapter", run_store=store, paired_model_dir=model_dir), runs
+
+    def test_paired_analysis_requires_an_explicit_compatible_reference_and_caches(self):
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            self.assertTrue(service.status()["paired_available"])
+            with patch("paired_inference.load_paired_model", return_value=("model", {"model_sha256": "fixture"}, {})) as load, \
+                 patch("paired_inference.predict_paired", return_value={"status": "suggestion", "category": "loss_fault"}) as predict:
+                with self.assertRaisesRegex(ValueError, "Bekräfta"):
+                    service.analyze_paired("reference", "target", False)
+                with self.assertRaisesRegex(ValueError, "två olika"):
+                    service.analyze_paired("reference", "reference", True)
+                runs["target"]["dataset"] = "different"
+                with self.assertRaisesRegex(ValueError, "dataset"):
+                    service.analyze_paired("reference", "target", True)
+                runs["target"]["dataset"] = "v1"
+                result = service.analyze_paired("reference", "target", True)
+                service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["status"], "suggestion")
+                self.assertEqual(result["category"], "loss_fault")
+                self.assertEqual(set(predict.call_args.args[3]), set(INPUT_COLUMNS))
+                self.assertEqual(set(predict.call_args.args[4]), set(INPUT_COLUMNS))
+                load.assert_called_once()
+
+    def test_paired_analysis_rejects_identical_or_missing_signals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            runs["target"]["csv"] = CSV
+            with self.assertRaisesRegex(ValueError, "olika mätningar"):
+                service.analyze_paired("reference", "target", True)
+            from sdk.modeldoctor_client import normalize_csv
+            runs["target"]["csv"] = normalize_csv("epoch,train_loss,val_loss\n0,1,1\n1,0.5,0.6\n")
+            with self.assertRaisesRegex(ValueError, "träningssignaler"):
+                service.analyze_paired("reference", "target", True)
+            runs["target"]["csv"] = normalize_csv(
+                "epoch,train_loss,val_loss,mean_grad\n0,1,1,0.01\n1,0.5,0.6,0.02\n")
+            with self.assertRaisesRegex(ValueError, "22 uppmätta interna träningssignaler") as error:
+                service.analyze_paired("reference", "target", True)
+            self.assertIn("dying_relu", str(error.exception))
+            self.assertNotIn("mean_grad,", str(error.exception))
+
+    def test_paired_analysis_explains_missing_model_dependencies(self):
+        with tempfile.TemporaryDirectory() as directory:
+            service, _ = self.paired_fixture(directory)
+            with patch("paired_inference.load_paired_model", side_effect=RuntimeError("Installera CatBoost")):
+                with self.assertRaisesRegex(ValueError, "Installera CatBoost"):
+                    service.analyze_paired("reference", "target", True)
+
+    def test_hybrid_sparse_logs_only_allow_a_measured_hyperparameter_comparison(self):
+        from sdk.modeldoctor_client import normalize_csv
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            service.hybrid_model_dir = Path(directory)
+            config = {"learning_rate": .01, "batch_size": 32, "epochs": 2}
+            curves = "epoch,train_loss,val_loss,train_acc,val_acc\n0,2,2,0.2,0.2\n"
+            runs["reference"].update(csv=normalize_csv(curves + "1,0.4,0.5,0.9,0.8\n"), config=config)
+            runs["target"].update(csv=normalize_csv(curves + "1,1.4,1.5,0.5,0.4\n"), config=config)
+            with patch.object(service, "status", return_value={"paired_available": True}), \
+                 patch("hybrid_inference.HybridModel") as load:
+                with self.assertRaisesRegex(ValueError, "träningssignaler"):
+                    service.analyze_paired("reference", "target", True)
+                load.assert_not_called()
+                runs["target"]["config"] = {**config, "learning_rate": .0001}
+                load.return_value.predict.return_value = ("hyperparameter_fault", "catboost")
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["source"], "catboost")
+                self.assertTrue(load.return_value.predict.call_args.kwargs["intervention_only"])
+
+    def test_opt_in_paired_telemetry_only_runs_when_hybrid_abstains_without_settings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            service.hybrid_model_dir = Path(directory)
+            service.hybrid_telemetry_freeze = Path(directory) / "freeze.json"
+            service.hybrid_loaded = SimpleNamespace(predict=lambda *args, **kwargs: (None, None))
+            with patch.object(service, "status", return_value={"paired_available": True}), \
+                 patch("paired_telemetry_inference.PairedTelemetryModel") as load:
+                load.return_value.predict.return_value = "optimization_fault"
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual((result["status"], result["category"], result["source"]),
+                                 ("suggestion", "optimization_fault", "llama"))
+                self.assertEqual(set(load.return_value.predict.call_args.args[0]), set(INPUT_COLUMNS))
+                runs["target"]["config"] = {"learning_rate": .001}
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["status"], "uncertain")
+                service.hybrid_loaded.predict = lambda *args, **kwargs: ("hyperparameter_fault", "catboost")
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["source"], "catboost")
+                load.assert_called_once()
+                load.return_value.predict.assert_called_once()
+
     def test_upload_reuses_training_converter_and_model_sees_only_observations(self):
         log, observed = prepare_upload(CSV, "RNN")
         self.assertEqual(observed, log_to_input(read_log(io.StringIO(CSV)), "RNN"))
@@ -50,6 +200,7 @@ class WebServiceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             service = ModelDoctorService(directory)
             with patch.object(service, "status", return_value={"available": True}), \
+                 patch.dict("sys.modules", torch=SimpleNamespace(cuda=SimpleNamespace(is_available=lambda: False))), \
                  patch("train.load_saved_adapter", return_value=("model", "tokenizer", {"curve_points": 12, "max_length": 4096})) as loader, \
                  patch("train.predict_rows", return_value=["Diagnosis: weight_fault"]) as predict:
                 result = service.analyze(CSV, "RNN")
@@ -67,7 +218,8 @@ class WebHTTPTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory()
-        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, service=ModelDoctorService(cls.temporary.name)))
+        cls.service = ModelDoctorService(cls.temporary.name)
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, service=cls.service))
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
 
@@ -104,6 +256,16 @@ class WebHTTPTests(unittest.TestCase):
         self.assertEqual(self.request("POST", "/api/analyze", {}, {"Content-Type": "text/plain"})[0], 415)
         self.assertEqual(self.request("POST", "/api/analyze", {}, {"Content-Type": "application/json", "Origin": "https://other.example"})[0], 403)
         self.assertEqual(self.request("POST", "/api/no-such-endpoint", {})[0], 404)
+
+    def test_paired_endpoint_uses_the_same_origin_check_and_passes_explicit_reference(self):
+        payload = {"api_version": 1, "reference_run_id": "a", "target_run_id": "b", "trusted_reference": True}
+        with patch.object(self.service, "analyze_paired", return_value={"status": "uncertain", "category": None}) as analyze:
+            status, body = self.request("POST", "/api/paired-analyze", payload)
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body)["status"], "uncertain")
+            analyze.assert_called_once_with("a", "b", True)
+            self.assertEqual(self.request("POST", "/api/paired-analyze", payload,
+                {"Content-Type": "application/json", "Origin": "https://other.example"})[0], 403)
 
 
 if __name__ == "__main__":

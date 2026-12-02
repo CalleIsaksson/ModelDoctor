@@ -1,0 +1,24 @@
+{
+  "model_artifacts_sha256": {
+    "modeldoctor_config.json": "64ee1a9210d239c5d8d8d6e627ff152333e235be1bc7d14580a487c5ce2fd2d1",
+    "triage_policy.json": "99be8fd503a3cc059a8d3b79c6365aa3cae99a53e6c9dbaa02a97f0d0da6d737",
+    "model.cbm": "db6e919b110a9b6066a8bf0e6a0a2f2eda40f74792d653066497e4d604dc1988"
+  },
+  "evaluation_code_sha256": {
+    "evaluate_frozen_holdout.py": "8c8d0ea9b160dbf16abb15434c38ddcf7dea5553f25ecc324cab8663e26ab162",
+    "paired_inference.py": "fc29fdeaf242cd173c5ebd1dd2b603ee3d8014f45e51dbc7eaa8fdd9b7832c08",
+    "paired_fault_experiments.py": "3d9487d16133e4de653bf3b13a37e4cdee0c74daa1e9eb89299e9976c2701f4c",
+    "fast_fault_experiments.py": "0c52038c0d08e204ccc21ca730011b60fdbe2311501f3a71e6ad66259793e978",
+    "analysis_features.py": "d82a542869d995c13532b3057b2b6c5f24d71340ea3339cc6c91792d7d73212f",
+    "fault_data.py": "315c6f5f78026d6f04cac0126fb253ffd0f6f7e505446d5d078aa1cad25de281",
+    "web_service.py": "ec07946a84384cc8ee37ba29952bf8ff76a4e821e016276095eb7ff7da27f7e2"
+  },
+  "test_csv_sha256_declared_before_reading": "3d648bc1e3dccaa35dbe38da0c9d89fb527dcfd579d83948b4b07e47a5c3c0a5",
+  "frozen_allowed_categories_and_thresholds": {
+    "loss_fault": 0.95,
+    "weight_fault": 0.2
+  },
+  "eligibility": "Separate known same-program baseline; at least two finite sampled train/validation losses and all 22 non-learning-rate internal signals measured on both runs.",
+  "model_selection": "Existing deployed paired v2 artifact and policy; fixed before opening test data.",
+  "caveat": "This is a held-out split of the same public source dataset, not a prospective real-world benchmark."
+}

@@ -1,0 +1,331 @@
+{
+  "replay_sha256": "ae3d6671237bd81983b4ffc7402af947021f1b0a5488546ef080a2b73c8dc116",
+  "models": {
+    "llama_replay_matched_v1": {
+      "sha256": "c46a716934737d43f0d8caf04755d6483b034d3f4fddff9ac7d99c2094107888",
+      "predictions": [
+        {
+          "example_id": "7",
+          "source_group": "pytorch_forum_polyfit",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "probabilities": [
+            0.18551188707351685,
+            0.4746495187282562,
+            0.09227130562067032,
+            0.1595919132232666,
+            0.017486941069364548,
+            0.05672980472445488,
+            0.006924782879650593,
+            0.00683381175622344
+          ],
+          "confidence": 0.36527902703315657
+        },
+        {
+          "example_id": "42",
+          "source_group": "pytorch_forum_polyfit",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "loss_fault",
+          "probabilities": [
+            0.20294958353042603,
+            0.36768609285354614,
+            0.11140661686658859,
+            0.21972157061100006,
+            0.026611516252160072,
+            0.05372970178723335,
+            0.009266223758459091,
+            0.008628695271909237
+          ],
+          "confidence": 0.36275499911556996
+        },
+        {
+          "example_id": "113",
+          "source_group": "pytorch_forum_polyfit",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "probabilities": [
+            0.17806358635425568,
+            0.42325326800346375,
+            0.10634804517030716,
+            0.16468331217765808,
+            0.01574873924255371,
+            0.09486845135688782,
+            0.010723304934799671,
+            0.006311274599283934
+          ],
+          "confidence": 0.31740504318821916
+        }
+      ]
+    },
+    "llama_paired_evidence_v1": {
+      "sha256": "8507941f99cf00781966cf7bba9530f9929cc74e84d8802efa50952a21cb1e65",
+      "predictions": [
+        {
+          "example_id": "7",
+          "source_group": "pytorch_forum_polyfit",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "loss_fault",
+          "probabilities": [
+            0.12021218985319138,
+            0.5051746368408203,
+            0.11208216845989227,
+            0.1527288258075714,
+            0.0168473944067955,
+            0.0487377904355526,
+            0.012765320017933846,
+            0.03145167976617813
+          ],
+          "confidence": 0.3195310955873224
+        },
+        {
+          "example_id": "42",
+          "source_group": "pytorch_forum_polyfit",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "loss_fault",
+          "probabilities": [
+            0.13312025368213654,
+            0.4085979759693146,
+            0.1341506838798523,
+            0.17832523584365845,
+            0.02099604532122612,
+            0.06310296803712845,
+            0.021274305880069733,
+            0.04043247550725937
+          ],
+          "confidence": 0.31262865392225697
+        },
+        {
+          "example_id": "113",
+          "source_group": "pytorch_forum_polyfit",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "layer_fault",
+          "probabilities": [
+            0.12671610713005066,
+            0.47517314553260803,
+            0.13402339816093445,
+            0.0996873527765274,
+            0.01396888867020607,
+            0.090953528881073,
+            0.023058513179421425,
+            0.03641913831233978
+          ],
+          "confidence": 0.26234959240361344
+        }
+      ]
+    },
+    "continued_readout": {
+      "adapter": "llama_paired_evidence_v1",
+      "head": "llama_with_measurements",
+      "metrics": {
+        "examples": 3,
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.5,
+        "balanced_accuracy": 0.3333333333333333,
+        "parsed_rate": 1.0,
+        "per_label": {
+          "no_injected_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "hyperparameter_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "layer_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "loss_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "activation_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "optimization_fault": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "weight_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "regularization_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "no_injected_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "hyperparameter_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "layer_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "loss_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "activation_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "optimization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 1,
+            "weight_fault": 2,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "weight_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "regularization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          }
+        },
+        "by_program": {
+          "pytorch_forum_polyfit": {
+            "examples": 3,
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.5
+          }
+        },
+        "degraded_5pp": null
+      },
+      "selective": {
+        "threshold": 0.45,
+        "suggestions": 3,
+        "correct": 1,
+        "precision": 0.3333333333333333,
+        "coverage": 1.0,
+        "correct_programs": 1
+      },
+      "predictions": [
+        {
+          "example_id": "7",
+          "source_group": "pytorch_forum_polyfit",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.6767140030860901,
+          "scores": [
+            0.00031522009521722794,
+            0.011381994932889938,
+            0.00025700280093587935,
+            0.31131380796432495,
+            0.6767140030860901,
+            1.8016702597378753e-05
+          ]
+        },
+        {
+          "example_id": "42",
+          "source_group": "pytorch_forum_polyfit",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.6774563193321228,
+          "scores": [
+            0.00039118091808632016,
+            0.005630309693515301,
+            0.0002537833643145859,
+            0.3162473738193512,
+            0.6774563193321228,
+            2.1085759726702236e-05
+          ]
+        },
+        {
+          "example_id": "113",
+          "source_group": "pytorch_forum_polyfit",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.5777125954627991,
+          "scores": [
+            0.0016315391985699534,
+            0.027049636468291283,
+            0.0024961894378066063,
+            0.5777125954627991,
+            0.3904433846473694,
+            0.0006666625267826021
+          ]
+        }
+      ]
+    }
+  }
+}

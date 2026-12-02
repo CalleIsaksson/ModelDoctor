@@ -1,0 +1,51 @@
+{
+  "before": "2a2a46f46559a03855c22f55971ca1d3ed51430c",
+  "after": "9b3e2c7110a6060c5bfdcde55474044b5e003911",
+  "data_sha256": "06f5b7c2cd7bca686fda4f92eab5f61e7ff6426a9acefa2e3dda04fc54293cf5",
+  "specification_sha256": {
+    "before": "5835abae3b289b578d0920d001171f969b9ee6b93d8f9db6289e5c38eef872b1",
+    "after": "cf3281ccf638023249c59e364569d6a48d6e752f593a17e2e5c0dddf8bb3ef4a"
+  },
+  "cases": [
+    {
+      "seed": 7,
+      "before": {
+        "path": "before_7.csv",
+        "sha256": "03c046fc9544fcb1abb1819bdd0593a6f7081fbb7dd921158de2346cab7e255c",
+        "last_10_val_accuracy": 0.7064935207366944
+      },
+      "after": {
+        "path": "after_7.csv",
+        "sha256": "3bb29e02b64232d374d5c0bc79871da8662375ff4c1f573f8950da01842d2283",
+        "last_10_val_accuracy": 0.6512986958026886
+      }
+    },
+    {
+      "seed": 42,
+      "before": {
+        "path": "before_42.csv",
+        "sha256": "33f102349010ae66fd2aa241798b76093f8078e1cf949d593e3638cabfabf808",
+        "last_10_val_accuracy": 0.7311688482761383
+      },
+      "after": {
+        "path": "after_42.csv",
+        "sha256": "135e998133254074eccce3d01388f92ee040512e48c78f9e6b41abca8518430c",
+        "last_10_val_accuracy": 0.7123376727104187
+      }
+    },
+    {
+      "seed": 113,
+      "before": {
+        "path": "before_113.csv",
+        "sha256": "16b61fd72ae960b177e0ddf627e722f376ee321cc2f4f752818502f1acaeda17",
+        "last_10_val_accuracy": 0.75
+      },
+      "after": {
+        "path": "after_113.csv",
+        "sha256": "ed41a99bb59215722d2677252133279c797a20a1e9440c7ef0cd86b590b50710",
+        "last_10_val_accuracy": 0.7662337481975555
+      }
+    }
+  ],
+  "scope": "Independent PyTorch reimplementation of original architecture revisions. Preserves layers, optimizer, loss, epochs and batch size. Adds a stratified validation split and uses PyTorch numerics. No historical logs or diagnostic labels used as features."
+}

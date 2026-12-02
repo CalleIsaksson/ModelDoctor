@@ -1,0 +1,45 @@
+{
+  "inputs": "Before and after curves from the same restart. The later revision is supplied as a reference, although its score only improved on one of the three seeds. No code change is shown.",
+  "models": {
+    "llama_replay_v2": {
+      "sha256": "5eac9b0e385b699d327ac8655ac37093d30fe47024a12277d2dfc6cd7438fbcf",
+      "answers": [
+        {
+          "seed": 7,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 113,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        }
+      ]
+    },
+    "llama_replay_matched_v1": {
+      "sha256": "c46a716934737d43f0d8caf04755d6483b034d3f4fddff9ac7d99c2094107888",
+      "answers": [
+        {
+          "seed": 7,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 113,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        }
+      ]
+    }
+  }
+}

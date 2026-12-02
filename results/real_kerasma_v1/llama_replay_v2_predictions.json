@@ -1,0 +1,75 @@
+{
+  "inputs": "Single-log Llama route only. No configuration, repair, or simulated internal telemetry supplied.",
+  "models": {
+    "modeldoctor_overnight_v5": {
+      "sha256": "abddfe1ca68d800b7ef8c39ed579c52db5b6187c90e0b9a1f40300b8482e48f8",
+      "answers": [
+        {
+          "seed": 7,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 7,
+          "side": "after",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "after",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 113,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 113,
+          "side": "after",
+          "top_6_guess": "regularization_fault"
+        }
+      ]
+    },
+    "llama_replay_v2": {
+      "sha256": "5eac9b0e385b699d327ac8655ac37093d30fe47024a12277d2dfc6cd7438fbcf",
+      "answers": [
+        {
+          "seed": 7,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 7,
+          "side": "after",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 42,
+          "side": "after",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 113,
+          "side": "before",
+          "top_6_guess": "regularization_fault"
+        },
+        {
+          "seed": 113,
+          "side": "after",
+          "top_6_guess": "regularization_fault"
+        }
+      ]
+    }
+  }
+}

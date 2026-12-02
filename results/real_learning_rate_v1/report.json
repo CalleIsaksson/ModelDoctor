@@ -1,0 +1,41 @@
+{
+  "source": "https://stackoverflow.com/questions/51181393",
+  "independent_review": "https://doi.org/10.1007/s10664-025-10657-7",
+  "policy_sha256": "b4240fed6d56d7e29b541c0e3b543a8178a39552dea94d8899541f80c8824e51",
+  "catboost_sha256": "af9dd0f1d6d0946128ce01936516303397d30e4c1a8b2c6a21508266da6c5556",
+  "threshold": 0.5,
+  "target_config": {
+    "learning_rate": 0.001,
+    "epochs": 200,
+    "batch_size": 32
+  },
+  "reference_config": {
+    "learning_rate": 0.1,
+    "epochs": 200,
+    "batch_size": 32
+  },
+  "cases": [
+    {
+      "seed": 7,
+      "reported_final_val_mse": 22.8852596282959,
+      "repaired_final_val_mse": 0.005902547854930162,
+      "score": 0.9993883961274506,
+      "suggested_hyperparameter_fault": true
+    },
+    {
+      "seed": 42,
+      "reported_final_val_mse": 38.98454284667969,
+      "repaired_final_val_mse": 0.003191540949046612,
+      "score": 0.9993373667441068,
+      "suggested_hyperparameter_fault": true
+    },
+    {
+      "seed": 113,
+      "reported_final_val_mse": 11.641347885131836,
+      "repaired_final_val_mse": 0.0435415655374527,
+      "score": 0.9993421237315652,
+      "suggested_hyperparameter_fault": true
+    }
+  ],
+  "scope": "Reimplementation of original reported program and accepted learning rate fix. Original synthetic regression data, new intermediate validation points, and PyTorch RMSprop. Uses 1-MAPE for both metric columns. Direct CatBoost route; no historical logs, predictor changes, or full app score."
+}

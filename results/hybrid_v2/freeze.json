@@ -1,0 +1,69 @@
+{
+  "checksums": {
+    "models/modeldoctor_hybrid_v2/comparison_head.safetensors": "fbe510471cccf44edaaaa38194c570c264a476764217e8956f234b096f755141",
+    "models/modeldoctor_hybrid_v2/hyperparameter.cbm": "56a0e9c726564099e7d6d83fed1ea4596a1a4837a956057c08a8a225e06b5f76",
+    "models/modeldoctor_hybrid_v2/intervention.cbm": "af9dd0f1d6d0946128ce01936516303397d30e4c1a8b2c6a21508266da6c5556",
+    "models/modeldoctor_hybrid_v2/policy.json": "b4240fed6d56d7e29b541c0e3b543a8178a39552dea94d8899541f80c8824e51",
+    "experiments/validate_hybrid.py": "525b80a9729c5cb2650a3a41cd765410f39b797cfd67d13cac2b34e5da311c8e",
+    "experiments/reversal_data.py": "1b78f13e7ee53706bd1e0ae6fc7829ec917332c3b7cc5a6df259a50fdb32ef68",
+    "hybrid_inference.py": "550f8c96e6dc444cff9b9b86617f8150fa1c011ac38570b840a7265479526ccc",
+    "results/hybrid_reversal_v1/train_pairs.json": "1eb03f43ac5f78ee611c8169117613c8a9ad38b6f652f1dd22dd2157d6f5540e",
+    "results/hybrid_reversal_v1/development_pairs.json": "2b426a9b3a743e411c5119bee322250189d6779338f994037d4a0d37969a456f",
+    "models/modeldoctor_overnight_v5/adapter_model.safetensors": "abddfe1ca68d800b7ef8c39ed579c52db5b6187c90e0b9a1f40300b8482e48f8",
+    "models/modeldoctor_overnight_v5/tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  },
+  "reserved_datasets": [
+    "wifi",
+    "wine_red"
+  ],
+  "catboost_seeds_development": {
+    "suggestions": 11,
+    "correct": 10,
+    "total_positive": 10,
+    "correct_programs": 2,
+    "precision": 0.9090909090909091,
+    "recall": 1.0
+  },
+  "llama_seeds_development": {
+    "correct": 42,
+    "examples": 42,
+    "threshold": 0.5
+  },
+  "telemetry_only_policy_development": {
+    "examples": 1803,
+    "suggestions": 197,
+    "correct": 179,
+    "precision": 0.9086294416243654,
+    "coverage": 0.10926234054353855,
+    "per_expected": {
+      "weight_fault": {
+        "examples": 225,
+        "correct": 179
+      },
+      "no_injected_fault": {
+        "examples": 637,
+        "correct": 0
+      },
+      "loss_fault": {
+        "examples": 306,
+        "correct": 0
+      },
+      "optimization_fault": {
+        "examples": 180,
+        "correct": 0
+      },
+      "layer_fault": {
+        "examples": 193,
+        "correct": 0
+      },
+      "regularization_fault": {
+        "examples": 38,
+        "correct": 0
+      },
+      "hyperparameter_fault": {
+        "examples": 224,
+        "correct": 0
+      }
+    }
+  }
+}

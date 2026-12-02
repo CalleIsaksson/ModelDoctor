@@ -11,6 +11,7 @@ from fault_data import (CURVES, DYNAMIC_FEATURES, FAULT_LABELS, input_hash,
 from fault_metrics import classification_metrics
 from fault_prompts import create_input_messages, create_training_messages, extract_diagnosis
 from prepare_fault_data import remove_conflicting_inputs, split_by_program
+from train import sampling_weights
 
 
 def example(group, label_index=0):
@@ -25,6 +26,20 @@ def example(group, label_index=0):
 
 
 class FaultPipelineTests(unittest.TestCase):
+    def test_sampler_can_reduce_oversampling_without_dropping_a_category(self):
+        rows = [example(group, 0) for group in range(9)] + [example(10, 1)]
+        masses = {}
+        for power in (0, 0.5, 1):
+            weights = sampling_weights(rows, power)
+            self.assertTrue(all(weight > 0 for weight in weights))
+            masses[power] = sum(weights[:9]) / weights[9]
+        self.assertAlmostEqual(masses[0], 9)
+        self.assertAlmostEqual(masses[0.5], 3)
+        self.assertAlmostEqual(masses[1], 1)
+        for power in (-1, 2, float("nan")):
+            with self.assertRaises(ValueError):
+                sampling_weights(rows, power)
+
     def test_prompt_does_not_depend_on_answer_or_source_identity(self):
         row = example(1)
         changed = dict(row, diagnosis="activation_fault", source_group="different_program",

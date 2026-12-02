@@ -1,0 +1,2167 @@
+{
+  "scope": "Controlled interventions with matched references and recorded settings. Independent dataset families for this experiment, shared generator. No claim about real-world incidents.",
+  "hybrid": {
+    "examples": 156,
+    "suggestions": 107,
+    "correct": 102,
+    "precision": 0.9532710280373832,
+    "coverage": 0.6858974358974359,
+    "per_expected": {
+      "no_injected_fault": {
+        "examples": 12,
+        "correct": 12
+      },
+      "hyperparameter_fault": {
+        "examples": 18,
+        "correct": 18
+      },
+      "None": {
+        "examples": 54,
+        "correct": 0
+      },
+      "layer_fault": {
+        "examples": 24,
+        "correct": 24
+      },
+      "loss_fault": {
+        "examples": 12,
+        "correct": 12
+      },
+      "optimization_fault": {
+        "examples": 12,
+        "correct": 12
+      },
+      "weight_fault": {
+        "examples": 12,
+        "correct": 12
+      },
+      "regularization_fault": {
+        "examples": 12,
+        "correct": 12
+      }
+    }
+  },
+  "llama_categories": {
+    "examples": 84,
+    "suggestions": 84,
+    "correct": 84,
+    "precision": 1.0,
+    "coverage": 1.0,
+    "per_expected": {
+      "no_injected_fault": {
+        "examples": 12,
+        "correct": 12
+      },
+      "layer_fault": {
+        "examples": 24,
+        "correct": 24
+      },
+      "loss_fault": {
+        "examples": 12,
+        "correct": 12
+      },
+      "optimization_fault": {
+        "examples": 12,
+        "correct": 12
+      },
+      "weight_fault": {
+        "examples": 12,
+        "correct": 12
+      },
+      "regularization_fault": {
+        "examples": 12,
+        "correct": 12
+      }
+    }
+  },
+  "original_llama_categories": {
+    "examples": 84,
+    "suggestions": 84,
+    "correct": 20,
+    "precision": 0.23809523809523808,
+    "coverage": 1.0,
+    "per_expected": {
+      "no_injected_fault": {
+        "examples": 12,
+        "correct": 1
+      },
+      "layer_fault": {
+        "examples": 24,
+        "correct": 2
+      },
+      "loss_fault": {
+        "examples": 12,
+        "correct": 12
+      },
+      "optimization_fault": {
+        "examples": 12,
+        "correct": 0
+      },
+      "weight_fault": {
+        "examples": 12,
+        "correct": 5
+      },
+      "regularization_fault": {
+        "examples": 12,
+        "correct": 0
+      }
+    }
+  },
+  "hyperparameter": {
+    "examples": 72,
+    "suggestions": 23,
+    "correct": 18,
+    "precision": 0.782608695652174,
+    "coverage": 0.3194444444444444,
+    "per_expected": {
+      "hyperparameter_fault": {
+        "examples": 18,
+        "correct": 18
+      },
+      "None": {
+        "examples": 54,
+        "correct": 0
+      }
+    }
+  },
+  "by_program": {
+    "wifi/dense": {
+      "examples": 39,
+      "suggestions": 24,
+      "correct": 24,
+      "precision": 1.0,
+      "coverage": 0.6153846153846154,
+      "per_expected": {
+        "no_injected_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "hyperparameter_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "None": {
+          "examples": 15,
+          "correct": 0
+        },
+        "layer_fault": {
+          "examples": 6,
+          "correct": 6
+        },
+        "loss_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "optimization_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "weight_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "regularization_fault": {
+          "examples": 3,
+          "correct": 3
+        }
+      }
+    },
+    "wifi/recurrent": {
+      "examples": 39,
+      "suggestions": 30,
+      "correct": 27,
+      "precision": 0.9,
+      "coverage": 0.7692307692307693,
+      "per_expected": {
+        "no_injected_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "hyperparameter_fault": {
+          "examples": 6,
+          "correct": 6
+        },
+        "None": {
+          "examples": 12,
+          "correct": 0
+        },
+        "layer_fault": {
+          "examples": 6,
+          "correct": 6
+        },
+        "loss_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "optimization_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "weight_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "regularization_fault": {
+          "examples": 3,
+          "correct": 3
+        }
+      }
+    },
+    "wine_red/dense": {
+      "examples": 39,
+      "suggestions": 24,
+      "correct": 24,
+      "precision": 1.0,
+      "coverage": 0.6153846153846154,
+      "per_expected": {
+        "no_injected_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "hyperparameter_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "None": {
+          "examples": 15,
+          "correct": 0
+        },
+        "layer_fault": {
+          "examples": 6,
+          "correct": 6
+        },
+        "loss_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "optimization_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "weight_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "regularization_fault": {
+          "examples": 3,
+          "correct": 3
+        }
+      }
+    },
+    "wine_red/recurrent": {
+      "examples": 39,
+      "suggestions": 29,
+      "correct": 27,
+      "precision": 0.9310344827586207,
+      "coverage": 0.7435897435897436,
+      "per_expected": {
+        "no_injected_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "hyperparameter_fault": {
+          "examples": 6,
+          "correct": 6
+        },
+        "None": {
+          "examples": 12,
+          "correct": 0
+        },
+        "layer_fault": {
+          "examples": 6,
+          "correct": 6
+        },
+        "loss_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "optimization_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "weight_fault": {
+          "examples": 3,
+          "correct": 3
+        },
+        "regularization_fault": {
+          "examples": 3,
+          "correct": 3
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "wifi_dense_37_unchanged",
+      "group": "wifi/dense",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.98046875,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_slow_learning",
+      "group": "wifi/dense",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "layer_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.46484375,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_fast_learning",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "fast_learning",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.9765625,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_modest_learning_change",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "layer_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.9609375,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_small_batch",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.96875,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_large_batch",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "no_injected_fault",
+      "source": null,
+      "treatment": "large_batch",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.953125,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_few_epochs",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "few_epochs",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.953125,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_wide_layer",
+      "group": "wifi/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.9765625,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_narrow_layer",
+      "group": "wifi/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.66796875,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_loss_change",
+      "group": "wifi/dense",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.9609375,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_no_updates",
+      "group": "wifi/dense",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "layer_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.36328125,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_zero_weights",
+      "group": "wifi/dense",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "weight_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_37_high_dropout",
+      "group": "wifi/dense",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.96875,
+      "target_assessment": 0.953125,
+      "restored_assessment": 0.96875
+    },
+    {
+      "id": "wifi_dense_73_unchanged",
+      "group": "wifi/dense",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.96875,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_slow_learning",
+      "group": "wifi/dense",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "layer_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.2578125,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_fast_learning",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "fast_learning",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.9765625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_modest_learning_change",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "no_injected_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.9765625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_small_batch",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.96875,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_large_batch",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "layer_fault",
+      "source": null,
+      "treatment": "large_batch",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.96875,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_few_epochs",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "few_epochs",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.95703125,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_wide_layer",
+      "group": "wifi/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.96484375,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_narrow_layer",
+      "group": "wifi/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.91015625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_loss_change",
+      "group": "wifi/dense",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.96875,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_no_updates",
+      "group": "wifi/dense",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "weight_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.11328125,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_zero_weights",
+      "group": "wifi/dense",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "layer_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_73_high_dropout",
+      "group": "wifi/dense",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.9765625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_unchanged",
+      "group": "wifi/dense",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.97265625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_slow_learning",
+      "group": "wifi/dense",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "layer_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.5390625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_fast_learning",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "fast_learning",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.9765625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_modest_learning_change",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.97265625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_small_batch",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.9765625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_large_batch",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "layer_fault",
+      "source": null,
+      "treatment": "large_batch",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.96875,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_few_epochs",
+      "group": "wifi/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "few_epochs",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.96875,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_wide_layer",
+      "group": "wifi/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.98046875,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_narrow_layer",
+      "group": "wifi/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.921875,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_loss_change",
+      "group": "wifi/dense",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.953125,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_no_updates",
+      "group": "wifi/dense",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "layer_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.390625,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_zero_weights",
+      "group": "wifi/dense",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "layer_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_dense_151_high_dropout",
+      "group": "wifi/dense",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "weight_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.9765625,
+      "target_assessment": 0.9453125,
+      "restored_assessment": 0.9765625
+    },
+    {
+      "id": "wifi_recurrent_37_unchanged",
+      "group": "wifi/recurrent",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.93359375,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_slow_learning",
+      "group": "wifi/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_fast_learning",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "fast_learning",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.88671875,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_modest_learning_change",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "no_injected_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.93359375,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_small_batch",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.9375,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_large_batch",
+      "group": "wifi/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "no_injected_fault",
+      "source": "catboost",
+      "treatment": "large_batch",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.84765625,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_few_epochs",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "few_epochs",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.890625,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_wide_layer",
+      "group": "wifi/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.9375,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_narrow_layer",
+      "group": "wifi/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.703125,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_loss_change",
+      "group": "wifi/recurrent",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.8984375,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_no_updates",
+      "group": "wifi/recurrent",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_zero_weights",
+      "group": "wifi/recurrent",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_37_high_dropout",
+      "group": "wifi/recurrent",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.93359375,
+      "target_assessment": 0.91796875,
+      "restored_assessment": 0.93359375
+    },
+    {
+      "id": "wifi_recurrent_73_unchanged",
+      "group": "wifi/recurrent",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "no_injected_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.94140625,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_slow_learning",
+      "group": "wifi/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_fast_learning",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "fast_learning",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.94921875,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_modest_learning_change",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "no_injected_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.94921875,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_small_batch",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.96484375,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_large_batch",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "large_batch",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.90625,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_few_epochs",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "few_epochs",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.92578125,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_wide_layer",
+      "group": "wifi/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "no_injected_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.921875,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_narrow_layer",
+      "group": "wifi/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_loss_change",
+      "group": "wifi/recurrent",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.94921875,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_no_updates",
+      "group": "wifi/recurrent",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_zero_weights",
+      "group": "wifi/recurrent",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_73_high_dropout",
+      "group": "wifi/recurrent",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.94140625,
+      "target_assessment": 0.92578125,
+      "restored_assessment": 0.94140625
+    },
+    {
+      "id": "wifi_recurrent_151_unchanged",
+      "group": "wifi/recurrent",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.96875,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_slow_learning",
+      "group": "wifi/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.57421875,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_fast_learning",
+      "group": "wifi/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "fast_learning",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.87890625,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_modest_learning_change",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "layer_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.9609375,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_small_batch",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.95703125,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_large_batch",
+      "group": "wifi/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "no_injected_fault",
+      "source": "catboost",
+      "treatment": "large_batch",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.90234375,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_few_epochs",
+      "group": "wifi/recurrent",
+      "expected": null,
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "few_epochs",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.91796875,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_wide_layer",
+      "group": "wifi/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.93359375,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_narrow_layer",
+      "group": "wifi/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.58984375,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_loss_change",
+      "group": "wifi/recurrent",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.9375,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_no_updates",
+      "group": "wifi/recurrent",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_zero_weights",
+      "group": "wifi/recurrent",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.25,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wifi_recurrent_151_high_dropout",
+      "group": "wifi/recurrent",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.9609375,
+      "target_assessment": 0.9609375,
+      "restored_assessment": 0.9609375
+    },
+    {
+      "id": "wine_red_dense_37_unchanged",
+      "group": "wine_red/dense",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.36117425560951233,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_slow_learning",
+      "group": "wine_red/dense",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "layer_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.09375,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_fast_learning",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "layer_fault",
+      "source": null,
+      "treatment": "fast_learning",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.3323863744735718,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_modest_learning_change",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.33868369460105896,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_small_batch",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.32045453786849976,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_large_batch",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "large_batch",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.3297822177410126,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_few_epochs",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "few_epochs",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.2964015305042267,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_wide_layer",
+      "group": "wine_red/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.3058238625526428,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_narrow_layer",
+      "group": "wine_red/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.28177082538604736,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_loss_change",
+      "group": "wine_red/dense",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.25833332538604736,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_no_updates",
+      "group": "wine_red/dense",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "layer_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.0677083358168602,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_zero_weights",
+      "group": "wine_red/dense",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "layer_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_37_high_dropout",
+      "group": "wine_red/dense",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.3345170319080353,
+      "target_assessment": 0.26250001788139343,
+      "restored_assessment": 0.3345170319080353
+    },
+    {
+      "id": "wine_red_dense_73_unchanged",
+      "group": "wine_red/dense",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.29535984992980957,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_slow_learning",
+      "group": "wine_red/dense",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "layer_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.18697917461395264,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_fast_learning",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "fast_learning",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.2901515066623688,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_modest_learning_change",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.2979166805744171,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_small_batch",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.3089488744735718,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_large_batch",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "layer_fault",
+      "source": null,
+      "treatment": "large_batch",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.28593751788139343,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_few_epochs",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "regularization_fault",
+      "source": null,
+      "treatment": "few_epochs",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.2948390245437622,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_wide_layer",
+      "group": "wine_red/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "layer_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.300047367811203,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_narrow_layer",
+      "group": "wine_red/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "layer_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.27552083134651184,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_loss_change",
+      "group": "wine_red/dense",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.30426135659217834,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_no_updates",
+      "group": "wine_red/dense",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "layer_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.1484375,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_zero_weights",
+      "group": "wine_red/dense",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "weight_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_73_high_dropout",
+      "group": "wine_red/dense",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.2838541567325592,
+      "target_assessment": 0.28958332538604736,
+      "restored_assessment": 0.2838541567325592
+    },
+    {
+      "id": "wine_red_dense_151_unchanged",
+      "group": "wine_red/dense",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.2864583432674408,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_slow_learning",
+      "group": "wine_red/dense",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "layer_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.18494318425655365,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_fast_learning",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "layer_fault",
+      "source": null,
+      "treatment": "fast_learning",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.31197917461395264,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_modest_learning_change",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.2906250059604645,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_small_batch",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.28125,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_large_batch",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "large_batch",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.2848958373069763,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_few_epochs",
+      "group": "wine_red/dense",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "few_epochs",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.29327651858329773,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_wide_layer",
+      "group": "wine_red/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.3104640245437622,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_narrow_layer",
+      "group": "wine_red/dense",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.28593751788139343,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_loss_change",
+      "group": "wine_red/dense",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.2796874940395355,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_no_updates",
+      "group": "wine_red/dense",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "weight_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.16515152156352997,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_zero_weights",
+      "group": "wine_red/dense",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "weight_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_dense_151_high_dropout",
+      "group": "wine_red/dense",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.30213066935539246,
+      "target_assessment": 0.29635417461395264,
+      "restored_assessment": 0.30213066935539246
+    },
+    {
+      "id": "wine_red_recurrent_37_unchanged",
+      "group": "wine_red/recurrent",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.3163352310657501,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_slow_learning",
+      "group": "wine_red/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.2395833283662796,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_fast_learning",
+      "group": "wine_red/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "fast_learning",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_modest_learning_change",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.3283143937587738,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_small_batch",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.30165719985961914,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_large_batch",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "large_batch",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.2901041805744171,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_few_epochs",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "few_epochs",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.2838541567325592,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_wide_layer",
+      "group": "wine_red/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.2901515066623688,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_narrow_layer",
+      "group": "wine_red/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.28333333134651184,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_loss_change",
+      "group": "wine_red/recurrent",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_no_updates",
+      "group": "wine_red/recurrent",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_zero_weights",
+      "group": "wine_red/recurrent",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "weight_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_37_high_dropout",
+      "group": "wine_red/recurrent",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.30426135659217834,
+      "target_assessment": 0.28333333134651184,
+      "restored_assessment": 0.30426135659217834
+    },
+    {
+      "id": "wine_red_recurrent_73_unchanged",
+      "group": "wine_red/recurrent",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.3072916567325592,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_slow_learning",
+      "group": "wine_red/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_fast_learning",
+      "group": "wine_red/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "fast_learning",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_modest_learning_change",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.29999998211860657,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_small_batch",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.2969696819782257,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_large_batch",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "large_batch",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.29114583134651184,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_few_epochs",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "few_epochs",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.2796874940395355,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_wide_layer",
+      "group": "wine_red/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.27031251788139343,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_narrow_layer",
+      "group": "wine_red/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_loss_change",
+      "group": "wine_red/recurrent",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_no_updates",
+      "group": "wine_red/recurrent",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_zero_weights",
+      "group": "wine_red/recurrent",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "weight_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_73_high_dropout",
+      "group": "wine_red/recurrent",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.2833806872367859,
+      "target_assessment": 0.2984375059604645,
+      "restored_assessment": 0.2833806872367859
+    },
+    {
+      "id": "wine_red_recurrent_151_unchanged",
+      "group": "wine_red/recurrent",
+      "expected": "no_injected_fault",
+      "prediction": "no_injected_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "unchanged",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.2822916805744171,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_slow_learning",
+      "group": "wine_red/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "slow_learning",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_fast_learning",
+      "group": "wine_red/recurrent",
+      "expected": "hyperparameter_fault",
+      "prediction": "hyperparameter_fault",
+      "original_llama": "loss_fault",
+      "source": "catboost",
+      "treatment": "fast_learning",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_modest_learning_change",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "modest_learning_change",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.30677083134651184,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_small_batch",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "small_batch",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.2885890305042267,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_large_batch",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "large_batch",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.3005208373069763,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_few_epochs",
+      "group": "wine_red/recurrent",
+      "expected": null,
+      "prediction": null,
+      "original_llama": "loss_fault",
+      "source": null,
+      "treatment": "few_epochs",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.2890625,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_wide_layer",
+      "group": "wine_red/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "wide_layer",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.28125,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_narrow_layer",
+      "group": "wine_red/recurrent",
+      "expected": "layer_fault",
+      "prediction": "layer_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "narrow_layer",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.2864583432674408,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_loss_change",
+      "group": "wine_red/recurrent",
+      "expected": "loss_fault",
+      "prediction": "loss_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "loss_change",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.27916666865348816,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_no_updates",
+      "group": "wine_red/recurrent",
+      "expected": "optimization_fault",
+      "prediction": "optimization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "no_updates",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_zero_weights",
+      "group": "wine_red/recurrent",
+      "expected": "weight_fault",
+      "prediction": "weight_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "zero_weights",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.1666666716337204,
+      "restored_assessment": 0.2874999940395355
+    },
+    {
+      "id": "wine_red_recurrent_151_high_dropout",
+      "group": "wine_red/recurrent",
+      "expected": "regularization_fault",
+      "prediction": "regularization_fault",
+      "original_llama": "loss_fault",
+      "source": "llama",
+      "treatment": "high_dropout",
+      "reference_assessment": 0.2874999940395355,
+      "target_assessment": 0.29635417461395264,
+      "restored_assessment": 0.2874999940395355
+    }
+  ]
+}

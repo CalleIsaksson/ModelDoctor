@@ -5,6 +5,7 @@ import random
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from test_fault_pipeline import example
 from train import build_loader, tiny_model_and_tokenizer, train_adapters
@@ -17,7 +18,8 @@ class TrainingResumeTests(unittest.TestCase):
         import torch
         torch.set_num_threads(2)
 
-    def run_training(self, directory, name, stop=None, resume=None, epochs=2):
+    def run_training(self, directory, name, stop=None, resume=None, epochs=2,
+                     validation_every=0, patience=0, min_delta=0, validation_losses=None):
         import torch
         from peft import LoraConfig, get_peft_model
         random.seed(42)
@@ -28,9 +30,15 @@ class TrainingResumeTests(unittest.TestCase):
                                                bias="none", task_type="CAUSAL_LM", target_modules="all-linear"))
         args = SimpleNamespace(seed=42, max_length=4096, batch_size=3, gradient_accumulation=2,
                                learning_rate=2e-4, epochs=epochs, checkpoint_every=1,
-                               checkpoint_dir=directory / name, resume_from=resume, stop_after_steps=stop)
-        result = train_adapters(model, build_loader(rows, tokenizer, args, True),
-                                build_loader(rows, tokenizer, args, False), args, {"test": "resume", "seed": 42})
+                               checkpoint_dir=directory / name, resume_from=resume, stop_after_steps=stop,
+                               validation_every=validation_every, early_stopping_patience=patience,
+                               early_stopping_min_delta=min_delta)
+        loaders = build_loader(rows, tokenizer, args, True), build_loader(rows, tokenizer, args, False)
+        if validation_losses is None:
+            result = train_adapters(model, *loaders, args, {"test": "resume", "seed": 42})
+        else:
+            with patch("train.validation_loss", side_effect=validation_losses):
+                result = train_adapters(model, *loaders, args, {"test": "resume", "seed": 42})
         return result, adapter_state(model)
 
     def assert_matches(self, expected_result, expected_state, actual_result, actual_state):
@@ -63,6 +71,43 @@ class TrainingResumeTests(unittest.TestCase):
             self.assert_matches(expected, expected_state, resumed, resumed_state)
             with self.assertRaisesRegex(ValueError, "seed"):
                 load_checkpoint(directory / "extended", {"test": "resume", "seed": 99})
+
+    def test_step_validation_early_stopping_and_best_adapter_survive_interruption(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            settings = dict(epochs=4, validation_every=1, patience=2)
+            losses = [1.0, 0.8, 0.81, 0.82]
+            expected, expected_state = self.run_training(directory, "full", validation_losses=losses, **settings)
+            self.assertTrue(expected["early_stopped"])
+            self.assertFalse(expected["stopped"])
+            self.assertEqual(expected["global_step"], 4)
+            self.assertEqual(expected["best_step"], 2)
+            self.assertEqual([item["step"] for item in expected["validation_history"]], [1, 2, 3, 4])
+            stopped, _ = self.run_training(directory, "interrupted", stop=3,
+                                            validation_losses=losses[:3], **settings)
+            self.assertTrue(stopped["stopped"])
+            resumed, resumed_state = self.run_training(directory, "interrupted", resume=directory / "interrupted",
+                                                        validation_losses=losses[3:], **settings)
+            self.assert_matches(expected, expected_state, resumed, resumed_state)
+            self.assertEqual(resumed["validation_history"], expected["validation_history"])
+            self.assertTrue(resumed["early_stopped"])
+            state = load_checkpoint(directory / "interrupted", {"test": "resume", "seed": 42})
+            self.assertEqual(state["progress"]["bad_validations"], 2)
+            self.assertEqual(state["progress"]["best_step"], 2)
+            # A completed early-stop checkpoint must not restart optimization.
+            repeated, repeated_state = self.run_training(directory, "interrupted", resume=directory / "interrupted",
+                                                          validation_losses=[], **settings)
+            self.assert_matches(expected, expected_state, repeated, repeated_state)
+
+    def test_min_delta_controls_patience_but_retains_the_actual_lowest_loss(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            result, _ = self.run_training(directory, "delta", epochs=4, validation_every=1,
+                                          patience=2, min_delta=0.1, validation_losses=[1.0, 0.96, 0.95])
+            self.assertTrue(result["early_stopped"])
+            self.assertEqual(result["global_step"], 3)
+            self.assertEqual(result["best_step"], 3)
+            self.assertEqual(result["best_validation_loss"], 0.95)
 
 
 if __name__ == "__main__":
