@@ -1,0 +1,222 @@
+{
+  "task": "deep4ge_fault_category",
+  "base_model": "meta-llama/Llama-3.2-1B-Instruct",
+  "labels": [
+    "no_injected_fault",
+    "hyperparameter_fault",
+    "layer_fault",
+    "loss_fault",
+    "activation_fault",
+    "optimization_fault",
+    "weight_fault",
+    "regularization_fault"
+  ],
+  "source_revision": "1d895afac1985876f289fbcdc2ee56c62f612071",
+  "dataset_csv_sha256": {
+    "modeldoctor_train.csv": "c9a263768fe7733699dd05f7975ec782f4dc44b3960ef81481f64a8fdaccf7b2",
+    "modeldoctor_validation.csv": "3437ffb326f2f53a804eeacf1379d7e1e7ff8b587f9684dd8074931a18eb42b1",
+    "modeldoctor_test.csv": "3d648bc1e3dccaa35dbe38da0c9d89fb527dcfd579d83948b4b07e47a5c3c0a5"
+  },
+  "input_columns": [
+    "architecture",
+    "num_epochs",
+    "sampled_epochs",
+    "train_loss",
+    "val_loss",
+    "train_acc",
+    "val_acc",
+    "dynamic_features"
+  ],
+  "curve_points": 12,
+  "max_length": 4096,
+  "training_examples": 10014,
+  "validation_examples": 1827,
+  "evaluation_split": "validation",
+  "evaluation_examples": 1827,
+  "test_evaluated": false,
+  "seed": 42,
+  "base_model_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+  "tokenizer_sha256": "b47fcb7017102fb3594326d69acc6b74872032ed15def90890d49d61ea94d220",
+  "chat_template_sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+  "runtime": {
+    "torch_version": "2.13.0+cu130",
+    "device": "cuda",
+    "dtype": "torch.float32",
+    "quantized_4bit": true
+  },
+  "epochs": 3,
+  "batch_size": 1,
+  "gradient_accumulation": 8,
+  "learning_rate": 0.0002,
+  "training_sampler": "inverse class frequency, training split only",
+  "evaluation_note": "Program-separated mutation benchmark; source labels are not proof of a unique observable cause.",
+  "smoke_test": false,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.20643008637687613,
+      "validation_loss": 0.4012671477233376
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.11051253339677204,
+      "validation_loss": 0.4722673883731266
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.08767857173638782,
+      "validation_loss": 0.6460317149167794
+    }
+  ],
+  "best_epoch": 1,
+  "global_step": 3756,
+  "stopped": false,
+  "checkpoint": "C:\\Users\\carl\\.vscode\\Projects\\ModelDoctor-main\\models\\modeldoctor_deep4ge_checkpoints\\latest.pt",
+  "finetuned": {
+    "examples": 1827,
+    "accuracy": 0.26929392446633826,
+    "macro_f1": 0.1822999329567407,
+    "balanced_accuracy": 0.2767255252215911,
+    "parsed_rate": 1.0,
+    "per_label": {
+      "no_injected_fault": {
+        "support": 637,
+        "precision": 0.2153846153846154,
+        "recall": 0.02197802197802198,
+        "f1": 0.03988603988603989
+      },
+      "hyperparameter_fault": {
+        "support": 224,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "layer_fault": {
+        "support": 193,
+        "precision": 0.08695652173913043,
+        "recall": 0.02072538860103627,
+        "f1": 0.03347280334728033
+      },
+      "loss_fault": {
+        "support": 306,
+        "precision": 0.3868954758190328,
+        "recall": 0.8104575163398693,
+        "f1": 0.5237592397043295
+      },
+      "activation_fault": {
+        "support": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "optimization_fault": {
+        "support": 180,
+        "precision": 0.17509727626459143,
+        "recall": 0.25,
+        "f1": 0.20594965675057209
+      },
+      "weight_fault": {
+        "support": 225,
+        "precision": 0.4626038781163435,
+        "recall": 0.7422222222222222,
+        "f1": 0.5699658703071674
+      },
+      "regularization_fault": {
+        "support": 38,
+        "precision": 0.04827586206896552,
+        "recall": 0.3684210526315789,
+        "f1": 0.08536585365853658
+      }
+    },
+    "confusion_matrix": {
+      "no_injected_fault": {
+        "no_injected_fault": 14,
+        "hyperparameter_fault": 19,
+        "layer_fault": 20,
+        "loss_fault": 192,
+        "activation_fault": 101,
+        "optimization_fault": 95,
+        "weight_fault": 73,
+        "regularization_fault": 123,
+        "unparsed": 0
+      },
+      "hyperparameter_fault": {
+        "no_injected_fault": 4,
+        "hyperparameter_fault": 0,
+        "layer_fault": 4,
+        "loss_fault": 111,
+        "activation_fault": 0,
+        "optimization_fault": 58,
+        "weight_fault": 42,
+        "regularization_fault": 5,
+        "unparsed": 0
+      },
+      "layer_fault": {
+        "no_injected_fault": 3,
+        "hyperparameter_fault": 3,
+        "layer_fault": 4,
+        "loss_fault": 84,
+        "activation_fault": 19,
+        "optimization_fault": 36,
+        "weight_fault": 18,
+        "regularization_fault": 26,
+        "unparsed": 0
+      },
+      "loss_fault": {
+        "no_injected_fault": 23,
+        "hyperparameter_fault": 0,
+        "layer_fault": 1,
+        "loss_fault": 248,
+        "activation_fault": 0,
+        "optimization_fault": 8,
+        "weight_fault": 0,
+        "regularization_fault": 26,
+        "unparsed": 0
+      },
+      "activation_fault": {
+        "no_injected_fault": 7,
+        "hyperparameter_fault": 2,
+        "layer_fault": 2,
+        "loss_fault": 3,
+        "activation_fault": 0,
+        "optimization_fault": 8,
+        "weight_fault": 0,
+        "regularization_fault": 2,
+        "unparsed": 0
+      },
+      "optimization_fault": {
+        "no_injected_fault": 7,
+        "hyperparameter_fault": 0,
+        "layer_fault": 0,
+        "loss_fault": 0,
+        "activation_fault": 0,
+        "optimization_fault": 45,
+        "weight_fault": 45,
+        "regularization_fault": 83,
+        "unparsed": 0
+      },
+      "weight_fault": {
+        "no_injected_fault": 3,
+        "hyperparameter_fault": 19,
+        "layer_fault": 15,
+        "loss_fault": 3,
+        "activation_fault": 0,
+        "optimization_fault": 7,
+        "weight_fault": 167,
+        "regularization_fault": 11,
+        "unparsed": 0
+      },
+      "regularization_fault": {
+        "no_injected_fault": 4,
+        "hyperparameter_fault": 3,
+        "layer_fault": 0,
+        "loss_fault": 0,
+        "activation_fault": 1,
+        "optimization_fault": 0,
+        "weight_fault": 16,
+        "regularization_fault": 14,
+        "unparsed": 0
+      }
+    }
+  }
+}

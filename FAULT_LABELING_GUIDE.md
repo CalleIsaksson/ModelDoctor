@@ -14,16 +14,16 @@ These labels come from the experiment setup, not from ModelDoctor's predictions.
 | `Weight` | `weight_fault` | Weight initialization or bias |
 | `Regularization` | `regularization_fault` | Dropout or regularizer |
 
-The assistant target is exactly `Diagnosis: <training target>`. The dataset does
-not provide reviewed prose explanations or recommended repairs. Those fields
-are not generated or supervised in this task.
+The earlier language-model target is exactly `Diagnosis: <training target>`;
+the current reference classifier predicts the corresponding category directly.
+The dataset does not provide reviewed prose explanations or recommended repairs.
 
-The website keeps these raw categories in **technical details**, rather than
-presenting hyperparameters or a loss function as the customer's diagnosis. The
-main result describes measured patterns, and a separate checklist supplies
-human-written checks and ways to verify a change. Choosing a task or area only
-changes that guide; it does not supply a new model diagnosis or modify these
-training targets. An inspected checkbox is not evidence of a successful repair.
+The website's curve assessment describes measured patterns; separate checklists
+are human-written. In the local reference comparison the experimental model can
+propose loss or weight areas, or report uncertainty. These suggestions are not
+verified root causes. Choosing a task or area only changes the guide; it does
+not supply a model diagnosis or modify training targets. An inspected checkbox
+is not evidence of a successful repair.
 
 The first demo's three scenarios are illustrations built only for the UI. They
 have no published category or model prediction and never enter training data.
@@ -56,3 +56,10 @@ supervision and evaluation.
 Sources: [Deep4ge](https://github.com/SigmaJahan/deep4ge),
 [data provenance](https://github.com/SigmaJahan/deep4ge/blob/main/docs/PROVENANCE.md),
 [CSV dictionary](https://github.com/SigmaJahan/deep4ge/blob/main/docs/DATA_DICTIONARY.md).
+
+The experimental activation-reference collection contains deliberately changed
+activation configurations, some of which can be valid choices and even improve
+accuracy. Its stored category records describe mutations rather than verified
+faults. The augmentation experiment uses only the batch-axis softmax mutations
+and their baselines, and did not improve activation recall. These procedural
+examples do not become independent real-world programs by repeating them.

@@ -1,0 +1,26 @@
+{
+  "model_selection": "Mixture weight selected from grouped training OOF before this evaluation. Prior design and policy decisions already used this validation. Existing app thresholds are unchanged, but not specifically calibrated for the ensemble.",
+  "app": {
+    "total": 1827,
+    "answered": 431,
+    "correct": 396,
+    "not_answered": 1396,
+    "answer_rate": 0.23590585659551178,
+    "accuracy_among_answers": 0.9187935034802784,
+    "correct_fraction_of_all": 0.21674876847290642
+  },
+  "ensemble": {
+    "total": 1827,
+    "answered": 418,
+    "correct": 386,
+    "not_answered": 1409,
+    "answer_rate": 0.2287903667214012,
+    "accuracy_among_answers": 0.9234449760765551,
+    "correct_fraction_of_all": 0.2112753147235906
+  },
+  "validation_sha256": "3437ffb326f2f53a804eeacf1379d7e1e7ff8b587f9684dd8074931a18eb42b1",
+  "weight": 0.75,
+  "source_experiment_sha256": "8ff1df3647f00e656ef9041f3f430066965721d67b2a772ebcb40932cf0ba79b",
+  "test_evaluated": false,
+  "deployed": false
+}

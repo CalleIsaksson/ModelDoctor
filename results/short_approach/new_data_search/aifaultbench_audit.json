@@ -1,0 +1,32 @@
+{
+  "source": "https://github.com/mehilshah/AIFaultBench",
+  "revision": "416fa39d589a4c90dad66b494dda9d8d1e1c8852",
+  "metadata_license": "CC BY 4.0; upstream issues and source code retain their own licenses",
+  "index_sha256": "216b91a7bce9e178cd53a879b9ff5e4184f8e4ca7bfbff77aeec79ba96552922",
+  "indexed_records": 771,
+  "reported_reproducible_records": 653,
+  "distinct_repositories": 105,
+  "domains": {
+    "DL": 307,
+    "LLM": 151,
+    "ML": 118,
+    "Tooling": 25,
+    "RL": 40,
+    "Agentic": 130
+  },
+  "bug_log_file_count": null,
+  "bug_log_csv_paths": null,
+  "audit_correction": "The original search counted only paths under a logs directory and incorrectly reported zero. At least repro_stdout.log and repro_stderr.log exist directly in a case directory; a complete corrected count has not yet been obtained.",
+  "activation_keyword_title_candidates": [
+    {
+      "bug_id": "520",
+      "repository": "jax-ml/jax",
+      "issue_url": "https://github.com/jax-ml/jax/issues/38101",
+      "title": "`jax.jit + jax.vmap composition`: jit(vmap(f))(x) != vmap(f)(x) for `relu \u2192 square \u2192 sqrt_abs` at float32.max"
+    }
+  ],
+  "compatible_paired_training_examples_verified": 0,
+  "included_in_model_training": false,
+  "classification": "The index contains issue/reproduction metadata, not matched baseline and target training trajectories with the 22 required signals and reviewed single-mutation labels. Keyword hits are only candidates, not labels. Original issues/source have separate licenses.",
+  "executed_or_imported_external_code": false
+}

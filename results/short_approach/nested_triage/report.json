@@ -1,0 +1,1020 @@
+{
+  "overall": {
+    "examples": 9920,
+    "programs": 38,
+    "accepted": 1470,
+    "correct": 1282,
+    "coverage": 0.14818548387096775,
+    "precision_among_accepted": 0.8721088435374149,
+    "categories": {
+      "loss_fault": {
+        "accepted": 214,
+        "correct": 211,
+        "precision": 0.985981308411215,
+        "programs": 6
+      },
+      "weight_fault": {
+        "accepted": 1256,
+        "correct": 1071,
+        "precision": 0.8527070063694268,
+        "programs": 32
+      }
+    }
+  },
+  "outer_folds": [
+    {
+      "outer_fold": 1,
+      "training_programs": 25,
+      "held_out_programs": 13,
+      "thresholds": {
+        "loss_fault": 0.95,
+        "weight_fault": 0.3
+      },
+      "threshold_evidence": {
+        "loss_fault": {
+          "threshold": 0.95,
+          "examples": 27,
+          "programs": 3,
+          "pooled_precision": 1.0,
+          "mean_program_precision": 1.0
+        },
+        "weight_fault": {
+          "threshold": 0.3,
+          "examples": 850,
+          "programs": 20,
+          "pooled_precision": 0.8047058823529412,
+          "mean_program_precision": 0.8410560588421234
+        }
+      },
+      "held_out": {
+        "examples": 3305,
+        "programs": 13,
+        "accepted": 543,
+        "correct": 503,
+        "coverage": 0.1642965204236006,
+        "precision_among_accepted": 0.9263351749539595,
+        "categories": {
+          "loss_fault": {
+            "accepted": 111,
+            "correct": 111,
+            "precision": 1.0,
+            "programs": 2
+          },
+          "weight_fault": {
+            "accepted": 432,
+            "correct": 392,
+            "precision": 0.9074074074074074,
+            "programs": 12
+          }
+        }
+      }
+    },
+    {
+      "outer_fold": 2,
+      "training_programs": 25,
+      "held_out_programs": 13,
+      "thresholds": {
+        "weight_fault": 0.4
+      },
+      "threshold_evidence": {
+        "weight_fault": {
+          "threshold": 0.4,
+          "examples": 766,
+          "programs": 18,
+          "pooled_precision": 0.8093994778067886,
+          "mean_program_precision": 0.9021551462106806
+        }
+      },
+      "held_out": {
+        "examples": 3309,
+        "programs": 13,
+        "accepted": 389,
+        "correct": 340,
+        "coverage": 0.11755817467512844,
+        "precision_among_accepted": 0.8740359897172236,
+        "categories": {
+          "loss_fault": {
+            "accepted": 0,
+            "correct": 0,
+            "precision": null,
+            "programs": 0
+          },
+          "weight_fault": {
+            "accepted": 389,
+            "correct": 340,
+            "precision": 0.8740359897172236,
+            "programs": 11
+          }
+        }
+      }
+    },
+    {
+      "outer_fold": 3,
+      "training_programs": 26,
+      "held_out_programs": 12,
+      "thresholds": {
+        "loss_fault": 0.75,
+        "weight_fault": 0.2
+      },
+      "threshold_evidence": {
+        "loss_fault": {
+          "threshold": 0.75,
+          "examples": 366,
+          "programs": 6,
+          "pooled_precision": 0.9508196721311475,
+          "mean_program_precision": 0.832089552238806
+        },
+        "weight_fault": {
+          "threshold": 0.2,
+          "examples": 817,
+          "programs": 22,
+          "pooled_precision": 0.8188494492044064,
+          "mean_program_precision": 0.8827071577267328
+        }
+      },
+      "held_out": {
+        "examples": 3306,
+        "programs": 12,
+        "accepted": 538,
+        "correct": 439,
+        "coverage": 0.16273442226255294,
+        "precision_among_accepted": 0.8159851301115242,
+        "categories": {
+          "loss_fault": {
+            "accepted": 103,
+            "correct": 100,
+            "precision": 0.970873786407767,
+            "programs": 4
+          },
+          "weight_fault": {
+            "accepted": 435,
+            "correct": 339,
+            "precision": 0.7793103448275862,
+            "programs": 9
+          }
+        }
+      }
+    }
+  ],
+  "per_program": {
+    "34311586": {
+      "examples": 240,
+      "programs": 1,
+      "accepted": 73,
+      "correct": 73,
+      "coverage": 0.30416666666666664,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 73,
+          "correct": 73,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "37624102": {
+      "examples": 712,
+      "programs": 1,
+      "accepted": 111,
+      "correct": 97,
+      "coverage": 0.15589887640449437,
+      "precision_among_accepted": 0.8738738738738738,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 111,
+          "correct": 97,
+          "precision": 0.8738738738738738,
+          "programs": 1
+        }
+      }
+    },
+    "44164749": {
+      "examples": 717,
+      "programs": 1,
+      "accepted": 95,
+      "correct": 95,
+      "coverage": 0.13249651324965134,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 52,
+          "correct": 52,
+          "precision": 1.0,
+          "programs": 1
+        },
+        "weight_fault": {
+          "accepted": 43,
+          "correct": 43,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "46642627": {
+      "examples": 168,
+      "programs": 1,
+      "accepted": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "precision_among_accepted": null,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        }
+      }
+    },
+    "48934338": {
+      "examples": 640,
+      "programs": 1,
+      "accepted": 10,
+      "correct": 10,
+      "coverage": 0.015625,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 10,
+          "correct": 10,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "50201540": {
+      "examples": 49,
+      "programs": 1,
+      "accepted": 7,
+      "correct": 7,
+      "coverage": 0.14285714285714285,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 7,
+          "correct": 7,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "51971180": {
+      "examples": 4,
+      "programs": 1,
+      "accepted": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "precision_among_accepted": null,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        }
+      }
+    },
+    "52782432": {
+      "examples": 209,
+      "programs": 1,
+      "accepted": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "precision_among_accepted": null,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        }
+      }
+    },
+    "55328966": {
+      "examples": 172,
+      "programs": 1,
+      "accepted": 8,
+      "correct": 8,
+      "coverage": 0.046511627906976744,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 8,
+          "correct": 8,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "59325381": {
+      "examples": 11,
+      "programs": 1,
+      "accepted": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "precision_among_accepted": null,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        }
+      }
+    },
+    "61553510": {
+      "examples": 125,
+      "programs": 1,
+      "accepted": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "precision_among_accepted": null,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        }
+      }
+    },
+    "64151679": {
+      "examples": 263,
+      "programs": 1,
+      "accepted": 13,
+      "correct": 10,
+      "coverage": 0.049429657794676805,
+      "precision_among_accepted": 0.7692307692307693,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 13,
+          "correct": 10,
+          "precision": 0.7692307692307693,
+          "programs": 1
+        }
+      }
+    },
+    "64522751": {
+      "examples": 216,
+      "programs": 1,
+      "accepted": 11,
+      "correct": 10,
+      "coverage": 0.05092592592592592,
+      "precision_among_accepted": 0.9090909090909091,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 11,
+          "correct": 10,
+          "precision": 0.9090909090909091,
+          "programs": 1
+        }
+      }
+    },
+    "66468006": {
+      "examples": 56,
+      "programs": 1,
+      "accepted": 11,
+      "correct": 11,
+      "coverage": 0.19642857142857142,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 11,
+          "correct": 11,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "66840108": {
+      "examples": 235,
+      "programs": 1,
+      "accepted": 81,
+      "correct": 50,
+      "coverage": 0.3446808510638298,
+      "precision_among_accepted": 0.6172839506172839,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 81,
+          "correct": 50,
+          "precision": 0.6172839506172839,
+          "programs": 1
+        }
+      }
+    },
+    "66952606": {
+      "examples": 330,
+      "programs": 1,
+      "accepted": 3,
+      "correct": 0,
+      "coverage": 0.00909090909090909,
+      "precision_among_accepted": 0.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 3,
+          "correct": 0,
+          "precision": 0.0,
+          "programs": 1
+        },
+        "weight_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        }
+      }
+    },
+    "67169344": {
+      "examples": 115,
+      "programs": 1,
+      "accepted": 9,
+      "correct": 9,
+      "coverage": 0.0782608695652174,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 9,
+          "correct": 9,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "67649606": {
+      "examples": 175,
+      "programs": 1,
+      "accepted": 50,
+      "correct": 50,
+      "coverage": 0.2857142857142857,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 50,
+          "correct": 50,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "68061611": {
+      "examples": 150,
+      "programs": 1,
+      "accepted": 41,
+      "correct": 41,
+      "coverage": 0.2733333333333333,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 41,
+          "correct": 41,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "68323793": {
+      "examples": 13,
+      "programs": 1,
+      "accepted": 1,
+      "correct": 1,
+      "coverage": 0.07692307692307693,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 1,
+          "correct": 1,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "68716219": {
+      "examples": 665,
+      "programs": 1,
+      "accepted": 38,
+      "correct": 38,
+      "coverage": 0.05714285714285714,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 38,
+          "correct": 38,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "69364684": {
+      "examples": 175,
+      "programs": 1,
+      "accepted": 50,
+      "correct": 50,
+      "coverage": 0.2857142857142857,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 50,
+          "correct": 50,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "69906416": {
+      "examples": 175,
+      "programs": 1,
+      "accepted": 50,
+      "correct": 50,
+      "coverage": 0.2857142857142857,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 50,
+          "correct": 50,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "70178206": {
+      "examples": 455,
+      "programs": 1,
+      "accepted": 44,
+      "correct": 44,
+      "coverage": 0.0967032967032967,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 44,
+          "correct": 44,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "70217712": {
+      "examples": 67,
+      "programs": 1,
+      "accepted": 17,
+      "correct": 8,
+      "coverage": 0.2537313432835821,
+      "precision_among_accepted": 0.47058823529411764,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 17,
+          "correct": 8,
+          "precision": 0.47058823529411764,
+          "programs": 1
+        }
+      }
+    },
+    "70406438": {
+      "examples": 466,
+      "programs": 1,
+      "accepted": 105,
+      "correct": 105,
+      "coverage": 0.22532188841201717,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 59,
+          "correct": 59,
+          "precision": 1.0,
+          "programs": 1
+        },
+        "weight_fault": {
+          "accepted": 46,
+          "correct": 46,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "70777445": {
+      "examples": 665,
+      "programs": 1,
+      "accepted": 110,
+      "correct": 57,
+      "coverage": 0.16541353383458646,
+      "precision_among_accepted": 0.5181818181818182,
+      "categories": {
+        "loss_fault": {
+          "accepted": 7,
+          "correct": 7,
+          "precision": 1.0,
+          "programs": 1
+        },
+        "weight_fault": {
+          "accepted": 103,
+          "correct": 50,
+          "precision": 0.4854368932038835,
+          "programs": 1
+        }
+      }
+    },
+    "70818269": {
+      "examples": 24,
+      "programs": 1,
+      "accepted": 6,
+      "correct": 6,
+      "coverage": 0.25,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 6,
+          "correct": 6,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "70848143": {
+      "examples": 190,
+      "programs": 1,
+      "accepted": 50,
+      "correct": 50,
+      "coverage": 0.2631578947368421,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 50,
+          "correct": 50,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "71494820": {
+      "examples": 153,
+      "programs": 1,
+      "accepted": 18,
+      "correct": 18,
+      "coverage": 0.11764705882352941,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 18,
+          "correct": 18,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "72328867": {
+      "examples": 110,
+      "programs": 1,
+      "accepted": 50,
+      "correct": 50,
+      "coverage": 0.45454545454545453,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 50,
+          "correct": 50,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "72440268": {
+      "examples": 21,
+      "programs": 1,
+      "accepted": 4,
+      "correct": 4,
+      "coverage": 0.19047619047619047,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 4,
+          "correct": 4,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "72795591": {
+      "examples": 191,
+      "programs": 1,
+      "accepted": 46,
+      "correct": 37,
+      "coverage": 0.24083769633507854,
+      "precision_among_accepted": 0.8043478260869565,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 46,
+          "correct": 37,
+          "precision": 0.8043478260869565,
+          "programs": 1
+        }
+      }
+    },
+    "72965428": {
+      "examples": 15,
+      "programs": 1,
+      "accepted": 4,
+      "correct": 4,
+      "coverage": 0.26666666666666666,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 4,
+          "correct": 4,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "73148058": {
+      "examples": 406,
+      "programs": 1,
+      "accepted": 47,
+      "correct": 47,
+      "coverage": 0.11576354679802955,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 47,
+          "correct": 47,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    },
+    "73457069": {
+      "examples": 665,
+      "programs": 1,
+      "accepted": 114,
+      "correct": 71,
+      "coverage": 0.17142857142857143,
+      "precision_among_accepted": 0.6228070175438597,
+      "categories": {
+        "loss_fault": {
+          "accepted": 21,
+          "correct": 21,
+          "precision": 1.0,
+          "programs": 1
+        },
+        "weight_fault": {
+          "accepted": 93,
+          "correct": 50,
+          "precision": 0.5376344086021505,
+          "programs": 1
+        }
+      }
+    },
+    "73765263": {
+      "examples": 332,
+      "programs": 1,
+      "accepted": 72,
+      "correct": 50,
+      "coverage": 0.21686746987951808,
+      "precision_among_accepted": 0.6944444444444444,
+      "categories": {
+        "loss_fault": {
+          "accepted": 0,
+          "correct": 0,
+          "precision": null,
+          "programs": 0
+        },
+        "weight_fault": {
+          "accepted": 72,
+          "correct": 50,
+          "precision": 0.6944444444444444,
+          "programs": 1
+        }
+      }
+    },
+    "77416892": {
+      "examples": 545,
+      "programs": 1,
+      "accepted": 121,
+      "correct": 121,
+      "coverage": 0.22201834862385322,
+      "precision_among_accepted": 1.0,
+      "categories": {
+        "loss_fault": {
+          "accepted": 72,
+          "correct": 72,
+          "precision": 1.0,
+          "programs": 1
+        },
+        "weight_fault": {
+          "accepted": 49,
+          "correct": 49,
+          "precision": 1.0,
+          "programs": 1
+        }
+      }
+    }
+  },
+  "group_bootstrap_percentile_95": {
+    "precision_among_accepted": [
+      0.7884363104023012,
+      0.9538238909017991
+    ],
+    "coverage": [
+      0.11364110359869761,
+      0.18251914512203862
+    ],
+    "replicates": 2000,
+    "seed": 42
+  },
+  "allowed_categories": [
+    "loss_fault",
+    "weight_fault"
+  ],
+  "training_sha256": "c9a263768fe7733699dd05f7975ec782f4dc44b3960ef81481f64a8fdaccf7b2",
+  "augmented_training_sha256": "ad6e7b7ce855f732bf9f051ffc62ec4fb06a6513770e01e9934bdbf90e88e5c8",
+  "synthetic_examples_per_fit": 162,
+  "synthetic_families": 1,
+  "total_seconds": 50.538366799999494,
+  "validation_or_final_test_loaded": false,
+  "selection_and_limitations": "Model and allowed categories were chosen during earlier work on this same dataset. Outer group predictions and thresholds are nested, but this is not a fresh independent final evaluation. Thresholds require >=20 examples, >=3 groups, and >=80% pooled and mean-group training OOF precision. A known separate reference from the same source program is required."
+}
