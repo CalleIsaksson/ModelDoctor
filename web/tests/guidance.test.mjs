@@ -42,3 +42,18 @@ test('missing validation gives instrumentation guidance before a chosen area',()
   assert.equal(plan.checks[0].id,'add_validation');assert.match(plan.headline,/saknas/);
   assert.ok(plan.checks.some(item=>item.id==='loss_contract'));
 });
+test('logged activation indicators lead to verification without a model category',()=>{
+  const report=log();
+  report.inspection.findings.push({id:'logged_dying_relu'},{id:'logged_gradient_vanish'});
+  const plan=reviewPlan(report);
+  assert.equal(plan.category,null);
+  assert.equal(plan.checks.find(item=>item.id==='verify_relu_flag').source,'observed');
+  assert.match(plan.checks.find(item=>item.id==='verify_relu_flag').how,/inte en felkategori/);
+  assert.equal(plan.checks.find(item=>item.id==='verify_vanishing_flag').source,'observed');
+});
+test('zero logged learning rate leads to a check, not a prescribed change',()=>{
+  const report=log();report.inspection.findings.push({id:'logged_zero_lr'});
+  const plan=reviewPlan(report),check=plan.checks.find(item=>item.id==='verify_zero_learning_rate');
+  assert.equal(plan.category,null);assert.equal(check.source,'observed');
+  assert.match(check.how,/optimizer-grupp/);assert.match(check.why,/avsiktlig/);
+});

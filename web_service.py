@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import threading
 
-from fault_data import CURVES, DYNAMIC_FEATURES, FAULT_LABELS, log_to_input, parse_number, read_log
+from fault_data import CURVES, DYNAMIC_FEATURES, FAULT_LABELS, input_hash, log_to_input, parse_number, read_log
 from inspection import inspect_report
 
 
@@ -40,7 +40,8 @@ def report_for_log(log, observed):
     result = {"api_version": 1, "architecture": observed["architecture"], "epochs": epochs,
             "curves": curves, "num_epochs": len(log),
             "signals": {column: [parse_number(row[column]) for row in log]
-                        for column in ("mean_gradient", "gradient_max", "adjusted_lr")},
+                        for column in ("mean_gradient", "gradient_max", "adjusted_lr",
+                                       "dying_relu", "gradient_vanish")},
             "data_quality": {"missing_values": missing, "total_values": total,
                              "missing_rate": missing / total},
             "final": {column: values[-1] for column, values in curves.items()},
@@ -51,7 +52,9 @@ def report_for_log(log, observed):
 
 
 class ModelDoctorService:
-    def __init__(self, adapter_dir=None, cpu=False, quantize=True, run_store=None, inference_enabled=True):
+    def __init__(self, adapter_dir=None, cpu=False, quantize=True, run_store=None, inference_enabled=True,
+                 paired_model_dir=None, hybrid_model_dir=None, hybrid_adapter_dir=None, hybrid_telemetry_freeze=None):
+        self.single_model_requested = adapter_dir is not None
         self.adapter_dir = Path(adapter_dir or PROJECT_DIR / "models" / "modeldoctor_deep4ge")
         self.cpu, self.quantize = cpu, quantize
         self.lock = threading.Lock()
@@ -59,18 +62,34 @@ class ModelDoctorService:
         self.run_store = run_store
         self.inference_enabled = inference_enabled
         self.loaded_fingerprint = None
+        self.paired_model_dir = Path(paired_model_dir or PROJECT_DIR / "models/modeldoctor_paired_v2")
+        self.paired_loaded = None
+        self.paired_loaded_fingerprint = None
+        self.hybrid_model_dir = Path(hybrid_model_dir) if hybrid_model_dir is not None else None
+        self.hybrid_adapter_dir = Path(hybrid_adapter_dir or PROJECT_DIR / "models/modeldoctor_overnight_v5")
+        self.hybrid_loaded = None
+        self.hybrid_telemetry_freeze = Path(hybrid_telemetry_freeze) if hybrid_telemetry_freeze is not None else None
+        self.hybrid_telemetry_loaded = None
 
     def status(self):
         settings_path = self.adapter_dir / "modeldoctor_config.json"
         weights_exist = any((self.adapter_dir / name).is_file() for name in ("adapter_model.safetensors", "adapter_model.bin"))
         available = False
-        if settings_path.is_file() and weights_exist and self.inference_enabled:
+        if self.single_model_requested and settings_path.is_file() and weights_exist and self.inference_enabled:
             try:
                 settings = json.loads(settings_path.read_text(encoding="utf-8"))
                 available = settings.get("task") == "deep4ge_fault_category" and settings.get("labels") == list(FAULT_LABELS)
             except (ValueError, OSError):
                 pass
-        return {"api_version": 1, "available": available, "mode": "llama" if available else "preview",
+        paired_files = [self.paired_model_dir / name for name in ("modeldoctor_config.json", "triage_policy.json", "model.cbm")]
+        if self.hybrid_model_dir is not None:
+            paired_files = [self.hybrid_model_dir / "policy.json", self.hybrid_model_dir / "hyperparameter.cbm",
+                            self.hybrid_adapter_dir / "modeldoctor_config.json",
+                            self.hybrid_adapter_dir / "adapter_model.safetensors"]
+        paired_available = bool(self.inference_enabled and self.run_store and all(path.is_file() for path in paired_files))
+        return {"api_version": 1, "available": available, "paired_available": paired_available,
+                "paired_mode": "hybrid" if self.hybrid_model_dir is not None else "catboost",
+                "mode": "llama" if available else "preview",
                 "model": "ModelDoctor · Llama" if available else None, "max_upload_bytes": MAX_UPLOAD_BYTES,
                 "required_columns": ["epoch", *CURVES, *DYNAMIC_FEATURES],
                 "history_enabled": self.run_store is not None, "inference_enabled": self.inference_enabled,
@@ -93,6 +112,77 @@ class ModelDoctorService:
             raise ValueError("Modellanalys kräver en avslutad körning. Kurvor och kontroller fungerar under träningen.")
         result = self.analyze(run["csv"], run["architecture"])
         return self.run_store.save_analysis(run_id, run["revision"], result)
+
+    def analyze_paired(self, reference_id, target_id, trusted_reference):
+        """Compare two completed runs only after the user chooses a known reference."""
+        if self.run_store is None or not self.status()["paired_available"]:
+            raise ValueError("Den lokala referensmodellen är inte tillgänglig.")
+        if trusted_reference is not True:
+            raise ValueError("Bekräfta att A är en känd referenskörning för samma program.")
+        if not isinstance(reference_id, str) or not isinstance(target_id, str) or not reference_id or reference_id == target_id:
+            raise ValueError("Välj två olika sparade körningar.")
+        reference, target = self.run_store.get(reference_id), self.run_store.get(target_id)
+        if reference["status"] != "completed" or target["status"] != "completed":
+            raise ValueError("Båda körningarna måste vara avslutade.")
+        for key, title in (("project", "projekt"), ("dataset", "dataset"), ("architecture", "arkitektur"), ("metric_name", "mått")):
+            a, b = reference.get(key), target.get(key)
+            if not a or a in {"unspecified", "unknown"} or a != b:
+                raise ValueError(f"Körningarna behöver samma angivna {title}.")
+        if target["architecture"] not in {"FNN", "CNN", "RNN"}:
+            raise ValueError("Ange en arkitektur för båda körningarna.")
+        ref_log, ref_input = prepare_upload(reference["csv"], reference["architecture"])
+        target_log, target_input = prepare_upload(target["csv"], target["architecture"])
+        if input_hash(ref_input) == input_hash(target_input):
+            raise ValueError("Referensen och körningen måste innehålla olika mätningar.")
+        missing_signals = set()
+        for log in (ref_log, target_log):
+            if any(sum(parse_number(row[column]) is not None for row in log) < 2 for column in ("train_loss", "val_loss")):
+                raise ValueError("Båda körningarna behöver minst två uppmätta train_loss- och val_loss-värden.")
+            missing_signals.update(key for key in DYNAMIC_FEATURES if key != "adjusted_lr"
+                                   and not any(parse_number(row[key]) is not None for row in log))
+        target_config, ref_config = target.get("config", {}), reference.get("config", {})
+        if missing_signals:
+            sparse_intervention = False
+            if self.hybrid_model_dir is not None:
+                from hybrid_inference import intervention_features
+                sparse_intervention = intervention_features(target_input, ref_input, target_config, ref_config) is not None
+            if not sparse_intervention:
+                raise ValueError("Båda körningarna behöver 22 uppmätta interna träningssignaler. "
+                                 "Saknas i minst en körning: " + ", ".join(sorted(missing_signals)) + ".")
+        if self.hybrid_model_dir is not None:
+            from hybrid_inference import HybridModel
+            with self.lock:
+                if self.hybrid_loaded is None:
+                    self.hybrid_loaded = HybridModel(self.hybrid_model_dir, self.hybrid_adapter_dir,
+                                                     cpu=self.cpu, quantize=self.quantize)
+                label, source = self.hybrid_loaded.predict(target_input, ref_input, target_config, ref_config,
+                                                           intervention_only=bool(missing_signals))
+                if label is None and self.hybrid_telemetry_freeze is not None and not (
+                        target_config or ref_config or missing_signals):
+                    from paired_telemetry_inference import PairedTelemetryModel
+                    if self.hybrid_telemetry_loaded is None:
+                        self.hybrid_telemetry_loaded = PairedTelemetryModel(self.hybrid_telemetry_freeze,
+                                                                          cpu=self.cpu, quantize=self.quantize)
+                    label = self.hybrid_telemetry_loaded.predict(target_input, ref_input)
+                    source = "llama" if label is not None else None
+            return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
+                    "status": "suggestion" if label is not None else "uncertain", "category": label,
+                    "source": source, "mode": "hybrid",
+                    "note": "Experimentellt modellförslag. En utebliven diagnos bekräftar inte felfri träning."}
+        from paired_inference import load_paired_model, paired_files, predict_paired
+        fingerprint = tuple((path.name, path.stat().st_mtime_ns, path.stat().st_size) for path in paired_files(self.paired_model_dir))
+        with self.lock:
+            if self.paired_loaded is None or fingerprint != self.paired_loaded_fingerprint:
+                try:
+                    self.paired_loaded = load_paired_model(self.paired_model_dir)
+                except RuntimeError as error:
+                    raise ValueError(str(error)) from error
+                self.paired_loaded_fingerprint = fingerprint
+            model, config, policy = self.paired_loaded
+            result = predict_paired(model, config, policy, target_input, ref_input)
+        return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
+                **result, "model_sha256": config["model_sha256"],
+                "note": "Experimentellt förslag utifrån en användarvald referens; inte en fastställd grundorsak."}
 
     def adapter_fingerprint(self):
         names = ("modeldoctor_config.json", "adapter_model.safetensors", "adapter_model.bin")

@@ -1,0 +1,29 @@
+{
+  "version": "paired_triage_policy_v1",
+  "model_sha256": "db6e919b110a9b6066a8bf0e6a0a2f2eda40f74792d653066497e4d604dc1988",
+  "categories": {
+    "loss_fault": {
+      "threshold": 0.95,
+      "validation_examples": 185,
+      "validation_correct": 185,
+      "validation_programs": 2,
+      "validation_precision": 1.0
+    },
+    "weight_fault": {
+      "threshold": 0.2,
+      "validation_examples": 246,
+      "validation_correct": 211,
+      "validation_programs": 7,
+      "validation_precision": 0.8577235772357723
+    }
+  },
+  "no_injected_fault_never_accepted": true,
+  "selection_note": "Thresholds selected from grouped training OOF. A validation gate of >=20 accepted examples, >=2 source programs and >=0.8 precision was applied after inspecting this reused development validation set.",
+  "validation_examples": 1827,
+  "validation_accepted": 431,
+  "validation_correct_accepted": 396,
+  "validation_coverage": 0.23590585659551178,
+  "validation_accuracy_among_accepted": 0.9187935034802784,
+  "independent_final_test_evaluated": false,
+  "note": "Research aid only; held-out data was reused for the policy gate. Small numbers of independent programs and uncalibrated scores limit conclusions."
+}

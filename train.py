@@ -6,6 +6,7 @@ import csv
 import hashlib
 import inspect
 import json
+import math
 from pathlib import Path
 import random
 import tempfile
@@ -15,6 +16,7 @@ from fault_metrics import classification_metrics
 from fault_prompts import create_input_messages, create_training_messages, extract_diagnosis
 from training_checkpoints import (adapter_state, load_checkpoint, resolve_checkpoint,
                                   restore_adapter, restore_random_state, save_checkpoint)
+from training_validation import VALIDATION_POLICY_VERSION, step_validation_due, update_validation_state
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -31,6 +33,15 @@ def parse_args():
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--gradient-accumulation", type=int, default=8)
     parser.add_argument("--learning-rate", type=float, default=2e-4)
+    parser.add_argument("--class-balance-power", type=float, default=1.0,
+                        help="Sampling weight is class_count ** -power: 1 balances classes; 0 samples examples uniformly with replacement.")
+    parser.add_argument("--validation-every", type=int, default=0,
+                        help="Validate at N-step intervals and epoch ends, avoiding clustered checks near boundaries; 0 means epoch ends only.")
+    parser.add_argument("--early-stopping-patience", type=int, default=0,
+                        help="Finish after N validations without sufficient improvement; 0 disables early stopping.")
+    parser.add_argument("--early-stopping-min-delta", type=float, default=0.0)
+    parser.add_argument("--selection-metric", choices=("validation_loss", "macro_f1"), default="validation_loss",
+                        help="Choose the best checkpoint by answer loss or generated validation categories. Macro F1 adds generation at each check.")
     parser.add_argument("--max-length", type=int, default=4096)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-train-examples", type=int)
@@ -52,8 +63,14 @@ def parse_args():
     args = parser.parse_args()
     if min(args.epochs, args.batch_size, args.gradient_accumulation, args.max_length) < 1:
         parser.error("Epochs, batch size, accumulation, and max length must be positive.")
-    if args.learning_rate <= 0:
+    if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
         parser.error("Learning rate must be positive.")
+    if not math.isfinite(args.class_balance_power) or not 0 <= args.class_balance_power <= 1:
+        parser.error("Class balance power must be between zero and one.")
+    if args.validation_every < 0 or args.early_stopping_patience < 0:
+        parser.error("Validation interval and early stopping patience cannot be negative.")
+    if not math.isfinite(args.early_stopping_min_delta) or args.early_stopping_min_delta < 0:
+        parser.error("Early stopping minimum delta must be finite and nonnegative.")
     if args.checkpoint_every < 1 or (args.stop_after_steps is not None and args.stop_after_steps < 1):
         parser.error("Checkpoint interval and step limit must be positive.")
     if args.resume_from and (args.baseline_only or args.evaluate_only or args.check_data or args.smoke_test):
@@ -172,6 +189,21 @@ def tokenize_row(row, tokenizer, max_length):
     return {"input_ids": full, "labels": [-100] * len(prompt) + full[len(prompt):]}
 
 
+def training_controls(args):
+    return {"class_balance_power": getattr(args, "class_balance_power", 1.0),
+            "validation_every": getattr(args, "validation_every", 0),
+            "early_stopping_patience": getattr(args, "early_stopping_patience", 0),
+            "early_stopping_min_delta": getattr(args, "early_stopping_min_delta", 0.0),
+            "selection_metric": getattr(args, "selection_metric", "validation_loss")}
+
+
+def sampling_weights(rows, power):
+    if not math.isfinite(power) or not 0 <= power <= 1:
+        raise ValueError("Class balance power must be between zero and one.")
+    counts = Counter(row["diagnosis"] for row in rows)
+    return [1 / counts[row["diagnosis"]] ** power for row in rows]
+
+
 def build_loader(rows, tokenizer, args, training):
     import torch
     from torch.utils.data import DataLoader, WeightedRandomSampler
@@ -190,9 +222,8 @@ def build_loader(rows, tokenizer, args, training):
 
     sampler = None
     if training:
-        counts = Counter(row["diagnosis"] for row in rows)
         generator = torch.Generator().manual_seed(args.seed)
-        sampler = WeightedRandomSampler([1 / counts[row["diagnosis"]] for row in rows],
+        sampler = WeightedRandomSampler(sampling_weights(rows, training_controls(args)["class_balance_power"]),
                                         num_samples=len(rows), replacement=True, generator=generator)
     return DataLoader(encoded, batch_size=args.batch_size, sampler=sampler, collate_fn=collate,
                       generator=torch.Generator().manual_seed(args.seed + (1 if training else 2)))
@@ -221,11 +252,12 @@ def answer_loss(model, batch):
 
 def validation_loss(model, loader):
     import torch
+    from tqdm import tqdm
 
     model.eval()
     total, tokens = 0.0, 0
     with torch.no_grad():
-        for batch in loader:
+        for batch in tqdm(loader, desc="Validation loss", mininterval=2, leave=False):
             loss, count = answer_loss(model, batch)
             total += loss.item() * count
             tokens += count
@@ -271,7 +303,7 @@ def evaluate(model, tokenizer, rows, args, stage):
 
 
 def checkpoint_signature(args, comparison, train_rows, val_rows):
-    return {
+    signature = {
         "task": comparison["task"], "base_model": comparison["base_model"],
         "dataset_csv_sha256": comparison["dataset_csv_sha256"], "seed": args.seed,
         "batch_size": args.batch_size, "gradient_accumulation": args.gradient_accumulation,
@@ -283,32 +315,106 @@ def checkpoint_signature(args, comparison, train_rows, val_rows):
         "train_ids_sha256": hashlib.sha256(json.dumps([row["example_id"] for row in train_rows]).encode()).hexdigest(),
         "validation_ids_sha256": hashlib.sha256(json.dumps([row["example_id"] for row in val_rows]).encode()).hexdigest(),
     }
+    controls = training_controls(args)
+    # Keep the original signature for unchanged settings so existing runs resume.
+    if controls != {"class_balance_power": 1.0, "validation_every": 0,
+                    "early_stopping_patience": 0, "early_stopping_min_delta": 0.0,
+                    "selection_metric": "validation_loss"}:
+        signature["training_controls"] = controls
+        signature["validation_policy_version"] = VALIDATION_POLICY_VERSION
+    return signature
 
 
-def train_adapters(model, train_loader, val_loader, args, signature):
+def train_adapters(model, train_loader, val_loader, args, signature, validation_scorer=None,
+                   loss_function=None, validation_function=None):
     import torch
     from tqdm import tqdm
 
-    optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.learning_rate)
+    loss_function = loss_function or answer_loss
+    head_rate = getattr(args, "head_learning_rate", None)
+    decay = getattr(args, "weight_decay", 0.01)
+    parameters = [p for p in model.parameters() if p.requires_grad]
+    if head_rate is not None:
+        head = [p for name, p in model.named_parameters() if p.requires_grad and ".score." in name]
+        if not head:
+            raise ValueError("A separate classification-head learning rate requires a trainable score head.")
+        head_ids = {id(p) for p in head}
+        parameters = [{"params": [p for p in parameters if id(p) not in head_ids], "lr": args.learning_rate},
+                      {"params": head, "lr": head_rate}]
+    optimizer = torch.optim.AdamW(parameters, lr=args.learning_rate, weight_decay=decay)
+    base_rates = [group["lr"] for group in optimizer.param_groups]
+    warmup = getattr(args, "warmup_steps", 0)
+    schedule = getattr(args, "lr_schedule", "constant")
+    total_steps = args.epochs * math.ceil(len(train_loader) / args.gradient_accumulation)
     scaler = torch.amp.GradScaler("cuda", enabled=model.device.type == "cuda" and not torch.cuda.is_bf16_supported())
+    controls = training_controls(args)
+    if controls["selection_metric"] == "macro_f1" and validation_scorer is None and validation_function is None:
+        raise ValueError("Macro F1 checkpoint selection needs a validation classification scorer.")
     checkpoint_path = args.checkpoint_dir / "latest.pt"
     progress_state = {"epoch": 0, "next_batch": 0, "global_step": 0, "loss_sum": 0.0,
                       "answer_tokens": 0, "history": [], "best_loss": float("inf"),
-                      "best_adapter": None, "best_epoch": None}
+                      "best_adapter": None, "best_epoch": None, "best_step": None,
+                      "validation_history": [], "bad_validations": 0, "early_stopped": False}
+
+    def persist():
+        from datetime import datetime, timezone
+        save_checkpoint(checkpoint_path, model, optimizer, scaler, progress_state, signature)
+        snapshot = {key: progress_state[key] for key in (
+            "epoch", "next_batch", "global_step", "history", "best_epoch", "best_step",
+            "validation_history", "bad_validations", "early_stopped")}
+        snapshot.update(updated_at=datetime.now(timezone.utc).isoformat(),
+                        total_optimizer_steps=args.epochs * math.ceil(len(train_loader) / args.gradient_accumulation),
+                        running_train_loss=(progress_state["loss_sum"] / progress_state["answer_tokens"]
+                                            if progress_state["answer_tokens"] else None),
+                        best_validation_loss=(progress_state["best_loss"]
+                                              if math.isfinite(progress_state["best_loss"]) else None))
+        snapshot.update(selection_metric=controls["selection_metric"], best_score=progress_state.get("best_score"),
+                        last_patience_step=progress_state.get("last_patience_step"))
+        temporary = args.checkpoint_dir / "progress.json.tmp"
+        temporary.write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
+        temporary.replace(args.checkpoint_dir / "progress.json")
+
+    def validate(epoch, total, tokens):
+        if validation_function is not None:
+            val_loss, metrics = validation_function(model, val_loader)
+        else:
+            val_loss = validation_loss(model, val_loader)
+            metrics = validation_scorer(model, progress_state["global_step"]) if validation_scorer else None
+        if not math.isfinite(val_loss):
+            raise ValueError("Validation loss is nonfinite.")
+        entry = {"epoch": epoch + 1, "step": progress_state["global_step"],
+                 "batch": progress_state["next_batch"], "train_loss": total / tokens,
+                 "validation_loss": val_loss}
+        retain, record = update_validation_state(progress_state, entry, controls, metrics)
+        print(f"Validation: {record}", flush=True)
+        if retain:
+            progress_state["best_adapter"] = adapter_state(model)
+        if progress_state["early_stopped"]:
+            print(f"Early stopping at step {progress_state['global_step']}; best step {progress_state['best_step']}.", flush=True)
+        model.train()
+        model.config.use_cache = False
+        return val_loss
+
     if args.resume_from:
         state = load_checkpoint(args.resume_from, signature)
         restore_adapter(model, state["adapter"])
         optimizer.load_state_dict(state["optimizer"])
         scaler.load_state_dict(state["scaler"])
         progress_state = state["progress"]
+        progress_state.setdefault("best_step", None)
+        progress_state.setdefault("validation_history", [])
+        progress_state.setdefault("bad_validations", 0)
+        progress_state.setdefault("early_stopped", False)
         if args.epochs < progress_state["epoch"] or (args.epochs == progress_state["epoch"] and progress_state["next_batch"]):
             raise ValueError("--epochs is smaller than the checkpoint's training position.")
         restore_random_state(state["rng"])
         print(f"Resuming optimizer step {progress_state['global_step']}, epoch {progress_state['epoch'] + 1}, batch {progress_state['next_batch']}")
     else:
-        save_checkpoint(checkpoint_path, model, optimizer, scaler, progress_state, signature)
+        persist()
     initial_step = progress_state["global_step"]
     for epoch in range(progress_state["epoch"], args.epochs):
+        if progress_state["early_stopped"]:
+            break
         model.train()
         model.config.use_cache = False
         optimizer.zero_grad(set_to_none=True)
@@ -321,13 +427,23 @@ def train_adapters(model, train_loader, val_loader, args, signature):
                 continue
             window_start = (index // args.gradient_accumulation) * args.gradient_accumulation
             window_size = min(args.gradient_accumulation, len(train_loader) - window_start)
-            loss, count = answer_loss(model, batch)
+            loss, count = loss_function(model, batch)
             if not torch.isfinite(loss):
                 raise ValueError("Training loss is nonfinite.")
             scaler.scale(loss / window_size).backward()
             total += loss.item() * count
             tokens += count
             if (index + 1) % args.gradient_accumulation == 0 or index + 1 == len(train_loader):
+                step = progress_state["global_step"] + 1
+                if warmup and step <= warmup:
+                    multiplier = step / warmup
+                elif schedule == "cosine":
+                    fraction = min(1.0, max(0.0, (step - warmup) / max(1, total_steps - warmup)))
+                    multiplier = 0.1 + 0.9 * (1 + math.cos(math.pi * fraction)) / 2
+                else:
+                    multiplier = 1.0
+                for group, base_rate in zip(optimizer.param_groups, base_rates):
+                    group["lr"] = base_rate * multiplier
                 scaler.unscale_(optimizer)
                 torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
                 scaler.step(optimizer)
@@ -336,28 +452,36 @@ def train_adapters(model, train_loader, val_loader, args, signature):
                 progress_state.update(epoch=epoch, next_batch=index + 1,
                                       global_step=progress_state["global_step"] + 1,
                                       loss_sum=total, answer_tokens=tokens)
+                last_validation = progress_state["validation_history"][-1]["step"] if progress_state["validation_history"] else None
+                monitored = step_validation_due(progress_state["global_step"], len(train_loader) - index - 1,
+                                                args.gradient_accumulation, controls["validation_every"], last_validation)
+                if monitored:
+                    validate(epoch, total, tokens)
                 stop = args.stop_after_steps is not None and progress_state["global_step"] - initial_step >= args.stop_after_steps
-                if stop or progress_state["global_step"] % args.checkpoint_every == 0:
-                    save_checkpoint(checkpoint_path, model, optimizer, scaler, progress_state, signature)
+                if stop or monitored or progress_state["global_step"] % args.checkpoint_every == 0:
+                    persist()
+                if progress_state["early_stopped"]:
+                    break
                 if stop:
                     print(f"Stopped after a complete optimizer step. Resume from {checkpoint_path}")
                     return {"history": progress_state["history"], "best_epoch": progress_state["best_epoch"],
                             "global_step": progress_state["global_step"], "stopped": True,
                             "checkpoint": str(checkpoint_path)}
-        val_loss = validation_loss(model, val_loader)
-        if not torch.isfinite(torch.tensor(val_loss)):
-            raise ValueError("Validation loss is nonfinite.")
+        if progress_state["early_stopped"]:
+            break
+        val_loss = validate(epoch, total, tokens)
         progress_state["history"].append({"epoch": epoch + 1, "train_loss": total / tokens, "validation_loss": val_loss})
         print(progress_state["history"][-1])
-        if val_loss < progress_state["best_loss"]:
-            progress_state.update(best_loss=val_loss, best_epoch=epoch + 1, best_adapter=adapter_state(model))
         progress_state.update(epoch=epoch + 1, next_batch=0, loss_sum=0.0, answer_tokens=0)
-        save_checkpoint(checkpoint_path, model, optimizer, scaler, progress_state, signature)
+        persist()
     if progress_state["best_adapter"] is None:
         raise ValueError("No completed validation checkpoint exists.")
     restore_adapter(model, progress_state["best_adapter"])
     return {"history": progress_state["history"], "best_epoch": progress_state["best_epoch"],
             "global_step": progress_state["global_step"], "stopped": False,
+            "best_step": progress_state["best_step"], "best_validation_loss": progress_state["best_loss"],
+            "selection_metric": controls["selection_metric"], "best_score": progress_state.get("best_score"),
+            "validation_history": progress_state["validation_history"], "early_stopped": progress_state["early_stopped"],
             "checkpoint": str(checkpoint_path)}
 
 
@@ -434,20 +558,32 @@ def run(args, splits, report, smoke_dir=None):
                               "dtype": str(base.dtype), "quantized_4bit": bool(getattr(base, "is_loaded_in_4bit", False))},
                   "epochs": args.epochs, "batch_size": args.batch_size,
                   "gradient_accumulation": args.gradient_accumulation, "learning_rate": args.learning_rate,
-                  "training_sampler": "inverse class frequency, training split only",
+                  "training_sampler": "class_count ** -class_balance_power, training split only",
+                  "training_controls": training_controls(args),
+                  "validation_policy_version": VALIDATION_POLICY_VERSION,
                   "evaluation_note": report["evaluation_note"], "smoke_test": args.smoke_test}
     if args.baseline_only or args.with_baseline:
         comparison["baseline"] = evaluate(model, tokenizer, evaluation_rows, args, f"baseline_{args.evaluation_split}")
     if args.baseline_only:
         return comparison
     signature = checkpoint_signature(args, comparison, train_rows, val_rows)
+    args.results_dir.mkdir(parents=True, exist_ok=True)
+    (args.results_dir / "run_config.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
     try:
-        training = train_adapters(model, train_loader, val_loader, args, signature)
+        scorer = None
+        if training_controls(args)["selection_metric"] == "macro_f1":
+            def scorer(current_model, step):
+                # Always use the validation rows, even if the final evaluation split is test.
+                return evaluate(current_model, tokenizer, val_rows, args, f"checkpoint_{step}_validation")
+        training = train_adapters(model, train_loader, val_loader, args, signature, validation_scorer=scorer)
     except KeyboardInterrupt:
         print(f"Training interrupted. Resume the latest completed checkpoint with --resume-from {args.checkpoint_dir}")
-        return {**comparison, "stopped": True, "checkpoint": str(args.checkpoint_dir / 'latest.pt')}
+        comparison.update(stopped=True, checkpoint=str(args.checkpoint_dir / "latest.pt"))
+        (args.results_dir / "training_report.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
+        return comparison
     comparison.update(training)
     if training["stopped"]:
+        (args.results_dir / "training_report.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
         return comparison
     args.adapter_dir.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(args.adapter_dir)

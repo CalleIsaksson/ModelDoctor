@@ -55,26 +55,38 @@ Attribution is in `dist/examples/ATTRIBUTION.md`.
 
 ## Connect the trained model
 
-Finish training with `python train.py`, then start/restart the website server without
-`--disable-model` and
-refresh the page. The service detects `models/modeldoctor_deep4ge`, loads its
-adapter on the first analysis and reuses it for subsequent requests. It uses
-`fault_data.log_to_input`, `train.load_saved_adapter` and `train.predict_rows`,
-the same converter and inference path as the CLI. Model requests are serialized.
+Install the CPU inference runtime, then start the local server:
 
 ```powershell
-python web_server.py --adapter-dir models/modeldoctor_deep4ge
-python web_server.py --cpu --no-quantization
+python -m pip install -r requirements-app.txt
+python web_server.py
 ```
 
-Use `--disable-model` while training so the service does not load weights or
-allocate GPU memory. Collection never triggers inference, and saved running/failed
-runs cannot receive model classification. Curve/LR-only logs abstain from learned
-classification; compatible internal training measurements are also required.
-Each prediction records weight/config SHA-256 in `model_provenance`.
+With the local `models/modeldoctor_paired_v2` artifacts present, select two
+completed runs with the same explicit project, dataset, architecture and metric.
+Confirm that A is a known reference for the same program; B is the run under
+investigation. The selection guide shows their order, and **Byt plats på A och B**
+reverses it while requiring a new reference confirmation. The reference analysis
+is shown before the comparison chart; configuration details can be expanded.
+Both runs need at least two measured training and validation losses and all 22
+internal training signals used by the model (excluding learning rate), each
+measured at least once. Refer to the Deep4ge data dictionary for their definitions;
+the app cannot verify the semantics of user-supplied values. The experimental model suggests only loss or
+weight categories when its policy accepts them; otherwise it reports uncertainty.
+The reference model runs on CPU for inference. Its validation limitations are
+documented in [RESULTAT.md](../results/short_approach/RESULTAT.md).
 
-The second command explicitly uses slow CPU inference. The demo UI works before
-training; no Llama weights are downloaded just to open the website.
+The comparison separately shows recognized fields present in both saved
+configurations when their values differ. For example, changing
+`output_activation` from `identity` to `sigmoid` displays an activation change.
+This is based only on user-supplied configuration, is not a classifier output,
+and does not assert that the change is faulty. Unknown or missing values are not
+invented. See the optional configuration JSON when saving a run.
+
+The CV demo includes the paired model. Other trained models and local dependencies are excluded. The older single-log
+Llama adapter is opt-in with a separate training environment and saved weights, for example `python web_server.py --adapter-dir
+models/modeldoctor_deep4ge_v2`. `--disable-model` disables both model paths.
+Collection never triggers inference and no Llama weights are downloaded on startup.
 
 For future internet inference, host the Python API behind the website's own
 authenticated HTTPS origin. The hosted static version currently performs

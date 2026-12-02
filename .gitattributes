@@ -1,2 +1,19 @@
 # Prepared CSV checksums must survive checkout on Windows and Linux.
 data/deep4ge/*.csv -text
+data/deep4ge/source/*.csv -text
+data/external_candidates/**/*.csv -text
+data/reference_faults_v1/**/*.csv -text
+data/deep4ge_reference_v1/*.csv -text
+# Preserve the three distributed artifacts recorded in the freeze manifest.
+models/modeldoctor_paired_v2/model.cbm binary
+models/modeldoctor_paired_v2/*.json -text
+# The paired telemetry manifest records exact source and report bytes.
+/analysis_features.py -text
+/classifier_inputs.py -text
+/fault_classifier.py -text
+/fault_data.py -text
+/fault_metrics.py -text
+/generate_aligned_telemetry_50.py -text
+/experiments/*.py -text
+/results/paired_evidence_v1/*.json -text
+/results/llama_paired_evidence_v1/*.json -text

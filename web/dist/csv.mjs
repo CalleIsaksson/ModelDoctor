@@ -73,7 +73,7 @@ export function analyzeCsv(text, architecture = 'unknown') {
   if (epochs.some((epoch, i) => epoch === null || !Number.isInteger(epoch) || epoch < 0 || (i > 0 && epochs[i - 1] >= epoch)))
     throw new Error('Epoknumren måste vara heltal från 0 och öka för varje rad.');
   const curves = Object.fromEntries(CURVES.map(name => [name, rows.map(row => parseNumber(row[name]))]));
-  const signals = Object.fromEntries(['mean_gradient', 'gradient_max', 'adjusted_lr'].map(name => [name, rows.map(row => parseNumber(row[name]))]));
+  const signals = Object.fromEntries(['mean_gradient', 'gradient_max', 'adjusted_lr', 'dying_relu', 'gradient_vanish'].map(name => [name, rows.map(row => parseNumber(row[name]))]));
   const all = rows.flatMap(row => [...CURVES, ...SIGNALS].map(name => parseNumber(row[name])));
   const missing = all.filter(value => value === null).length;
   const report = {api_version: 1, architecture, epochs, curves, signals, num_epochs: rows.length,

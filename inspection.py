@@ -1,6 +1,6 @@
 """Evidence-based inspection, separate from the learned fault classifier."""
 
-VERSION = "inspection-1"
+VERSION = "inspection-2"
 
 
 def inspect_report(report):
@@ -39,6 +39,28 @@ def inspect_report(report):
             "title": "Registrerad maxgradient är noll i tre epoker",
             "evidence": {"epochs": report["epochs"][-3:], "values": gradients},
             "next_step": "Kontrollera när gradienterna mäts, att backward körs och vilka parametrar som har requires_grad. Loggen fastställer ingen orsak."})
+    # These are source-provided indicator flags, not verified measurements or
+    # evidence that a particular fault category caused the behavior.
+    for signal, finding_id, title, advice in (
+        ("dying_relu", "logged_dying_relu", "Loggen markerar ReLU-problem i tre epoker",
+         "Kontrollera vad flaggan mäter och dess tröskel. Mät aktiveringarna per lager på en representativ batch innan du ändrar modellen."),
+        ("gradient_vanish", "logged_gradient_vanish", "Loggen markerar svaga gradienter i tre epoker",
+         "Kontrollera mättidpunkten och tröskeln. Mät gradienter per lager före optimizer-steget; flera orsaker är möjliga."),
+    ):
+        values = report["signals"].get(signal, [])[-3:]
+        if len(values) == 3 and all(value == 1 for value in values):
+            findings.append({"id": finding_id, "level": "info", "title": title,
+                "evidence": {"signal": signal, "epochs": report["epochs"][-3:], "values": values,
+                             "source": "logged_indicator", "definition_verified": False},
+                "next_step": advice})
+    learning_rates = report["signals"].get("adjusted_lr", [])[-3:]
+    if len(learning_rates) == 3 and all(value == 0 for value in learning_rates):
+        findings.append({"id": "logged_zero_lr", "level": "info",
+            "title": "Loggad learning rate är noll i tre epoker",
+            "evidence": {"signal": "adjusted_lr", "epochs": report["epochs"][-3:],
+                         "values": learning_rates, "source": "logged_measurement",
+                         "definition_verified": False},
+            "next_step": "Kontrollera schemaläggaren och optimizer-gruppernas effektiva learning rate. Noll kan vara avsiktligt och loggen fastställer inte ett fel."})
     if report["data_quality"]["missing_values"]:
         findings.append({"id": "missing_measurements", "level": "info",
             "title": "En del mätningar saknas",

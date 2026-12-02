@@ -1,11 +1,19 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {analyzeCsv, REQUIRED_COLUMNS} from '../dist/csv.mjs';
-import {comparison} from '../dist/workspace.mjs';
+import {comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility} from '../dist/workspace.mjs';
 
 function log(train, validation) {
   return `${REQUIRED_COLUMNS.join(',')}\n${train.map((value,i)=>[i,value,validation[i],...Array(25).fill('')].join(',')).join('\n')}`;
 }
+
+test('logged learning rates align by epoch and ignore missing values and rounding noise', () => {
+  const ref = {epochs:[1, 3, 5, 7], signals:{adjusted_lr:[0.1, 0.01, null, 0.001]}};
+  const target = {epochs:[2, 3, 5, 7], signals:{adjusted_lr:[0.7, 0.010000001, 0.5, 0]}};
+  assert.deepEqual(firstRateDifference(ref, target), {epoch:7, reference:0.001, target:0});
+  assert.equal(firstRateDifference(ref, {epochs:[7]}), null);
+  assert.equal(firstRateDifference(ref, ref), null);
+});
 
 test('observed validation regression offers an investigation with evidence, no classifier label',()=>{
   const report = analyzeCsv(log([1,.8,.6,.5,.4,.3],[1,.5,.4,.5,.6,.7]));
@@ -20,6 +28,28 @@ test('missing validation produces an instrumentation check, and gaps never becom
   assert.equal(report.inspection.findings[0].id,'missing_validation');
   assert.ok(!report.inspection.findings.some(item=>item.id === 'zero_logged_gradient'));
 });
+test('persistent activation and gradient flags are surfaced as unverified logged indicators',()=>{
+  const rows=[1,2,3].map(epoch=>Object.fromEntries(REQUIRED_COLUMNS.map(name=>[name,
+    name==='epoch'?String(epoch):name==='train_loss'||name==='val_loss'?'1':
+    name==='dying_relu'||name==='gradient_vanish'?'1':''])));
+  const text=REQUIRED_COLUMNS.join(',')+'\n'+rows.map(row=>REQUIRED_COLUMNS.map(k=>row[k]).join(',')).join('\n');
+  const report=analyzeCsv(text), findings=report.inspection.findings;
+  assert.deepEqual(report.signals.dying_relu,[1,1,1]);
+  assert.equal(findings.find(f=>f.id==='logged_dying_relu').evidence.definition_verified,false);
+  assert.equal(findings.find(f=>f.id==='logged_gradient_vanish').evidence.source,'logged_indicator');
+  assert.equal(report.diagnosis,null);
+  rows[2].dying_relu='';
+  const missing=analyzeCsv(REQUIRED_COLUMNS.join(',')+'\n'+rows.map(row=>REQUIRED_COLUMNS.map(k=>row[k]).join(',')).join('\n'));
+  assert.ok(!missing.inspection.findings.some(f=>f.id==='logged_dying_relu'));
+});
+test('zero logged learning rate is a check, while missing is not zero',()=>{
+  const rows=[1,2,3].map(epoch=>Object.fromEntries(REQUIRED_COLUMNS.map(name=>[name,
+    name==='epoch'?String(epoch):name==='train_loss'||name==='val_loss'?'1':name==='adjusted_lr'?'0':''])));
+  const csv=()=>REQUIRED_COLUMNS.join(',')+'\n'+rows.map(row=>REQUIRED_COLUMNS.map(k=>row[k]).join(',')).join('\n');
+  const finding=analyzeCsv(csv()).inspection.findings.find(f=>f.id==='logged_zero_lr');
+  assert.equal(finding.evidence.definition_verified,false);assert.match(finding.next_step,/avsiktligt/);
+  rows[1].adjusted_lr='';assert.ok(!analyzeCsv(csv()).inspection.findings.some(f=>f.id==='logged_zero_lr'));
+});
 test('comparison warns about incompatible data and lists changed settings without a causal claim',()=>{
   const a={project:'p',dataset:'v1',architecture:'CNN',metric_name:'accuracy',config:{lr:.01,batch:32},report:analyzeCsv(log([1,.8],[1,.9]))};
   const b={...a,dataset:'v2',config:{lr:.001,batch:32},report:analyzeCsv(log([1,.7],[1,.8]))};
@@ -27,4 +57,22 @@ test('comparison warns about incompatible data and lists changed settings withou
   assert.equal(result.warnings.length,1);
   assert.deepEqual(result.settings,[{key:'lr',a:.01,b:.001}]);
   assert.ok(Math.abs(result.best_delta + .1) < 1e-12);
+});
+test('reference analysis requires two completed, compatible, explicitly described runs',()=>{
+  const a={run_id:'a',status:'completed',project:'p',dataset:'d1',architecture:'CNN',metric_name:'accuracy'};
+  const b={...a,run_id:'b'};
+  assert.equal(pairedEligibility(a,b).ready,true);
+  assert.equal(pairedEligibility(a,{...b,dataset:'unspecified'}).ready,false);
+  assert.equal(pairedEligibility(a,{...b,project:'other'}).ready,false);
+  assert.equal(pairedEligibility(a,{...b,status:'running'}).ready,false);
+  assert.equal(pairedEligibility({...a,architecture:'unknown'},{...b,architecture:'unknown'}).ready,false);
+  assert.equal(pairedEligibility(a,a).ready,false);
+});
+test('configuration comparison reports explicit changes without treating them as faults',()=>{
+  const a={output_activation:'linear',learning_rate:.01,diagnosis:'weight_fault'};
+  const b={output_activation:'sigmoid',learning_rate:.02,diagnosis:'loss_fault',dropout:.5};
+  assert.deepEqual(configurationChangeEvidence(a,b).map(item=>item.key),['output_activation','learning_rate']);
+  assert.deepEqual(configurationChangeEvidence({},b),[]);
+  assert.deepEqual(configurationChangeEvidence({layers:{a:1,b:2}},{layers:{b:2,a:1}}),[]);
+  assert.deepEqual(configurationChangeEvidence({output_activation:null},{output_activation:'relu'}),[]);
 });

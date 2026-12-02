@@ -37,3 +37,62 @@ export function comparison(a, b) {
   return {warnings, settings, best_delta:av && bv ? bv.value - av.value : null,
     interpretation:'Skillnader beskriver körningarna. De bevisar inte att en ändrad inställning orsakade resultatet.'};
 }
+
+// Compare logged rates only at epochs measured in both runs.
+export function firstRateDifference(reference, target) {
+  const rates = new Map();
+  for (const [i, epoch] of (reference.epochs || []).entries()) {
+    const rate = reference.signals?.adjusted_lr?.[i];
+    if (Number.isFinite(rate)) rates.set(epoch, rate);
+  }
+  for (const [i, epoch] of (target.epochs || []).entries()) {
+    const a = rates.get(epoch), b = target.signals?.adjusted_lr?.[i];
+    if (Number.isFinite(a) && Number.isFinite(b) &&
+        Math.abs(a - b) > 1e-6 * Math.max(Math.abs(a), Math.abs(b))) {
+      return {epoch, reference: a, target: b};
+    }
+  }
+  return null;
+}
+
+const CONFIG_AREAS = {
+  activation:['Aktiveringsfunktion','activation_fault'],
+  output_activation:['Utgångens aktivering','activation_fault'],
+  hidden_activation:['Dolda lagrens aktivering','activation_fault'],
+  loss:['Lossfunktion','loss_fault'], loss_function:['Lossfunktion','loss_fault'],
+  learning_rate:['Learning rate','hyperparameter_fault'], batch_size:['Batchstorlek','hyperparameter_fault'],
+  epochs:['Antal epoker','hyperparameter_fault'],
+  optimizer:['Optimizer','optimization_fault'], optimizer_step:['Optimizer-uppdatering','optimization_fault'],
+  gradient_clipping:['Gradient clipping','optimization_fault'],
+  initialization:['Viktinitialisering','weight_fault'], weight_init:['Viktinitialisering','weight_fault'],
+  dropout:['Dropout','regularization_fault'], regularization:['Regularisering','regularization_fault'],
+  width:['Lagerbredd','layer_fault'], depth:['Antal lager','layer_fault'], layers:['Lager','layer_fault'],
+};
+
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === 'object') return Object.keys(value).sort().map(key=>[key,canonical(value[key])]);
+  return value;
+}
+
+export function configurationChangeEvidence(reference, target) {
+  if (!reference || !target || typeof reference !== 'object' || typeof target !== 'object'
+      || Array.isArray(reference) || Array.isArray(target)) return [];
+  const changes=[];
+  for (const [key,[title,category]] of Object.entries(CONFIG_AREAS)) {
+    if (!Object.hasOwn(reference,key) || !Object.hasOwn(target,key) || reference[key] == null || target[key] == null) continue;
+    if (JSON.stringify(canonical(reference[key])) !== JSON.stringify(canonical(target[key]))) changes.push({key,title,category});
+  }
+  return changes;
+}
+
+export function pairedEligibility(a, b) {
+  if (!a || !b || a.run_id === b.run_id) return {ready:false, reason:'Välj två olika körningar.'};
+  if (a.status !== 'completed' || b.status !== 'completed') return {ready:false, reason:'Båda körningarna måste vara avslutade.'};
+  for (const [key, title] of [['project','projekt'],['dataset','dataset'],['architecture','arkitektur'],['metric_name','mått']]) {
+    if (!a[key] || ['unknown','unspecified'].includes(a[key]) || a[key] !== b[key])
+      return {ready:false, reason:`Körningarna behöver samma angivna ${title}.`};
+  }
+  if (!['FNN','CNN','RNN'].includes(a.architecture)) return {ready:false, reason:'Ange en arkitektur för båda körningarna.'};
+  return {ready:true, reason:''};
+}

@@ -7,7 +7,9 @@ import json
 import hmac
 import os
 import socket
+from contextlib import ExitStack
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
 from web_service import MAX_UPLOAD_BYTES, ModelDoctorService
@@ -72,7 +74,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         path = urlsplit(self.path).path
         parts = path.strip("/").split("/")
-        if path not in {"/api/analyze", "/api/runs"} and not (len(parts) == 4 and parts[:2] == ["api", "runs"] and parts[-1] in {"analyze", "feedback"}):
+        if path not in {"/api/analyze", "/api/runs", "/api/paired-analyze"} and not (len(parts) == 4 and parts[:2] == ["api", "runs"] and parts[-1] in {"analyze", "feedback"}):
             self.json_response({"error": "Endpoint saknas."}, 404)
             return
         if self.headers.get("Content-Type", "").split(";", 1)[0] != "application/json":
@@ -98,6 +100,9 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError("API-versionen stöds inte. Använd version 1.")
             if path == "/api/analyze":
                 result = self.service.analyze(payload.get("csv"), payload.get("architecture", "unknown"))
+            elif path == "/api/paired-analyze":
+                result = self.service.analyze_paired(payload.get("reference_run_id"), payload.get("target_run_id"),
+                                                     payload.get("trusted_reference"))
             elif path == "/api/runs":
                 result = self.service.ingest(payload)
             elif self.service.run_store is None:
@@ -137,24 +142,64 @@ class Handler(SimpleHTTPRequestHandler):
             self.json_response({"error": "Körningen finns inte."}, 404)
 
 
+def load_demo_runs(service):
+    raw = PROJECT_DIR / "data/reference_faults_v1/raw"
+    common = {"project": "ModelDoctor demo", "dataset": "XOR", "architecture": "FNN",
+              "metric_name": "accuracy", "status": "completed", "source": "measured training example"}
+    for run_id, name, treatment in (("reference", "A - Reference", "baseline"),
+                                    ("target", "B - Investigate", "weight_zero")):
+        log = (raw / f"fnn_xor__101__{treatment}.csv").read_text(encoding="utf-8")
+        service.ingest({**common, "run_id": run_id, "name": name, "csv": log})
+    return service.analyze_paired("reference", "target", trusted_reference=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--adapter-dir", type=Path)
+    parser.add_argument("--paired-model-dir", type=Path)
+    parser.add_argument("--hybrid-model-dir", type=Path,
+                        help="Use the experimental Llama + CatBoost policy for paired analysis.")
+    parser.add_argument("--hybrid-adapter-dir", type=Path)
+    parser.add_argument("--hybrid-telemetry-freeze", type=Path,
+                        help="Enable the frozen paired telemetry head for comparable logs without recorded settings.")
     parser.add_argument("--cpu", action="store_true")
     parser.add_argument("--no-quantization", action="store_true")
-    parser.add_argument("--runs-db", type=Path, default=PROJECT_DIR / "runs" / "modeldoctor.sqlite3")
+    storage = parser.add_mutually_exclusive_group()
+    storage.add_argument("--runs-db", type=Path, default=PROJECT_DIR / "runs" / "modeldoctor.sqlite3")
+    storage.add_argument("--demo", action="store_true", help="Score a measured pair and open a temporary run history.")
     parser.add_argument("--disable-model", action="store_true", help="Keep logging/UI available without loading a model or using GPU memory.")
     args = parser.parse_args()
     token = os.environ.get("MODELDOCTOR_API_TOKEN")
     if args.host not in {"127.0.0.1", "localhost", "::1"} and not token:
         parser.error("Set MODELDOCTOR_API_TOKEN before binding outside localhost. Internet deployment also requires authenticated HTTPS.")
-    service = ModelDoctorService(args.adapter_dir, args.cpu, not args.no_quantization,
-                                 run_store=RunStore(args.runs_db), inference_enabled=not args.disable_model)
-    with PilotHTTPServer((args.host, args.port), partial(Handler, service=service, api_token=token)) as server:
+    if args.demo and args.disable_model:
+        parser.error("--demo requires model inference.")
+    if args.hybrid_model_dir and args.paired_model_dir:
+        parser.error("Choose either --hybrid-model-dir or --paired-model-dir.")
+    if args.hybrid_adapter_dir and not args.hybrid_model_dir:
+        parser.error("--hybrid-adapter-dir requires --hybrid-model-dir.")
+    if args.hybrid_telemetry_freeze and (not args.hybrid_model_dir or not args.hybrid_telemetry_freeze.is_file()):
+        parser.error("--hybrid-telemetry-freeze requires an existing freeze file and --hybrid-model-dir.")
+    with ExitStack() as stack:
+        database = args.runs_db
+        if args.demo:
+            database = Path(stack.enter_context(TemporaryDirectory(prefix="modeldoctor-"))) / "demo.sqlite3"
+        service = ModelDoctorService(args.adapter_dir, args.cpu, not args.no_quantization,
+                                     run_store=RunStore(database), inference_enabled=not args.disable_model,
+                                     paired_model_dir=args.paired_model_dir,
+                                     hybrid_model_dir=args.hybrid_model_dir, hybrid_adapter_dir=args.hybrid_adapter_dir,
+                                     hybrid_telemetry_freeze=args.hybrid_telemetry_freeze)
+        if args.demo:
+            try:
+                result = load_demo_runs(service)
+            except (ValueError, FileNotFoundError) as error:
+                parser.exit(1, f"Demo: {error}\n")
+            print("Measured XOR training example:", result["category"] or result["status"], flush=True)
+        server = stack.enter_context(PilotHTTPServer((args.host, args.port), partial(Handler, service=service, api_token=token)))
         print(f"ModelDoctor: http://{args.host}:{server.server_port}", flush=True)
-        print(f"Sparade körningar: {args.runs_db}. Insamling startar ingen modellinferens. Ctrl+C avslutar servern.", flush=True)
+        print(f"Sparade körningar: {database}. Insamling startar ingen modellinferens. Ctrl+C avslutar servern.", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

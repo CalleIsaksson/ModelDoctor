@@ -25,7 +25,24 @@ export function inspectReport(report) {
   if (gradients.length === 3 && gradients.every(value => value === 0)) findings.push({id:'zero_logged_gradient',level:'attention',title:'Registrerad maxgradient är noll i tre epoker',
     evidence:{epochs:report.epochs.slice(-3),values:gradients},
     next_step:'Kontrollera när gradienterna mäts, att backward körs och vilka parametrar som har requires_grad. Loggen fastställer ingen orsak.'});
+  for (const [signal,id,title,next_step] of [
+    ['dying_relu','logged_dying_relu','Loggen markerar ReLU-problem i tre epoker',
+     'Kontrollera vad flaggan mäter och dess tröskel. Mät aktiveringarna per lager på en representativ batch innan du ändrar modellen.'],
+    ['gradient_vanish','logged_gradient_vanish','Loggen markerar svaga gradienter i tre epoker',
+     'Kontrollera mättidpunkten och tröskeln. Mät gradienter per lager före optimizer-steget; flera orsaker är möjliga.'],
+  ]) {
+    const values = (report.signals[signal] || []).slice(-3);
+    if (values.length === 3 && values.every(value => value === 1))
+      findings.push({id,level:'info',title,evidence:{signal,epochs:report.epochs.slice(-3),values,
+        source:'logged_indicator',definition_verified:false},next_step});
+  }
+  const learningRates=(report.signals.adjusted_lr || []).slice(-3);
+  if (learningRates.length===3 && learningRates.every(value=>value===0))
+    findings.push({id:'logged_zero_lr',level:'info',title:'Loggad learning rate är noll i tre epoker',
+      evidence:{signal:'adjusted_lr',epochs:report.epochs.slice(-3),values:learningRates,
+        source:'logged_measurement',definition_verified:false},
+      next_step:'Kontrollera schemaläggaren och optimizer-gruppernas effektiva learning rate. Noll kan vara avsiktligt och loggen fastställer inte ett fel.'});
   if (report.data_quality.missing_values) findings.push({id:'missing_measurements',level:'info',title:'En del mätningar saknas',evidence:{...report.data_quality},
     next_step:'Komplettera instrumenteringen där det behövs. Tomma mätningar behandlas som saknade värden och ersätts inte med noll.'});
-  return {version:'inspection-1',best_validation:best,findings,scope:'Observed patterns and checks to investigate; no causal diagnosis or validated repair.'};
+  return {version:'inspection-2',best_validation:best,findings,scope:'Observed patterns and checks to investigate; no causal diagnosis or validated repair.'};
 }

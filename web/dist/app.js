@@ -1,7 +1,7 @@
 import {analyzeCsv, normalizeUploadCsv, SIGNALS, MAX_BYTES} from './csv.mjs';
 import {DEMOS, makeDemo} from './demo.mjs';
 import {assessTraining} from './assessment.mjs';
-import {BrowserRuns, comparison} from './workspace.mjs';
+import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility} from './workspace.mjs';
 import {AREAS, categoryResult, reviewPlan} from './guidance.mjs';
 import {renderTrainingChart} from './chart.mjs';
 
@@ -261,6 +261,10 @@ async function initialize() {
       $('model-status').lastChild.textContent = ' Modellstöd tillgängligt';
       $('sidebar-model').firstChild.textContent = 'Modellstöd tillgängligt';
       $('sidebar-model').querySelector('small').textContent = 'Llama-adaptern är tillgänglig';
+    } else if (state.api.paired_available) {
+      $('model-status').lastChild.textContent = ' Referensmodell tillgänglig';
+      $('sidebar-model').firstChild.textContent = 'Referensmodell tillgänglig';
+      $('sidebar-model').querySelector('small').textContent = 'Jämför två sparade körningar';
     }
   }
   if (exampleResult.status === 'fulfilled') {
@@ -288,8 +292,8 @@ function showView(view) {
   $('mode-demo').setAttribute('aria-pressed',String(demo));$('mode-own').setAttribute('aria-pressed',String(!demo));
   document.querySelector('.mode-switch').hidden=view==='runs';
   $('workspace-eyebrow').textContent=view==='runs'?'LÄR AV DINA KÖRNINGAR':demo?'PROVA UTAN EGEN DATA':'DIN EGEN TRÄNING';
-  $('workspace-title').textContent=view==='runs'?'Från en körning till nästa.':demo?'Se vad kurvorna berättar.':'Lägg till din träningslogg.';
-  $('workspace-description').textContent=view==='runs'?'Jämför resultaten och inställningarna efter en ändring.':demo?'Välj ett scenario. Spela upp träningen och utforska bedömningen.':'Börja med en fil eller välj automatisk insamling från Python.';
+  $('workspace-title').textContent=view==='runs'?'Jämför dina körningar.':demo?'Se vad kurvorna berättar.':'Lägg till din träningslogg.';
+  $('workspace-description').textContent=view==='runs'?'Välj först en referens, sedan körningen du vill undersöka.':demo?'Välj ett scenario. Spela upp träningen och utforska bedömningen.':'Börja med en fil eller välj automatisk insamling från Python.';
   $('empty-analysis').hidden=Boolean(state.report);$('analysis-results').hidden=!state.report;
   if(view==='analysis'&&state.report)renderChart();
   if(view==='home')window.scrollTo({top:0,behavior:'smooth'});
@@ -377,6 +381,9 @@ function renderInspection() {
       validation_regression:[['Bästa loss',number(e.best_loss)],['Sista loss',number(e.final_loss)],['Ökning från bästa',percent(e.relative_increase)]],
       flat_training_loss:[['Epoker',(e.epochs || []).join(', ')],['Relativ variation',percent(e.relative_range)]],
       zero_logged_gradient:[['Epoker',(e.epochs || []).join(', ')],['Maxgradient',(e.values || []).map(number).join(' · ')]],
+      logged_dying_relu:[['Epoker',(e.epochs || []).join(', ')],['Loggad flagga',(e.values || []).map(number).join(' · ')]],
+      logged_gradient_vanish:[['Epoker',(e.epochs || []).join(', ')],['Loggad flagga',(e.values || []).map(number).join(' · ')]],
+      logged_zero_lr:[['Epoker',(e.epochs || []).join(', ')],['Loggad learning rate',(e.values || []).map(number).join(' · ')]],
       missing_validation:[['Valideringsmätningar',`${e.observed_epochs} av ${e.total_epochs} epoker`]],
       missing_measurements:[['Saknade värden',`${e.missing_values} av ${e.total_values}`],['Saknad andel',percent(e.missing_rate)]],
     }[finding.id] || [];
@@ -427,13 +434,19 @@ function renderRuns() {
   $('nav-run-count').textContent = state.runs.length;
   $('history-empty').hidden = Boolean(filtered.length); $('runs-table').hidden = !filtered.length;
   $('compare-runs').disabled = state.selected.size !== 2; $('runs-body').replaceChildren();
+  const selectedRuns = [...state.selected].map(id=>state.runs.find(run=>run.run_id === id)).filter(Boolean);
+  $('selection-guide').textContent = selectedRuns.length === 0
+    ? 'Välj först en känd referens och sedan körningen du vill undersöka.'
+    : selectedRuns.length === 1
+      ? `Referens A: ${selectedRuns[0].name}. Välj nu körningen du vill undersöka.`
+      : `A: ${selectedRuns[0].name} · B: ${selectedRuns[1].name}. Klicka på Jämför valda körningar.`;
   for (const run of filtered) {
     const row = document.createElement('tr');
     const selectCell = document.createElement('td'), checkbox = document.createElement('input');
     checkbox.type = 'checkbox'; checkbox.checked = state.selected.has(run.run_id);
     checkbox.disabled = !checkbox.checked && state.selected.size >= 2;
     checkbox.setAttribute('aria-label',`Välj ${run.name} för jämförelse`);
-    checkbox.addEventListener('change',()=>{ if (checkbox.checked) state.selected.add(run.run_id); else state.selected.delete(run.run_id); renderRuns(); });
+    checkbox.addEventListener('change',()=>{ if (checkbox.checked) state.selected.add(run.run_id); else state.selected.delete(run.run_id); compared=null; $('comparison-panel').hidden=true; renderRuns(); });
     selectCell.append(checkbox); row.append(selectCell);
     const nameCell = document.createElement('td'), name = document.createElement('strong'), meta = document.createElement('small');
     name.textContent = run.name; meta.textContent = `${run.project} · ${run.architecture} · ${new Date(run.updated_at).toLocaleString('sv-SE')}`;
@@ -486,7 +499,7 @@ let compared = null, pendingDelete = null;
 $('nav-runs').addEventListener('click',()=>{ showView('runs'); refreshRuns(); });
 for (const id of ['connect-button','empty-connect']) $(id).addEventListener('click',()=>showDialog('connect-dialog'));
 $('refresh-runs').addEventListener('click',refreshRuns);
-$('project-filter').addEventListener('change',()=>{ state.selected.clear(); renderRuns(); });
+$('project-filter').addEventListener('change',()=>{ state.selected.clear(); compared=null; $('comparison-panel').hidden=true; renderRuns(); });
 $('copy-integration').addEventListener('click',async()=>{ try { await navigator.clipboard.writeText($('integration-code').textContent); toast('Exemplet är kopierat.'); } catch { toast('Markera och kopiera kodexemplet.'); } });
 $('set-api-token').addEventListener('click',()=>{ state.token = $('api-token').value; $('api-token').value=''; refreshRuns(); $('connect-dialog').close(); });
 $('save-run').addEventListener('click',()=>{ if (!state.report) { showError('Välj en giltig logg först.'); return; } $('save-name').value=state.name; $('save-error').hidden=true; showDialog('save-dialog'); });
@@ -505,19 +518,63 @@ $('save-form').addEventListener('submit',async event=>{
     $('save-dialog').close(); refreshRuns(); toast('Körningen är sparad.');
   } catch (error) { $('save-error').textContent=error.message; $('save-error').hidden=false; }
 });
-$('compare-runs').addEventListener('click',async()=>{
-  try {
-    const selected = [...state.selected]; if (selected.length !== 2) return;
-    const [a,b] = await Promise.all(selected.map(getRun)), result = comparison(a,b); compared=[a,b];
+function renderComparison(a,b) {
+    const result = comparison(a,b); compared=[a,b];
     $('comparison-panel').hidden=false; $('comparison-description').textContent='Valideringsloss över epoker, tillsammans med ändrade träningsinställningar.';
     $('comparison-warning').hidden=!result.warnings.length; $('comparison-warning').textContent=result.warnings.join('\n');
+    const evidence=configurationChangeEvidence(a.config,b.config);
+    $('config-evidence').hidden=!evidence.length; $('config-evidence-list').replaceChildren();
+    for (const item of evidence) { const line=document.createElement('li'); line.textContent=`${item.title} (${item.key})`; $('config-evidence-list').append(line); }
     $('comparison-summary').textContent=result.best_delta === null ? 'Båda körningarna behöver valideringsloss för att visa skillnaden.' : `B:s lägsta valideringsloss minus A:s: ${number(result.best_delta)}. Negativt betyder lägre loss för B, förutsatt jämförbara lossdefinitioner och valideringsdata.`;
     $('config-differences').replaceChildren();
     for (const setting of result.settings.length ? result.settings : [{key:'Inga registrerade skillnader',a:null,b:null}]) {
       const row=document.createElement('tr'); for (const value of [setting.key,setting.a,setting.b]) { const cell=document.createElement('td'); cell.textContent=value === null ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value); row.append(cell); } $('config-differences').append(row);
     }
-    drawComparison(a,b); $('comparison-panel').scrollIntoView({behavior:'smooth',block:'start'});
+    const eligibility = pairedEligibility(a,b);
+    const rates = eligibility.ready && firstRateDifference(a.report, b.report);
+    if (rates) {
+      $('comparison-summary').textContent += ` Första gemensamma epok med olika loggad learning rate: ${rates.epoch} (A: ${rates.reference}, B: ${rates.target}). Kontrollera om schemat ändrades avsiktligt.`;
+    }
+    $('paired-box').hidden = !(state.api.local && state.api.paired_available);
+    $('paired-context').textContent = `A: ${a.name} · B: ${b.name}`;
+    $('paired-note').textContent = eligibility.reason;
+    $('paired-note').hidden = !eligibility.reason;
+    $('paired-trusted').checked = false; $('paired-trusted').disabled = !eligibility.ready;
+    $('paired-predict').disabled = true; $('paired-result').textContent = '';
+    drawComparison(a,b);
+}
+$('compare-runs').addEventListener('click',async()=>{
+  try {
+    const selected = [...state.selected]; if (selected.length !== 2) return;
+    const [a,b] = await Promise.all(selected.map(getRun));
+    if (selected.some((id,index)=>[...state.selected][index] !== id)) return;
+    renderComparison(a,b); $('comparison-panel').scrollIntoView({behavior:'smooth',block:'start'});
   } catch (error) { $('history-error').textContent=error.message; $('history-error').hidden=false; }
+});
+$('paired-swap').addEventListener('click',()=>{
+  if (!compared) return;
+  const [a,b] = compared;
+  state.selected = new Set([b.run_id,a.run_id]);
+  renderRuns(); renderComparison(b,a);
+});
+$('paired-trusted').addEventListener('change',()=>{ $('paired-predict').disabled = !$('paired-trusted').checked || !compared; });
+$('paired-predict').addEventListener('click',async()=>{
+  if (!compared || !$('paired-trusted').checked) return;
+  const chosen = compared; $('paired-predict').disabled = true; $('paired-result').textContent = 'Analyserar jämförelsen…';
+  try {
+    const result = await apiRequest('/api/paired-analyze',{method:'POST',body:JSON.stringify({api_version:1,
+      reference_run_id:chosen[0].run_id,target_run_id:chosen[1].run_id,trusted_reference:true})});
+    if (compared !== chosen) return;
+    const modelName = result.source === 'llama' ? 'Llama' : result.source === 'catboost' ? 'CatBoost' : 'Modellförslag';
+    if (result.category === 'no_injected_fault') {
+      $('paired-result').textContent = `${modelName}: Ingen injicerad ändring identifierades. Fortsätt granska kurvorna om träningen avviker.`;
+    } else {
+      $('paired-result').textContent = result.status === 'suggestion' && AREAS[result.category]
+        ? `${modelName}: ${AREAS[result.category].title}. Granska området i kod och konfiguration.`
+        : 'Modellen är osäker och ger inget kategoriförslag. Granska kurvorna och ändringarna nedan.';
+    }
+  } catch (error) { if (compared === chosen) $('paired-result').textContent = error.message; }
+  finally { if (compared === chosen) $('paired-predict').disabled = !$('paired-trusted').checked; }
 });
 $('confirm-delete').addEventListener('click',async()=>{
   if (!pendingDelete) return;
