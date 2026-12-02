@@ -1,24 +1,24 @@
 # ModelDoctor
 
-ModelDoctor helps investigate why a neural network trained differently from a known reference run. Its local web app compares curves, training signals, and recorded settings. The experimental hybrid uses a fine-tuned Llama and a CatBoost hyperparameter specialist. A lightweight CatBoost demo also runs on CPU.
+ModelDoctor compares neural-network training logs with a trusted reference and suggests where to investigate. The project includes a fine-tuned Llama, a CatBoost hyperparameter specialist, and a lightweight telemetry model you can try on CPU.
 
 [Project history](README_HISTORY.md) · [README commits](https://github.com/CalleIsaksson/ModelDoctor/commits/main/README.md)
 
-## Try a real prediction
+## Run the CPU demo
 
-From the project directory on Windows, run these commands with Python 3.14:
+From the project directory on Windows, run these commands with Python 3.14.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-app.txt
-.\.venv\Scripts\python web_server.py --demo
+.\.venv\Scripts\python -m pip install numpy
+.\.venv\Scripts\python web_server.py --cpu-telemetry --demo --once
 ```
 
-The terminal prints `weight_fault` for a measured XOR training run whose weights were initialized to zero. This pair was used in training and demonstrates inference. Open **http://127.0.0.1:8000**, choose **Körningar**, and select **A - Reference** followed by **B - Investigate**. Click **Jämför valda körningar**, confirm A as the reference and click **Analysera B med A som referens** to repeat the prediction. The demo uses temporary storage and runs on CPU.
+The terminal prints `loss_fault` for two measured training runs from the held-out UCI Rice benchmark. Omit `--once` to open the local app at **http://127.0.0.1:8000**. Under **Körningar**, select **A - Reference** and **B - Investigate**, click **Jämför valda körningar** and confirm the reference to run the diagnosis.
 
 ## How well does it work?
 
-On a held-out Deep4ge benchmark, 1,709 of 2,139 runs met the measurement requirements. The classifier identified the injected category in **50.9%** of eligible runs across eight categories. The app only showed suggestions for loss and weight issues: **261 of 263 suggestions were correct**, covering **15.4%** of eligible runs. It missed all 142 eligible activation cases. These labels describe controlled changes to training programs. Accuracy on real incidents is unknown. [Benchmark report](results/independent_holdout_v1/report.json)
+On 108 controlled cases from four held-out programs, the CPU telemetry model made 58 suggestions and got **55 right (94.8% precision at 53.7% coverage)**. Its six-way accuracy was **68.5%**. The previous CPU model got 12 of 16 suggestions right on the same pairs. [Evaluation and limits](results/cpu_telemetry_v1/RESULTS.md)
 
 ## Try the experimental Llama and CatBoost model
 

@@ -143,12 +143,16 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def load_demo_runs(service):
-    raw = PROJECT_DIR / "data/reference_faults_v1/raw"
-    common = {"project": "ModelDoctor demo", "dataset": "XOR", "architecture": "FNN",
+    if service.cpu_telemetry:
+        raw = PROJECT_DIR / "data/cpu_telemetry_holdout_v1/demo"
+        dataset, reference_file, target_file = "UCI Rice", "reference.csv", "loss.csv"
+    else:
+        raw = PROJECT_DIR / "data/reference_faults_v1/raw"
+        dataset, reference_file, target_file = "XOR", "fnn_xor__101__baseline.csv", "fnn_xor__101__weight_zero.csv"
+    common = {"project": "ModelDoctor demo", "dataset": dataset, "architecture": "FNN",
               "metric_name": "accuracy", "status": "completed", "source": "measured training example"}
-    for run_id, name, treatment in (("reference", "A - Reference", "baseline"),
-                                    ("target", "B - Investigate", "weight_zero")):
-        log = (raw / f"fnn_xor__101__{treatment}.csv").read_text(encoding="utf-8")
+    for run_id, name, file in (("reference", "A - Reference", reference_file), ("target", "B - Investigate", target_file)):
+        log = (raw / file).read_text(encoding="utf-8")
         service.ingest({**common, "run_id": run_id, "name": name, "csv": log})
     return service.analyze_paired("reference", "target", trusted_reference=True)
 
@@ -165,10 +169,12 @@ def main():
     parser.add_argument("--hybrid-telemetry-freeze", type=Path,
                         help="Enable the frozen paired telemetry head for comparable logs without recorded settings.")
     parser.add_argument("--cpu", action="store_true")
+    parser.add_argument("--cpu-telemetry", action="store_true", help="Use the portable paired telemetry model.")
     parser.add_argument("--no-quantization", action="store_true")
     storage = parser.add_mutually_exclusive_group()
     storage.add_argument("--runs-db", type=Path, default=PROJECT_DIR / "runs" / "modeldoctor.sqlite3")
     storage.add_argument("--demo", action="store_true", help="Score a measured pair and open a temporary run history.")
+    parser.add_argument("--once", action="store_true", help="Print the demo diagnosis and exit.")
     parser.add_argument("--disable-model", action="store_true", help="Keep logging/UI available without loading a model or using GPU memory.")
     args = parser.parse_args()
     token = os.environ.get("MODELDOCTOR_API_TOKEN")
@@ -176,6 +182,10 @@ def main():
         parser.error("Set MODELDOCTOR_API_TOKEN before binding outside localhost. Internet deployment also requires authenticated HTTPS.")
     if args.demo and args.disable_model:
         parser.error("--demo requires model inference.")
+    if args.once and not args.demo:
+        parser.error("--once requires --demo.")
+    if args.cpu_telemetry and (args.hybrid_model_dir or args.paired_model_dir):
+        parser.error("Choose one paired model.")
     if args.hybrid_model_dir and args.paired_model_dir:
         parser.error("Choose either --hybrid-model-dir or --paired-model-dir.")
     if args.hybrid_adapter_dir and not args.hybrid_model_dir:
@@ -190,13 +200,16 @@ def main():
                                      run_store=RunStore(database), inference_enabled=not args.disable_model,
                                      paired_model_dir=args.paired_model_dir,
                                      hybrid_model_dir=args.hybrid_model_dir, hybrid_adapter_dir=args.hybrid_adapter_dir,
-                                     hybrid_telemetry_freeze=args.hybrid_telemetry_freeze)
+                                     hybrid_telemetry_freeze=args.hybrid_telemetry_freeze, cpu_telemetry=args.cpu_telemetry)
         if args.demo:
             try:
                 result = load_demo_runs(service)
             except (ValueError, FileNotFoundError) as error:
                 parser.exit(1, f"Demo: {error}\n")
-            print("Measured XOR training example:", result["category"] or result["status"], flush=True)
+            print("Measured UCI Rice training example:" if args.cpu_telemetry else "Measured XOR training example:",
+                  result["category"] or result["status"], flush=True)
+            if args.once:
+                return
         server = stack.enter_context(PilotHTTPServer((args.host, args.port), partial(Handler, service=service, api_token=token)))
         print(f"ModelDoctor: http://{args.host}:{server.server_port}", flush=True)
         print(f"Sparade körningar: {database}. Insamling startar ingen modellinferens. Ctrl+C avslutar servern.", flush=True)

@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from fault_data import CURVES, DYNAMIC_FEATURES, INPUT_COLUMNS, log_to_input, read_log
-from web_server import Handler
+from web_server import Handler, load_demo_runs
 from web_service import ModelDoctorService, prepare_upload
 from build_paired_policy import make_policy
 
@@ -103,6 +103,22 @@ class WebServiceTests(unittest.TestCase):
                 self.assertEqual(set(predict.call_args.args[3]), set(INPUT_COLUMNS))
                 self.assertEqual(set(predict.call_args.args[4]), set(INPUT_COLUMNS))
                 load.assert_called_once()
+
+    def test_cpu_telemetry_demo_uses_portable_artifact_and_compares_saved_runs(self):
+        from run_store import RunStore
+
+        with tempfile.TemporaryDirectory() as directory:
+            service = ModelDoctorService(run_store=RunStore(Path(directory) / "runs.db"), cpu_telemetry=True)
+            self.assertEqual(service.status()["paired_mode"], "cpu_telemetry")
+            result = load_demo_runs(service)
+            self.assertEqual((result["status"], result["category"], result["source"]),
+                             ("suggestion", "loss_fault", "cpu_telemetry"))
+            model = service.cpu_telemetry_loaded
+            altered = service.run_store.get("target")
+            altered.update(run_id="different-config", config={"learning_rate": 0.02})
+            service.ingest(altered)
+            self.assertEqual(service.analyze_paired("reference", "different-config", True)["status"], "uncertain")
+            self.assertIs(service.cpu_telemetry_loaded, model)
 
     def test_paired_analysis_rejects_identical_or_missing_signals(self):
         with tempfile.TemporaryDirectory() as directory:

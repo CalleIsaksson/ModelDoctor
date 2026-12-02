@@ -1,0 +1,16 @@
+{
+  "checksums": {
+    "models/modeldoctor_cpu_telemetry_v1/model.json": "ac65cad9b45d74f431a4c547436a3ad310d7d9e2a897e79841c7ea4aa46c75ea",
+    "results/cpu_telemetry_v1/development.json": "283ac7277777dd00dde709d8e7fa519101dbc640c5718987aaddbfb412c59065",
+    "data/cpu_telemetry_holdout_v1/rice.zip": "fe94e42046b829de21b92b0ffb6a22774fde021328cae799faa802a14e8dbed9",
+    "data/cpu_telemetry_holdout_v1/landsat.zip": "7c54e0e11c872a1b0b647da370d596dcb06746159cce4121d92ccd70b7d7ce3c",
+    "experiments/validate_cpu_telemetry.py": "5e75b5de856a2eb2ca4870495ad1d65f63a125354d1673a46e0c90cfca4b0070",
+    "cpu_telemetry.py": "c576b678047b325e84350ff21e023ebdda21c429d1896a12e4531c4ff1e60b2a",
+    "experiments/paired_replay_inputs.py": "ffafaaad0d9b18e93db7e369a355115c9ab3c5c2f36fc735ceb5aa984ff5a1c8",
+    "experiments/paired_evidence_benchmark.py": "b351602ad24eba03270221e01dd77a518e784b9d81152d37c13a4a00ec3630f1",
+    "results/paired_evidence_v1/train.json": "2134fb4902f508537e0dae41d8cb49e30df92f905be583077d8bd70ffa3cf97b",
+    "results/paired_evidence_v1/development.json": "27c0e363446ae64779575db9eed9d17bf338399632886ebfb40ed5562e875e29"
+  },
+  "selection": "Threshold selected on Seeds and Glass only. Fresh datasets opened after this freeze.",
+  "evaluation_gate": "At least 80% suggestion precision and 25% coverage on the fresh controlled benchmark."
+}

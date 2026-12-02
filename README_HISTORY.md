@@ -7,6 +7,7 @@
 - **October 2026** · Added the labeled Deep4ge training pipeline and the interactive log-comparison app. [Deep4ge and app commit](https://github.com/CalleIsaksson/ModelDoctor/commit/16dc9b2)
 - **November 2026** · Benchmarked a reference-based CPU classifier, then fitted a hybrid with fine-tuned Llama for six categories and CatBoost for hyperparameter diagnosis. [CPU benchmark](results/independent_holdout_v1/report.json) · [Hybrid evaluation](results/hybrid_v2/RESULTS.md)
 - **December 2026** · Continued fine-tuning, introduced a classification head for paired telemetry, and measured the opt-in app mode on reserved programs and incident replays. [Continued training](results/llama_replay_reference_v1/RESULTS.md) · [Paired telemetry evaluation](results/paired_evidence_v1/RESULTS.md)
+- **December 2026** · Shipped a portable telemetry model for the CPU demo and compared its frozen suggestions with the previous CPU model on 108 new cases. [CPU telemetry evaluation](results/cpu_telemetry_v1/RESULTS.md)
 
 ## Archived project overview
 

@@ -53,7 +53,8 @@ def report_for_log(log, observed):
 
 class ModelDoctorService:
     def __init__(self, adapter_dir=None, cpu=False, quantize=True, run_store=None, inference_enabled=True,
-                 paired_model_dir=None, hybrid_model_dir=None, hybrid_adapter_dir=None, hybrid_telemetry_freeze=None):
+                 paired_model_dir=None, hybrid_model_dir=None, hybrid_adapter_dir=None, hybrid_telemetry_freeze=None,
+                 cpu_telemetry=False):
         self.single_model_requested = adapter_dir is not None
         self.adapter_dir = Path(adapter_dir or PROJECT_DIR / "models" / "modeldoctor_deep4ge")
         self.cpu, self.quantize = cpu, quantize
@@ -70,6 +71,8 @@ class ModelDoctorService:
         self.hybrid_loaded = None
         self.hybrid_telemetry_freeze = Path(hybrid_telemetry_freeze) if hybrid_telemetry_freeze is not None else None
         self.hybrid_telemetry_loaded = None
+        self.cpu_telemetry = cpu_telemetry
+        self.cpu_telemetry_loaded = None
 
     def status(self):
         settings_path = self.adapter_dir / "modeldoctor_config.json"
@@ -86,9 +89,13 @@ class ModelDoctorService:
             paired_files = [self.hybrid_model_dir / "policy.json", self.hybrid_model_dir / "hyperparameter.cbm",
                             self.hybrid_adapter_dir / "modeldoctor_config.json",
                             self.hybrid_adapter_dir / "adapter_model.safetensors"]
+        elif self.cpu_telemetry:
+            from cpu_telemetry import MODEL
+            paired_files = [MODEL]
         paired_available = bool(self.inference_enabled and self.run_store and all(path.is_file() for path in paired_files))
+        paired_mode = "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry" if self.cpu_telemetry else "catboost"
         return {"api_version": 1, "available": available, "paired_available": paired_available,
-                "paired_mode": "hybrid" if self.hybrid_model_dir is not None else "catboost",
+                "paired_mode": paired_mode,
                 "mode": "llama" if available else "preview",
                 "model": "ModelDoctor · Llama" if available else None, "max_upload_bytes": MAX_UPLOAD_BYTES,
                 "required_columns": ["epoch", *CURVES, *DYNAMIC_FEATURES],
@@ -169,6 +176,17 @@ class ModelDoctorService:
                     "status": "suggestion" if label is not None else "uncertain", "category": label,
                     "source": source, "mode": "hybrid",
                     "note": "Experimentellt modellförslag. En utebliven diagnos bekräftar inte felfri träning."}
+        if self.cpu_telemetry:
+            from cpu_telemetry import CpuTelemetryModel
+            label = None
+            if target_config == ref_config:
+                with self.lock:
+                    if self.cpu_telemetry_loaded is None:
+                        self.cpu_telemetry_loaded = CpuTelemetryModel()
+                    label = self.cpu_telemetry_loaded.predict(target_input, ref_input)
+            return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
+                    "status": "suggestion" if label is not None else "uncertain", "category": label,
+                    "source": "cpu_telemetry" if label is not None else None, "mode": "cpu_telemetry"}
         from paired_inference import load_paired_model, paired_files, predict_paired
         fingerprint = tuple((path.name, path.stat().st_mtime_ns, path.stat().st_size) for path in paired_files(self.paired_model_dir))
         with self.lock:

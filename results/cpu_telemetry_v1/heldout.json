@@ -1,0 +1,1268 @@
+{
+  "freeze_sha256": "9247e5dadf2d1b833c8eaf72afc8c3f3b9aae06db12c16165e013b1ac8887285",
+  "metrics": {
+    "examples": 108,
+    "accuracy": 0.6851851851851852,
+    "macro_f1": 0.7206439189065968,
+    "balanced_accuracy": 0.7291666666666666,
+    "parsed_rate": 1.0,
+    "per_label": {
+      "no_injected_fault": {
+        "support": 12,
+        "precision": 0.3333333333333333,
+        "recall": 0.5833333333333334,
+        "f1": 0.4242424242424242
+      },
+      "hyperparameter_fault": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "layer_fault": {
+        "support": 24,
+        "precision": 0.4782608695652174,
+        "recall": 0.4583333333333333,
+        "f1": 0.4680851063829787
+      },
+      "loss_fault": {
+        "support": 12,
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.9600000000000001
+      },
+      "activation_fault": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "optimization_fault": {
+        "support": 24,
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579
+      },
+      "weight_fault": {
+        "support": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "regularization_fault": {
+        "support": 24,
+        "precision": 0.72,
+        "recall": 0.75,
+        "f1": 0.7346938775510204
+      }
+    },
+    "confusion_matrix": {
+      "no_injected_fault": {
+        "no_injected_fault": 7,
+        "hyperparameter_fault": 0,
+        "layer_fault": 4,
+        "loss_fault": 0,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 0,
+        "regularization_fault": 1,
+        "unparsed": 0
+      },
+      "hyperparameter_fault": {
+        "no_injected_fault": 0,
+        "hyperparameter_fault": 0,
+        "layer_fault": 0,
+        "loss_fault": 0,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 0,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "layer_fault": {
+        "no_injected_fault": 10,
+        "hyperparameter_fault": 0,
+        "layer_fault": 11,
+        "loss_fault": 1,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 0,
+        "regularization_fault": 2,
+        "unparsed": 0
+      },
+      "loss_fault": {
+        "no_injected_fault": 0,
+        "hyperparameter_fault": 0,
+        "layer_fault": 0,
+        "loss_fault": 12,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 0,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "activation_fault": {
+        "no_injected_fault": 0,
+        "hyperparameter_fault": 0,
+        "layer_fault": 0,
+        "loss_fault": 0,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 0,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "optimization_fault": {
+        "no_injected_fault": 0,
+        "hyperparameter_fault": 0,
+        "layer_fault": 6,
+        "loss_fault": 0,
+        "activation_fault": 0,
+        "optimization_fault": 14,
+        "weight_fault": 0,
+        "regularization_fault": 4,
+        "unparsed": 0
+      },
+      "weight_fault": {
+        "no_injected_fault": 0,
+        "hyperparameter_fault": 0,
+        "layer_fault": 0,
+        "loss_fault": 0,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 12,
+        "regularization_fault": 0,
+        "unparsed": 0
+      },
+      "regularization_fault": {
+        "no_injected_fault": 4,
+        "hyperparameter_fault": 0,
+        "layer_fault": 2,
+        "loss_fault": 0,
+        "activation_fault": 0,
+        "optimization_fault": 0,
+        "weight_fault": 0,
+        "regularization_fault": 18,
+        "unparsed": 0
+      }
+    },
+    "by_program": {
+      "landsat/convolution": {
+        "examples": 27,
+        "accuracy": 0.7407407407407407,
+        "macro_f1": 0.7490842490842491
+      },
+      "landsat/residual": {
+        "examples": 27,
+        "accuracy": 0.7407407407407407,
+        "macro_f1": 0.77000777000777
+      },
+      "rice/convolution": {
+        "examples": 27,
+        "accuracy": 0.5925925925925926,
+        "macro_f1": 0.6481481481481481
+      },
+      "rice/residual": {
+        "examples": 27,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.6926887926887927
+      }
+    }
+  },
+  "selective": {
+    "threshold": 0.45,
+    "suggestions": 58,
+    "correct": 55,
+    "precision": 0.9482758620689655,
+    "coverage": 0.5370370370370371,
+    "correct_programs": 4
+  },
+  "prior_model": {
+    "suggestions": 16,
+    "correct": 12
+  },
+  "gate_passed": true,
+  "demo_id": "rice_residual_19_loss_l1",
+  "predictions": [
+    {
+      "example_id": "landsat_residual_19_repeat",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.425790091546198,
+      "suggestion": null,
+      "reference_assessment": 0.8880208134651184,
+      "target_assessment": 0.890625
+    },
+    {
+      "example_id": "landsat_residual_19_narrower",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.27221644019720304,
+      "suggestion": null,
+      "reference_assessment": 0.8880208134651184,
+      "target_assessment": 0.8463541865348816
+    },
+    {
+      "example_id": "landsat_residual_19_wider",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.5507592327995591,
+      "suggestion": null,
+      "reference_assessment": 0.8880208134651184,
+      "target_assessment": 0.8828125
+    },
+    {
+      "example_id": "landsat_residual_19_loss_l1",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.9894396550451082,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.8880208134651184,
+      "target_assessment": 0.7734375
+    },
+    {
+      "example_id": "landsat_residual_19_skip_updates",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.6362322822978742,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.8880208134651184,
+      "target_assessment": 0.1484375
+    },
+    {
+      "example_id": "landsat_residual_19_intermittent_updates",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.27224702031323106,
+      "suggestion": null,
+      "reference_assessment": 0.8880208134651184,
+      "target_assessment": 0.8671875
+    },
+    {
+      "example_id": "landsat_residual_19_initialize_zero",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.961112357074308,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.8880208134651184,
+      "target_assessment": 0.1666666716337204
+    },
+    {
+      "example_id": "landsat_residual_19_greater_dropout",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.6493786134065264,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.8880208134651184,
+      "target_assessment": 0.8489583134651184
+    },
+    {
+      "example_id": "landsat_residual_19_high_dropout",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.44146705165580935,
+      "suggestion": null,
+      "reference_assessment": 0.8880208134651184,
+      "target_assessment": 0.8072916865348816
+    },
+    {
+      "example_id": "landsat_residual_62_repeat",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.4895452314552162,
+      "suggestion": null,
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8463541865348816
+    },
+    {
+      "example_id": "landsat_residual_62_narrower",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.7342935960790449,
+      "suggestion": "layer_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8203125
+    },
+    {
+      "example_id": "landsat_residual_62_wider",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.46464987045064743,
+      "suggestion": null,
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8385416865348816
+    },
+    {
+      "example_id": "landsat_residual_62_loss_l1",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.9905646292697506,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8098958134651184
+    },
+    {
+      "example_id": "landsat_residual_62_skip_updates",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.7123609861262232,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.0833333358168602
+    },
+    {
+      "example_id": "landsat_residual_62_intermittent_updates",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.2849498998533992,
+      "suggestion": null,
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.7994791865348816
+    },
+    {
+      "example_id": "landsat_residual_62_initialize_zero",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.9571341745767259,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.1666666716337204
+    },
+    {
+      "example_id": "landsat_residual_62_greater_dropout",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.5462879085697396,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8229166865348816
+    },
+    {
+      "example_id": "landsat_residual_62_high_dropout",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.5475266196976539,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8125
+    },
+    {
+      "example_id": "landsat_residual_107_repeat",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.45617369888220005,
+      "suggestion": null,
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8307291865348816
+    },
+    {
+      "example_id": "landsat_residual_107_narrower",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.35560951317662437,
+      "suggestion": null,
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8020833134651184
+    },
+    {
+      "example_id": "landsat_residual_107_wider",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.5214414471643896,
+      "suggestion": null,
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8359375
+    },
+    {
+      "example_id": "landsat_residual_107_loss_l1",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.9873199372009035,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.4765625
+    },
+    {
+      "example_id": "landsat_residual_107_skip_updates",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.6149693276442166,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.02864583395421505
+    },
+    {
+      "example_id": "landsat_residual_107_intermittent_updates",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.290994024798451,
+      "suggestion": null,
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8098958134651184
+    },
+    {
+      "example_id": "landsat_residual_107_initialize_zero",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.9554658480688912,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.1666666716337204
+    },
+    {
+      "example_id": "landsat_residual_107_greater_dropout",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.4575629589501032,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.8489583134651184
+    },
+    {
+      "example_id": "landsat_residual_107_high_dropout",
+      "source_group": "landsat/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.3879463081263101,
+      "suggestion": null,
+      "reference_assessment": 0.8307291865348816,
+      "target_assessment": 0.7916666865348816
+    },
+    {
+      "example_id": "landsat_convolution_19_repeat",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.30605735272450607,
+      "suggestion": null,
+      "reference_assessment": 0.8359375,
+      "target_assessment": 0.8307291865348816
+    },
+    {
+      "example_id": "landsat_convolution_19_narrower",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.5772817044128804,
+      "suggestion": "layer_fault",
+      "reference_assessment": 0.8359375,
+      "target_assessment": 0.7109375
+    },
+    {
+      "example_id": "landsat_convolution_19_wider",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.2764720699880956,
+      "suggestion": null,
+      "reference_assessment": 0.8359375,
+      "target_assessment": 0.8359375
+    },
+    {
+      "example_id": "landsat_convolution_19_loss_l1",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.985776520466516,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.8359375,
+      "target_assessment": 0.2994791567325592
+    },
+    {
+      "example_id": "landsat_convolution_19_skip_updates",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.7649698158281167,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.8359375,
+      "target_assessment": 0.0859375
+    },
+    {
+      "example_id": "landsat_convolution_19_intermittent_updates",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.38619174312340765,
+      "suggestion": null,
+      "reference_assessment": 0.8359375,
+      "target_assessment": 0.703125
+    },
+    {
+      "example_id": "landsat_convolution_19_initialize_zero",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.9478358302620039,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.8359375,
+      "target_assessment": 0.1666666716337204
+    },
+    {
+      "example_id": "landsat_convolution_19_greater_dropout",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.6280819761833115,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.8359375,
+      "target_assessment": 0.7630208134651184
+    },
+    {
+      "example_id": "landsat_convolution_19_high_dropout",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.48102290557190813,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.8359375,
+      "target_assessment": 0.7057291865348816
+    },
+    {
+      "example_id": "landsat_convolution_62_repeat",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.29742894148837407,
+      "suggestion": null,
+      "reference_assessment": 0.7864583134651184,
+      "target_assessment": 0.8046875
+    },
+    {
+      "example_id": "landsat_convolution_62_narrower",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.571569820562846,
+      "suggestion": "layer_fault",
+      "reference_assessment": 0.7864583134651184,
+      "target_assessment": 0.6484375
+    },
+    {
+      "example_id": "landsat_convolution_62_wider",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.3833653859059988,
+      "suggestion": null,
+      "reference_assessment": 0.7864583134651184,
+      "target_assessment": 0.7890625
+    },
+    {
+      "example_id": "landsat_convolution_62_loss_l1",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.9873902117849463,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.7864583134651184,
+      "target_assessment": 0.3151041567325592
+    },
+    {
+      "example_id": "landsat_convolution_62_skip_updates",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.7185397320451866,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.7864583134651184,
+      "target_assessment": 0.0416666679084301
+    },
+    {
+      "example_id": "landsat_convolution_62_intermittent_updates",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.5045286251289354,
+      "suggestion": "layer_fault",
+      "reference_assessment": 0.7864583134651184,
+      "target_assessment": 0.6223958134651184
+    },
+    {
+      "example_id": "landsat_convolution_62_initialize_zero",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.9318361789167046,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.7864583134651184,
+      "target_assessment": 0.1666666716337204
+    },
+    {
+      "example_id": "landsat_convolution_62_greater_dropout",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.6219843395062377,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.7864583134651184,
+      "target_assessment": 0.7421875
+    },
+    {
+      "example_id": "landsat_convolution_62_high_dropout",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.34976089849701525,
+      "suggestion": null,
+      "reference_assessment": 0.7864583134651184,
+      "target_assessment": 0.6276041865348816
+    },
+    {
+      "example_id": "landsat_convolution_107_repeat",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.26916180875321855,
+      "suggestion": null,
+      "reference_assessment": 0.7942708134651184,
+      "target_assessment": 0.7552083134651184
+    },
+    {
+      "example_id": "landsat_convolution_107_narrower",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.5532006617977666,
+      "suggestion": "layer_fault",
+      "reference_assessment": 0.7942708134651184,
+      "target_assessment": 0.6041666865348816
+    },
+    {
+      "example_id": "landsat_convolution_107_wider",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.31584242937099594,
+      "suggestion": null,
+      "reference_assessment": 0.7942708134651184,
+      "target_assessment": 0.8255208134651184
+    },
+    {
+      "example_id": "landsat_convolution_107_loss_l1",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.9781324179683163,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.7942708134651184,
+      "target_assessment": 0.453125
+    },
+    {
+      "example_id": "landsat_convolution_107_skip_updates",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.8074259951516378,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.7942708134651184,
+      "target_assessment": 0.1666666716337204
+    },
+    {
+      "example_id": "landsat_convolution_107_intermittent_updates",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.4219435734937563,
+      "suggestion": null,
+      "reference_assessment": 0.7942708134651184,
+      "target_assessment": 0.6432291865348816
+    },
+    {
+      "example_id": "landsat_convolution_107_initialize_zero",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.9368271650182884,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.7942708134651184,
+      "target_assessment": 0.1666666716337204
+    },
+    {
+      "example_id": "landsat_convolution_107_greater_dropout",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.5557813210460498,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.7942708134651184,
+      "target_assessment": 0.7291666865348816
+    },
+    {
+      "example_id": "landsat_convolution_107_high_dropout",
+      "source_group": "landsat/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.3112147125037118,
+      "suggestion": null,
+      "reference_assessment": 0.7942708134651184,
+      "target_assessment": 0.609375
+    },
+    {
+      "example_id": "rice_residual_19_repeat",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.3282956441056873,
+      "suggestion": null,
+      "reference_assessment": 0.921875,
+      "target_assessment": 0.9296875
+    },
+    {
+      "example_id": "rice_residual_19_narrower",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.23620696894994483,
+      "suggestion": null,
+      "reference_assessment": 0.921875,
+      "target_assessment": 0.9296875
+    },
+    {
+      "example_id": "rice_residual_19_wider",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.534731238174252,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.921875,
+      "target_assessment": 0.921875
+    },
+    {
+      "example_id": "rice_residual_19_loss_l1",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.8764200283092262,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.921875,
+      "target_assessment": 0.9296875
+    },
+    {
+      "example_id": "rice_residual_19_skip_updates",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.8577220054662773,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.921875,
+      "target_assessment": 0.28125
+    },
+    {
+      "example_id": "rice_residual_19_intermittent_updates",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.347100957577679,
+      "suggestion": null,
+      "reference_assessment": 0.921875,
+      "target_assessment": 0.9296875
+    },
+    {
+      "example_id": "rice_residual_19_initialize_zero",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.8680631131479468,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.921875,
+      "target_assessment": 0.5
+    },
+    {
+      "example_id": "rice_residual_19_greater_dropout",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.4484328288523004,
+      "suggestion": null,
+      "reference_assessment": 0.921875,
+      "target_assessment": 0.921875
+    },
+    {
+      "example_id": "rice_residual_19_high_dropout",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.566137537808985,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.921875,
+      "target_assessment": 0.9375
+    },
+    {
+      "example_id": "rice_residual_62_repeat",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.3770462102003197,
+      "suggestion": null,
+      "reference_assessment": 0.8984375,
+      "target_assessment": 0.8984375
+    },
+    {
+      "example_id": "rice_residual_62_narrower",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.4220081996757136,
+      "suggestion": null,
+      "reference_assessment": 0.8984375,
+      "target_assessment": 0.8984375
+    },
+    {
+      "example_id": "rice_residual_62_wider",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.4210267104350238,
+      "suggestion": null,
+      "reference_assessment": 0.8984375,
+      "target_assessment": 0.890625
+    },
+    {
+      "example_id": "rice_residual_62_loss_l1",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.5709482643508076,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.8984375,
+      "target_assessment": 0.8984375
+    },
+    {
+      "example_id": "rice_residual_62_skip_updates",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.9259399324652255,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.8984375,
+      "target_assessment": 0.515625
+    },
+    {
+      "example_id": "rice_residual_62_intermittent_updates",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.27886318137627414,
+      "suggestion": null,
+      "reference_assessment": 0.8984375,
+      "target_assessment": 0.8984375
+    },
+    {
+      "example_id": "rice_residual_62_initialize_zero",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.8582552547858799,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.8984375,
+      "target_assessment": 0.5
+    },
+    {
+      "example_id": "rice_residual_62_greater_dropout",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.39953261070464385,
+      "suggestion": null,
+      "reference_assessment": 0.8984375,
+      "target_assessment": 0.8984375
+    },
+    {
+      "example_id": "rice_residual_62_high_dropout",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.6519580259435189,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.8984375,
+      "target_assessment": 0.890625
+    },
+    {
+      "example_id": "rice_residual_107_repeat",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.44848534960449815,
+      "suggestion": null,
+      "reference_assessment": 0.9453125,
+      "target_assessment": 0.9375
+    },
+    {
+      "example_id": "rice_residual_107_narrower",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.5835433733854835,
+      "suggestion": "layer_fault",
+      "reference_assessment": 0.9453125,
+      "target_assessment": 0.9296875
+    },
+    {
+      "example_id": "rice_residual_107_wider",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.370181309599319,
+      "suggestion": null,
+      "reference_assessment": 0.9453125,
+      "target_assessment": 0.9375
+    },
+    {
+      "example_id": "rice_residual_107_loss_l1",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.67600391264993,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.9453125,
+      "target_assessment": 0.921875
+    },
+    {
+      "example_id": "rice_residual_107_skip_updates",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.9010037137776453,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.9453125,
+      "target_assessment": 0.390625
+    },
+    {
+      "example_id": "rice_residual_107_intermittent_updates",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.39726445278868316,
+      "suggestion": null,
+      "reference_assessment": 0.9453125,
+      "target_assessment": 0.921875
+    },
+    {
+      "example_id": "rice_residual_107_initialize_zero",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.8920217787244038,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.9453125,
+      "target_assessment": 0.5
+    },
+    {
+      "example_id": "rice_residual_107_greater_dropout",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.5171175004066039,
+      "suggestion": null,
+      "reference_assessment": 0.9453125,
+      "target_assessment": 0.9375
+    },
+    {
+      "example_id": "rice_residual_107_high_dropout",
+      "source_group": "rice/residual",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.8042252563618001,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.9453125,
+      "target_assessment": 0.921875
+    },
+    {
+      "example_id": "rice_convolution_19_repeat",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.4095323629394076,
+      "suggestion": null,
+      "reference_assessment": 0.9140625,
+      "target_assessment": 0.8984375
+    },
+    {
+      "example_id": "rice_convolution_19_narrower",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.4017025982583972,
+      "suggestion": null,
+      "reference_assessment": 0.9140625,
+      "target_assessment": 0.90625
+    },
+    {
+      "example_id": "rice_convolution_19_wider",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.49006924558397624,
+      "suggestion": null,
+      "reference_assessment": 0.9140625,
+      "target_assessment": 0.921875
+    },
+    {
+      "example_id": "rice_convolution_19_loss_l1",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.7824304856751073,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.9140625,
+      "target_assessment": 0.9140625
+    },
+    {
+      "example_id": "rice_convolution_19_skip_updates",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.8726961958203173,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.9140625,
+      "target_assessment": 0.5
+    },
+    {
+      "example_id": "rice_convolution_19_intermittent_updates",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.4258616723916538,
+      "suggestion": null,
+      "reference_assessment": 0.9140625,
+      "target_assessment": 0.90625
+    },
+    {
+      "example_id": "rice_convolution_19_initialize_zero",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.8904094824901043,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.9140625,
+      "target_assessment": 0.5
+    },
+    {
+      "example_id": "rice_convolution_19_greater_dropout",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.34571244337632034,
+      "suggestion": null,
+      "reference_assessment": 0.9140625,
+      "target_assessment": 0.8984375
+    },
+    {
+      "example_id": "rice_convolution_19_high_dropout",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.5452303897982905,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.9140625,
+      "target_assessment": 0.90625
+    },
+    {
+      "example_id": "rice_convolution_62_repeat",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.3531941555174082,
+      "suggestion": null,
+      "reference_assessment": 0.8828125,
+      "target_assessment": 0.8828125
+    },
+    {
+      "example_id": "rice_convolution_62_narrower",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.4418496544006476,
+      "suggestion": null,
+      "reference_assessment": 0.8828125,
+      "target_assessment": 0.8828125
+    },
+    {
+      "example_id": "rice_convolution_62_wider",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.42887635021122805,
+      "suggestion": null,
+      "reference_assessment": 0.8828125,
+      "target_assessment": 0.890625
+    },
+    {
+      "example_id": "rice_convolution_62_loss_l1",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.6843801638779143,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.8828125,
+      "target_assessment": 0.890625
+    },
+    {
+      "example_id": "rice_convolution_62_skip_updates",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.8179536530967899,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.8828125,
+      "target_assessment": 0.7734375
+    },
+    {
+      "example_id": "rice_convolution_62_intermittent_updates",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.31022995042881696,
+      "suggestion": null,
+      "reference_assessment": 0.8828125,
+      "target_assessment": 0.859375
+    },
+    {
+      "example_id": "rice_convolution_62_initialize_zero",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.8566889928680849,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.8828125,
+      "target_assessment": 0.5
+    },
+    {
+      "example_id": "rice_convolution_62_greater_dropout",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.43680382970772724,
+      "suggestion": null,
+      "reference_assessment": 0.8828125,
+      "target_assessment": 0.8671875
+    },
+    {
+      "example_id": "rice_convolution_62_high_dropout",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.7076330286567709,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.8828125,
+      "target_assessment": 0.875
+    },
+    {
+      "example_id": "rice_convolution_107_repeat",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "no_injected_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.47127161594762734,
+      "suggestion": "layer_fault",
+      "reference_assessment": 0.9296875,
+      "target_assessment": 0.921875
+    },
+    {
+      "example_id": "rice_convolution_107_narrower",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "layer_fault",
+      "confidence": 0.4021553911326192,
+      "suggestion": null,
+      "reference_assessment": 0.9296875,
+      "target_assessment": 0.9296875
+    },
+    {
+      "example_id": "rice_convolution_107_wider",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "layer_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.3639748971601302,
+      "suggestion": null,
+      "reference_assessment": 0.9296875,
+      "target_assessment": 0.9375
+    },
+    {
+      "example_id": "rice_convolution_107_loss_l1",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "loss_fault",
+      "predicted_diagnosis": "loss_fault",
+      "confidence": 0.7536020648458182,
+      "suggestion": "loss_fault",
+      "reference_assessment": 0.9296875,
+      "target_assessment": 0.9296875
+    },
+    {
+      "example_id": "rice_convolution_107_skip_updates",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "optimization_fault",
+      "confidence": 0.9108620518274205,
+      "suggestion": "optimization_fault",
+      "reference_assessment": 0.9296875,
+      "target_assessment": 0.5
+    },
+    {
+      "example_id": "rice_convolution_107_intermittent_updates",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.33911897372604816,
+      "suggestion": null,
+      "reference_assessment": 0.9296875,
+      "target_assessment": 0.9140625
+    },
+    {
+      "example_id": "rice_convolution_107_initialize_zero",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "weight_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.9083895139115912,
+      "suggestion": "weight_fault",
+      "reference_assessment": 0.9296875,
+      "target_assessment": 0.5
+    },
+    {
+      "example_id": "rice_convolution_107_greater_dropout",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "no_injected_fault",
+      "confidence": 0.4471934560022246,
+      "suggestion": null,
+      "reference_assessment": 0.9296875,
+      "target_assessment": 0.9296875
+    },
+    {
+      "example_id": "rice_convolution_107_high_dropout",
+      "source_group": "rice/convolution",
+      "expected_diagnosis": "regularization_fault",
+      "predicted_diagnosis": "regularization_fault",
+      "confidence": 0.620771156218656,
+      "suggestion": "regularization_fault",
+      "reference_assessment": 0.9296875,
+      "target_assessment": 0.9140625
+    }
+  ]
+}

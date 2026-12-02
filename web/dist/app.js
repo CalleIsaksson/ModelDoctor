@@ -565,7 +565,8 @@ $('paired-predict').addEventListener('click',async()=>{
     const result = await apiRequest('/api/paired-analyze',{method:'POST',body:JSON.stringify({api_version:1,
       reference_run_id:chosen[0].run_id,target_run_id:chosen[1].run_id,trusted_reference:true})});
     if (compared !== chosen) return;
-    const modelName = result.source === 'llama' ? 'Llama' : result.source === 'catboost' ? 'CatBoost' : 'Modellförslag';
+    const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell' };
+    const modelName = modelNames[result.source] || 'Modellförslag';
     if (result.category === 'no_injected_fault') {
       $('paired-result').textContent = `${modelName}: Ingen injicerad ändring identifierades. Fortsätt granska kurvorna om träningen avviker.`;
     } else {

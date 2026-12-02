@@ -17,3 +17,6 @@ models/modeldoctor_paired_v2/*.json -text
 /experiments/*.py -text
 /results/paired_evidence_v1/*.json -text
 /results/llama_paired_evidence_v1/*.json -text
+/cpu_telemetry.py -text
+/models/modeldoctor_cpu_telemetry_v1/model.json -text
+/results/cpu_telemetry_v1/*.json -text
