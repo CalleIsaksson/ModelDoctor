@@ -113,6 +113,7 @@ class WebServiceTests(unittest.TestCase):
             result = load_demo_runs(service)
             self.assertEqual((result["status"], result["category"], result["source"]),
                              ("suggestion", "loss_fault", "cpu_telemetry"))
+            self.assertIsNone(result["uncertainty_reason"])
             model = service.cpu_telemetry_loaded
             attribution = result["explanation"]
             self.assertEqual(attribution["alternative_category"], "no_injected_fault")
@@ -125,8 +126,37 @@ class WebServiceTests(unittest.TestCase):
             service.ingest(altered)
             uncertain = service.analyze_paired("reference", "different-config", True)
             self.assertEqual(uncertain["status"], "uncertain")
+            self.assertEqual(uncertain["uncertainty_reason"], "different_configuration")
             self.assertIsNone(uncertain["explanation"])
             self.assertIs(service.cpu_telemetry_loaded, model)
+
+    def test_cpu_telemetry_disambiguates_ineligible_runs_from_model_uncertainty(self):
+        from run_store import RunStore
+
+        with tempfile.TemporaryDirectory() as directory:
+            service = ModelDoctorService(run_store=RunStore(Path(directory) / "runs.db"), cpu_telemetry=True)
+            load_demo_runs(service)
+            target = service.run_store.get("target")
+            lines = target["csv"].splitlines()
+            service.ingest({**target, "run_id": "short-log", "csv": "\n".join(lines[:-1])})
+            log = csv.DictReader(io.StringIO(target["csv"]))
+            output = io.StringIO(newline="")
+            writer = csv.DictWriter(output, fieldnames=log.fieldnames)
+            writer.writeheader()
+            writer.writerows({**row, "val_acc": ""} for row in log)
+            service.ingest({**target, "run_id": "missing-metric", "csv": output.getvalue()})
+            with patch.object(service.cpu_telemetry_loaded, "predict", return_value=None) as predict:
+                for run_id, reason in (("short-log", "different_epoch_counts"),
+                                       ("missing-metric", "insufficient_curve_points")):
+                    result = service.analyze_paired("reference", run_id, True)
+                    self.assertEqual(result["uncertainty_reason"], reason)
+                    self.assertEqual(result["status"], "uncertain")
+                    self.assertIsNone(result["category"])
+                predict.assert_not_called()
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["uncertainty_reason"], "uncertain_model")
+                self.assertIsNone(result["explanation"])
+                predict.assert_called_once()
 
     def test_paired_analysis_rejects_identical_or_missing_signals(self):
         with tempfile.TemporaryDirectory() as directory:

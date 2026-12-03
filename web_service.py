@@ -16,6 +16,17 @@ MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 MAX_EPOCHS = 10000
 
 
+def _cpu_telemetry_input_issue(target, reference, target_config, reference_config):
+    if target_config != reference_config:
+        return "different_configuration"
+    if target["num_epochs"] != reference["num_epochs"]:
+        return "different_epoch_counts"
+    if any(sum(value is not None for value in json.loads(run[key])) < 2
+           for run in (target, reference) for key in CURVES):
+        return "insufficient_curve_points"
+    return None
+
+
 def prepare_upload(csv_text, architecture):
     if not isinstance(csv_text, str) or len(csv_text.encode("utf-8")) > MAX_UPLOAD_BYTES:
         raise ValueError("CSV-filen får vara högst 5 MB.")
@@ -182,7 +193,8 @@ class ModelDoctorService:
 
             label = None
             explanation = None
-            if target_config == ref_config:
+            reason = _cpu_telemetry_input_issue(target_input, ref_input, target_config, ref_config)
+            if reason is None:
                 with self.lock:
                     if self.cpu_telemetry_loaded is None:
                         self.cpu_telemetry_loaded = CpuTelemetryModel()
@@ -190,10 +202,12 @@ class ModelDoctorService:
                     label = model.predict(target_input, ref_input)
                     if label is not None:
                         explanation = explain_suggestion(model, target_input, ref_input, label)
+                    else:
+                        reason = "uncertain_model"
             return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
                     "status": "suggestion" if label is not None else "uncertain", "category": label,
                     "source": "cpu_telemetry" if label is not None else None, "mode": "cpu_telemetry",
-                    "explanation": explanation}
+                    "explanation": explanation, "uncertainty_reason": reason}
         from paired_inference import load_paired_model, paired_files, predict_paired
         fingerprint = tuple((path.name, path.stat().st_mtime_ns, path.stat().st_size) for path in paired_files(self.paired_model_dir))
         with self.lock:

@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {analyzeCsv, REQUIRED_COLUMNS} from '../dist/csv.mjs';
-import {comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility} from '../dist/workspace.mjs';
+import {comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedUncertaintyText} from '../dist/workspace.mjs';
+
+test('paired CPU uncertainty explains incompatible inputs and preserves the generic fallback', () => {
+  assert.match(pairedUncertaintyText('different_configuration'), /olika registrerade inställningar/);
+  assert.match(pairedUncertaintyText('different_epoch_counts'), /olika många loggade epoker/);
+  assert.match(pairedUncertaintyText('insufficient_curve_points'), /train_acc och val_acc/);
+  assert.match(pairedUncertaintyText('uncertain_model'), /inget kategoriförslag/);
+  assert.equal(pairedUncertaintyText(undefined), pairedUncertaintyText('uncertain_model'));
+});
 
 function log(train, validation) {
   return `${REQUIRED_COLUMNS.join(',')}\n${train.map((value,i)=>[i,value,validation[i],...Array(25).fill('')].join(',')).join('\n')}`;

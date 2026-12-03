@@ -189,6 +189,12 @@ be replaced. Start a new ID for a new/resumed job.
 No uploaded config, filename, project, target or source identifier enters the
 classifier input. No model weights or dataset itself are collected by the SDK.
 
+With `--cpu-telemetry`, `POST /api/paired-analyze` returns `uncertainty_reason`
+when it abstains. `different_configuration`, `different_epoch_counts` and
+`insufficient_curve_points` describe why the pair could not be scored.
+`uncertain_model` means the model scored the pair and withheld a suggestion.
+The field is `null` when the response contains a suggestion.
+
 ## Checks
 
 ```powershell

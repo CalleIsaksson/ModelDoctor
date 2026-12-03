@@ -1,7 +1,7 @@
 import {analyzeCsv, normalizeUploadCsv, SIGNALS, MAX_BYTES} from './csv.mjs';
 import {DEMOS, makeDemo} from './demo.mjs';
 import {assessTraining} from './assessment.mjs';
-import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility} from './workspace.mjs';
+import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedUncertaintyText} from './workspace.mjs';
 import {AREAS, categoryResult, reviewPlan} from './guidance.mjs';
 import {renderTrainingChart} from './chart.mjs';
 
@@ -598,7 +598,7 @@ $('paired-predict').addEventListener('click',async()=>{
     } else {
       $('paired-result').textContent = result.status === 'suggestion' && AREAS[result.category]
         ? `${modelName}: ${AREAS[result.category].title}. Granska området i kod och konfiguration.`
-        : 'Modellen är osäker och ger inget kategoriförslag. Granska kurvorna och ändringarna nedan.';
+        : pairedUncertaintyText(result.uncertainty_reason);
     }
   } catch (error) { if (compared === chosen) $('paired-result').textContent = error.message; }
   finally { if (compared === chosen) $('paired-predict').disabled = !$('paired-trusted').checked; }

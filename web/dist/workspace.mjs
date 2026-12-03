@@ -96,3 +96,13 @@ export function pairedEligibility(a, b) {
   if (!['FNN','CNN','RNN'].includes(a.architecture)) return {ready:false, reason:'Ange en arkitektur för båda körningarna.'};
   return {ready:true, reason:''};
 }
+
+const uncertaintyMessages = new Map([
+  ['different_configuration', 'Körningarna har olika registrerade inställningar. Granska skillnaderna nedan eller välj en jämförbar referens.'],
+  ['different_epoch_counts', 'Körningarna har olika många loggade epoker. Välj en referens med lika många epoker.'],
+  ['insufficient_curve_points', 'Båda körningarna behöver minst två uppmätta värden för varje tränings- och valideringskurva. Kontrollera särskilt train_acc och val_acc.'],
+]);
+
+export function pairedUncertaintyText(reason) {
+  return uncertaintyMessages.get(reason) ?? 'Modellen är osäker och ger inget kategoriförslag. Granska kurvorna och ändringarna nedan.';
+}
