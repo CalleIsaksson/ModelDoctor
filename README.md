@@ -16,6 +16,8 @@ python -m venv .venv
 
 The terminal prints `loss_fault` for two measured training runs from the held-out UCI Rice benchmark. Omit `--once` to open the local app at **http://127.0.0.1:8000**. Under **Körningar**, select **A - Reference** and **B - Investigate**, click **Jämför valda körningar** and confirm the reference to run the diagnosis.
 
+For CPU suggestions, the comparison shows up to three measured changes that most increased the model's preference for its suggested category over its next choice. Each item shows the values from both runs.
+
 ## How well does it work?
 
 On 108 controlled cases from four held-out programs, the CPU telemetry model made 58 suggestions and got **55 right (94.8% precision at 53.7% coverage)**. Its six-way accuracy was **68.5%**. The previous CPU model got 12 of 16 suggestions right on the same pairs. [Evaluation and limits](results/cpu_telemetry_v1/RESULTS.md)

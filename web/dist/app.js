@@ -518,6 +518,29 @@ $('save-form').addEventListener('submit',async event=>{
     $('save-dialog').close(); refreshRuns(); toast('Körningen är sparad.');
   } catch (error) { $('save-error').textContent=error.message; $('save-error').hidden=false; }
 });
+const telemetrySignals = {
+  mean_grad_mean: 'Medelvärde av loggad gradient (mean_grad)',
+  std_grad_mean: 'Genomsnittlig gradientspridning (std_grad)',
+  mean_gradient_first: 'Gradientmått vid start (mean_gradient)',
+  mean_gradient_last: 'Gradientmått vid slutet (mean_gradient)',
+  std_activation_mean: 'Genomsnittlig aktiveringsspridning',
+};
+function renderPairedExplanation(explanation) {
+    const panel = $('paired-explanation');
+    const items = $('paired-explanation-signals');
+    items.replaceChildren();
+    panel.hidden = !explanation?.signals?.length;
+    if (panel.hidden) return;
+    const alternative = AREAS[explanation.alternative_category]?.title?.toLowerCase();
+    $('paired-explanation-context').textContent = alternative
+      ? `Modellens nästa alternativ var ”${alternative}”. A är referensen och B är körningen som analyseras.`
+      : 'A är referensen. Värdena visar uppmätta skillnader mellan körningarna.';
+    for (const signal of explanation.signals) {
+      const line = document.createElement('li');
+      line.textContent = `${telemetrySignals[signal.signal] ?? signal.signal} · A ${number(signal.reference)} · B ${number(signal.target)}`;
+      items.append(line);
+    }
+}
 function renderComparison(a,b) {
     const result = comparison(a,b); compared=[a,b];
     $('comparison-panel').hidden=false; $('comparison-description').textContent='Valideringsloss över epoker, tillsammans med ändrade träningsinställningar.';
@@ -541,6 +564,7 @@ function renderComparison(a,b) {
     $('paired-note').hidden = !eligibility.reason;
     $('paired-trusted').checked = false; $('paired-trusted').disabled = !eligibility.ready;
     $('paired-predict').disabled = true; $('paired-result').textContent = '';
+    renderPairedExplanation(null);
     drawComparison(a,b);
 }
 $('compare-runs').addEventListener('click',async()=>{
@@ -561,10 +585,12 @@ $('paired-trusted').addEventListener('change',()=>{ $('paired-predict').disabled
 $('paired-predict').addEventListener('click',async()=>{
   if (!compared || !$('paired-trusted').checked) return;
   const chosen = compared; $('paired-predict').disabled = true; $('paired-result').textContent = 'Analyserar jämförelsen…';
+  renderPairedExplanation(null);
   try {
     const result = await apiRequest('/api/paired-analyze',{method:'POST',body:JSON.stringify({api_version:1,
       reference_run_id:chosen[0].run_id,target_run_id:chosen[1].run_id,trusted_reference:true})});
     if (compared !== chosen) return;
+    renderPairedExplanation(result.status === 'suggestion' ? result.explanation : null);
     const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell' };
     const modelName = modelNames[result.source] || 'Modellförslag';
     if (result.category === 'no_injected_fault') {

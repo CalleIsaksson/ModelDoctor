@@ -7,6 +7,9 @@
 
 .selection-guide{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 16px}
 .paired-box h3{font-size:18px}.paired-box p,.paired-check{font-size:13px}
+.paired-explanation{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+.paired-explanation h4{font-size:14px;margin:0}
+.paired-explanation ul{font-size:13px;line-height:1.55;padding-left:18px;margin:8px 0 0;overflow-wrap:anywhere}
 #paired-context{font-weight:600;color:var(--text);overflow-wrap:anywhere}
 #paired-swap{margin:0 0 4px}
 .comparison-settings{margin-top:20px;padding-top:15px;border-top:1px solid var(--border)}

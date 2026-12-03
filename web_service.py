@@ -178,15 +178,22 @@ class ModelDoctorService:
                     "note": "Experimentellt modellförslag. En utebliven diagnos bekräftar inte felfri träning."}
         if self.cpu_telemetry:
             from cpu_telemetry import CpuTelemetryModel
+            from cpu_telemetry_explanation import explain_suggestion
+
             label = None
+            explanation = None
             if target_config == ref_config:
                 with self.lock:
                     if self.cpu_telemetry_loaded is None:
                         self.cpu_telemetry_loaded = CpuTelemetryModel()
-                    label = self.cpu_telemetry_loaded.predict(target_input, ref_input)
+                    model = self.cpu_telemetry_loaded
+                    label = model.predict(target_input, ref_input)
+                    if label is not None:
+                        explanation = explain_suggestion(model, target_input, ref_input, label)
             return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
                     "status": "suggestion" if label is not None else "uncertain", "category": label,
-                    "source": "cpu_telemetry" if label is not None else None, "mode": "cpu_telemetry"}
+                    "source": "cpu_telemetry" if label is not None else None, "mode": "cpu_telemetry",
+                    "explanation": explanation}
         from paired_inference import load_paired_model, paired_files, predict_paired
         fingerprint = tuple((path.name, path.stat().st_mtime_ns, path.stat().st_size) for path in paired_files(self.paired_model_dir))
         with self.lock:

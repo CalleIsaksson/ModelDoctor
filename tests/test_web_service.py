@@ -114,10 +114,18 @@ class WebServiceTests(unittest.TestCase):
             self.assertEqual((result["status"], result["category"], result["source"]),
                              ("suggestion", "loss_fault", "cpu_telemetry"))
             model = service.cpu_telemetry_loaded
+            attribution = result["explanation"]
+            self.assertEqual(attribution["alternative_category"], "no_injected_fault")
+            self.assertEqual([row["signal"] for row in attribution["signals"]],
+                             ["mean_grad_mean", "mean_gradient_last", "std_activation_mean"])
+            self.assertAlmostEqual(attribution["signals"][0]["reference"], 0.00017902)
+            self.assertAlmostEqual(attribution["signals"][0]["target"], -0.017616)
             altered = service.run_store.get("target")
             altered.update(run_id="different-config", config={"learning_rate": 0.02})
             service.ingest(altered)
-            self.assertEqual(service.analyze_paired("reference", "different-config", True)["status"], "uncertain")
+            uncertain = service.analyze_paired("reference", "different-config", True)
+            self.assertEqual(uncertain["status"], "uncertain")
+            self.assertIsNone(uncertain["explanation"])
             self.assertIs(service.cpu_telemetry_loaded, model)
 
     def test_paired_analysis_rejects_identical_or_missing_signals(self):
