@@ -24,3 +24,4 @@ models/modeldoctor_paired_v2/*.json -text
 /step_diagnostics.py -text
 /models/modeldoctor_step_probe_v1/model.json -text
 /results/step_probe_v1/*.json -text
+/results/real_training_v1/*.json -text

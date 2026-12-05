@@ -48,3 +48,5 @@ python web_server.py --hybrid-model-dir models/modeldoctor_hybrid_v2 --hybrid-te
 The fallback combines the continued Llama adapter with measured differences between the runs. Its frozen policy made 41 suggestions across 144 controlled cases and got 40 right (**97.6% precision at 28.5% coverage**). The policy covers loss, optimization, and regularization. [Paired telemetry results](results/paired_evidence_v1/RESULTS.md)
 
 On the separate 120-case optimizer-step benchmark, adding the step measurements raised the hybrid from **43 correct suggestions out of 50** to **71 out of 76**. [Hybrid telemetry comparison](results/step_probe_v1/RESULTS.md#llama-experiments)
+
+An external check uses published training runs and a separate reproduction of a reported MNIST error. [Published-run evaluation and MNIST replay](results/real_training_v1/RESULTS.md)

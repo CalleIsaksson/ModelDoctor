@@ -1,0 +1,64 @@
+{
+  "replay_sha256": "cc17163885c23be066dcc8fe097b51ffde2efb216b9f594e43b1cdc0c4d2fb69",
+  "policy_sha256": "3e86c086e8701fb3bf064e6a47cfe6929f79ccc054fdd0560e59d91347ac48b8",
+  "scope": "Offline Llama telemetry fallback on the available measured signals.",
+  "selective": {
+    "threshold": {
+      "loss_fault": 0.45,
+      "optimization_fault": 0.35,
+      "regularization_fault": 0.45
+    },
+    "suggestions": 0,
+    "correct": 0,
+    "precision": null,
+    "coverage": 0.0,
+    "correct_programs": 0
+  },
+  "predictions": [
+    {
+      "example_id": "7",
+      "source_group": "stackoverflow_60335387",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.544865608215332,
+      "scores": [
+        0.0004880993510596454,
+        0.19411233067512512,
+        0.005647934973239899,
+        0.25473323464393616,
+        0.544865608215332,
+        0.00015275653277058154
+      ]
+    },
+    {
+      "example_id": "42",
+      "source_group": "stackoverflow_60335387",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.4824139177799225,
+      "scores": [
+        0.00037644419353455305,
+        0.23480503261089325,
+        0.003963744733482599,
+        0.27837222814559937,
+        0.4824139177799225,
+        6.86628554831259e-05
+      ]
+    },
+    {
+      "example_id": "113",
+      "source_group": "stackoverflow_60335387",
+      "expected_diagnosis": "optimization_fault",
+      "predicted_diagnosis": "weight_fault",
+      "confidence": 0.5443084239959717,
+      "scores": [
+        0.0008202351746149361,
+        0.1143859326839447,
+        0.0011799774365499616,
+        0.33919256925582886,
+        0.5443084239959717,
+        0.00011290782276773825
+      ]
+    }
+  ]
+}

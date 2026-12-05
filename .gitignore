@@ -15,6 +15,7 @@ __pycache__/
 !/models/modeldoctor_step_probe_v1/model.json
 /ModelDoctor-demo.zip
 data/lcbench/
+/data/real_training_inputs_v1/
 data/*.zip
 data/deep4ge/raw/
 data/external_candidates/*/files/

@@ -1,0 +1,68 @@
+{
+  "archive_sha256": "5e0237de9c29732a1a01b70d6cb719e5acede2e68e9c60f1b328a09206e450af",
+  "script_sha256": "94c8016fd1968f8b890eb5b758d26b5ca466b0edc67fc27197d3f4ec2223373d",
+  "models": {
+    "early_curves": "149fd07ad8e8c46704f0bcc83d64c86ce494515fc7e57c702850229e98ad3c85",
+    "early_curves_and_settings": "181dad0e7d70c8589d1200118a630b8e0f670971aeeb3c11ffb095342e90d380",
+    "early_validation_curves": "06ef749034ecc782c76cbc4e9d11f046aac3353565d098cdfb392d21e31d2063"
+  },
+  "datasets": {
+    "train": [
+      "cifar10",
+      "fashion_mnist",
+      "svhn_no_extra"
+    ],
+    "development": [
+      "cifar100",
+      "mnist"
+    ],
+    "reserved": [
+      "imagenet",
+      "lm1b"
+    ]
+  },
+  "training_pairs": 3094,
+  "development": {
+    "early_error_baseline": {
+      "pairs": 2054,
+      "positives": 587,
+      "warnings": 637,
+      "correct_warnings": 571,
+      "precision": 0.8963893249607535,
+      "recall": 0.9727427597955707,
+      "roc_auc": 0.9845598046285747,
+      "cutoff": 0.04
+    },
+    "early_curves": {
+      "pairs": 2054,
+      "positives": 587,
+      "warnings": 602,
+      "correct_warnings": 563,
+      "precision": 0.9352159468438538,
+      "recall": 0.959114139693356,
+      "roc_auc": 0.9896124738569947,
+      "cutoff": 0.5
+    },
+    "early_curves_and_settings": {
+      "pairs": 2054,
+      "positives": 587,
+      "warnings": 596,
+      "correct_warnings": 563,
+      "precision": 0.9446308724832215,
+      "recall": 0.959114139693356,
+      "roc_auc": 0.9945652741923684,
+      "cutoff": 0.5
+    },
+    "early_validation_curves": {
+      "pairs": 2054,
+      "positives": 587,
+      "warnings": 597,
+      "correct_warnings": 561,
+      "precision": 0.9396984924623115,
+      "recall": 0.9557069846678024,
+      "roc_auc": 0.9873085217197423,
+      "cutoff": 0.5
+    }
+  },
+  "scope": "Predict a five-point later validation-error gap from the first quarter of matched logged checkpoints."
+}

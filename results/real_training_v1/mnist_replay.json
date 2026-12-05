@@ -1,0 +1,157 @@
+{
+  "source": "https://stackoverflow.com/questions/60335387/pytorch-mnist-example-not-converge",
+  "expected": "optimization_fault",
+  "data_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "torch": "2.13.0+cu130",
+  "device": "cuda",
+  "cases": [
+    {
+      "seed": 7,
+      "original": {
+        "observed": {
+          "architecture": "CNN",
+          "num_epochs": 5,
+          "sampled_epochs": "[0, 1, 2, 3, 4]",
+          "train_loss": "[54.694, 2.3819, 2.4504, 2.4765, 2.4676]",
+          "val_loss": "[2.4461, 2.4004, 2.4053, 2.6332, 2.4993]",
+          "train_acc": "[0.10567, 0.098333, 0.098333, 0.11133, 0.108]",
+          "val_acc": "[0.10333, 0.10667, 0.086667, 0.10333, 0.12333]",
+          "dynamic_features": "{\"large_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"acc_gap_too_big\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"loss_oscillation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"dying_relu\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_vanish\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":0.0,\"mean\":0.0,\"missing\":0},\"gradient_explode\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"decrease_acc_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"increase_loss_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"cons_mean_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"cons_std_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"nan_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"nan_gradients_count\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":0.0,\"mean\":0.0,\"missing\":0},\"saturated_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_gradient\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_std\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_max\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_min\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_median\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"adjusted_lr\":{\"first\":0.01,\"last\":0.01,\"min\":0.01,\"max\":0.01,\"mean\":0.01,\"missing\":0},\"mean_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"std_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_grad\":{\"first\":-0.039649,\"last\":-0.039649,\"min\":-0.039649,\"max\":-0.039649,\"mean\":-0.039649,\"missing\":0},\"std_grad\":{\"first\":9.5767,\"last\":9.5767,\"min\":9.5767,\"max\":9.5767,\"mean\":9.5767,\"missing\":0}}"
+        },
+        "step": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.999948717948718,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11406369507312775
+        },
+        "logged_accuracy": 0.12333333492279053,
+        "assessment_accuracy": 0.10250000655651093,
+        "input_sha256": "379c36f25e5ac7a567bc218680c9451e6700c181a758d6f223a26e0ddc2c0d3e"
+      },
+      "fixed": {
+        "observed": {
+          "architecture": "CNN",
+          "num_epochs": 5,
+          "sampled_epochs": "[0, 1, 2, 3, 4]",
+          "train_loss": "[2.5001, 0.2373, 0.11046, 0.13322, 0.087385]",
+          "val_loss": "[0.76573, 0.24006, 0.24916, 0.25964, 0.24236]",
+          "train_acc": "[0.69167, 0.927, 0.965, 0.959, 0.97533]",
+          "val_acc": "[0.80333, 0.94167, 0.935, 0.94833, 0.96]",
+          "dynamic_features": "{\"large_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"acc_gap_too_big\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"loss_oscillation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"dying_relu\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_vanish\":{\"first\":0.0,\"last\":1.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"gradient_explode\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"decrease_acc_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"increase_loss_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"cons_mean_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"cons_std_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"nan_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"nan_gradients_count\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":0.0,\"mean\":0.0,\"missing\":0},\"saturated_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_gradient\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_std\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_max\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_min\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_median\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"adjusted_lr\":{\"first\":0.01,\"last\":0.01,\"min\":0.01,\"max\":0.01,\"mean\":0.01,\"missing\":0},\"mean_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"std_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_grad\":{\"first\":2.8215e-05,\"last\":4.0222e-06,\"min\":-2.6809e-05,\"max\":2.8215e-05,\"mean\":-3.245e-06,\"missing\":0},\"std_grad\":{\"first\":0.0050005,\"last\":0.0010079,\"min\":0.0010079,\"max\":0.0050005,\"mean\":0.002873,\"missing\":0}}"
+        },
+        "step": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.937931623931624,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11406369507312775
+        },
+        "logged_accuracy": 0.9600000381469727,
+        "assessment_accuracy": 0.9410000443458557,
+        "input_sha256": "85237a9d24f2a6b084a1ed6bbf40c2eb6da3331e6a7aa5467122217ca22e2545"
+      },
+      "repair_improved_5pp": true,
+      "baseline_cpu": "weight_fault",
+      "step_probe": null,
+      "combined_cpu": "weight_fault"
+    },
+    {
+      "seed": 42,
+      "original": {
+        "observed": {
+          "architecture": "CNN",
+          "num_epochs": 5,
+          "sampled_epochs": "[0, 1, 2, 3, 4]",
+          "train_loss": "[47.548, 5114.0, 5.941, 2.4929, 2.4876]",
+          "val_loss": "[2.3598, 7662.8, 2.4641, 2.4149, 2.6334]",
+          "train_acc": "[0.10967, 0.11667, 0.101, 0.092333, 0.111]",
+          "val_acc": "[0.1, 0.105, 0.10167, 0.10833, 0.10333]",
+          "dynamic_features": "{\"large_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"acc_gap_too_big\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"loss_oscillation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"dying_relu\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_vanish\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":0.0,\"mean\":0.0,\"missing\":0},\"gradient_explode\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"decrease_acc_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"increase_loss_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"cons_mean_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"cons_std_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"nan_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"nan_gradients_count\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":0.0,\"mean\":0.0,\"missing\":0},\"saturated_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_gradient\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_std\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_max\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_min\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_median\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"adjusted_lr\":{\"first\":0.01,\"last\":0.01,\"min\":0.01,\"max\":0.01,\"mean\":0.01,\"missing\":0},\"mean_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"std_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_grad\":{\"first\":0.03595,\"last\":-1.2445,\"min\":-1.246,\"max\":0.03595,\"mean\":-0.9887,\"missing\":0},\"std_grad\":{\"first\":6.0239,\"last\":306.86,\"min\":6.0239,\"max\":306.86,\"mean\":246.53,\"missing\":0}}"
+        },
+        "step": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.999897435897436,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.1039615124464035
+        },
+        "logged_accuracy": 0.10333333909511566,
+        "assessment_accuracy": 0.11700000613927841,
+        "input_sha256": "e658d559febfc49d609bd5ed7959504aaaf220b8e9bf4df84a3d939905f01823"
+      },
+      "fixed": {
+        "observed": {
+          "architecture": "CNN",
+          "num_epochs": 5,
+          "sampled_epochs": "[0, 1, 2, 3, 4]",
+          "train_loss": "[1.865, 0.21746, 0.15748, 0.14958, 0.13304]",
+          "val_loss": "[0.28299, 0.33102, 0.26553, 0.35832, 0.2028]",
+          "train_acc": "[0.748, 0.937, 0.95233, 0.95433, 0.96133]",
+          "val_acc": "[0.91333, 0.9, 0.93833, 0.92333, 0.94667]",
+          "dynamic_features": "{\"large_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"acc_gap_too_big\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"loss_oscillation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"dying_relu\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_vanish\":{\"first\":0.0,\"last\":1.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"gradient_explode\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"decrease_acc_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"increase_loss_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"cons_mean_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"cons_std_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"nan_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"nan_gradients_count\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":0.0,\"mean\":0.0,\"missing\":0},\"saturated_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_gradient\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_std\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_max\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_min\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_median\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"adjusted_lr\":{\"first\":0.01,\"last\":0.01,\"min\":0.01,\"max\":0.01,\"mean\":0.01,\"missing\":0},\"mean_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"std_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_grad\":{\"first\":1.2822e-05,\"last\":-5.9972e-06,\"min\":-4.7948e-05,\"max\":1.2822e-05,\"mean\":-8.6584e-06,\"missing\":0},\"std_grad\":{\"first\":0.0024776,\"last\":0.0019162,\"min\":0.0019162,\"max\":0.0070141,\"mean\":0.0035176,\"missing\":0}}"
+        },
+        "step": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9790598290598291,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.1039615124464035
+        },
+        "logged_accuracy": 0.9466667175292969,
+        "assessment_accuracy": 0.9270000457763672,
+        "input_sha256": "0ce92cf45865d22b315faf68acaca1c5b39b4ac4c1eac123ed9be23a4a083e35"
+      },
+      "repair_improved_5pp": true,
+      "baseline_cpu": "weight_fault",
+      "step_probe": null,
+      "combined_cpu": "weight_fault"
+    },
+    {
+      "seed": 113,
+      "original": {
+        "observed": {
+          "architecture": "CNN",
+          "num_epochs": 5,
+          "sampled_epochs": "[0, 1, 2, 3, 4]",
+          "train_loss": "[39.641, 3.7506, 2.4092, 2.4799, 2.5204]",
+          "val_loss": "[2.3781, 2.4775, 2.441, 2.4731, 2.6505]",
+          "train_acc": "[0.10633, 0.11433, 0.102, 0.11033, 0.10833]",
+          "val_acc": "[0.12333, 0.10333, 0.10833, 0.12333, 0.10333]",
+          "dynamic_features": "{\"large_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"acc_gap_too_big\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"loss_oscillation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"dying_relu\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_vanish\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":0.0,\"mean\":0.0,\"missing\":0},\"gradient_explode\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"decrease_acc_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"increase_loss_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"cons_mean_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"cons_std_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"nan_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"nan_gradients_count\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":0.0,\"mean\":0.0,\"missing\":0},\"saturated_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_gradient\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_std\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_max\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_min\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_median\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"adjusted_lr\":{\"first\":0.01,\"last\":0.01,\"min\":0.01,\"max\":0.01,\"mean\":0.01,\"missing\":0},\"mean_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"std_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_grad\":{\"first\":0.049383,\"last\":0.050835,\"min\":0.049383,\"max\":0.050835,\"mean\":0.050544,\"missing\":0},\"std_grad\":{\"first\":6.7437,\"last\":6.7299,\"min\":6.7299,\"max\":6.7437,\"mean\":6.7326,\"missing\":0}}"
+        },
+        "step": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 1.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.1084865853190422
+        },
+        "logged_accuracy": 0.10333333909511566,
+        "assessment_accuracy": 0.11700000613927841,
+        "input_sha256": "189d3accc05fd29eab4c539a7eadefa23def3224f8607cb20e0803253207998f"
+      },
+      "fixed": {
+        "observed": {
+          "architecture": "CNN",
+          "num_epochs": 5,
+          "sampled_epochs": "[0, 1, 2, 3, 4]",
+          "train_loss": "[1.795, 0.20526, 0.1309, 0.083601, 0.092641]",
+          "val_loss": "[0.2538, 0.25805, 0.26429, 0.19905, 0.43543]",
+          "train_acc": "[0.744, 0.93333, 0.964, 0.97433, 0.97067]",
+          "val_acc": "[0.93, 0.92667, 0.93833, 0.94833, 0.935]",
+          "dynamic_features": "{\"large_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"acc_gap_too_big\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"loss_oscillation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"dying_relu\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_vanish\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"gradient_explode\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"decrease_acc_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"increase_loss_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"cons_mean_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"cons_std_weight_count\":{\"first\":1.0,\"last\":0.0,\"min\":0.0,\"max\":1.0,\"mean\":0.2,\"missing\":0},\"nan_weight_count\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"nan_gradients_count\":{\"first\":0.0,\"last\":0.0,\"min\":0.0,\"max\":0.0,\"mean\":0.0,\"missing\":0},\"saturated_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_gradient\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_std\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_max\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_min\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"gradient_median\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"adjusted_lr\":{\"first\":0.01,\"last\":0.01,\"min\":0.01,\"max\":0.01,\"mean\":0.01,\"missing\":0},\"mean_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"std_activation\":{\"first\":null,\"last\":null,\"min\":null,\"max\":null,\"mean\":null,\"missing\":5},\"mean_grad\":{\"first\":-2.8056e-05,\"last\":-1.7731e-05,\"min\":-2.8056e-05,\"max\":3.8678e-06,\"mean\":-1.5465e-05,\"missing\":0},\"std_grad\":{\"first\":0.0023043,\"last\":0.002694,\"min\":0.0018468,\"max\":0.011804,\"mean\":0.0041333,\"missing\":0}}"
+        },
+        "step": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9926410256410256,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.1084865853190422
+        },
+        "logged_accuracy": 0.9350000023841858,
+        "assessment_accuracy": 0.9040000438690186,
+        "input_sha256": "50ee0366e34f57c8f5a598b143a480bb1793cbd7fced4f79c039406ce56878db"
+      },
+      "repair_improved_5pp": true,
+      "baseline_cpu": "weight_fault",
+      "step_probe": null,
+      "combined_cpu": "weight_fault"
+    }
+  ],
+  "scope": "New telemetry from an isolated replay on actual MNIST images. Compared clearing gradients before each batch against leaving them accumulated."
+}
