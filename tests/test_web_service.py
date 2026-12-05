@@ -158,6 +158,31 @@ class WebServiceTests(unittest.TestCase):
                 self.assertIsNone(result["explanation"])
                 predict.assert_called_once()
 
+    def test_recorded_optimizer_steps_can_supply_a_diagnosis_without_legacy_signals(self):
+        from sdk.modeldoctor_client import normalize_csv
+        from sdk.modeldoctor_client.step_probe import PROBE_COLUMNS
+
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            service.cpu_telemetry = True
+            header = "epoch,train_loss,val_loss,adjusted_lr," + ",".join(PROBE_COLUMNS)
+            for name, measured in (("reference", "6,1,1,0,0.22"), ("target", "6,0,0,0,0.22")):
+                # The older features are identical. Only the measured gradients and weights differ.
+                runs[name]["csv"] = normalize_csv(f"{header}\n0,2,2,.1,{measured}\n1,2,2,.1,{measured}\n")
+            result = service.analyze_paired("reference", "target", True)
+            self.assertEqual((result["status"], result["category"], result["source"]),
+                             ("suggestion", "optimization_fault", "step_probe"))
+            signals = result["explanation"]["step_signals"]
+            self.assertEqual([(row["reference"], row["target"]) for row in signals[:2]], [(1, 0), (1, 0)])
+            for changed in (
+                {**runs["target"], "config": {"learning_rate": .01}},
+                {**runs["target"], "csv": runs["target"]["csv"].replace(",0.1,", ",0.2,").replace(",.1,", ",.2,")},
+                {**runs["target"], "csv": runs["target"]["csv"].replace(",6,0,0,", ",0,,,")},
+            ):
+                with patch.object(service.run_store, "get", side_effect=lambda run_id: changed if run_id == "target" else runs[run_id]):
+                    with self.assertRaises(ValueError):
+                        service.analyze_paired("reference", "target", True)
+
     def test_paired_analysis_rejects_identical_or_missing_signals(self):
         with tempfile.TemporaryDirectory() as directory:
             service, runs = self.paired_fixture(directory)
@@ -187,19 +212,23 @@ class WebServiceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             service, runs = self.paired_fixture(directory)
             service.hybrid_model_dir = Path(directory)
+            service.hybrid_telemetry_freeze = Path(directory) / "freeze.json"
             config = {"learning_rate": .01, "batch_size": 32, "epochs": 2}
             curves = "epoch,train_loss,val_loss,train_acc,val_acc\n0,2,2,0.2,0.2\n"
             runs["reference"].update(csv=normalize_csv(curves + "1,0.4,0.5,0.9,0.8\n"), config=config)
             runs["target"].update(csv=normalize_csv(curves + "1,1.4,1.5,0.5,0.4\n"), config=config)
             with patch.object(service, "status", return_value={"paired_available": True}), \
+                 patch.object(service, "_diagnose_steps", wraps=service._diagnose_steps) as probe, \
                  patch("hybrid_inference.HybridModel") as load:
                 with self.assertRaisesRegex(ValueError, "träningssignaler"):
                     service.analyze_paired("reference", "target", True)
                 load.assert_not_called()
                 runs["target"]["config"] = {**config, "learning_rate": .0001}
+                probe.reset_mock()
                 load.return_value.predict.return_value = ("hyperparameter_fault", "catboost")
                 result = service.analyze_paired("reference", "target", True)
                 self.assertEqual(result["source"], "catboost")
+                probe.assert_not_called()
                 self.assertTrue(load.return_value.predict.call_args.kwargs["intervention_only"])
 
     def test_opt_in_paired_telemetry_only_runs_when_hybrid_abstains_without_settings(self):

@@ -529,8 +529,19 @@ function renderPairedExplanation(explanation) {
     const panel = $('paired-explanation');
     const items = $('paired-explanation-signals');
     items.replaceChildren();
-    panel.hidden = !explanation?.signals?.length;
+    const steps = explanation?.step_signals;
+    panel.hidden = !explanation?.signals?.length && !steps?.length;
     if (panel.hidden) return;
+    if (steps?.length) {
+      $('paired-explanation-context').textContent = 'A är referensen. Stegmätningen visar gradienter och ett urval av viktvärden.';
+      for (const signal of steps) {
+        const format = value => signal.fraction ? `${number(100 * value)} %` : number(value);
+        const line = document.createElement('li');
+        line.textContent = `${signal.name} · A ${format(signal.reference)} · B ${format(signal.target)}`;
+        items.append(line);
+      }
+      return;
+    }
     const alternative = AREAS[explanation.alternative_category]?.title?.toLowerCase();
     $('paired-explanation-context').textContent = alternative
       ? `Modellens nästa alternativ var ”${alternative}”. A är referensen och B är körningen som analyseras.`
@@ -591,7 +602,7 @@ $('paired-predict').addEventListener('click',async()=>{
       reference_run_id:chosen[0].run_id,target_run_id:chosen[1].run_id,trusted_reference:true})});
     if (compared !== chosen) return;
     renderPairedExplanation(result.status === 'suggestion' ? result.explanation : null);
-    const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell' };
+    const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell', step_probe: 'Mätning av optimerarsteg' };
     const modelName = modelNames[result.source] || 'Modellförslag';
     if (result.category === 'no_injected_fault') {
       $('paired-result').textContent = `${modelName}: Ingen injicerad ändring identifierades. Fortsätt granska kurvorna om träningen avviker.`;

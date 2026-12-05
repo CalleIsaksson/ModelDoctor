@@ -6,6 +6,8 @@ export const SIGNALS = ['large_weight_count', 'acc_gap_too_big', 'loss_oscillati
   'saturated_activation', 'mean_gradient', 'gradient_std', 'gradient_max', 'gradient_min',
   'gradient_median', 'adjusted_lr', 'mean_activation', 'std_activation', 'mean_grad', 'std_grad'];
 export const REQUIRED_COLUMNS = ['epoch', ...CURVES, ...SIGNALS];
+const PROBE_COLUMNS = ['probe_steps', 'probe_grad_fraction', 'probe_update_fraction',
+  'probe_initial_zero_fraction', 'probe_initial_std'];
 export const MAX_BYTES = 5 * 1024 * 1024;
 
 export function parseCsv(text, requiredColumns = REQUIRED_COLUMNS) {
@@ -49,7 +51,8 @@ export function normalizeUploadCsv(text) {
   const missingColumns = REQUIRED_COLUMNS.filter(name => !providedColumns.includes(name));
   if (!missingColumns.length) return {csv:text,providedColumns,missingColumns};
   const escape = value => /[",\r\n]/.test(value) ? `"${value.replaceAll('"','""')}"` : value;
-  const csv = `${REQUIRED_COLUMNS.join(',')}\n${rows.map(row=>REQUIRED_COLUMNS.map(name=>escape(row[name] ?? '')).join(',')).join('\n')}\n`;
+  const columns = [...REQUIRED_COLUMNS, ...PROBE_COLUMNS.filter(name => providedColumns.includes(name))];
+  const csv = `${columns.join(',')}\n${rows.map(row=>columns.map(name=>escape(row[name] ?? '')).join(',')).join('\n')}\n`;
   return {csv,providedColumns,missingColumns};
 }
 

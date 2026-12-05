@@ -12,6 +12,8 @@ from urllib.request import Request, urlopen
 import uuid
 import warnings
 
+from .step_probe import PROBE_COLUMNS
+
 __version__ = "0.2.0"
 CURVES = ("train_loss", "val_loss", "train_acc", "val_acc")
 SIGNALS = ("large_weight_count", "acc_gap_too_big", "loss_oscillation", "dying_relu",
@@ -22,9 +24,9 @@ SIGNALS = ("large_weight_count", "acc_gap_too_big", "loss_oscillation", "dying_r
 COLUMNS = ("epoch", *CURVES, *SIGNALS)
 
 
-def csv_text(rows):
+def csv_text(rows, columns=COLUMNS):
     stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
+    writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
     return stream.getvalue()
@@ -37,14 +39,15 @@ def normalize_csv(text):
         raise ValueError("CSV needs epoch and train_loss columns.")
     if len(set(reader.fieldnames)) != len(reader.fieldnames):
         raise ValueError("CSV headers must be unique.")
+    columns = (*COLUMNS, *(name for name in PROBE_COLUMNS if name in reader.fieldnames))
     rows = []
     for row in reader:
         if None in row or any(value is None for value in row.values()):
             raise ValueError("CSV row has the wrong number of columns.")
-        rows.append({name: row.get(name, "") for name in COLUMNS})
+        rows.append({name: row.get(name, "") for name in columns})
     if not 0 < len(rows) <= 10000:
         raise ValueError("CSV needs between 1 and 10,000 epochs.")
-    return csv_text(rows)
+    return csv_text(rows, columns)
 
 
 def post_snapshot(payload, endpoint="http://127.0.0.1:8000", timeout=.5, token=None):
@@ -61,7 +64,7 @@ class Run:
     """Log once per epoch. Failures to transmit never propagate into training."""
     def __init__(self, name, *, project="default", architecture="unknown", config=None,
                  dataset="unspecified", metric_name="source metric", endpoint="http://127.0.0.1:8000",
-                 data_dir="runs/outbox", signal_schema="unverified", token=None, timeout=.5):
+                 data_dir="runs/outbox", signal_schema="unverified", token=None, timeout=.5, step_probe=False):
         self.run_id = uuid.uuid4().hex
         self.metadata = {"api_version": 1, "run_id": self.run_id, "name": name, "project": project,
             "architecture": architecture, "config": config or {}, "dataset": dataset,
@@ -71,6 +74,8 @@ class Run:
         if architecture not in {"FNN", "CNN", "RNN", "unknown"}:
             raise ValueError("Unsupported architecture.")
         self.endpoint, self.token, self.timeout = endpoint, token, timeout
+        self.signals = (*SIGNALS, *PROBE_COLUMNS) if step_probe else SIGNALS
+        self.columns = ("epoch", *CURVES, *self.signals)
         self.directory = Path(data_dir)
         self.rows, self.revision = [], 0
         self.condition = threading.Condition()
@@ -95,10 +100,10 @@ class Run:
         if len(self.rows) >= 10000:
             raise ValueError("Maximum 10,000 epochs per run.")
         signals = signals or {}
-        if set(signals) - set(SIGNALS):
+        if set(signals) - set(self.signals):
             raise ValueError("Unsupported training signal column.")
         values = {"train_loss": train_loss, "val_loss": val_loss, "train_acc": train_acc, "val_acc": val_acc, **signals}
-        row = {name: "" for name in COLUMNS}
+        row = {name: "" for name in self.columns}
         row["epoch"] = epoch
         for name, value in values.items():
             if value is not None:
@@ -111,7 +116,7 @@ class Run:
 
     def _snapshot(self, status):
         self.revision += 1
-        payload = {**self.metadata, "revision": self.revision, "status": status, "csv": csv_text(self.rows)}
+        payload = {**self.metadata, "revision": self.revision, "status": status, "csv": csv_text(self.rows, self.columns)}
         try:
             self.directory.mkdir(parents=True, exist_ok=True)
             for suffix, text in (("csv", payload["csv"]), ("json", json.dumps(payload, allow_nan=False))):

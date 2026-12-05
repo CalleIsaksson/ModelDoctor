@@ -1,0 +1,82 @@
+{
+  "source": "https://discuss.pytorch.org/t/parametres-not-updating-after-optimizer-step/152630",
+  "cases": [
+    {
+      "seed": 7,
+      "baseline": "weight_fault",
+      "step_probe": "optimization_fault",
+      "original": {
+        "last_validation_mse": 5.15775203704834,
+        "epochs_with_updates": 0,
+        "probe": {
+          "probe_grad_fraction": 0.0,
+          "probe_update_fraction": 0.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.2220940887928009
+        }
+      },
+      "repaired": {
+        "last_validation_mse": 0.0009126823861151934,
+        "epochs_with_updates": 800,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 1.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.2220940887928009
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "baseline": "weight_fault",
+      "step_probe": "optimization_fault",
+      "original": {
+        "last_validation_mse": 12.42784595489502,
+        "epochs_with_updates": 0,
+        "probe": {
+          "probe_grad_fraction": 0.0,
+          "probe_update_fraction": 0.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.14554715156555176
+        }
+      },
+      "repaired": {
+        "last_validation_mse": 0.0004771416133735329,
+        "epochs_with_updates": 800,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 1.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.14554715156555176
+        }
+      }
+    },
+    {
+      "seed": 113,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "original": {
+        "last_validation_mse": 1.6700894832611084,
+        "epochs_with_updates": 0,
+        "probe": {
+          "probe_grad_fraction": 0.0,
+          "probe_update_fraction": 0.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.2683504819869995
+        }
+      },
+      "repaired": {
+        "last_validation_mse": 6.300012319115922e-05,
+        "epochs_with_updates": 800,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 1.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.2683504819869995
+        }
+      }
+    }
+  ],
+  "freeze_sha256": "57a6fd0b03a7b41e28f9ad3bf864220cd2d376a6f342c15813912f4e877c9289",
+  "scope": "Three measured reproductions of the same reported incident on a polynomial regression problem."
+}

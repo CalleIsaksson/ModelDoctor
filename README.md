@@ -22,6 +22,8 @@ For CPU suggestions, the comparison shows up to three measured changes that most
 
 On 108 controlled cases from four held-out programs, the CPU telemetry model made 58 suggestions and got **55 right (94.8% precision at 53.7% coverage)**. Its six-way accuracy was **68.5%**. The previous CPU model got 12 of 16 suggestions right on the same pairs. [Evaluation and limits](results/cpu_telemetry_v1/RESULTS.md)
 
+With optional optimizer-step measurements, the CPU model correctly identified **60 of 60 optimizer and initialization faults** in a separate 120-case held-out benchmark. Across all six categories, it got **77 of 85 suggestions right**, up from **55 of 65** on the same pairs. It also caught a reported missing-backward bug in all three measured reproductions. [Results and reproduction](results/step_probe_v1/RESULTS.md) · [Collect the measurements](web/README.md#measure-optimizer-steps-in-pytorch)
+
 ## Try the experimental Llama and CatBoost model
 
 The hybrid uses the fine-tuned Llama to identify which recorded settings changed. It handles loss, layers, optimization, weight initialization, regularization, and no injected change. CatBoost checks whether a recorded change in learning rate, batch size, or epoch count is consistent with worse training. The hybrid can abstain and excludes activation as a diagnosis.

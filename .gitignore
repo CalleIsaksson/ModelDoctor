@@ -10,6 +10,9 @@ __pycache__/
 !/models/modeldoctor_cpu_telemetry_v1/
 /models/modeldoctor_cpu_telemetry_v1/*
 !/models/modeldoctor_cpu_telemetry_v1/model.json
+!/models/modeldoctor_step_probe_v1/
+/models/modeldoctor_step_probe_v1/*
+!/models/modeldoctor_step_probe_v1/model.json
 /ModelDoctor-demo.zip
 data/lcbench/
 data/*.zip

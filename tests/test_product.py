@@ -110,6 +110,34 @@ class ProductTests(unittest.TestCase):
 
 
 class ClientTests(unittest.TestCase):
+    def test_opt_in_step_measurements_survive_the_sdk_outbox(self):
+        import torch
+        from modeldoctor_client.step_probe import StepProbe
+
+        model = torch.nn.Linear(2, 1)
+        optimizer = torch.optim.SGD(model.parameters(), lr=.1)
+        probe = StepProbe(model)
+        with probe.measure():
+            optimizer.step()
+        missing = probe.end_epoch()
+        model(torch.ones(1, 2)).sum().backward()
+        with probe.measure():
+            pass
+        omitted = probe.end_epoch()
+        with probe.measure():
+            optimizer.step()
+        updated = probe.end_epoch()
+        self.assertEqual([(s["probe_grad_fraction"], s["probe_update_fraction"])
+                          for s in (missing, omitted, updated)], [(0, 0), (1, 0), (1, 1)])
+        with tempfile.TemporaryDirectory() as directory, patch("modeldoctor_client.post_snapshot", return_value={"accepted": True}):
+            with Run("step-measurements", data_dir=directory, step_probe=True) as run:
+                for epoch, measured in enumerate((missing, omitted, updated)):
+                    run.log(epoch, train_loss=1.0, signals=measured)
+            snapshot = json.loads((Path(directory) / f"{run.run_id}.json").read_text())
+            logged = list(csv.DictReader(io.StringIO(normalize_csv(snapshot["csv"]))))
+        self.assertEqual([float(row["probe_update_fraction"]) for row in logged], [0, 0, 1])
+        self.assertEqual(probe.end_epoch()["probe_steps"], 0)
+
     def test_collection_does_not_change_model_training_or_random_state(self):
         import torch
         def train(collect, directory):

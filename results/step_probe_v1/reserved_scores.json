@@ -1,0 +1,1300 @@
+{
+  "metrics": {
+    "baseline": {
+      "cases": 120,
+      "suggestions": 65,
+      "correct": 55,
+      "precision": 0.8461538461538461,
+      "coverage": 0.5416666666666666,
+      "false_suggestions_on_controls": 5,
+      "correct_by_category": {
+        "layer_fault": 3,
+        "loss_fault": 10,
+        "optimization_fault": 24,
+        "weight_fault": 14,
+        "regularization_fault": 4
+      }
+    },
+    "step_probe": {
+      "cases": 120,
+      "suggestions": 60,
+      "correct": 60,
+      "precision": 1.0,
+      "coverage": 0.5,
+      "false_suggestions_on_controls": 0,
+      "correct_by_category": {
+        "optimization_fault": 36,
+        "weight_fault": 24
+      }
+    },
+    "combined": {
+      "cases": 120,
+      "suggestions": 85,
+      "correct": 77,
+      "precision": 0.9058823529411765,
+      "coverage": 0.7083333333333334,
+      "false_suggestions_on_controls": 5,
+      "correct_by_category": {
+        "layer_fault": 3,
+        "loss_fault": 10,
+        "optimization_fault": 36,
+        "weight_fault": 24,
+        "regularization_fault": 4
+      }
+    }
+  },
+  "degraded_5pp": {
+    "baseline": {
+      "cases": 70,
+      "suggestions": 51,
+      "correct": 46,
+      "precision": 0.9019607843137255,
+      "coverage": 0.7285714285714285,
+      "false_suggestions_on_controls": 0,
+      "correct_by_category": {
+        "layer_fault": 2,
+        "loss_fault": 6,
+        "optimization_fault": 24,
+        "weight_fault": 14
+      }
+    },
+    "step_probe": {
+      "cases": 70,
+      "suggestions": 50,
+      "correct": 50,
+      "precision": 1.0,
+      "coverage": 0.7142857142857143,
+      "false_suggestions_on_controls": 0,
+      "correct_by_category": {
+        "optimization_fault": 31,
+        "weight_fault": 19
+      }
+    },
+    "combined": {
+      "cases": 70,
+      "suggestions": 61,
+      "correct": 58,
+      "precision": 0.9508196721311475,
+      "coverage": 0.8714285714285714,
+      "false_suggestions_on_controls": 0,
+      "correct_by_category": {
+        "layer_fault": 2,
+        "loss_fault": 6,
+        "optimization_fault": 31,
+        "weight_fault": 19
+      }
+    }
+  },
+  "counts_by_category": {
+    "no_injected_fault": 24,
+    "layer_fault": 12,
+    "loss_fault": 12,
+    "optimization_fault": 36,
+    "weight_fault": 24,
+    "regularization_fault": 12
+  },
+  "predictions": [
+    {
+      "example_id": "letters_residual_33_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.001201927661895752,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_residual_33_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.009014427661895752,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_residual_33_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.338942289352417,
+      "baseline": "layer_fault",
+      "step_probe": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "letters_residual_33_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.729567289352417,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "letters_residual_33_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.725360557436943,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_residual_33_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.725360557436943,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_residual_33_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.06610572338104248,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_residual_33_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.7301682494580746,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_residual_33_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "letters/residual",
+      "assessment_delta": 0.010216355323791504,
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_residual_33_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.20793265104293823,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_residual_75_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.00961536169052124,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_residual_75_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.003004789352416992,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_residual_75_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.17367786169052124,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_residual_75_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.7079326771199703,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "letters_residual_75_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.7007211409509182,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_residual_75_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.7007211409509182,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_residual_75_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.034855782985687256,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_residual_75_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.7079326771199703,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_residual_75_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.030649006366729736,
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_residual_75_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.3227163255214691,
+      "baseline": "weight_fault",
+      "step_probe": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_residual_141_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.016826927661895752,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_residual_141_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.02163463830947876,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_residual_141_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.432692289352417,
+      "baseline": "layer_fault",
+      "step_probe": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "letters_residual_141_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.7572115324437618,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "letters_residual_141_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.7566105723381042,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_residual_141_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.7566105723381042,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_residual_141_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.07872593402862549,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_residual_141_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.7572115324437618,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_residual_141_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.02403843402862549,
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_residual_141_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "letters/residual",
+      "assessment_delta": -0.22475963830947876,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_convolution_33_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.02824518084526062,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_convolution_33_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.0757211446762085,
+      "baseline": "layer_fault",
+      "step_probe": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "letters_convolution_33_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.3329326808452606,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_convolution_33_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.4603365324437618,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "letters_convolution_33_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.4537259563803673,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_convolution_33_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.4537259563803673,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_convolution_33_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.21995192766189575,
+      "baseline": "layer_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_convolution_33_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.4603365324437618,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_convolution_33_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.0859375,
+      "baseline": "layer_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_convolution_33_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.30889423191547394,
+      "baseline": "weight_fault",
+      "step_probe": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_convolution_75_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "letters/convolution",
+      "assessment_delta": 0.0835336446762085,
+      "baseline": "layer_fault",
+      "step_probe": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "letters_convolution_75_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.001201927661895752,
+      "baseline": "layer_fault",
+      "step_probe": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "letters_convolution_75_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.12019231915473938,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_convolution_75_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.33173077926039696,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "letters_convolution_75_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.35396635718643665,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_convolution_75_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.35396635718643665,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_convolution_75_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.10036060214042664,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_convolution_75_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.33173077926039696,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_convolution_75_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.33173077926039696,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_convolution_75_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.21394231915473938,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_convolution_141_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.041466325521469116,
+      "baseline": "layer_fault",
+      "step_probe": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "letters_convolution_141_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.11177882552146912,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_convolution_141_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.338942289352417,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "letters_convolution_141_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.4579326771199703,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "letters_convolution_141_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.4537259489297867,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_convolution_141_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.4537259489297867,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_convolution_141_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.27944710850715637,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "letters_convolution_141_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.4579326771199703,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_convolution_141_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.4579326771199703,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "letters_convolution_141_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "letters/convolution",
+      "assessment_delta": -0.3257211446762085,
+      "baseline": "weight_fault",
+      "step_probe": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_residual_33_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.015625,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_residual_33_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.046875,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_residual_33_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.0234375,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_residual_33_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "gamma/residual",
+      "assessment_delta": 0.0234375,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "gamma_residual_33_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.46875,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_residual_33_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.46875,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_residual_33_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.015625,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_residual_33_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.3125,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_residual_33_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.0546875,
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_residual_33_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.03125,
+      "baseline": "regularization_fault",
+      "step_probe": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "gamma_residual_75_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "gamma/residual",
+      "assessment_delta": 0.0,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_residual_75_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.0234375,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_residual_75_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.0078125,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_residual_75_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.0234375,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "gamma_residual_75_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.1875,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_residual_75_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.1875,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_residual_75_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.0078125,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_residual_75_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.2890625,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_residual_75_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.078125,
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_residual_75_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.015625,
+      "baseline": "regularization_fault",
+      "step_probe": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "gamma_residual_141_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "gamma/residual",
+      "assessment_delta": 0.03125,
+      "baseline": "layer_fault",
+      "step_probe": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "gamma_residual_141_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "gamma/residual",
+      "assessment_delta": 0.03125,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_residual_141_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "gamma/residual",
+      "assessment_delta": 0.0,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_residual_141_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "gamma/residual",
+      "assessment_delta": 0.0,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "gamma_residual_141_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.359375,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_residual_141_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.359375,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_residual_141_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "gamma/residual",
+      "assessment_delta": 0.03125,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_residual_141_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.2421875,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_residual_141_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "gamma/residual",
+      "assessment_delta": -0.0546875,
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_residual_141_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "gamma/residual",
+      "assessment_delta": 0.046875,
+      "baseline": "regularization_fault",
+      "step_probe": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_33_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.046875,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_33_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.0546875,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_33_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.0546875,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_33_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "gamma/convolution",
+      "assessment_delta": 0.0,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_33_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.15625,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_33_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.15625,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_33_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.0625,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_33_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.15625,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_convolution_33_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.03125,
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_convolution_33_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.03125,
+      "baseline": "regularization_fault",
+      "step_probe": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_75_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "gamma/convolution",
+      "assessment_delta": 0.0234375,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_75_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.015625,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_75_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.0078125,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_75_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.0078125,
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "gamma_convolution_75_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.2578125,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_75_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.2578125,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_75_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.0078125,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_75_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.15625,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_convolution_75_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.15625,
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_convolution_75_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.046875,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_141_repeat",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.0078125,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_141_planned_accumulation",
+      "expected": "no_injected_fault",
+      "intervention": "planned_accumulation",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.0546875,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_141_narrower",
+      "expected": "layer_fault",
+      "intervention": "narrower",
+      "source_group": "gamma/convolution",
+      "assessment_delta": 0.0,
+      "baseline": "layer_fault",
+      "step_probe": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "gamma_convolution_141_loss_l1",
+      "expected": "loss_fault",
+      "intervention": "loss_l1",
+      "source_group": "gamma/convolution",
+      "assessment_delta": 0.0,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "example_id": "gamma_convolution_141_missing_backward",
+      "expected": "optimization_fault",
+      "intervention": "missing_backward",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.1796875,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_141_missing_step",
+      "expected": "optimization_fault",
+      "intervention": "missing_step",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.1796875,
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_141_occasional_step",
+      "expected": "optimization_fault",
+      "intervention": "occasional_step",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.1015625,
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "gamma_convolution_141_zero_init",
+      "expected": "weight_fault",
+      "intervention": "zero_init",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.171875,
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_convolution_141_constant_init",
+      "expected": "weight_fault",
+      "intervention": "constant_init",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.015625,
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "gamma_convolution_141_dropout",
+      "expected": "regularization_fault",
+      "intervention": "dropout",
+      "source_group": "gamma/convolution",
+      "assessment_delta": -0.0546875,
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    }
+  ],
+  "reserved_sha256": "73e184f615861b061467eb6af9e29d56e257cd082a5112f1b47e570454568ab8",
+  "freeze_sha256": "57a6fd0b03a7b41e28f9ad3bf864220cd2d376a6f342c15813912f4e877c9289"
+}

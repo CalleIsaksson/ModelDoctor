@@ -1,0 +1,23 @@
+{
+  "checksums": {
+    "step_diagnostics.py": "7eaf70272838552b4109b818e7c5197044f9ab309cd86344cca422cc4628c000",
+    "sdk/modeldoctor_client/step_probe.py": "f5c22d477719a712e171d3242d0b43356c515d85b028c4a70e06e62fe3099c2f",
+    "cpu_telemetry.py": "c576b678047b325e84350ff21e023ebdda21c429d1896a12e4531c4ff1e60b2a",
+    "experiments/step_probe_benchmark.py": "8857e032a8b3c72bf1e3b509d8002e8cd32253ead918bdeae11850fc51f72d2f",
+    "experiments/fit_step_diagnostics.py": "5c81724151cc871bc50533c4c976c95df8f9f442b38fe818c32bec9a45046566",
+    "experiments/paired_evidence_benchmark.py": "b351602ad24eba03270221e01dd77a518e784b9d81152d37c13a4a00ec3630f1",
+    "experiments/paired_replay_inputs.py": "ffafaaad0d9b18e93db7e369a355115c9ab3c5c2f36fc735ceb5aa984ff5a1c8",
+    "experiments/replay_missing_backward_incident.py": "c6cd7f0ef97d09b9fa0c5ecfe7094fb78505412f800c3a23d2250579e0588612",
+    "fault_data.py": "315c6f5f78026d6f04cac0126fb253ffd0f6f7e505446d5d078aa1cad25de281",
+    "generate_aligned_telemetry_50.py": "20efafc76c886933e09b25c8cf718c70124c2490e4c208a2486ef5afa82ff9fd",
+    "models/modeldoctor_step_probe_v1/model.json": "c330bf955ac704edeea69f421bdf00318a8811c395dcda526e1d21d83b7db16b",
+    "models/modeldoctor_cpu_telemetry_v1/model.json": "ac65cad9b45d74f431a4c547436a3ad310d7d9e2a897e79841c7ea4aa46c75ea",
+    "results/step_probe_v1/train.json": "90acfe65767a97d7b0c5d6f57050877047ccf7dc8d9b0424f52a6ddd7094d8a0",
+    "results/step_probe_v1/development.json": "cf878b162626467204b7f2035e3148b56abd9eb9508b749dbb3d82cd47e1d080",
+    "results/step_probe_v1/development_scores.json": "60d63c54d8a610a6ae53b1bdfb4b325b39c30598b1808c22e31209b7138fe8ba",
+    "data/step_probe_holdout_v1/gamma.zip": "252e0a78333c108d0ea54537b61154aa781e95a15675e65ddf9b76993617191d",
+    "data/step_probe_holdout_v1/letters.zip": "3b5f07a334697b6cace4fbae22940393a18fee596e73f68d97ce5973d52dc60f"
+  },
+  "development_rule": "Per category: lowest cutoff with >=90% precision, >=6 suggestions and >=3 source groups.",
+  "composition": "A confident step diagnosis wins; otherwise keep the baseline."
+}

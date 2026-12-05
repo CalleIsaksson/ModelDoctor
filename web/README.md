@@ -186,14 +186,54 @@ be replaced. Start a new ID for a new/resumed job.
   Requires a model result; kept separately from inputs/targets.
 - `DELETE /api/runs/<id>`: deletes server history, not client outbox copies.
 
-No uploaded config, filename, project, target or source identifier enters the
-classifier input. No model weights or dataset itself are collected by the SDK.
+The CPU and Llama telemetry models use measured logs. CatBoost's hyperparameter
+route also uses recorded setting changes. The SDK collects training signals and
+metadata such as project and dataset names.
 
 With `--cpu-telemetry`, `POST /api/paired-analyze` returns `uncertainty_reason`
 when it abstains. `different_configuration`, `different_epoch_counts` and
 `insufficient_curve_points` describe why the pair could not be scored.
 `uncertain_model` means the model scored the pair and withheld a suggestion.
 The field is `null` when the response contains a suggestion.
+
+### Measure optimizer steps in PyTorch
+
+Install the SDK with `python -m pip install -e sdk` from the repository root.
+Create the probe after model initialization and before training. Use the same
+instrumentation on both runs, with matching dataset, architecture, split,
+metric, epoch numbers and recorded settings.
+
+```python
+from modeldoctor_client import Run
+from modeldoctor_client.step_probe import StepProbe
+
+probe = StepProbe(model)
+with Run("investigation", project="classifier", dataset="images-v2 / split-42",
+         architecture="CNN", metric_name="accuracy", step_probe=True) as run:
+    for epoch in range(epochs):
+        for inputs, targets in train_loader:
+            optimizer.zero_grad(set_to_none=True)
+            loss = criterion(model(inputs), targets)
+            loss.backward()
+            with probe.measure():
+                optimizer.step()
+        train_loss, val_loss, train_acc, val_acc = evaluate_epoch()
+        run.log(epoch, train_loss=train_loss, val_loss=val_loss,
+                train_acc=train_acc, val_acc=val_acc, signals=probe.end_epoch())
+```
+
+With gradient accumulation, wrap only the boundary where an update is expected,
+including the final partial accumulation if your loop updates there. With
+mixed precision, wrap `scaler.step(optimizer)`; a skipped step will show no
+observed movement. The probe samples up to 32 values per trainable tensor,
+so very small or localized updates can be missed. Sampling on accelerators
+synchronizes the sampled measurements at each observed boundary.
+
+Use the CPU telemetry mode or enable the experimental hybrid telemetry
+fallback. Compare two completed runs under **Körningar** and mark A as the
+trusted reference. A confident step-based suggestion includes the observed
+gradient, update and initialization statistics for both runs. Two or more
+measured epochs covering at least half the run are required.
 
 ## Checks
 

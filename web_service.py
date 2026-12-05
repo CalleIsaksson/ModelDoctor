@@ -84,6 +84,7 @@ class ModelDoctorService:
         self.hybrid_telemetry_loaded = None
         self.cpu_telemetry = cpu_telemetry
         self.cpu_telemetry_loaded = None
+        self.step_diagnostics_loaded = None
 
     def status(self):
         settings_path = self.adapter_dir / "modeldoctor_config.json"
@@ -150,15 +151,23 @@ class ModelDoctorService:
             raise ValueError("Ange en arkitektur för båda körningarna.")
         ref_log, ref_input = prepare_upload(reference["csv"], reference["architecture"])
         target_log, target_input = prepare_upload(target["csv"], target["architecture"])
-        if input_hash(ref_input) == input_hash(target_input):
-            raise ValueError("Referensen och körningen måste innehålla olika mätningar.")
+        target_config, ref_config = target.get("config", {}), reference.get("config", {})
         missing_signals = set()
         for log in (ref_log, target_log):
             if any(sum(parse_number(row[column]) is not None for row in log) < 2 for column in ("train_loss", "val_loss")):
                 raise ValueError("Båda körningarna behöver minst två uppmätta train_loss- och val_loss-värden.")
             missing_signals.update(key for key in DYNAMIC_FEATURES if key != "adjusted_lr"
                                    and not any(parse_number(row[key]) is not None for row in log))
-        target_config, ref_config = target.get("config", {}), reference.get("config", {})
+        if (self.cpu_telemetry or self.hybrid_telemetry_freeze is not None) and target_config == ref_config:
+            suggestion = self._diagnose_steps(target_log, ref_log)
+            if suggestion is not None:
+                label, explanation = suggestion
+                return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
+                        "status": "suggestion", "category": label, "source": "step_probe",
+                        "mode": "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry",
+                        "explanation": explanation}
+        if input_hash(ref_input) == input_hash(target_input):
+            raise ValueError("Referensen och körningen måste innehålla olika mätningar.")
         if missing_signals:
             sparse_intervention = False
             if self.hybrid_model_dir is not None:
@@ -222,6 +231,24 @@ class ModelDoctorService:
         return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
                 **result, "model_sha256": config["model_sha256"],
                 "note": "Experimentellt förslag utifrån en användarvald referens; inte en fastställd grundorsak."}
+
+    def _diagnose_steps(self, target_log, ref_log):
+        from step_diagnostics import MODEL_PATH, StepDiagnosticModel, explain_steps, summarize_probe
+
+        target, reference = summarize_probe(target_log), summarize_probe(ref_log)
+        if target is None or reference is None or len(target_log) != len(ref_log) or not MODEL_PATH.is_file():
+            return None
+        for a, b in zip(ref_log, target_log, strict=True):
+            if parse_number(a["epoch"]) != parse_number(b["epoch"]):
+                return None
+            ref_rate, target_rate = parse_number(a["adjusted_lr"]), parse_number(b["adjusted_lr"])
+            if ref_rate is not None and target_rate is not None and ref_rate != target_rate:
+                return None
+        with self.lock:
+            if self.step_diagnostics_loaded is None:
+                self.step_diagnostics_loaded = StepDiagnosticModel()
+            label = self.step_diagnostics_loaded.predict(target, reference)
+        return (label, explain_steps(target, reference)) if label is not None else None
 
     def adapter_fingerprint(self):
         names = ("modeldoctor_config.json", "adapter_model.safetensors", "adapter_model.bin")

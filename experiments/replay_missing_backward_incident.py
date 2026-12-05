@@ -30,12 +30,17 @@ def regression_metrics(prediction, target):
             "acc": float(1 - ((prediction - target).abs() / target.abs()).mean())}
 
 
-def trajectory(seed, repaired):
+def trajectory(seed, repaired, *, measure_steps=False):
     torch.manual_seed(seed)
     train_x, train_y = design(torch.rand(120, 1) * 2)
     val_x, val_y = design(torch.linspace(.01, 1.99, 60).reshape(-1, 1))
     model = nn.Linear(4, 1)
     optimizer = torch.optim.Adam(model.parameters(), lr=.1)
+    probe = None
+    if measure_steps:
+        from sdk.modeldoctor_client.step_probe import StepProbe
+
+        probe = StepProbe(model)
     earlier = None
     updated = 0
     trace = []
@@ -46,7 +51,11 @@ def trajectory(seed, repaired):
             loss.backward()
         before = torch.cat([p.detach().flatten() for p in model.parameters()])
         gradients = [p.grad.detach() for p in model.parameters() if p.grad is not None]
-        optimizer.step()
+        if probe is None:
+            optimizer.step()
+        else:
+            with probe.measure():
+                optimizer.step()
         optimizer.zero_grad()
         after = torch.cat([p.detach().flatten() for p in model.parameters()])
         updated += int(not torch.equal(before, after))
@@ -64,10 +73,17 @@ def trajectory(seed, repaired):
         with torch.no_grad():
             for name, x, y in (("train", train_x, train_y), ("val", val_x, val_y)):
                 observed.update({f"{name}_{key}": value for key, value in regression_metrics(model(x).flatten(), y).items()})
+        if probe is not None:
+            observed.update(probe.end_epoch())
         trace.append(observed)
         earlier = summary
-    return {"observed": log_to_input(trace, "FNN"), "last_validation_mse": trace[-1]["val_loss"],
-            "epochs_with_updates": updated}
+    result = {"observed": log_to_input(trace, "FNN"), "last_validation_mse": trace[-1]["val_loss"],
+              "epochs_with_updates": updated}
+    if probe is not None:
+        from step_diagnostics import summarize_probe
+
+        result["probe"] = summarize_probe(trace)
+    return result
 
 
 def save(path, report):
