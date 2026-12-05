@@ -1,0 +1,894 @@
+{
+  "adapter": "llama_paired_evidence_v1",
+  "adapter_sha256": "8507941f99cf00781966cf7bba9530f9929cc74e84d8802efa50952a21cb1e65",
+  "head_sha256": "83419d54cff79fafeaed9c5c1838a5b330d01d0b1d30163a358f1774f3012937",
+  "thresholds": {
+    "loss_fault": 0.45,
+    "optimization_fault": 0.35,
+    "regularization_fault": 0.45
+  },
+  "metrics": {
+    "baseline": {
+      "cases": 120,
+      "suggestions": 33,
+      "correct": 33,
+      "precision": 1.0,
+      "coverage": 0.275,
+      "false_suggestions_on_controls": 0,
+      "correct_by_category": {
+        "loss_fault": 9,
+        "optimization_fault": 22,
+        "regularization_fault": 2
+      }
+    },
+    "step_probe": {
+      "cases": 120,
+      "suggestions": 60,
+      "correct": 60,
+      "precision": 1.0,
+      "coverage": 0.5,
+      "false_suggestions_on_controls": 0,
+      "correct_by_category": {
+        "optimization_fault": 36,
+        "weight_fault": 24
+      }
+    },
+    "combined": {
+      "cases": 120,
+      "suggestions": 71,
+      "correct": 71,
+      "precision": 1.0,
+      "coverage": 0.5916666666666667,
+      "false_suggestions_on_controls": 0,
+      "correct_by_category": {
+        "loss_fault": 9,
+        "optimization_fault": 36,
+        "weight_fault": 24,
+        "regularization_fault": 2
+      }
+    }
+  },
+  "freeze_sha256": "57a6fd0b03a7b41e28f9ad3bf864220cd2d376a6f342c15813912f4e877c9289",
+  "predictions": [
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_33_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_33_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_residual_33_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_residual_33_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_33_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_33_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_33_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_33_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_33_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_residual_33_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_75_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_75_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_residual_75_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_residual_75_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_75_missing_backward",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_75_missing_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_75_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_75_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_75_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_residual_75_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_141_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_141_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_residual_141_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_residual_141_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_141_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_141_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_141_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_141_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_141_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_residual_141_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_33_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_33_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_convolution_33_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_convolution_33_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_33_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_33_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_33_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_33_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_33_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_convolution_33_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_75_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_75_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_convolution_75_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_convolution_75_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_75_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_75_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_75_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_75_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_75_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_convolution_75_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_141_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_141_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_convolution_141_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_convolution_141_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_141_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_141_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_141_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_141_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_141_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_convolution_141_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_33_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_33_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_residual_33_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_residual_33_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_33_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_33_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_33_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_33_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_33_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_residual_33_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_75_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_75_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_residual_75_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_residual_75_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_75_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_75_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_75_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_75_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_75_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_residual_75_dropout",
+      "baseline": "regularization_fault",
+      "step_probe": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_141_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_141_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_residual_141_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_residual_141_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_141_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_141_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_141_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_141_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_141_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_residual_141_dropout",
+      "baseline": "regularization_fault",
+      "step_probe": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_33_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_33_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_convolution_33_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_convolution_33_loss_l1",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_33_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_33_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_33_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_33_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_33_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_convolution_33_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_75_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_75_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_convolution_75_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_convolution_75_loss_l1",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_75_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_75_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_75_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_75_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_75_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_convolution_75_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_141_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_141_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_convolution_141_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_convolution_141_loss_l1",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_141_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_141_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_141_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_141_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_141_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_convolution_141_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null
+    }
+  ]
+}

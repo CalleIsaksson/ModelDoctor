@@ -1,0 +1,1444 @@
+{
+  "metrics": {
+    "baseline": {
+      "cases": 120,
+      "suggestions": 50,
+      "correct": 43,
+      "precision": 0.86,
+      "coverage": 0.4166666666666667,
+      "false_suggestions_on_controls": 1,
+      "correct_by_category": {
+        "loss_fault": 9,
+        "optimization_fault": 22,
+        "weight_fault": 10,
+        "regularization_fault": 2
+      }
+    },
+    "step_probe": {
+      "cases": 120,
+      "suggestions": 60,
+      "correct": 60,
+      "precision": 1.0,
+      "coverage": 0.5,
+      "false_suggestions_on_controls": 0,
+      "correct_by_category": {
+        "optimization_fault": 36,
+        "weight_fault": 24
+      }
+    },
+    "combined": {
+      "cases": 120,
+      "suggestions": 76,
+      "correct": 71,
+      "precision": 0.9342105263157895,
+      "coverage": 0.6333333333333333,
+      "false_suggestions_on_controls": 1,
+      "correct_by_category": {
+        "loss_fault": 9,
+        "optimization_fault": 36,
+        "weight_fault": 24,
+        "regularization_fault": 2
+      }
+    }
+  },
+  "predictions": [
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_33_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_33_planned_accumulation",
+      "baseline": "weight_fault",
+      "step_probe": null,
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_residual_33_narrower",
+      "baseline": "weight_fault",
+      "step_probe": null,
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_residual_33_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_33_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_33_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_33_occasional_step",
+      "baseline": "weight_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_33_zero_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_33_constant_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_residual_33_dropout",
+      "baseline": "weight_fault",
+      "step_probe": null,
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_75_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_75_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_residual_75_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_residual_75_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_75_missing_backward",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_75_missing_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_75_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_75_zero_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_75_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_residual_75_dropout",
+      "baseline": "weight_fault",
+      "step_probe": null,
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_141_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_residual_141_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_residual_141_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_residual_141_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_141_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_141_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_residual_141_occasional_step",
+      "baseline": "weight_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_141_zero_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_residual_141_constant_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_residual_141_dropout",
+      "baseline": "weight_fault",
+      "step_probe": null,
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_33_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_33_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_convolution_33_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_convolution_33_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_33_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_33_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_33_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_33_zero_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_33_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_convolution_33_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_75_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_75_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_convolution_75_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_convolution_75_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_75_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_75_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_75_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_75_zero_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_75_constant_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_convolution_75_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_141_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "letters_convolution_141_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "letters_convolution_141_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "letters_convolution_141_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_141_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_141_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "letters_convolution_141_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_141_zero_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "letters_convolution_141_constant_init",
+      "baseline": "weight_fault",
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": "weight_fault"
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "letters_convolution_141_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_33_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_33_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_residual_33_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_residual_33_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_33_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_33_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_33_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_33_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_33_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_residual_33_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_75_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_75_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_residual_75_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_residual_75_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_75_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_75_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_75_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_75_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_75_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_residual_75_dropout",
+      "baseline": "regularization_fault",
+      "step_probe": null,
+      "combined": "regularization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_141_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_residual_141_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_residual_141_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_residual_141_loss_l1",
+      "baseline": "loss_fault",
+      "step_probe": null,
+      "combined": "loss_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_141_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_141_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_residual_141_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_141_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_residual_141_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_residual_141_dropout",
+      "baseline": "regularization_fault",
+      "step_probe": null,
+      "combined": "regularization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_33_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_33_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_convolution_33_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_convolution_33_loss_l1",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_33_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_33_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_33_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_33_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_33_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_convolution_33_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_75_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_75_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_convolution_75_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_convolution_75_loss_l1",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_75_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_75_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_75_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_75_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_75_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_convolution_75_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_141_repeat",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "no_injected_fault",
+      "example_id": "gamma_convolution_141_planned_accumulation",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "layer_fault",
+      "example_id": "gamma_convolution_141_narrower",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "loss_fault",
+      "example_id": "gamma_convolution_141_loss_l1",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_141_missing_backward",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_141_missing_step",
+      "baseline": "optimization_fault",
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "optimization_fault",
+      "example_id": "gamma_convolution_141_occasional_step",
+      "baseline": null,
+      "step_probe": "optimization_fault",
+      "combined": "optimization_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_141_zero_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "weight_fault",
+      "example_id": "gamma_convolution_141_constant_init",
+      "baseline": null,
+      "step_probe": "weight_fault",
+      "combined": "weight_fault",
+      "primary_llama": null
+    },
+    {
+      "expected": "regularization_fault",
+      "example_id": "gamma_convolution_141_dropout",
+      "baseline": null,
+      "step_probe": null,
+      "combined": null,
+      "primary_llama": null
+    }
+  ],
+  "scope": "The original Llama decision precedes the frozen Llama telemetry fallback on unconfigured runs. A measured step suggestion takes precedence when enabled.",
+  "reference_adapter_sha256": "abddfe1ca68d800b7ef8c39ed579c52db5b6187c90e0b9a1f40300b8482e48f8",
+  "hybrid_policy_sha256": "b4240fed6d56d7e29b541c0e3b543a8178a39552dea94d8899541f80c8824e51",
+  "telemetry_result_sha256": "30b8601ccc7d92e4bfafd5159a7fb2483a7aa1692725b5c3f6fdf9236ea0939c",
+  "catboost_checks": [
+    {
+      "example_id": "wifi_dense_37_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_dense_37_fast_learning",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_37_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_37_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_37_large_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_37_few_epochs",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_73_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_dense_73_fast_learning",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_73_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_73_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_73_large_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_73_few_epochs",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_151_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_dense_151_fast_learning",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_151_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_151_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_151_large_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_dense_151_few_epochs",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_37_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_recurrent_37_fast_learning",
+      "harmful": false,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_recurrent_37_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_37_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_37_large_batch",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_recurrent_37_few_epochs",
+      "harmful": false,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_recurrent_73_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_recurrent_73_fast_learning",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_73_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_73_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_73_large_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_73_few_epochs",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_151_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_recurrent_151_fast_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_recurrent_151_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_151_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wifi_recurrent_151_large_batch",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wifi_recurrent_151_few_epochs",
+      "harmful": false,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_dense_37_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_dense_37_fast_learning",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_37_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_37_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_37_large_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_37_few_epochs",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_73_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_dense_73_fast_learning",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_73_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_73_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_73_large_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_73_few_epochs",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_151_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_dense_151_fast_learning",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_151_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_151_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_151_large_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_dense_151_few_epochs",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_37_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_recurrent_37_fast_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_recurrent_37_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_37_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_37_large_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_37_few_epochs",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_73_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_recurrent_73_fast_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_recurrent_73_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_73_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_73_large_batch",
+      "harmful": false,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_recurrent_73_few_epochs",
+      "harmful": false,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_recurrent_151_slow_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_recurrent_151_fast_learning",
+      "harmful": true,
+      "category": "hyperparameter_fault",
+      "source": "catboost"
+    },
+    {
+      "example_id": "wine_red_recurrent_151_modest_learning_change",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_151_small_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_151_large_batch",
+      "harmful": false,
+      "category": null,
+      "source": null
+    },
+    {
+      "example_id": "wine_red_recurrent_151_few_epochs",
+      "harmful": false,
+      "category": null,
+      "source": null
+    }
+  ]
+}

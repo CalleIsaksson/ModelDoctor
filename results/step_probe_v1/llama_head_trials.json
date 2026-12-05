@@ -1,0 +1,5042 @@
+{
+  "freeze": {
+    "variants": {
+      "measurements": {
+        "thresholds": {
+          "loss_fault": 0.55,
+          "optimization_fault": 0.35,
+          "weight_fault": 0.35
+        },
+        "head_sha256": "e0d82a4040c81cb834a1fc1bbc8fb3114942bb579edcb8e16a573f3d39fa4366"
+      },
+      "measurements_and_llama": {
+        "thresholds": {
+          "loss_fault": 0.55,
+          "optimization_fault": 0.35,
+          "weight_fault": 0.35
+        },
+        "head_sha256": "b673998d7e2718338be1d3927577f8710a0d6a9df76848c0b44a04c497f27df3"
+      }
+    },
+    "adapter_sha256": "7fce86cd7de4e947c794bb821e5f8f5d3b5cba95ac90902291ddd642986d099b",
+    "data_freeze_sha256": "57a6fd0b03a7b41e28f9ad3bf864220cd2d376a6f342c15813912f4e877c9289"
+  },
+  "development": {
+    "measurements": {
+      "metrics": {
+        "examples": 120,
+        "accuracy": 0.575,
+        "macro_f1": 0.4979491604168049,
+        "balanced_accuracy": 0.5902777777777778,
+        "parsed_rate": 1.0,
+        "per_label": {
+          "no_injected_fault": {
+            "support": 24,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "hyperparameter_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "layer_fault": {
+            "support": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "loss_fault": {
+            "support": 12,
+            "precision": 0.46153846153846156,
+            "recall": 1.0,
+            "f1": 0.631578947368421
+          },
+          "activation_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "optimization_fault": {
+            "support": 36,
+            "precision": 0.96,
+            "recall": 0.6666666666666666,
+            "f1": 0.7868852459016393
+          },
+          "weight_fault": {
+            "support": 24,
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1": 0.7692307692307693
+          },
+          "regularization_fault": {
+            "support": 12,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          }
+        },
+        "confusion_matrix": {
+          "no_injected_fault": {
+            "no_injected_fault": 6,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 3,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 15,
+            "unparsed": 0
+          },
+          "hyperparameter_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "layer_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 6,
+            "activation_fault": 0,
+            "optimization_fault": 1,
+            "weight_fault": 0,
+            "regularization_fault": 5,
+            "unparsed": 0
+          },
+          "loss_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 12,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "activation_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "optimization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 3,
+            "activation_fault": 0,
+            "optimization_fault": 24,
+            "weight_fault": 0,
+            "regularization_fault": 9,
+            "unparsed": 0
+          },
+          "weight_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 2,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 15,
+            "regularization_fault": 7,
+            "unparsed": 0
+          },
+          "regularization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 12,
+            "unparsed": 0
+          }
+        },
+        "by_program": {
+          "glass/dense": {
+            "examples": 30,
+            "accuracy": 0.5,
+            "macro_f1": 0.3927960927960928
+          },
+          "glass/recurrent": {
+            "examples": 30,
+            "accuracy": 0.4666666666666667,
+            "macro_f1": 0.38040935672514625
+          },
+          "seeds/dense": {
+            "examples": 30,
+            "accuracy": 0.7,
+            "macro_f1": 0.602020202020202
+          },
+          "seeds/recurrent": {
+            "examples": 30,
+            "accuracy": 0.6333333333333333,
+            "macro_f1": 0.5986111111111111
+          }
+        },
+        "degraded_5pp": {
+          "examples": 65,
+          "accuracy": 0.676923076923077,
+          "macro_f1": 0.541295609152752,
+          "balanced_accuracy": 0.6902255639097744,
+          "parsed_rate": 1.0,
+          "per_label": {
+            "no_injected_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "hyperparameter_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "layer_fault": {
+              "support": 8,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "loss_fault": {
+              "support": 5,
+              "precision": 0.45454545454545453,
+              "recall": 1.0,
+              "f1": 0.625
+            },
+            "activation_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "optimization_fault": {
+              "support": 28,
+              "precision": 0.9523809523809523,
+              "recall": 0.7142857142857143,
+              "f1": 0.8163265306122449
+            },
+            "weight_fault": {
+              "support": 19,
+              "precision": 1.0,
+              "recall": 0.7368421052631579,
+              "f1": 0.8484848484848484
+            },
+            "regularization_fault": {
+              "support": 5,
+              "precision": 0.2631578947368421,
+              "recall": 1.0,
+              "f1": 0.4166666666666667
+            }
+          },
+          "confusion_matrix": {
+            "no_injected_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "hyperparameter_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "layer_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 4,
+              "activation_fault": 0,
+              "optimization_fault": 1,
+              "weight_fault": 0,
+              "regularization_fault": 3,
+              "unparsed": 0
+            },
+            "loss_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 5,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "activation_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "optimization_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 1,
+              "activation_fault": 0,
+              "optimization_fault": 20,
+              "weight_fault": 0,
+              "regularization_fault": 7,
+              "unparsed": 0
+            },
+            "weight_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 1,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 14,
+              "regularization_fault": 4,
+              "unparsed": 0
+            },
+            "regularization_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 5,
+              "unparsed": 0
+            }
+          },
+          "by_program": {
+            "glass/dense": {
+              "examples": 22,
+              "accuracy": 0.6363636363636364,
+              "macro_f1": 0.5322222222222222
+            },
+            "glass/recurrent": {
+              "examples": 9,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5733333333333334
+            },
+            "seeds/dense": {
+              "examples": 14,
+              "accuracy": 0.8571428571428571,
+              "macro_f1": 0.641025641025641
+            },
+            "seeds/recurrent": {
+              "examples": 20,
+              "accuracy": 0.6,
+              "macro_f1": 0.5544444444444444
+            }
+          }
+        }
+      },
+      "selective": {
+        "threshold": {
+          "loss_fault": 0.55,
+          "optimization_fault": 0.35,
+          "weight_fault": 0.35
+        },
+        "suggestions": 51,
+        "correct": 48,
+        "precision": 0.9411764705882353,
+        "coverage": 0.425,
+        "correct_programs": 4
+      }
+    },
+    "measurements_and_llama": {
+      "metrics": {
+        "examples": 120,
+        "accuracy": 0.5833333333333334,
+        "macro_f1": 0.5026681286549708,
+        "balanced_accuracy": 0.5925925925925926,
+        "parsed_rate": 1.0,
+        "per_label": {
+          "no_injected_fault": {
+            "support": 24,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "hyperparameter_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "layer_fault": {
+            "support": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "loss_fault": {
+            "support": 12,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "activation_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "optimization_fault": {
+            "support": 36,
+            "precision": 0.9285714285714286,
+            "recall": 0.7222222222222222,
+            "f1": 0.8125000000000001
+          },
+          "weight_fault": {
+            "support": 24,
+            "precision": 1.0,
+            "recall": 0.5833333333333334,
+            "f1": 0.7368421052631579
+          },
+          "regularization_fault": {
+            "support": 12,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          }
+        },
+        "confusion_matrix": {
+          "no_injected_fault": {
+            "no_injected_fault": 6,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 2,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 16,
+            "unparsed": 0
+          },
+          "hyperparameter_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "layer_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 6,
+            "activation_fault": 0,
+            "optimization_fault": 2,
+            "weight_fault": 0,
+            "regularization_fault": 4,
+            "unparsed": 0
+          },
+          "loss_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 12,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "activation_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "optimization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 1,
+            "activation_fault": 0,
+            "optimization_fault": 26,
+            "weight_fault": 0,
+            "regularization_fault": 9,
+            "unparsed": 0
+          },
+          "weight_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 3,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 14,
+            "regularization_fault": 7,
+            "unparsed": 0
+          },
+          "regularization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 12,
+            "unparsed": 0
+          }
+        },
+        "by_program": {
+          "glass/dense": {
+            "examples": 30,
+            "accuracy": 0.5,
+            "macro_f1": 0.39444444444444443
+          },
+          "glass/recurrent": {
+            "examples": 30,
+            "accuracy": 0.4666666666666667,
+            "macro_f1": 0.3571950710108605
+          },
+          "seeds/dense": {
+            "examples": 30,
+            "accuracy": 0.7333333333333333,
+            "macro_f1": 0.6256313131313131
+          },
+          "seeds/recurrent": {
+            "examples": 30,
+            "accuracy": 0.6333333333333333,
+            "macro_f1": 0.5954248366013072
+          }
+        },
+        "degraded_5pp": {
+          "examples": 65,
+          "accuracy": 0.676923076923077,
+          "macro_f1": 0.5416534914361002,
+          "balanced_accuracy": 0.6902255639097744,
+          "parsed_rate": 1.0,
+          "per_label": {
+            "no_injected_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "hyperparameter_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "layer_fault": {
+              "support": 8,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "loss_fault": {
+              "support": 5,
+              "precision": 0.45454545454545453,
+              "recall": 1.0,
+              "f1": 0.625
+            },
+            "activation_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "optimization_fault": {
+              "support": 28,
+              "precision": 0.9090909090909091,
+              "recall": 0.7142857142857143,
+              "f1": 0.8
+            },
+            "weight_fault": {
+              "support": 19,
+              "precision": 1.0,
+              "recall": 0.7368421052631579,
+              "f1": 0.8484848484848484
+            },
+            "regularization_fault": {
+              "support": 5,
+              "precision": 0.2777777777777778,
+              "recall": 1.0,
+              "f1": 0.4347826086956522
+            }
+          },
+          "confusion_matrix": {
+            "no_injected_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "hyperparameter_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "layer_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 4,
+              "activation_fault": 0,
+              "optimization_fault": 2,
+              "weight_fault": 0,
+              "regularization_fault": 2,
+              "unparsed": 0
+            },
+            "loss_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 5,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "activation_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "optimization_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 1,
+              "activation_fault": 0,
+              "optimization_fault": 20,
+              "weight_fault": 0,
+              "regularization_fault": 7,
+              "unparsed": 0
+            },
+            "weight_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 1,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 14,
+              "regularization_fault": 4,
+              "unparsed": 0
+            },
+            "regularization_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 5,
+              "unparsed": 0
+            }
+          },
+          "by_program": {
+            "glass/dense": {
+              "examples": 22,
+              "accuracy": 0.6363636363636364,
+              "macro_f1": 0.5322222222222222
+            },
+            "glass/recurrent": {
+              "examples": 9,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5733333333333334
+            },
+            "seeds/dense": {
+              "examples": 14,
+              "accuracy": 0.8571428571428571,
+              "macro_f1": 0.641025641025641
+            },
+            "seeds/recurrent": {
+              "examples": 20,
+              "accuracy": 0.6,
+              "macro_f1": 0.5511764705882353
+            }
+          }
+        }
+      },
+      "selective": {
+        "threshold": {
+          "loss_fault": 0.55,
+          "optimization_fault": 0.35,
+          "weight_fault": 0.35
+        },
+        "suggestions": 49,
+        "correct": 47,
+        "precision": 0.9591836734693877,
+        "coverage": 0.4083333333333333,
+        "correct_programs": 4
+      }
+    }
+  },
+  "held_out": {
+    "measurements": {
+      "metrics": {
+        "examples": 120,
+        "accuracy": 0.725,
+        "macro_f1": 0.700846471618689,
+        "balanced_accuracy": 0.7407407407407408,
+        "parsed_rate": 1.0,
+        "per_label": {
+          "no_injected_fault": {
+            "support": 24,
+            "precision": 0.875,
+            "recall": 0.5833333333333334,
+            "f1": 0.7000000000000001
+          },
+          "hyperparameter_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "layer_fault": {
+            "support": 12,
+            "precision": 0.7142857142857143,
+            "recall": 0.4166666666666667,
+            "f1": 0.5263157894736842
+          },
+          "loss_fault": {
+            "support": 12,
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.7499999999999999
+          },
+          "activation_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "optimization_fault": {
+            "support": 36,
+            "precision": 1.0,
+            "recall": 0.6944444444444444,
+            "f1": 0.819672131147541
+          },
+          "weight_fault": {
+            "support": 24,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091
+          },
+          "regularization_fault": {
+            "support": 12,
+            "precision": 0.34375,
+            "recall": 0.9166666666666666,
+            "f1": 0.5
+          }
+        },
+        "confusion_matrix": {
+          "no_injected_fault": {
+            "no_injected_fault": 14,
+            "hyperparameter_fault": 0,
+            "layer_fault": 1,
+            "loss_fault": 1,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 8,
+            "unparsed": 0
+          },
+          "hyperparameter_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "layer_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 5,
+            "loss_fault": 5,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 2,
+            "unparsed": 0
+          },
+          "loss_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 12,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "activation_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "optimization_fault": {
+            "no_injected_fault": 1,
+            "hyperparameter_fault": 0,
+            "layer_fault": 1,
+            "loss_fault": 1,
+            "activation_fault": 0,
+            "optimization_fault": 25,
+            "weight_fault": 0,
+            "regularization_fault": 8,
+            "unparsed": 0
+          },
+          "weight_fault": {
+            "no_injected_fault": 1,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 20,
+            "regularization_fault": 3,
+            "unparsed": 0
+          },
+          "regularization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 1,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 11,
+            "unparsed": 0
+          }
+        },
+        "by_program": {
+          "gamma/convolution": {
+            "examples": 30,
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8337121212121211
+          },
+          "gamma/residual": {
+            "examples": 30,
+            "accuracy": 0.8666666666666667,
+            "macro_f1": 0.8681818181818182
+          },
+          "letters/convolution": {
+            "examples": 30,
+            "accuracy": 0.5666666666666667,
+            "macro_f1": 0.47135642135642136
+          },
+          "letters/residual": {
+            "examples": 30,
+            "accuracy": 0.6333333333333333,
+            "macro_f1": 0.5620851370851371
+          }
+        },
+        "degraded_5pp": {
+          "examples": 70,
+          "accuracy": 0.7714285714285715,
+          "macro_f1": 0.6097415528994476,
+          "balanced_accuracy": 0.7157409653165171,
+          "parsed_rate": 1.0,
+          "per_label": {
+            "no_injected_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "hyperparameter_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "layer_fault": {
+              "support": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "loss_fault": {
+              "support": 6,
+              "precision": 0.46153846153846156,
+              "recall": 1.0,
+              "f1": 0.631578947368421
+            },
+            "activation_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "optimization_fault": {
+              "support": 31,
+              "precision": 1.0,
+              "recall": 0.7741935483870968,
+              "f1": 0.8727272727272727
+            },
+            "weight_fault": {
+              "support": 19,
+              "precision": 1.0,
+              "recall": 0.9473684210526315,
+              "f1": 0.972972972972973
+            },
+            "regularization_fault": {
+              "support": 7,
+              "precision": 0.42857142857142855,
+              "recall": 0.8571428571428571,
+              "f1": 0.5714285714285714
+            }
+          },
+          "confusion_matrix": {
+            "no_injected_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "hyperparameter_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "layer_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 5,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 2,
+              "unparsed": 0
+            },
+            "loss_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 6,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "activation_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "optimization_fault": {
+              "no_injected_fault": 1,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 1,
+              "activation_fault": 0,
+              "optimization_fault": 24,
+              "weight_fault": 0,
+              "regularization_fault": 5,
+              "unparsed": 0
+            },
+            "weight_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 18,
+              "regularization_fault": 1,
+              "unparsed": 0
+            },
+            "regularization_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 1,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 6,
+              "unparsed": 0
+            }
+          },
+          "by_program": {
+            "gamma/convolution": {
+              "examples": 14,
+              "accuracy": 0.7857142857142857,
+              "macro_f1": 0.5892857142857143
+            },
+            "gamma/residual": {
+              "examples": 12,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "letters/convolution": {
+              "examples": 24,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5509090909090909
+            },
+            "letters/residual": {
+              "examples": 20,
+              "accuracy": 0.75,
+              "macro_f1": 0.6547619047619048
+            }
+          }
+        }
+      },
+      "selective": {
+        "threshold": {
+          "loss_fault": 0.55,
+          "optimization_fault": 0.35,
+          "weight_fault": 0.35
+        },
+        "suggestions": 56,
+        "correct": 56,
+        "precision": 1.0,
+        "coverage": 0.4666666666666667,
+        "correct_programs": 4
+      },
+      "predictions": [
+        {
+          "example_id": "letters_residual_33_repeat",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.39606353640556335,
+          "scores": [
+            0.39606353640556335,
+            0.01113713625818491,
+            0.3060600757598877,
+            0.025738846510648727,
+            0.007596809882670641,
+            0.2534036636352539
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_planned_accumulation",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3991483151912689,
+          "scores": [
+            0.33158931136131287,
+            0.020564423874020576,
+            0.1893603801727295,
+            0.042924169450998306,
+            0.016413439065217972,
+            0.3991483151912689
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_narrower",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.44824865460395813,
+          "scores": [
+            0.03222883492708206,
+            0.03434775769710541,
+            0.44824865460395813,
+            0.08029485493898392,
+            0.1096029058098793,
+            0.2952769994735718
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_loss_l1",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999721050262451,
+          "scores": [
+            3.9993005884753074e-06,
+            3.2471039190795636e-08,
+            0.9999721050262451,
+            6.42295981378993e-06,
+            1.4213015674613416e-05,
+            3.163188011967577e-06
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_missing_backward",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9167234301567078,
+          "scores": [
+            0.0013434278080239892,
+            0.00013663033314514905,
+            0.019999099895358086,
+            0.9167234301567078,
+            0.055200595408678055,
+            0.006596764549612999
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_missing_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8726740479469299,
+          "scores": [
+            0.0019665691070258617,
+            0.00020027474965900183,
+            0.02848503552377224,
+            0.8726740479469299,
+            0.0865732952952385,
+            0.010100788436830044
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_occasional_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3639417290687561,
+          "scores": [
+            0.2351352572441101,
+            0.022982725873589516,
+            0.2499389797449112,
+            0.0987541452050209,
+            0.029247142374515533,
+            0.3639417290687561
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_zero_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9196310639381409,
+          "scores": [
+            0.0005911866319365799,
+            0.00010449355613673106,
+            0.011450686492025852,
+            0.06391153484582901,
+            0.9196310639381409,
+            0.004311041906476021
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_constant_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.33972418308258057,
+          "scores": [
+            0.33972418308258057,
+            0.014424107037484646,
+            0.18036504089832306,
+            0.0369642935693264,
+            0.15279458463191986,
+            0.27572786808013916
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_dropout",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.669134259223938,
+          "scores": [
+            0.009838872589170933,
+            0.0034049348905682564,
+            0.20264393091201782,
+            0.059104934334754944,
+            0.055873092263936996,
+            0.669134259223938
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_repeat",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3473791182041168,
+          "scores": [
+            0.3473791182041168,
+            0.014743364416062832,
+            0.3112724721431732,
+            0.02952463924884796,
+            0.010900652036070824,
+            0.28617972135543823
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_planned_accumulation",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.37845081090927124,
+          "scores": [
+            0.37845081090927124,
+            0.02509278990328312,
+            0.2333611249923706,
+            0.053110625594854355,
+            0.018098656088113785,
+            0.2918860614299774
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_narrower",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4764120578765869,
+          "scores": [
+            0.07554324716329575,
+            0.03463967144489288,
+            0.28651800751686096,
+            0.07046139240264893,
+            0.05642566829919815,
+            0.4764120578765869
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_loss_l1",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999642372131348,
+          "scores": [
+            3.5496832424541935e-06,
+            4.1931844663167794e-08,
+            0.9999642372131348,
+            7.761840606690384e-06,
+            1.9893630451406352e-05,
+            4.488979357120115e-06
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_missing_backward",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.919191837310791,
+          "scores": [
+            0.0011205034097656608,
+            0.0001166968941106461,
+            0.0240421611815691,
+            0.919191837310791,
+            0.048486094921827316,
+            0.007042769808322191
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_missing_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8768607974052429,
+          "scores": [
+            0.0016436866717413068,
+            0.0001714152895146981,
+            0.03431551903486252,
+            0.8768607974052429,
+            0.07620232552289963,
+            0.010806337930262089
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_occasional_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.417960524559021,
+          "scores": [
+            0.18973824381828308,
+            0.02594975382089615,
+            0.22888927161693573,
+            0.10435302555561066,
+            0.03310927748680115,
+            0.417960524559021
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_zero_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9338701367378235,
+          "scores": [
+            0.00038098241202533245,
+            9.244700777344406e-05,
+            0.008234720677137375,
+            0.052707597613334656,
+            0.9338701367378235,
+            0.004714044276624918
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_constant_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3826574683189392,
+          "scores": [
+            0.20956221222877502,
+            0.01853160187602043,
+            0.16472171247005463,
+            0.04095202311873436,
+            0.18357492983341217,
+            0.3826574683189392
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_dropout",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.5501688122749329,
+          "scores": [
+            0.011354670859873295,
+            0.003165789879858494,
+            0.220872700214386,
+            0.11080797016620636,
+            0.10363009572029114,
+            0.5501688122749329
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_repeat",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.4395744204521179,
+          "scores": [
+            0.4395744204521179,
+            0.01783798076212406,
+            0.2580251395702362,
+            0.030583389103412628,
+            0.008950801566243172,
+            0.24502825736999512
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_planned_accumulation",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.40630629658699036,
+          "scores": [
+            0.27856558561325073,
+            0.024246471002697945,
+            0.2197747528553009,
+            0.05551397427916527,
+            0.015592949464917183,
+            0.40630629658699036
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_narrower",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.3680334985256195,
+          "scores": [
+            0.023776784539222717,
+            0.02170366607606411,
+            0.3680334985256195,
+            0.12935848534107208,
+            0.17431052029132843,
+            0.2828170657157898
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_loss_l1",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999673366546631,
+          "scores": [
+            4.573067144519882e-06,
+            4.071596038102143e-08,
+            0.9999673366546631,
+            7.789367373334244e-06,
+            1.7252090401598252e-05,
+            3.026070771738887e-06
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_missing_backward",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9203356504440308,
+          "scores": [
+            0.0013396072899922729,
+            0.00012605387018993497,
+            0.0203169547021389,
+            0.9203356504440308,
+            0.05255018174648285,
+            0.0053314766846597195
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_missing_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8780653476715088,
+          "scores": [
+            0.001965347910299897,
+            0.00018518342403694987,
+            0.029002252966165543,
+            0.8780653476715088,
+            0.08260027319192886,
+            0.008181608282029629
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_occasional_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.40746641159057617,
+          "scores": [
+            0.2087809145450592,
+            0.028343554586172104,
+            0.2140118032693863,
+            0.10813868045806885,
+            0.03325860947370529,
+            0.40746641159057617
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_zero_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9303975701332092,
+          "scores": [
+            0.0004221493727527559,
+            0.00010166472202399746,
+            0.00834053847938776,
+            0.05656612664461136,
+            0.9303975701332092,
+            0.004171901848167181
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_constant_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.2704916000366211,
+          "scores": [
+            0.24166889488697052,
+            0.022318894043564796,
+            0.2023695707321167,
+            0.043601639568805695,
+            0.21954932808876038,
+            0.2704916000366211
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_dropout",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.6397808790206909,
+          "scores": [
+            0.014750044792890549,
+            0.004546275362372398,
+            0.1972912847995758,
+            0.07692285627126694,
+            0.06670865416526794,
+            0.6397808790206909
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_repeat",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4174959659576416,
+          "scores": [
+            0.23198309540748596,
+            0.006870015058666468,
+            0.26544123888015747,
+            0.06238146126270294,
+            0.015828264877200127,
+            0.4174959659576416
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_planned_accumulation",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.5263594388961792,
+          "scores": [
+            0.09438745677471161,
+            0.011986439116299152,
+            0.28537535667419434,
+            0.0602649487555027,
+            0.02162639982998371,
+            0.5263594388961792
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_narrower",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.4814375340938568,
+          "scores": [
+            0.02676721103489399,
+            0.008044918067753315,
+            0.4814375340938568,
+            0.15761566162109375,
+            0.06932935118675232,
+            0.25680530071258545
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_loss_l1",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999908208847046,
+          "scores": [
+            2.32390175369801e-06,
+            1.3945916421675975e-08,
+            0.9999908208847046,
+            2.850322516678716e-06,
+            2.152962679247139e-06,
+            1.7850696849563974e-06
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_missing_backward",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9074572920799255,
+          "scores": [
+            0.004298338666558266,
+            0.00028616085182875395,
+            0.04576728492975235,
+            0.9074572920799255,
+            0.02789255417883396,
+            0.014298317953944206
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_missing_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8626540899276733,
+          "scores": [
+            0.006283367518335581,
+            0.00041887679253704846,
+            0.06509656459093094,
+            0.8626540899276733,
+            0.043684277683496475,
+            0.021862801164388657
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_occasional_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.42367878556251526,
+          "scores": [
+            0.06126156821846962,
+            0.006329837720841169,
+            0.3062360882759094,
+            0.16250477731227875,
+            0.03998884931206703,
+            0.42367878556251526
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_zero_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.8460378050804138,
+          "scores": [
+            0.0027481575962156057,
+            0.00021709995053242892,
+            0.043696869164705276,
+            0.09420865774154663,
+            0.8460378050804138,
+            0.013091354630887508
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_constant_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.5482451915740967,
+          "scores": [
+            0.07105736434459686,
+            0.005478980951011181,
+            0.18022941052913666,
+            0.04532359540462494,
+            0.14966537058353424,
+            0.5482451915740967
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_dropout",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3924107253551483,
+          "scores": [
+            0.028614681214094162,
+            0.0027981747407466173,
+            0.21833665668964386,
+            0.2358693778514862,
+            0.12197039276361465,
+            0.3924107253551483
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_repeat",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3461931347846985,
+          "scores": [
+            0.3461931347846985,
+            0.004362589679658413,
+            0.2443358302116394,
+            0.04180731624364853,
+            0.018313923850655556,
+            0.3449872136116028
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_planned_accumulation",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4111558198928833,
+          "scores": [
+            0.14384375512599945,
+            0.008513694629073143,
+            0.3480563461780548,
+            0.06837555021047592,
+            0.02005487121641636,
+            0.4111558198928833
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_narrower",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.46465030312538147,
+          "scores": [
+            0.05930131673812866,
+            0.011421030387282372,
+            0.46465030312538147,
+            0.09898237138986588,
+            0.03225614130496979,
+            0.3333888649940491
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_loss_l1",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999912977218628,
+          "scores": [
+            2.3464465357392328e-06,
+            1.431222163006396e-08,
+            0.9999912977218628,
+            2.7844687338074436e-06,
+            1.5547478824373684e-06,
+            2.079671276078443e-06
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_missing_backward",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9058142304420471,
+          "scores": [
+            0.004219805356115103,
+            0.00016177694487851113,
+            0.051140572875738144,
+            0.9058142304420471,
+            0.02650778740644455,
+            0.012155838310718536
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_missing_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8608002066612244,
+          "scores": [
+            0.006166472565382719,
+            0.00023672579845879227,
+            0.07271457463502884,
+            0.8608002066612244,
+            0.04150144010782242,
+            0.01858055591583252
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_occasional_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4031441807746887,
+          "scores": [
+            0.0732462927699089,
+            0.0064454637467861176,
+            0.33231380581855774,
+            0.16078060865402222,
+            0.024069668725132942,
+            0.4031441807746887
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_zero_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.7928233742713928,
+          "scores": [
+            0.003738521598279476,
+            0.00024055094399955124,
+            0.06615575402975082,
+            0.12032854557037354,
+            0.7928233742713928,
+            0.01671331748366356
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_constant_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.7095463871955872,
+          "scores": [
+            0.006568504963070154,
+            0.0004560232628136873,
+            0.10491905361413956,
+            0.14781659841537476,
+            0.7095463871955872,
+            0.030693398788571358
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_dropout",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.35778799653053284,
+          "scores": [
+            0.031549498438835144,
+            0.002930290065705776,
+            0.35778799653053284,
+            0.22464750707149506,
+            0.07770285755395889,
+            0.3053818345069885
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_repeat",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4025009274482727,
+          "scores": [
+            0.2074216902256012,
+            0.006781533360481262,
+            0.3161858916282654,
+            0.0529303215444088,
+            0.014179609715938568,
+            0.4025009274482727
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_planned_accumulation",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.4251425266265869,
+          "scores": [
+            0.08810407668352127,
+            0.008721576072275639,
+            0.4251425266265869,
+            0.06936529278755188,
+            0.016832146793603897,
+            0.39183440804481506
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_narrower",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.43740057945251465,
+          "scores": [
+            0.03421489894390106,
+            0.0071656107902526855,
+            0.43740057945251465,
+            0.2084343135356903,
+            0.06805256009101868,
+            0.2447320818901062
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_loss_l1",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999911785125732,
+          "scores": [
+            2.3585971575812437e-06,
+            1.3671696663664079e-08,
+            0.9999911785125732,
+            2.8911176741530653e-06,
+            1.960325562322396e-06,
+            1.6574622350162826e-06
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_missing_backward",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9117528796195984,
+          "scores": [
+            0.004446498118340969,
+            0.00022650854953099042,
+            0.04573345556855202,
+            0.9117528796195984,
+            0.024856211617588997,
+            0.012984517961740494
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_missing_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8689966201782227,
+          "scores": [
+            0.006516886875033379,
+            0.00033242302015423775,
+            0.0652180165052414,
+            0.8689966201782227,
+            0.03903033956885338,
+            0.019905701279640198
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_occasional_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.399183452129364,
+          "scores": [
+            0.05665656924247742,
+            0.0037938773166388273,
+            0.399183452129364,
+            0.21058350801467896,
+            0.03706638514995575,
+            0.2927161455154419
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_zero_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.8200358748435974,
+          "scores": [
+            0.0031271283514797688,
+            0.0002209395170211792,
+            0.05358200520277023,
+            0.1094549298286438,
+            0.8200358748435974,
+            0.013579105958342552
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_constant_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.7585407495498657,
+          "scores": [
+            0.00535103352740407,
+            0.0004137596988584846,
+            0.08256319165229797,
+            0.12854163348674774,
+            0.7585407495498657,
+            0.02458963729441166
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_dropout",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.39496302604675293,
+          "scores": [
+            0.020001163706183434,
+            0.0024632217828184366,
+            0.24943168461322784,
+            0.2201538383960724,
+            0.11298701912164688,
+            0.39496302604675293
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_repeat",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.48993268609046936,
+          "scores": [
+            0.48993268609046936,
+            0.22448882460594177,
+            0.05279039964079857,
+            0.06971848011016846,
+            0.06398896872997284,
+            0.09908059239387512
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_planned_accumulation",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3099220395088196,
+          "scores": [
+            0.3099220395088196,
+            0.26502880454063416,
+            0.034513816237449646,
+            0.1003769189119339,
+            0.07176879793405533,
+            0.21838966012001038
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_narrower",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.35180041193962097,
+          "scores": [
+            0.17218129336833954,
+            0.35180041193962097,
+            0.034919820725917816,
+            0.10482853651046753,
+            0.07726540416479111,
+            0.2590045630931854
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_loss_l1",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.7604285478591919,
+          "scores": [
+            0.10277543216943741,
+            0.05242940038442612,
+            0.7604285478591919,
+            0.02690664678812027,
+            0.015575052239000797,
+            0.04188486188650131
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_missing_backward",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.937930166721344,
+          "scores": [
+            0.007756893988698721,
+            0.004556214902549982,
+            0.006329009309411049,
+            0.937930166721344,
+            0.02229131944477558,
+            0.021136444061994553
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_missing_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9044076800346375,
+          "scores": [
+            0.011501729488372803,
+            0.006764939520508051,
+            0.009131079539656639,
+            0.9044076800346375,
+            0.03541247546672821,
+            0.03278208523988724
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_occasional_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.2698940336704254,
+          "scores": [
+            0.19402094185352325,
+            0.22215400636196136,
+            0.03547244146466255,
+            0.2130807787179947,
+            0.06537781655788422,
+            0.2698940336704254
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_zero_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9288308024406433,
+          "scores": [
+            0.004686283878982067,
+            0.009181295521557331,
+            0.0025741448625922203,
+            0.04534933716058731,
+            0.9288308024406433,
+            0.009378062561154366
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_constant_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.4239446520805359,
+          "scores": [
+            0.1828150600194931,
+            0.1398000419139862,
+            0.04340993985533714,
+            0.06807810068130493,
+            0.4239446520805359,
+            0.14195218682289124
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_dropout",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.5401732921600342,
+          "scores": [
+            0.08606993407011032,
+            0.19203774631023407,
+            0.03006482683122158,
+            0.10840713232755661,
+            0.04324705898761749,
+            0.5401732921600342
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_repeat",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3735138773918152,
+          "scores": [
+            0.3735138773918152,
+            0.3116041421890259,
+            0.038704078644514084,
+            0.05484486371278763,
+            0.08392801880836487,
+            0.13740506768226624
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_planned_accumulation",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.28914374113082886,
+          "scores": [
+            0.260734498500824,
+            0.28914374113082886,
+            0.02915477752685547,
+            0.0758785530924797,
+            0.06892634183168411,
+            0.2761620581150055
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_narrower",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.4578436613082886,
+          "scores": [
+            0.17029902338981628,
+            0.4578436613082886,
+            0.027447232976555824,
+            0.08425439894199371,
+            0.10325757414102554,
+            0.1568981260061264
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_loss_l1",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.6950109601020813,
+          "scores": [
+            0.11527001112699509,
+            0.07785002142190933,
+            0.6950109601020813,
+            0.03118777461349964,
+            0.021976031363010406,
+            0.05870518460869789
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_missing_backward",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9133397340774536,
+          "scores": [
+            0.01655312068760395,
+            0.018147021532058716,
+            0.004320750944316387,
+            0.9133397340774536,
+            0.028315221890807152,
+            0.01932424306869507
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_missing_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.869074821472168,
+          "scores": [
+            0.024220651015639305,
+            0.026588615030050278,
+            0.006151435896754265,
+            0.869074821472168,
+            0.044388581067323685,
+            0.0295758955180645
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_occasional_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.2832487225532532,
+          "scores": [
+            0.21073807775974274,
+            0.2832487225532532,
+            0.03397088870406151,
+            0.19472475349903107,
+            0.07070888578891754,
+            0.20660868287086487
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_zero_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9406289458274841,
+          "scores": [
+            0.004016797989606857,
+            0.009065833874046803,
+            0.0016869461396709085,
+            0.03658642619848251,
+            0.9406289458274841,
+            0.008015049621462822
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_constant_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.5181583762168884,
+          "scores": [
+            0.08080565184354782,
+            0.2111542522907257,
+            0.019571319222450256,
+            0.04513295367360115,
+            0.5181583762168884,
+            0.12517747282981873
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_dropout",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.7394265532493591,
+          "scores": [
+            0.053365498781204224,
+            0.0949471965432167,
+            0.017707647755742073,
+            0.0641457810997963,
+            0.030407259240746498,
+            0.7394265532493591
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_repeat",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.38739725947380066,
+          "scores": [
+            0.38739725947380066,
+            0.25011423230171204,
+            0.08584515005350113,
+            0.05423504486680031,
+            0.08626783639192581,
+            0.13614049553871155
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_planned_accumulation",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3939594328403473,
+          "scores": [
+            0.3939594328403473,
+            0.1704542338848114,
+            0.028976116329431534,
+            0.08901199698448181,
+            0.06255888938903809,
+            0.2550393044948578
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_narrower",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.3950037956237793,
+          "scores": [
+            0.0725695788860321,
+            0.3950037956237793,
+            0.03720146790146828,
+            0.09667997807264328,
+            0.08605261147022247,
+            0.31249257922172546
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_loss_l1",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.7755411267280579,
+          "scores": [
+            0.07237652689218521,
+            0.04963243752717972,
+            0.7755411267280579,
+            0.023119114339351654,
+            0.014022518880665302,
+            0.06530828773975372
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_missing_backward",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9152866005897522,
+          "scores": [
+            0.011363344267010689,
+            0.008196019567549229,
+            0.0058462307788431644,
+            0.9152866005897522,
+            0.0330519862473011,
+            0.026255855336785316
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_missing_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.871027410030365,
+          "scores": [
+            0.016628852114081383,
+            0.012010008096694946,
+            0.00832421611994505,
+            0.871027410030365,
+            0.05182016268372536,
+            0.04018939286470413
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_occasional_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3296438753604889,
+          "scores": [
+            0.12976348400115967,
+            0.16944384574890137,
+            0.03970063105225563,
+            0.2551264762878418,
+            0.07632162421941757,
+            0.3296438753604889
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_zero_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.93653804063797,
+          "scores": [
+            0.0044347187504172325,
+            0.007303896825760603,
+            0.001947765122167766,
+            0.038532424718141556,
+            0.93653804063797,
+            0.011243103072047234
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_constant_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.4216245412826538,
+          "scores": [
+            0.12114247679710388,
+            0.2110840529203415,
+            0.022982068359851837,
+            0.03810533508658409,
+            0.4216245412826538,
+            0.18506155908107758
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_dropout",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.6015644073486328,
+          "scores": [
+            0.09946854412555695,
+            0.15751054883003235,
+            0.024521950632333755,
+            0.0824858695268631,
+            0.03444869816303253,
+            0.6015644073486328
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_repeat",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3123755156993866,
+          "scores": [
+            0.226656973361969,
+            0.14514800906181335,
+            0.0757296085357666,
+            0.15641291439533234,
+            0.0836770161986351,
+            0.3123755156993866
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_planned_accumulation",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.2626204788684845,
+          "scores": [
+            0.25287485122680664,
+            0.1773369312286377,
+            0.06728585064411163,
+            0.147482767701149,
+            0.09239901602268219,
+            0.2626204788684845
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_narrower",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.27918457984924316,
+          "scores": [
+            0.18008959293365479,
+            0.24534165859222412,
+            0.06900769472122192,
+            0.13361631333827972,
+            0.09276008605957031,
+            0.27918457984924316
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_loss_l1",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.6046079397201538,
+          "scores": [
+            0.1286592036485672,
+            0.09190104901790619,
+            0.6046079397201538,
+            0.05577002093195915,
+            0.03231668472290039,
+            0.08674509823322296
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_missing_backward",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9106203317642212,
+          "scores": [
+            0.016902677714824677,
+            0.009015901945531368,
+            0.020428355783224106,
+            0.9106203317642212,
+            0.019085804000496864,
+            0.023946896195411682
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_missing_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8664144277572632,
+          "scores": [
+            0.024730054661631584,
+            0.013208791613578796,
+            0.029081331565976143,
+            0.8664144277572632,
+            0.02991749905049801,
+            0.03664783015847206
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_occasional_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.26415392756462097,
+          "scores": [
+            0.26415392756462097,
+            0.15309734642505646,
+            0.06199292093515396,
+            0.17794354259967804,
+            0.07908134162425995,
+            0.26373091340065
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_zero_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9170724153518677,
+          "scores": [
+            0.008969560265541077,
+            0.010792617686092854,
+            0.006763353943824768,
+            0.044711653143167496,
+            0.9170724153518677,
+            0.011690424755215645
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_constant_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.47564637660980225,
+          "scores": [
+            0.12260569632053375,
+            0.11768501996994019,
+            0.059034109115600586,
+            0.0721231997013092,
+            0.47564637660980225,
+            0.1529056280851364
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_dropout",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.5456014275550842,
+          "scores": [
+            0.10921494662761688,
+            0.08694320172071457,
+            0.035445686429739,
+            0.15565939247608185,
+            0.06713540107011795,
+            0.5456014275550842
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_repeat",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.42105671763420105,
+          "scores": [
+            0.42105671763420105,
+            0.20105108618736267,
+            0.10140877962112427,
+            0.07934654504060745,
+            0.06920745223760605,
+            0.1279294490814209
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_planned_accumulation",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.25789567828178406,
+          "scores": [
+            0.25789567828178406,
+            0.23474527895450592,
+            0.1010090708732605,
+            0.14755156636238098,
+            0.08079014718532562,
+            0.17800825834274292
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_narrower",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.3126446008682251,
+          "scores": [
+            0.25065937638282776,
+            0.3126446008682251,
+            0.11555010825395584,
+            0.10523481667041779,
+            0.0986674427986145,
+            0.11724361032247543
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_loss_l1",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.609668493270874,
+          "scores": [
+            0.0946582481265068,
+            0.11373630166053772,
+            0.609668493270874,
+            0.051183175295591354,
+            0.033703576773405075,
+            0.09705021977424622
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_missing_backward",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8688433766365051,
+          "scores": [
+            0.021044069901108742,
+            0.027975263074040413,
+            0.025989333167672157,
+            0.8688433766365051,
+            0.02844873256981373,
+            0.027699291706085205
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_missing_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.808536171913147,
+          "scores": [
+            0.030114034190773964,
+            0.04008645936846733,
+            0.03618641570210457,
+            0.808536171913147,
+            0.043616149574518204,
+            0.041460756212472916
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_occasional_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.24015438556671143,
+          "scores": [
+            0.18038713932037354,
+            0.18276530504226685,
+            0.10358855128288269,
+            0.24015438556671143,
+            0.08126724511384964,
+            0.21183739602565765
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_zero_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9050955176353455,
+          "scores": [
+            0.00917217880487442,
+            0.011583635583519936,
+            0.009449528530240059,
+            0.0442667119204998,
+            0.9050955176353455,
+            0.0204324834048748
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_constant_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.806647002696991,
+          "scores": [
+            0.030118444934487343,
+            0.03587563335895538,
+            0.024191759526729584,
+            0.05676592141389847,
+            0.806647002696991,
+            0.04640113562345505
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_dropout",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.5571588277816772,
+          "scores": [
+            0.11889952421188354,
+            0.10187093168497086,
+            0.04022453725337982,
+            0.10991807281970978,
+            0.07192806899547577,
+            0.5571588277816772
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_repeat",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3905383050441742,
+          "scores": [
+            0.3905383050441742,
+            0.16703951358795166,
+            0.1008412092924118,
+            0.07805613428354263,
+            0.07878100126981735,
+            0.1847439557313919
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_planned_accumulation",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.2798389196395874,
+          "scores": [
+            0.2798389196395874,
+            0.25557801127433777,
+            0.1013653352856636,
+            0.07463711500167847,
+            0.08504514396190643,
+            0.20353543758392334
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_narrower",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.3325176239013672,
+          "scores": [
+            0.17738077044487,
+            0.3325176239013672,
+            0.10624279081821442,
+            0.08104141801595688,
+            0.08561692386865616,
+            0.21720050275325775
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_loss_l1",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.5515323877334595,
+          "scores": [
+            0.10365321487188339,
+            0.09266964346170425,
+            0.5515323877334595,
+            0.04735482484102249,
+            0.038650285452604294,
+            0.1661396026611328
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_missing_backward",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8899857401847839,
+          "scores": [
+            0.022213902324438095,
+            0.023082446306943893,
+            0.018191391602158546,
+            0.8899857401847839,
+            0.02383524924516678,
+            0.0226912684738636
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_missing_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8374979496002197,
+          "scores": [
+            0.03214450925588608,
+            0.0334463007748127,
+            0.02561292238533497,
+            0.8374979496002197,
+            0.036952756345272064,
+            0.034345515072345734
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_occasional_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.31700924038887024,
+          "scores": [
+            0.12693583965301514,
+            0.11115621775388718,
+            0.11378791928291321,
+            0.27079465985298157,
+            0.060316093266010284,
+            0.31700924038887024
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_zero_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9331905245780945,
+          "scores": [
+            0.006195233669131994,
+            0.006611104588955641,
+            0.006148355547338724,
+            0.03523712977766991,
+            0.9331905245780945,
+            0.012617633678019047
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_constant_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.4761256277561188,
+          "scores": [
+            0.12397000193595886,
+            0.09591120481491089,
+            0.07284071296453476,
+            0.06584084033966064,
+            0.4761256277561188,
+            0.16531166434288025
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_dropout",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.6177697777748108,
+          "scores": [
+            0.07781199365854263,
+            0.09476923942565918,
+            0.04072853922843933,
+            0.09298925846815109,
+            0.07593123614788055,
+            0.6177697777748108
+          ]
+        }
+      ]
+    },
+    "measurements_and_llama": {
+      "metrics": {
+        "examples": 120,
+        "accuracy": 0.7083333333333334,
+        "macro_f1": 0.6675732015609687,
+        "balanced_accuracy": 0.7037037037037037,
+        "parsed_rate": 1.0,
+        "per_label": {
+          "no_injected_fault": {
+            "support": 24,
+            "precision": 0.8235294117647058,
+            "recall": 0.5833333333333334,
+            "f1": 0.6829268292682927
+          },
+          "hyperparameter_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "layer_fault": {
+            "support": 12,
+            "precision": 0.5714285714285714,
+            "recall": 0.3333333333333333,
+            "f1": 0.4210526315789474
+          },
+          "loss_fault": {
+            "support": 12,
+            "precision": 0.5454545454545454,
+            "recall": 1.0,
+            "f1": 0.7058823529411764
+          },
+          "activation_fault": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "optimization_fault": {
+            "support": 36,
+            "precision": 0.896551724137931,
+            "recall": 0.7222222222222222,
+            "f1": 0.7999999999999999
+          },
+          "weight_fault": {
+            "support": 24,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091
+          },
+          "regularization_fault": {
+            "support": 12,
+            "precision": 0.36,
+            "recall": 0.75,
+            "f1": 0.48648648648648657
+          }
+        },
+        "confusion_matrix": {
+          "no_injected_fault": {
+            "no_injected_fault": 14,
+            "hyperparameter_fault": 0,
+            "layer_fault": 2,
+            "loss_fault": 2,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 6,
+            "unparsed": 0
+          },
+          "hyperparameter_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "layer_fault": {
+            "no_injected_fault": 1,
+            "hyperparameter_fault": 0,
+            "layer_fault": 4,
+            "loss_fault": 5,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 2,
+            "unparsed": 0
+          },
+          "loss_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 12,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "activation_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 0,
+            "regularization_fault": 0,
+            "unparsed": 0
+          },
+          "optimization_fault": {
+            "no_injected_fault": 1,
+            "hyperparameter_fault": 0,
+            "layer_fault": 1,
+            "loss_fault": 3,
+            "activation_fault": 0,
+            "optimization_fault": 26,
+            "weight_fault": 0,
+            "regularization_fault": 5,
+            "unparsed": 0
+          },
+          "weight_fault": {
+            "no_injected_fault": 1,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 0,
+            "weight_fault": 20,
+            "regularization_fault": 3,
+            "unparsed": 0
+          },
+          "regularization_fault": {
+            "no_injected_fault": 0,
+            "hyperparameter_fault": 0,
+            "layer_fault": 0,
+            "loss_fault": 0,
+            "activation_fault": 0,
+            "optimization_fault": 3,
+            "weight_fault": 0,
+            "regularization_fault": 9,
+            "unparsed": 0
+          }
+        },
+        "by_program": {
+          "gamma/convolution": {
+            "examples": 30,
+            "accuracy": 0.8666666666666667,
+            "macro_f1": 0.8613400488400488
+          },
+          "gamma/residual": {
+            "examples": 30,
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8188492063492063
+          },
+          "letters/convolution": {
+            "examples": 30,
+            "accuracy": 0.5,
+            "macro_f1": 0.38167388167388167
+          },
+          "letters/residual": {
+            "examples": 30,
+            "accuracy": 0.6333333333333333,
+            "macro_f1": 0.5620851370851371
+          }
+        },
+        "degraded_5pp": {
+          "examples": 70,
+          "accuracy": 0.7571428571428571,
+          "macro_f1": 0.630111835973905,
+          "balanced_accuracy": 0.6871695367450885,
+          "parsed_rate": 1.0,
+          "per_label": {
+            "no_injected_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "hyperparameter_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "layer_fault": {
+              "support": 7,
+              "precision": 1.0,
+              "recall": 0.14285714285714285,
+              "f1": 0.25
+            },
+            "loss_fault": {
+              "support": 6,
+              "precision": 0.42857142857142855,
+              "recall": 1.0,
+              "f1": 0.6
+            },
+            "activation_fault": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "optimization_fault": {
+              "support": 31,
+              "precision": 0.8888888888888888,
+              "recall": 0.7741935483870968,
+              "f1": 0.8275862068965517
+            },
+            "weight_fault": {
+              "support": 19,
+              "precision": 1.0,
+              "recall": 0.9473684210526315,
+              "f1": 0.972972972972973
+            },
+            "regularization_fault": {
+              "support": 7,
+              "precision": 0.4444444444444444,
+              "recall": 0.5714285714285714,
+              "f1": 0.5
+            }
+          },
+          "confusion_matrix": {
+            "no_injected_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "hyperparameter_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "layer_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 1,
+              "loss_fault": 5,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 1,
+              "unparsed": 0
+            },
+            "loss_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 6,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "activation_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 0,
+              "regularization_fault": 0,
+              "unparsed": 0
+            },
+            "optimization_fault": {
+              "no_injected_fault": 1,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 3,
+              "activation_fault": 0,
+              "optimization_fault": 24,
+              "weight_fault": 0,
+              "regularization_fault": 3,
+              "unparsed": 0
+            },
+            "weight_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 0,
+              "weight_fault": 18,
+              "regularization_fault": 1,
+              "unparsed": 0
+            },
+            "regularization_fault": {
+              "no_injected_fault": 0,
+              "hyperparameter_fault": 0,
+              "layer_fault": 0,
+              "loss_fault": 0,
+              "activation_fault": 0,
+              "optimization_fault": 3,
+              "weight_fault": 0,
+              "regularization_fault": 4,
+              "unparsed": 0
+            }
+          },
+          "by_program": {
+            "gamma/convolution": {
+              "examples": 14,
+              "accuracy": 0.8571428571428571,
+              "macro_f1": 0.8809523809523809
+            },
+            "gamma/residual": {
+              "examples": 12,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "letters/convolution": {
+              "examples": 24,
+              "accuracy": 0.5833333333333334,
+              "macro_f1": 0.41515151515151516
+            },
+            "letters/residual": {
+              "examples": 20,
+              "accuracy": 0.75,
+              "macro_f1": 0.6547619047619048
+            }
+          }
+        }
+      },
+      "selective": {
+        "threshold": {
+          "loss_fault": 0.55,
+          "optimization_fault": 0.35,
+          "weight_fault": 0.35
+        },
+        "suggestions": 55,
+        "correct": 54,
+        "precision": 0.9818181818181818,
+        "coverage": 0.4583333333333333,
+        "correct_programs": 4
+      },
+      "predictions": [
+        {
+          "example_id": "letters_residual_33_repeat",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3387082517147064,
+          "scores": [
+            0.3387082517147064,
+            0.027830973267555237,
+            0.32293954491615295,
+            0.036997660994529724,
+            0.01008485909551382,
+            0.2634386718273163
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_planned_accumulation",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4247378408908844,
+          "scores": [
+            0.28953683376312256,
+            0.026125062257051468,
+            0.1830534189939499,
+            0.05780111998319626,
+            0.01874574087560177,
+            0.4247378408908844
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_narrower",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.37915459275245667,
+          "scores": [
+            0.03571978211402893,
+            0.015116212889552116,
+            0.37915459275245667,
+            0.1453002244234085,
+            0.13492687046527863,
+            0.2897823452949524
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_loss_l1",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999078512191772,
+          "scores": [
+            1.1974583685514517e-05,
+            1.4645604551333236e-07,
+            0.9999078512191772,
+            2.3999820768949576e-05,
+            4.481520954868756e-05,
+            1.1201932466065045e-05
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_missing_backward",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9412238597869873,
+          "scores": [
+            0.0009939944138750434,
+            0.00013435045548249036,
+            0.014095775783061981,
+            0.9412238597869873,
+            0.03869311884045601,
+            0.004858911968767643
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_missing_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9100786447525024,
+          "scores": [
+            0.0014605371979996562,
+            0.0001974261540453881,
+            0.02016584388911724,
+            0.9100786447525024,
+            0.06070353835821152,
+            0.0073940334841609
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_occasional_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4122011363506317,
+          "scores": [
+            0.20255964994430542,
+            0.014139332808554173,
+            0.2220103144645691,
+            0.12311100214719772,
+            0.02597859874367714,
+            0.4122011363506317
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_zero_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.8834699392318726,
+          "scores": [
+            0.0006705663981847465,
+            0.00011431815073592588,
+            0.010935646481812,
+            0.09989441186189651,
+            0.8834699392318726,
+            0.004915070254355669
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_constant_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3266012370586395,
+          "scores": [
+            0.3266012370586395,
+            0.016177602112293243,
+            0.15968744456768036,
+            0.05438034236431122,
+            0.16810506582260132,
+            0.27504822611808777
+          ]
+        },
+        {
+          "example_id": "letters_residual_33_dropout",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.559839129447937,
+          "scores": [
+            0.013629387132823467,
+            0.004371172282844782,
+            0.2338576763868332,
+            0.1128598228096962,
+            0.07544279098510742,
+            0.559839129447937
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_repeat",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.375296950340271,
+          "scores": [
+            0.375296950340271,
+            0.029119160026311874,
+            0.26348841190338135,
+            0.044198788702487946,
+            0.013792276382446289,
+            0.27410444617271423
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_planned_accumulation",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3163626492023468,
+          "scores": [
+            0.3163626492023468,
+            0.038169242441654205,
+            0.2522183358669281,
+            0.07856352627277374,
+            0.026057401672005653,
+            0.2886289060115814
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_narrower",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.46719783544540405,
+          "scores": [
+            0.05756783112883568,
+            0.035742949694395065,
+            0.2826754152774811,
+            0.09371726959943771,
+            0.06309866160154343,
+            0.46719783544540405
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_loss_l1",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9998891353607178,
+          "scores": [
+            1.0109843060490675e-05,
+            2.804312657644914e-07,
+            0.9998891353607178,
+            2.552537807787303e-05,
+            6.191010470502079e-05,
+            1.3115414731146302e-05
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_missing_backward",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9363862872123718,
+          "scores": [
+            0.0008936921367421746,
+            0.00012642292131204158,
+            0.01687929779291153,
+            0.9363862872123718,
+            0.04236433282494545,
+            0.0033500499557703733
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_missing_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9030449986457825,
+          "scores": [
+            0.0013097396586090326,
+            0.00018529313092585653,
+            0.024085184559226036,
+            0.9030449986457825,
+            0.06629011780023575,
+            0.005084658972918987
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_occasional_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4157262444496155,
+          "scores": [
+            0.16080538928508759,
+            0.0355837307870388,
+            0.22222422063350677,
+            0.12950806319713593,
+            0.036152373999357224,
+            0.4157262444496155
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_zero_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9177387952804565,
+          "scores": [
+            0.00032861976069398224,
+            8.929101750254631e-05,
+            0.007698713801801205,
+            0.0703626200556755,
+            0.9177387952804565,
+            0.003781963139772415
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_constant_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3297030031681061,
+          "scores": [
+            0.17883946001529694,
+            0.02959389239549637,
+            0.16673581302165985,
+            0.0691656768321991,
+            0.22596211731433868,
+            0.3297030031681061
+          ]
+        },
+        {
+          "example_id": "letters_residual_75_dropout",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.45815524458885193,
+          "scores": [
+            0.010765650309622288,
+            0.004112096969038248,
+            0.22456786036491394,
+            0.16553233563899994,
+            0.13686682283878326,
+            0.45815524458885193
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_repeat",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3948177099227905,
+          "scores": [
+            0.3948177099227905,
+            0.021990809589624405,
+            0.23561891913414001,
+            0.046822454780340195,
+            0.012467807158827782,
+            0.2882823050022125
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_planned_accumulation",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.43947678804397583,
+          "scores": [
+            0.21527919173240662,
+            0.026881514117121696,
+            0.20943501591682434,
+            0.08759094029664993,
+            0.02133653312921524,
+            0.43947678804397583
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_narrower",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.3301578462123871,
+          "scores": [
+            0.023675058037042618,
+            0.013653745874762535,
+            0.3301578462123871,
+            0.21068057417869568,
+            0.16840049624443054,
+            0.25343236327171326
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_loss_l1",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9998865127563477,
+          "scores": [
+            1.2884712305094581e-05,
+            1.9980817000941897e-07,
+            0.9998865127563477,
+            2.9839038688805886e-05,
+            6.0149835917400196e-05,
+            1.0369570190960076e-05
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_missing_backward",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9394748210906982,
+          "scores": [
+            0.0008670655079185963,
+            0.00011971547064604238,
+            0.014654151163995266,
+            0.9394748210906982,
+            0.042012378573417664,
+            0.0028720207046717405
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_missing_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9074044227600098,
+          "scores": [
+            0.0012726527638733387,
+            0.0001757296995492652,
+            0.020941955968737602,
+            0.9074044227600098,
+            0.06583952158689499,
+            0.00436575198546052
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_occasional_step",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4512120485305786,
+          "scores": [
+            0.17535513639450073,
+            0.021323928609490395,
+            0.1916399598121643,
+            0.131442129611969,
+            0.02902681939303875,
+            0.4512120485305786
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_zero_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9078202843666077,
+          "scores": [
+            0.00041647133184596896,
+            0.00010198879317613319,
+            0.007226083893328905,
+            0.08153332024812698,
+            0.9078202843666077,
+            0.0029018057975918055
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_constant_init",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.291530579328537,
+          "scores": [
+            0.22363241016864777,
+            0.026219086721539497,
+            0.19159772992134094,
+            0.0596066378057003,
+            0.20741361379623413,
+            0.291530579328537
+          ]
+        },
+        {
+          "example_id": "letters_residual_141_dropout",
+          "source_group": "letters/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.5439284443855286,
+          "scores": [
+            0.02018498256802559,
+            0.00502103241160512,
+            0.2065172791481018,
+            0.1331622302532196,
+            0.09118606150150299,
+            0.5439284443855286
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_repeat",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.30795732140541077,
+          "scores": [
+            0.25797975063323975,
+            0.011684941127896309,
+            0.30795732140541077,
+            0.09522257000207901,
+            0.02357526309788227,
+            0.30358025431632996
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_planned_accumulation",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3960954546928406,
+          "scores": [
+            0.10782409459352493,
+            0.00989267323166132,
+            0.3413740396499634,
+            0.11119350790977478,
+            0.033620160073041916,
+            0.3960954546928406
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_narrower",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.48817744851112366,
+          "scores": [
+            0.025288136675953865,
+            0.00796437356621027,
+            0.48817744851112366,
+            0.23922458291053772,
+            0.08461218327283859,
+            0.15473325550556183
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_loss_l1",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999701976776123,
+          "scores": [
+            6.868359378131572e-06,
+            4.565014322110983e-08,
+            0.9999701976776123,
+            1.1405556506360881e-05,
+            7.738130989309866e-06,
+            3.744357627510908e-06
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_missing_backward",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9348154067993164,
+          "scores": [
+            0.0027929290663450956,
+            0.0003278777876403183,
+            0.032281819730997086,
+            0.9348154067993164,
+            0.023682957515120506,
+            0.00609898567199707
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_missing_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9029006361961365,
+          "scores": [
+            0.004099366255104542,
+            0.00048128870548680425,
+            0.04613315686583519,
+            0.9029006361961365,
+            0.037114549428224564,
+            0.009271028451621532
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_occasional_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.3012031018733978,
+          "scores": [
+            0.0611780621111393,
+            0.004171553533524275,
+            0.3012031018733978,
+            0.28761687874794006,
+            0.055407918989658356,
+            0.2904224097728729
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_zero_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.8236820101737976,
+          "scores": [
+            0.0026085434947162867,
+            0.00019816622079815716,
+            0.041707172989845276,
+            0.12316422164440155,
+            0.8236820101737976,
+            0.008639904670417309
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_constant_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.440791517496109,
+          "scores": [
+            0.0809267908334732,
+            0.008546562865376472,
+            0.211791530251503,
+            0.06624770909547806,
+            0.19169588387012482,
+            0.440791517496109
+          ]
+        },
+        {
+          "example_id": "letters_convolution_33_dropout",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.29783302545547485,
+          "scores": [
+            0.024250835180282593,
+            0.0035313372500240803,
+            0.2503601908683777,
+            0.29783302545547485,
+            0.14279702305793762,
+            0.28122758865356445
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_repeat",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.39597323536872864,
+          "scores": [
+            0.39597323536872864,
+            0.005736086051911116,
+            0.2501625418663025,
+            0.057119689881801605,
+            0.02560221031308174,
+            0.2654063105583191
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_planned_accumulation",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3636506199836731,
+          "scores": [
+            0.15925458073616028,
+            0.016268599778413773,
+            0.33796030282974243,
+            0.09378046542406082,
+            0.029085403308272362,
+            0.3636506199836731
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_narrower",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.5053471922874451,
+          "scores": [
+            0.05145295336842537,
+            0.018268875777721405,
+            0.5053471922874451,
+            0.1365070939064026,
+            0.04295646771788597,
+            0.2454673796892166
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_loss_l1",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999706745147705,
+          "scores": [
+            7.0404066718765534e-06,
+            8.18662613255583e-08,
+            0.9999706745147705,
+            1.153694847744191e-05,
+            6.504770226456458e-06,
+            4.095295025763335e-06
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_missing_backward",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9276624917984009,
+          "scores": [
+            0.0030927727930247784,
+            0.00015453220112249255,
+            0.038555774837732315,
+            0.9276624917984009,
+            0.02444256655871868,
+            0.006091872230172157
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_missing_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8929358124732971,
+          "scores": [
+            0.0045239850878715515,
+            0.00022606263519264758,
+            0.05491119995713234,
+            0.8929358124732971,
+            0.038174305111169815,
+            0.009228629991412163
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_occasional_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.35800719261169434,
+          "scores": [
+            0.06689507514238358,
+            0.010922065004706383,
+            0.35800719261169434,
+            0.22458645701408386,
+            0.03518250957131386,
+            0.30440670251846313
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_zero_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.7752869725227356,
+          "scores": [
+            0.0027432399801909924,
+            0.00026814479497261345,
+            0.05253319442272186,
+            0.1602167934179306,
+            0.7752869725227356,
+            0.008951706811785698
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_constant_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.7027141451835632,
+          "scores": [
+            0.004675260744988918,
+            0.0005320183117873967,
+            0.07868285477161407,
+            0.19884008169174194,
+            0.7027141451835632,
+            0.014555648900568485
+          ]
+        },
+        {
+          "example_id": "letters_convolution_75_dropout",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.36252546310424805,
+          "scores": [
+            0.024677973240613937,
+            0.004425560124218464,
+            0.3344227969646454,
+            0.36252546310424805,
+            0.10935162007808685,
+            0.1645965576171875
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_repeat",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3529541790485382,
+          "scores": [
+            0.22203123569488525,
+            0.007819656282663345,
+            0.33094319701194763,
+            0.06832531094551086,
+            0.017926404252648354,
+            0.3529541790485382
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_planned_accumulation",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.44353988766670227,
+          "scores": [
+            0.09854146093130112,
+            0.01065068133175373,
+            0.44353988766670227,
+            0.10394231975078583,
+            0.02580341324210167,
+            0.31752216815948486
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_narrower",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.41216033697128296,
+          "scores": [
+            0.026681112125515938,
+            0.007792117074131966,
+            0.41216033697128296,
+            0.2966901659965515,
+            0.08534372597932816,
+            0.17133258283138275
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_loss_l1",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.9999710321426392,
+          "scores": [
+            7.686842764087487e-06,
+            5.596826824216805e-08,
+            0.9999710321426392,
+            1.0181393008679152e-05,
+            6.806289093219675e-06,
+            4.246409844199661e-06
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_missing_backward",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.937949538230896,
+          "scores": [
+            0.0026672377716749907,
+            0.00024737732019275427,
+            0.033250756561756134,
+            0.937949538230896,
+            0.021328579634428024,
+            0.004556593950837851
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_missing_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9076750874519348,
+          "scores": [
+            0.003922431264072657,
+            0.0003638228226918727,
+            0.04760948196053505,
+            0.9076750874519348,
+            0.03348935768008232,
+            0.006939800921827555
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_occasional_step",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.3915332853794098,
+          "scores": [
+            0.041979677975177765,
+            0.007060104515403509,
+            0.3915332853794098,
+            0.3102358877658844,
+            0.04930677264928818,
+            0.19988428056240082
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_zero_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.7996589541435242,
+          "scores": [
+            0.0025593366008251905,
+            0.00031484957435168326,
+            0.0466538667678833,
+            0.14256688952445984,
+            0.7996589541435242,
+            0.008246141485869884
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_constant_init",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.7398738265037537,
+          "scores": [
+            0.004397598560899496,
+            0.0006119339959695935,
+            0.0719870924949646,
+            0.16551759839057922,
+            0.7398738265037537,
+            0.01761188544332981
+          ]
+        },
+        {
+          "example_id": "letters_convolution_141_dropout",
+          "source_group": "letters/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.3091738522052765,
+          "scores": [
+            0.015621042810380459,
+            0.0040221246890723705,
+            0.24994367361068726,
+            0.3091738522052765,
+            0.1381109207868576,
+            0.2831283509731293
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_repeat",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.5468534231185913,
+          "scores": [
+            0.5468534231185913,
+            0.16717512905597687,
+            0.04313799738883972,
+            0.07376117259263992,
+            0.06369537860155106,
+            0.10537684708833694
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_planned_accumulation",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.28382131457328796,
+          "scores": [
+            0.2719833552837372,
+            0.28382131457328796,
+            0.03523765876889229,
+            0.10648877173662186,
+            0.08541635423898697,
+            0.21705254912376404
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_narrower",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.34408047795295715,
+          "scores": [
+            0.1829826682806015,
+            0.34408047795295715,
+            0.031133601441979408,
+            0.09776097536087036,
+            0.06879137456417084,
+            0.2752508819103241
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_loss_l1",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.7501911520957947,
+          "scores": [
+            0.1172490119934082,
+            0.036304742097854614,
+            0.7501911520957947,
+            0.029572881758213043,
+            0.014630189165472984,
+            0.05205204710364342
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_missing_backward",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9513019323348999,
+          "scores": [
+            0.00730336457490921,
+            0.003189888782799244,
+            0.005072153639048338,
+            0.9513019323348999,
+            0.016473233699798584,
+            0.016659477725625038
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_missing_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9256605505943298,
+          "scores": [
+            0.010799380950629711,
+            0.004717238713055849,
+            0.007302416022866964,
+            0.9256605505943298,
+            0.026007940992712975,
+            0.02551236003637314
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_occasional_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.30379077792167664,
+          "scores": [
+            0.18161050975322723,
+            0.17228303849697113,
+            0.03313765674829483,
+            0.2385629564523697,
+            0.07061508297920227,
+            0.30379077792167664
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_zero_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.926641047000885,
+          "scores": [
+            0.005954409018158913,
+            0.006739466916769743,
+            0.0023996953386813402,
+            0.04912237823009491,
+            0.926641047000885,
+            0.009142963215708733
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_constant_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.3486717641353607,
+          "scores": [
+            0.20523452758789062,
+            0.15443360805511475,
+            0.04413037374615669,
+            0.07687461376190186,
+            0.3486717641353607,
+            0.17065511643886566
+          ]
+        },
+        {
+          "example_id": "gamma_residual_33_dropout",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.6254172325134277,
+          "scores": [
+            0.08434806764125824,
+            0.09793124347925186,
+            0.02624913677573204,
+            0.12123925238847733,
+            0.0448150709271431,
+            0.6254172325134277
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_repeat",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.4302557706832886,
+          "scores": [
+            0.4302557706832886,
+            0.28640371561050415,
+            0.03271079435944557,
+            0.06943974643945694,
+            0.08710182458162308,
+            0.09408820420503616
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_planned_accumulation",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3789120018482208,
+          "scores": [
+            0.2602388858795166,
+            0.2087833136320114,
+            0.022605938836932182,
+            0.06164485961198807,
+            0.06781500577926636,
+            0.3789120018482208
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_narrower",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.4476468861103058,
+          "scores": [
+            0.14780589938163757,
+            0.4476468861103058,
+            0.02798454836010933,
+            0.11016768217086792,
+            0.12557099759578705,
+            0.14082401990890503
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_loss_l1",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.6725374460220337,
+          "scores": [
+            0.13891267776489258,
+            0.07501554489135742,
+            0.6725374460220337,
+            0.031089644879102707,
+            0.02141364850103855,
+            0.06103108450770378
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_missing_backward",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9175722599029541,
+          "scores": [
+            0.01219337061047554,
+            0.023811470717191696,
+            0.003976983018219471,
+            0.9175722599029541,
+            0.02596958540380001,
+            0.016476230695843697
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_missing_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.877017617225647,
+          "scores": [
+            0.017710644751787186,
+            0.03458863124251366,
+            0.005624223500490189,
+            0.877017617225647,
+            0.04027421027421951,
+            0.024784598499536514
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_occasional_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.3200222849845886,
+          "scores": [
+            0.20756280422210693,
+            0.3200222849845886,
+            0.035185378044843674,
+            0.21176820993423462,
+            0.07097366452217102,
+            0.15448765456676483
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_zero_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9446836113929749,
+          "scores": [
+            0.0037103178910911083,
+            0.009383363649249077,
+            0.0017042772378772497,
+            0.03413153067231178,
+            0.9446836113929749,
+            0.00638698460534215
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_constant_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.525416910648346,
+          "scores": [
+            0.0719897672533989,
+            0.23947902023792267,
+            0.016628054901957512,
+            0.050432346761226654,
+            0.525416910648346,
+            0.09605395793914795
+          ]
+        },
+        {
+          "example_id": "gamma_residual_75_dropout",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.7489016056060791,
+          "scores": [
+            0.047306641936302185,
+            0.06400075554847717,
+            0.019314425066113472,
+            0.08561784774065018,
+            0.03485870733857155,
+            0.7489016056060791
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_repeat",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.46111389994621277,
+          "scores": [
+            0.46111389994621277,
+            0.20345979928970337,
+            0.06938309222459793,
+            0.06256667524576187,
+            0.08685631304979324,
+            0.11662024259567261
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_planned_accumulation",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3892424702644348,
+          "scores": [
+            0.3892424702644348,
+            0.08476276695728302,
+            0.023976387456059456,
+            0.10582537204027176,
+            0.06086535006761551,
+            0.3353276550769806
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_narrower",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.3661915063858032,
+          "scores": [
+            0.09229298681020737,
+            0.316363662481308,
+            0.03711391240358353,
+            0.09182389825582504,
+            0.09621403366327286,
+            0.3661915063858032
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_loss_l1",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.7751502394676208,
+          "scores": [
+            0.07154885679483414,
+            0.04576580226421356,
+            0.7751502394676208,
+            0.023537207394838333,
+            0.01528872549533844,
+            0.06870914250612259
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_missing_backward",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.9250025749206543,
+          "scores": [
+            0.010186339728534222,
+            0.007923654280602932,
+            0.005002030171453953,
+            0.9250025749206543,
+            0.02521316334605217,
+            0.026672160252928734
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_missing_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.887027382850647,
+          "scores": [
+            0.014844134449958801,
+            0.011547787114977837,
+            0.00709711154922843,
+            0.887027382850647,
+            0.03922973573207855,
+            0.04025391861796379
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_occasional_step",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.2985326051712036,
+          "scores": [
+            0.12054995447397232,
+            0.18703383207321167,
+            0.035689420998096466,
+            0.2985326051712036,
+            0.08213210850954056,
+            0.2760620713233948
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_zero_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9339057803153992,
+          "scores": [
+            0.006387628149241209,
+            0.007922735065221786,
+            0.0019419108284637332,
+            0.0403185710310936,
+            0.9339057803153992,
+            0.00952339917421341
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_constant_init",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.47092702984809875,
+          "scores": [
+            0.1560399979352951,
+            0.15713585913181305,
+            0.02275330387055874,
+            0.0505935363471508,
+            0.47092702984809875,
+            0.1425502598285675
+          ]
+        },
+        {
+          "example_id": "gamma_residual_141_dropout",
+          "source_group": "gamma/residual",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.6015686988830566,
+          "scores": [
+            0.09195620566606522,
+            0.139033704996109,
+            0.02670193463563919,
+            0.09882911294698715,
+            0.04191033914685249,
+            0.6015686988830566
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_repeat",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.295391321182251,
+          "scores": [
+            0.295391321182251,
+            0.1826559156179428,
+            0.07507062703371048,
+            0.11768028140068054,
+            0.08482556790113449,
+            0.24437636137008667
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_planned_accumulation",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3248147666454315,
+          "scores": [
+            0.3248147666454315,
+            0.19951073825359344,
+            0.06675418466329575,
+            0.1325467824935913,
+            0.10347239673137665,
+            0.17290104925632477
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_narrower",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.2502255141735077,
+          "scores": [
+            0.20700979232788086,
+            0.2502255141735077,
+            0.06532693654298782,
+            0.14167948067188263,
+            0.1110358014702797,
+            0.22472244501113892
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_loss_l1",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.5947292447090149,
+          "scores": [
+            0.15359921753406525,
+            0.08616965264081955,
+            0.5947292447090149,
+            0.06090903654694557,
+            0.031788427382707596,
+            0.07280448079109192
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_missing_backward",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8937927484512329,
+          "scores": [
+            0.02319459058344364,
+            0.010025418363511562,
+            0.024698380380868912,
+            0.8937927484512329,
+            0.02165318839251995,
+            0.026635630056262016
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_missing_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8448960781097412,
+          "scores": [
+            0.03331929072737694,
+            0.014402838423848152,
+            0.034544263035058975,
+            0.8448960781097412,
+            0.03321101889014244,
+            0.03962647169828415
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_occasional_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3182819187641144,
+          "scores": [
+            0.3182819187641144,
+            0.1196935772895813,
+            0.05502302199602127,
+            0.11195860058069229,
+            0.08590694516897202,
+            0.30913591384887695
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_zero_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9131323099136353,
+          "scores": [
+            0.010799105279147625,
+            0.01058933325111866,
+            0.00688224658370018,
+            0.04606526345014572,
+            0.9131323099136353,
+            0.01253173965960741
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_constant_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.41552677750587463,
+          "scores": [
+            0.16086862981319427,
+            0.1406116485595703,
+            0.04951006546616554,
+            0.06807664781808853,
+            0.41552677750587463,
+            0.1654062718153
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_33_dropout",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.45635145902633667,
+          "scores": [
+            0.12966793775558472,
+            0.11005490273237228,
+            0.03642270714044571,
+            0.178553968667984,
+            0.08894903212785721,
+            0.45635145902633667
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_repeat",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3865904211997986,
+          "scores": [
+            0.3865904211997986,
+            0.23037229478359222,
+            0.11164584755897522,
+            0.07140790671110153,
+            0.07279956340789795,
+            0.12718400359153748
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_planned_accumulation",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.2756931483745575,
+          "scores": [
+            0.25799959897994995,
+            0.2756931483745575,
+            0.08058663457632065,
+            0.16225087642669678,
+            0.08665424585342407,
+            0.13681553304195404
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_narrower",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3334255814552307,
+          "scores": [
+            0.3334255814552307,
+            0.30948635935783386,
+            0.09066295623779297,
+            0.08533491939306259,
+            0.0930539220571518,
+            0.08803631365299225
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_loss_l1",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.5692659616470337,
+          "scores": [
+            0.09495842456817627,
+            0.1435389220714569,
+            0.5692659616470337,
+            0.05109917372465134,
+            0.03539258614182472,
+            0.105744868516922
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_missing_backward",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8617894053459167,
+          "scores": [
+            0.024640029296278954,
+            0.03228623420000076,
+            0.024128837510943413,
+            0.8617894053459167,
+            0.035242415964603424,
+            0.02191302739083767
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_missing_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8011640906333923,
+          "scores": [
+            0.03481001779437065,
+            0.04561597481369972,
+            0.03318927809596062,
+            0.8011640906333923,
+            0.05315939709544182,
+            0.032061126083135605
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_occasional_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.24628257751464844,
+          "scores": [
+            0.1679186224937439,
+            0.19268310070037842,
+            0.10851103067398071,
+            0.24628257751464844,
+            0.11326339840888977,
+            0.17134132981300354
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_zero_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.9162899851799011,
+          "scores": [
+            0.011511224322021008,
+            0.00855634082108736,
+            0.008952612988650799,
+            0.03602570295333862,
+            0.9162899851799011,
+            0.018664199858903885
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_constant_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.8169212341308594,
+          "scores": [
+            0.03500300273299217,
+            0.03468265384435654,
+            0.023596415296196938,
+            0.046168308705091476,
+            0.8169212341308594,
+            0.043628349900245667
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_75_dropout",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.4975009858608246,
+          "scores": [
+            0.16296954452991486,
+            0.11937344819307327,
+            0.04040183499455452,
+            0.10717504471540451,
+            0.07257913053035736,
+            0.4975009858608246
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_repeat",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.4295870065689087,
+          "scores": [
+            0.4295870065689087,
+            0.15621352195739746,
+            0.09921639412641525,
+            0.07499944418668747,
+            0.09961646795272827,
+            0.14036715030670166
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_planned_accumulation",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "no_injected_fault",
+          "predicted_diagnosis": "no_injected_fault",
+          "confidence": 0.3010360598564148,
+          "scores": [
+            0.3010360598564148,
+            0.2624315619468689,
+            0.08452977985143661,
+            0.06523039937019348,
+            0.08828085660934448,
+            0.19849133491516113
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_narrower",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "layer_fault",
+          "predicted_diagnosis": "layer_fault",
+          "confidence": 0.3656529486179352,
+          "scores": [
+            0.20706267654895782,
+            0.3656529486179352,
+            0.1002202257514,
+            0.0679369643330574,
+            0.09120950847864151,
+            0.1679176539182663
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_loss_l1",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "loss_fault",
+          "predicted_diagnosis": "loss_fault",
+          "confidence": 0.5192509293556213,
+          "scores": [
+            0.12008658051490784,
+            0.10949346423149109,
+            0.5192509293556213,
+            0.049176108092069626,
+            0.0422644168138504,
+            0.1597285121679306
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_missing_backward",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.883298397064209,
+          "scores": [
+            0.021479615941643715,
+            0.029068591073155403,
+            0.019353942945599556,
+            0.883298397064209,
+            0.027063310146331787,
+            0.01973610743880272
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_missing_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "optimization_fault",
+          "confidence": 0.8303816914558411,
+          "scores": [
+            0.03068593144416809,
+            0.04153110459446907,
+            0.02692035399377346,
+            0.8303816914558411,
+            0.041280534118413925,
+            0.02920033223927021
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_occasional_step",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "optimization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.315908819437027,
+          "scores": [
+            0.1392533779144287,
+            0.09619532525539398,
+            0.1254122108221054,
+            0.2597549855709076,
+            0.06347531825304031,
+            0.315908819437027
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_zero_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.947971761226654,
+          "scores": [
+            0.005814949981868267,
+            0.005146900657564402,
+            0.005692426580935717,
+            0.026969265192747116,
+            0.947971761226654,
+            0.008404629305005074
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_constant_init",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "weight_fault",
+          "predicted_diagnosis": "weight_fault",
+          "confidence": 0.5147967338562012,
+          "scores": [
+            0.13001111149787903,
+            0.09549334645271301,
+            0.06471747159957886,
+            0.0591510534286499,
+            0.5147967338562012,
+            0.13583017885684967
+          ]
+        },
+        {
+          "example_id": "gamma_convolution_141_dropout",
+          "source_group": "gamma/convolution",
+          "expected_diagnosis": "regularization_fault",
+          "predicted_diagnosis": "regularization_fault",
+          "confidence": 0.48812636733055115,
+          "scores": [
+            0.11015855520963669,
+            0.1328795999288559,
+            0.04423721879720688,
+            0.1248025894165039,
+            0.09979569911956787,
+            0.48812636733055115
+          ]
+        }
+      ]
+    }
+  },
+  "reserved_sha256": "73e184f615861b061467eb6af9e29d56e257cd082a5112f1b47e570454568ab8",
+  "scope": "Exploratory comparison on the same reserve as the locked optimizer-step benchmark."
+}
