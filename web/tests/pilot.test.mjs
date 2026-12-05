@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {analyzeCsv, REQUIRED_COLUMNS} from '../dist/csv.mjs';
-import {comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedUncertaintyText} from '../dist/workspace.mjs';
+import {comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedUncertaintyText, stepFollowUpText} from '../dist/workspace.mjs';
+
+test('optimizer checks distinguish missing gradients from weights that did not move', () => {
+  assert.match(stepFollowUpText('missing_gradients'), /loss\.backward/);
+  assert.match(stepFollowUpText('gradients_without_updates'), /optimizer\.step/);
+  assert.match(stepFollowUpText('constant_initialization'), /startvikter hade samma värde/);
+  assert.equal(stepFollowUpText(undefined), '');
+  assert.equal(stepFollowUpText('future_code'), '');
+});
 
 test('paired CPU uncertainty explains incompatible inputs and preserves the generic fallback', () => {
   assert.match(pairedUncertaintyText('different_configuration'), /olika registrerade inställningar/);

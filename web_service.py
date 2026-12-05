@@ -27,6 +27,14 @@ def _cpu_telemetry_input_issue(target, reference, target_config, reference_confi
     return None
 
 
+def _step_follow_up(label, target, reference):
+    if label == "optimization_fault" and target["probe_update_fraction"] == 0:
+        return "missing_gradients" if target["probe_grad_fraction"] == 0 else "gradients_without_updates"
+    if label == "weight_fault" and target["probe_initial_std"] == 0 < reference["probe_initial_std"]:
+        return "constant_initialization"
+    return None
+
+
 def prepare_upload(csv_text, architecture):
     if not isinstance(csv_text, str) or len(csv_text.encode("utf-8")) > MAX_UPLOAD_BYTES:
         raise ValueError("CSV-filen får vara högst 5 MB.")
@@ -248,7 +256,11 @@ class ModelDoctorService:
             if self.step_diagnostics_loaded is None:
                 self.step_diagnostics_loaded = StepDiagnosticModel()
             label = self.step_diagnostics_loaded.predict(target, reference)
-        return (label, explain_steps(target, reference)) if label is not None else None
+        if label is None:
+            return None
+        explanation = explain_steps(target, reference)
+        explanation["step_follow_up"] = _step_follow_up(label, target, reference)
+        return label, explanation
 
     def adapter_fingerprint(self):
         names = ("modeldoctor_config.json", "adapter_model.safetensors", "adapter_model.bin")

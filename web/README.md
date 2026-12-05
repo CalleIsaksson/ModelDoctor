@@ -232,8 +232,10 @@ synchronizes the sampled measurements at each observed boundary.
 Use the CPU telemetry mode or enable the experimental hybrid telemetry
 fallback. Compare two completed runs under **Körningar** and mark A as the
 trusted reference. A confident step-based suggestion includes the observed
-gradient, update and initialization statistics for both runs. Two or more
-measured epochs covering at least half the run are required.
+gradient, update and initialization statistics for both runs. The comparison
+suggests a code check when the target has missing gradients, gradients with
+no observed updates, or constant sampled starting weights. Two or more measured
+epochs covering at least half the run are required.
 
 ## Checks
 

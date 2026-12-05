@@ -106,3 +106,13 @@ const uncertaintyMessages = new Map([
 export function pairedUncertaintyText(reason) {
   return uncertaintyMessages.get(reason) ?? 'Modellen är osäker och ger inget kategoriförslag. Granska kurvorna och ändringarna nedan.';
 }
+
+const stepFollowUps = new Map([
+  ['missing_gradients', 'Gradienter saknades vid de uppmätta stegen. Kontrollera att loss.backward() körs och att gradienterna finns kvar när du mäter.'],
+  ['gradients_without_updates', 'Gradienter fanns vid mätningen. Urvalet av vikter stod still. Kontrollera att optimizer.step() körs och om gradskalningen hoppar över steget.'],
+  ['constant_initialization', 'Alla uppmätta startvikter hade samma värde. Kontrollera hur modellen initialiserar vikterna före första träningssteget.'],
+]);
+
+export function stepFollowUpText(reason) {
+  return stepFollowUps.get(reason) ?? '';
+}

@@ -1,7 +1,7 @@
 import {analyzeCsv, normalizeUploadCsv, SIGNALS, MAX_BYTES} from './csv.mjs';
 import {DEMOS, makeDemo} from './demo.mjs';
 import {assessTraining} from './assessment.mjs';
-import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedUncertaintyText} from './workspace.mjs';
+import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
 import {AREAS, categoryResult, reviewPlan} from './guidance.mjs';
 import {renderTrainingChart} from './chart.mjs';
 
@@ -532,8 +532,12 @@ function renderPairedExplanation(explanation) {
     const steps = explanation?.step_signals;
     panel.hidden = !explanation?.signals?.length && !steps?.length;
     if (panel.hidden) return;
+    panel.querySelector('h4').textContent = steps?.length ? 'Mätningar vid optimerarstegen' : 'Mätningar som vägde tyngst';
     if (steps?.length) {
-      $('paired-explanation-context').textContent = 'A är referensen. Stegmätningen visar gradienter och ett urval av viktvärden.';
+      const followUp = stepFollowUpText(explanation.step_follow_up);
+      $('paired-explanation-context').textContent = [
+        followUp, 'A är referensen. Mätvärdena gäller gradienter och ett urval av vikter.'
+      ].filter(Boolean).join(' ');
       for (const signal of steps) {
         const format = value => signal.fraction ? `${number(100 * value)} %` : number(value);
         const line = document.createElement('li');

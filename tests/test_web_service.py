@@ -174,6 +174,16 @@ class WebServiceTests(unittest.TestCase):
                              ("suggestion", "optimization_fault", "step_probe"))
             signals = result["explanation"]["step_signals"]
             self.assertEqual([(row["reference"], row["target"]) for row in signals[:2]], [(1, 0), (1, 0)])
+            self.assertEqual(result["explanation"]["step_follow_up"], "missing_gradients")
+            for measured, label, follow_up in (
+                ("6,1,0,0,0.22", "optimization_fault", "gradients_without_updates"),
+                ("6,1,0.4,1,0", "weight_fault", "constant_initialization"),
+            ):
+                csv_text = normalize_csv(f"{header}\n0,2,2,.1,{measured}\n1,2,2,.1,{measured}\n")
+                changed = {**runs["target"], "csv": csv_text}
+                with patch.object(service.run_store, "get", side_effect=lambda run_id: changed if run_id == "target" else runs[run_id]):
+                    result = service.analyze_paired("reference", "target", True)
+                self.assertEqual((result["category"], result["explanation"]["step_follow_up"]), (label, follow_up))
             for changed in (
                 {**runs["target"], "config": {"learning_rate": .01}},
                 {**runs["target"], "csv": runs["target"]["csv"].replace(",0.1,", ",0.2,").replace(",.1,", ",.2,")},
