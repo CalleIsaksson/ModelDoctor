@@ -9,6 +9,7 @@ import threading
 
 from fault_data import CURVES, DYNAMIC_FEATURES, FAULT_LABELS, input_hash, log_to_input, parse_number, read_log
 from inspection import inspect_report
+from sdk.modeldoctor_client.model_context import MODEL_CONTEXT
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -33,6 +34,18 @@ def _step_follow_up(label, target, reference):
     if label == "weight_fault" and target["probe_initial_std"] == 0 < reference["probe_initial_std"]:
         return "constant_initialization"
     return None
+
+
+def _matching_schedule(target_log, ref_log):
+    if len(target_log) != len(ref_log):
+        return False
+    for a, b in zip(ref_log, target_log, strict=True):
+        if parse_number(a["epoch"]) != parse_number(b["epoch"]):
+            return False
+        ref_rate, target_rate = parse_number(a["adjusted_lr"]), parse_number(b["adjusted_lr"])
+        if ref_rate is not None and target_rate is not None and ref_rate != target_rate:
+            return False
+    return True
 
 
 def prepare_upload(csv_text, architecture):
@@ -73,7 +86,7 @@ def report_for_log(log, observed):
 class ModelDoctorService:
     def __init__(self, adapter_dir=None, cpu=False, quantize=True, run_store=None, inference_enabled=True,
                  paired_model_dir=None, hybrid_model_dir=None, hybrid_adapter_dir=None, hybrid_telemetry_freeze=None,
-                 cpu_telemetry=False):
+                 cpu_telemetry=False, network_telemetry=False):
         self.single_model_requested = adapter_dir is not None
         self.adapter_dir = Path(adapter_dir or PROJECT_DIR / "models" / "modeldoctor_deep4ge")
         self.cpu, self.quantize = cpu, quantize
@@ -93,6 +106,8 @@ class ModelDoctorService:
         self.cpu_telemetry = cpu_telemetry
         self.cpu_telemetry_loaded = None
         self.step_diagnostics_loaded = None
+        self.network_diagnostics_loaded = None
+        self.network_telemetry = network_telemetry
 
     def status(self):
         settings_path = self.adapter_dir / "modeldoctor_config.json"
@@ -159,19 +174,25 @@ class ModelDoctorService:
             raise ValueError("Ange en arkitektur för båda körningarna.")
         ref_log, ref_input = prepare_upload(reference["csv"], reference["architecture"])
         target_log, target_input = prepare_upload(target["csv"], target["architecture"])
-        target_config, ref_config = target.get("config", {}), reference.get("config", {})
+        target_config, ref_config = dict(target.get("config", {})), dict(reference.get("config", {}))
+        target_context, ref_context = target_config.pop(MODEL_CONTEXT, None), ref_config.pop(MODEL_CONTEXT, None)
         missing_signals = set()
         for log in (ref_log, target_log):
             if any(sum(parse_number(row[column]) is not None for row in log) < 2 for column in ("train_loss", "val_loss")):
                 raise ValueError("Båda körningarna behöver minst två uppmätta train_loss- och val_loss-värden.")
             missing_signals.update(key for key in DYNAMIC_FEATURES if key != "adjusted_lr"
                                    and not any(parse_number(row[key]) is not None for row in log))
-        if (self.cpu_telemetry or self.hybrid_telemetry_freeze is not None) and target_config == ref_config:
-            suggestion = self._diagnose_steps(target_log, ref_log)
+        step_enabled = self.cpu_telemetry or self.hybrid_telemetry_freeze is not None
+        if (step_enabled or self.network_telemetry) and target_config == ref_config:
+            suggestion = self._diagnose_steps(target_log, ref_log) if step_enabled else None
+            source = "step_probe"
+            if suggestion is None and self.network_telemetry and target_context is not None and ref_context is not None:
+                suggestion = self._diagnose_network(target_log, ref_log, target_input, ref_input, target_context, ref_context)
+                source = "network"
             if suggestion is not None:
                 label, explanation = suggestion
                 return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
-                        "status": "suggestion", "category": label, "source": "step_probe",
+                        "status": "suggestion", "category": label, "source": source,
                         "mode": "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry",
                         "explanation": explanation}
         if input_hash(ref_input) == input_hash(target_input):
@@ -244,14 +265,8 @@ class ModelDoctorService:
         from step_diagnostics import MODEL_PATH, StepDiagnosticModel, explain_steps, summarize_probe
 
         target, reference = summarize_probe(target_log), summarize_probe(ref_log)
-        if target is None or reference is None or len(target_log) != len(ref_log) or not MODEL_PATH.is_file():
+        if target is None or reference is None or not MODEL_PATH.is_file() or not _matching_schedule(target_log, ref_log):
             return None
-        for a, b in zip(ref_log, target_log, strict=True):
-            if parse_number(a["epoch"]) != parse_number(b["epoch"]):
-                return None
-            ref_rate, target_rate = parse_number(a["adjusted_lr"]), parse_number(b["adjusted_lr"])
-            if ref_rate is not None and target_rate is not None and ref_rate != target_rate:
-                return None
         with self.lock:
             if self.step_diagnostics_loaded is None:
                 self.step_diagnostics_loaded = StepDiagnosticModel()
@@ -261,6 +276,16 @@ class ModelDoctorService:
         explanation = explain_steps(target, reference)
         explanation["step_follow_up"] = _step_follow_up(label, target, reference)
         return label, explanation
+
+    def _diagnose_network(self, target_log, ref_log, target, reference, target_context, ref_context):
+        from network_policy import POLICY_PATH, ValidatedNetworkModel
+
+        if not POLICY_PATH.is_file() or not _matching_schedule(target_log, ref_log):
+            return None
+        with self.lock:
+            if self.network_diagnostics_loaded is None:
+                self.network_diagnostics_loaded = ValidatedNetworkModel()
+            return self.network_diagnostics_loaded.predict(target, reference, target_context, ref_context)
 
     def adapter_fingerprint(self):
         names = ("modeldoctor_config.json", "adapter_model.safetensors", "adapter_model.bin")

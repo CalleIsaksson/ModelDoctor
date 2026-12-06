@@ -23,6 +23,14 @@ export class BrowserRuns {
   async delete(id) { await this.transaction('readwrite', store => store.delete(id)); }
 }
 
+const modelContextKey = 'modeldoctor_model_context';
+const modelContextNames = {
+  parameters: 'Antal parametrar',
+  parameterized_modules: 'Moduler med parametrar',
+  dropout_max: 'Högsta dropout',
+  weight_decay_max: 'Högsta weight decay',
+};
+
 export function comparison(a, b) {
   const warnings = [];
   for (const [key, title] of [['dataset','dataset'],['architecture','arkitektur'],['metric_name','mått']]) {
@@ -31,8 +39,16 @@ export function comparison(a, b) {
   if ([a.dataset,b.dataset].some(value => !value || value === 'unspecified')) warnings.push('Dataset saknas i metadata. Kontrollera att samma data och valideringssplit används.');
   if (a.project !== b.project) warnings.push('Körningarna kommer från olika projekt.');
   const keys = [...new Set([...Object.keys(a.config || {}), ...Object.keys(b.config || {})])].sort();
-  const settings = keys.filter(key => JSON.stringify(a.config?.[key]) !== JSON.stringify(b.config?.[key]))
+  const settings = keys.filter(key => key !== modelContextKey
+    && JSON.stringify(a.config?.[key]) !== JSON.stringify(b.config?.[key]))
     .map(key => ({key,a:a.config?.[key] ?? null,b:b.config?.[key] ?? null}));
+  for (const [field, key] of Object.entries(modelContextNames)) {
+    const before = a.config?.[modelContextKey]?.[field];
+    const after = b.config?.[modelContextKey]?.[field];
+    if (Number.isFinite(before) && Number.isFinite(after) && before !== after) {
+      settings.push({key, a:before, b:after});
+    }
+  }
   const av = a.report.inspection.best_validation, bv = b.report.inspection.best_validation;
   return {warnings, settings, best_delta:av && bv ? bv.value - av.value : null,
     interpretation:'Skillnader beskriver körningarna. De bevisar inte att en ändrad inställning orsakade resultatet.'};

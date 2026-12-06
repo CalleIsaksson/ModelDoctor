@@ -1,0 +1,2235 @@
+{
+  "metrics": {
+    "baseline": {
+      "cases": 216,
+      "suggestions": 87,
+      "correct": 74,
+      "precision": 0.8505747126436781,
+      "false_suggestions_on_controls": 12,
+      "per_label": {
+        "layer_fault": {
+          "correct": 14,
+          "expected": 35,
+          "suggestions": 20,
+          "precision": 0.7,
+          "recall": 0.4
+        },
+        "regularization_fault": {
+          "correct": 6,
+          "expected": 26,
+          "suggestions": 12,
+          "precision": 0.5,
+          "recall": 0.23076923076923078
+        }
+      }
+    },
+    "network": {
+      "cases": 216,
+      "suggestions": 57,
+      "correct": 53,
+      "precision": 0.9298245614035088,
+      "false_suggestions_on_controls": 4,
+      "per_label": {
+        "layer_fault": {
+          "correct": 32,
+          "expected": 35,
+          "suggestions": 33,
+          "precision": 0.9696969696969697,
+          "recall": 0.9142857142857143
+        },
+        "regularization_fault": {
+          "correct": 21,
+          "expected": 26,
+          "suggestions": 24,
+          "precision": 0.875,
+          "recall": 0.8076923076923077
+        }
+      }
+    },
+    "combined": {
+      "cases": 216,
+      "suggestions": 123,
+      "correct": 109,
+      "precision": 0.8861788617886179,
+      "false_suggestions_on_controls": 14,
+      "per_label": {
+        "layer_fault": {
+          "correct": 34,
+          "expected": 35,
+          "suggestions": 41,
+          "precision": 0.8292682926829268,
+          "recall": 0.9714285714285714
+        },
+        "regularization_fault": {
+          "correct": 21,
+          "expected": 26,
+          "suggestions": 28,
+          "precision": 0.75,
+          "recall": 0.8076923076923077
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "example_id": "seeds_dense_28_repeat",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.02380955219268799,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_28_narrow",
+      "source_group": "seeds/dense",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.3571428656578064,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_dense_28_wider",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.02380955219268799,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_28_shallower",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.02380955219268799,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_28_deep",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.0,
+      "baseline": "layer_fault",
+      "network": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_dense_28_moderate_dropout",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_28_strong_dropout",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.02380955219268799,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "seeds_dense_28_moderate_decay",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_28_strong_decay",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.0476190447807312,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "seeds_dense_28_wrong_loss",
+      "source_group": "seeds/dense",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": -0.02380955219268799,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "seeds_dense_28_skip_update",
+      "source_group": "seeds/dense",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.59523805975914,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "seeds_dense_28_zero_weights",
+      "source_group": "seeds/dense",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.59523805975914,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "seeds_dense_74_repeat",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.02380955219268799,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_74_narrow",
+      "source_group": "seeds/dense",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.23809516429901123,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_dense_74_wider",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.07142865657806396,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_74_shallower",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.07142865657806396,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_74_deep",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": -0.07142865657806396,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_74_moderate_dropout",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": -0.07142865657806396,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_74_strong_dropout",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": -0.07142865657806396,
+      "baseline": "regularization_fault",
+      "network": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "seeds_dense_74_moderate_decay",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_74_strong_decay",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": -0.04761910438537598,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_74_wrong_loss",
+      "source_group": "seeds/dense",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": -0.07142865657806396,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "seeds_dense_74_skip_update",
+      "source_group": "seeds/dense",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.571428507566452,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "seeds_dense_74_zero_weights",
+      "source_group": "seeds/dense",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.571428507566452,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "seeds_dense_103_repeat",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.02380955219268799,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_103_narrow",
+      "source_group": "seeds/dense",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.16666662693023682,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_dense_103_wider",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.023809611797332764,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_103_shallower",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.023809611797332764,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_103_deep",
+      "source_group": "seeds/dense",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.11904764175415039,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_dense_103_moderate_dropout",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.023809492588043213,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_103_strong_dropout",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": -0.0476190447807312,
+      "baseline": "regularization_fault",
+      "network": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "seeds_dense_103_moderate_decay",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_103_strong_decay",
+      "source_group": "seeds/dense",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_dense_103_wrong_loss",
+      "source_group": "seeds/dense",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": -0.0476190447807312,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "seeds_dense_103_skip_update",
+      "source_group": "seeds/dense",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.4999999701976776,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "seeds_dense_103_zero_weights",
+      "source_group": "seeds/dense",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.4999999701976776,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_28_repeat",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.11904758214950562,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_28_narrow",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "narrow",
+      "assessment_gap": -0.02380955219268799,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_28_wider",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.0476190447807312,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_28_shallower",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.238095223903656,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_28_deep",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": -0.02380955219268799,
+      "baseline": "layer_fault",
+      "network": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_28_moderate_dropout",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": -0.1666666865348816,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_28_strong_dropout",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.0,
+      "baseline": "regularization_fault",
+      "network": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_28_moderate_decay",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_28_strong_decay",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": -0.02380955219268799,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_28_wrong_loss",
+      "source_group": "seeds/recurrent",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.0476190447807312,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_28_skip_update",
+      "source_group": "seeds/recurrent",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.3095237910747528,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_28_zero_weights",
+      "source_group": "seeds/recurrent",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.3095237910747528,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_74_repeat",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.07142865657806396,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_74_narrow",
+      "source_group": "seeds/recurrent",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.3571428656578064,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_74_wider",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.02380955219268799,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_74_shallower",
+      "source_group": "seeds/recurrent",
+      "expected": "layer_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.09523814916610718,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_74_deep",
+      "source_group": "seeds/recurrent",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.1904761791229248,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_74_moderate_dropout",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_74_strong_dropout",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.04761910438537598,
+      "baseline": "regularization_fault",
+      "network": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_74_moderate_decay",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.02380955219268799,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_74_strong_decay",
+      "source_group": "seeds/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.285714328289032,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_74_wrong_loss",
+      "source_group": "seeds/recurrent",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.09523814916610718,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_74_skip_update",
+      "source_group": "seeds/recurrent",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.642857164144516,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_74_zero_weights",
+      "source_group": "seeds/recurrent",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.642857164144516,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_103_repeat",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.07142853736877441,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_103_narrow",
+      "source_group": "seeds/recurrent",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.07142859697341919,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_103_wider",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.16666656732559204,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_103_shallower",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.11904758214950562,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_103_deep",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.023809611797332764,
+      "baseline": "layer_fault",
+      "network": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_103_moderate_dropout",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.04761910438537598,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_103_strong_dropout",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": -0.023809432983398438,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_103_moderate_decay",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_103_strong_decay",
+      "source_group": "seeds/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "seeds_recurrent_103_wrong_loss",
+      "source_group": "seeds/recurrent",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": -0.07142853736877441,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_103_skip_update",
+      "source_group": "seeds/recurrent",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.40476194024086,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "seeds_recurrent_103_zero_weights",
+      "source_group": "seeds/recurrent",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.40476194024086,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "glass_dense_28_repeat",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.08888891339302063,
+      "baseline": "layer_fault",
+      "network": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_dense_28_narrow",
+      "source_group": "glass/dense",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.16587302088737488,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_dense_28_wider",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.05079364776611328,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_28_shallower",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.011111140251159668,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_28_deep",
+      "source_group": "glass/dense",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.13253968954086304,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_dense_28_moderate_dropout",
+      "source_group": "glass/dense",
+      "expected": "regularization_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.11031746864318848,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_28_strong_dropout",
+      "source_group": "glass/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.1230158805847168,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "glass_dense_28_moderate_decay",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.011111140251159668,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_28_strong_decay",
+      "source_group": "glass/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.12142857909202576,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "glass_dense_28_wrong_loss",
+      "source_group": "glass/dense",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.06587302684783936,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "glass_dense_28_skip_update",
+      "source_group": "glass/dense",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.1547619104385376,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "glass_dense_28_zero_weights",
+      "source_group": "glass/dense",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.2658730298280716,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "glass_dense_74_repeat",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.04206347465515137,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_74_narrow",
+      "source_group": "glass/dense",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.2380952388048172,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_dense_74_wider",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.09206351637840271,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_74_shallower",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.03015872836112976,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_74_deep",
+      "source_group": "glass/dense",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.10476192831993103,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_dense_74_moderate_dropout",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.011111140251159668,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_74_strong_dropout",
+      "source_group": "glass/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.08571431040763855,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "glass_dense_74_moderate_decay",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_74_strong_decay",
+      "source_group": "glass/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.054761916399002075,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "glass_dense_74_wrong_loss",
+      "source_group": "glass/dense",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.032539695501327515,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "glass_dense_74_skip_update",
+      "source_group": "glass/dense",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.2380952388048172,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "glass_dense_74_zero_weights",
+      "source_group": "glass/dense",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.2380952388048172,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "glass_dense_103_repeat",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.011111080646514893,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_103_narrow",
+      "source_group": "glass/dense",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.3928571790456772,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_dense_103_wider",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.011111080646514893,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_103_shallower",
+      "source_group": "glass/dense",
+      "expected": "layer_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.08888894319534302,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_dense_103_deep",
+      "source_group": "glass/dense",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.22936514019966125,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_dense_103_moderate_dropout",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": -0.011904716491699219,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_103_strong_dropout",
+      "source_group": "glass/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.13333338499069214,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "glass_dense_103_moderate_decay",
+      "source_group": "glass/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_dense_103_strong_decay",
+      "source_group": "glass/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.19841274619102478,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "glass_dense_103_wrong_loss",
+      "source_group": "glass/dense",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.15714290738105774,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "glass_dense_103_skip_update",
+      "source_group": "glass/dense",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.3817460685968399,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "glass_dense_103_zero_weights",
+      "source_group": "glass/dense",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.3817460685968399,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "glass_recurrent_28_repeat",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.20000000298023224,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_28_narrow",
+      "source_group": "glass/recurrent",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.20000000298023224,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_recurrent_28_wider",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.01111111044883728,
+      "baseline": "layer_fault",
+      "network": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_recurrent_28_shallower",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.016666680574417114,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_28_deep",
+      "source_group": "glass/recurrent",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.21507936716079712,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_recurrent_28_moderate_dropout",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.01111111044883728,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_28_strong_dropout",
+      "source_group": "glass/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.20000000298023224,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "glass_recurrent_28_moderate_decay",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_28_strong_decay",
+      "source_group": "glass/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.20000000298023224,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "glass_recurrent_28_wrong_loss",
+      "source_group": "glass/recurrent",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.20000000298023224,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "glass_recurrent_28_skip_update",
+      "source_group": "glass/recurrent",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.20000000298023224,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "glass_recurrent_28_zero_weights",
+      "source_group": "glass/recurrent",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.20000000298023224,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "glass_recurrent_74_repeat",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.14206351339817047,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_74_narrow",
+      "source_group": "glass/recurrent",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.05158728361129761,
+      "baseline": "layer_fault",
+      "network": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_recurrent_74_wider",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.15555556118488312,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_74_shallower",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.18888892233371735,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_74_deep",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.030952364206314087,
+      "baseline": "layer_fault",
+      "network": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_recurrent_74_moderate_dropout",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": -0.009523838758468628,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_74_strong_dropout",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.030952364206314087,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_74_moderate_decay",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": -0.011111125349998474,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_74_strong_decay",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.030952364206314087,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_74_wrong_loss",
+      "source_group": "glass/recurrent",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": -0.002380967140197754,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "glass_recurrent_74_skip_update",
+      "source_group": "glass/recurrent",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.030952364206314087,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "glass_recurrent_74_zero_weights",
+      "source_group": "glass/recurrent",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.030952364206314087,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "glass_recurrent_103_repeat",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.10555554926395416,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_103_narrow",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.012698397040367126,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_103_wider",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.09920634329319,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_103_shallower",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.13333334028720856,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_103_deep",
+      "source_group": "glass/recurrent",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.05396825075149536,
+      "baseline": "layer_fault",
+      "network": null,
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "glass_recurrent_103_moderate_dropout",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.03333333134651184,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_103_strong_dropout",
+      "source_group": "glass/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.06507936120033264,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_103_moderate_decay",
+      "source_group": "glass/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.012698397040367126,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_103_strong_decay",
+      "source_group": "glass/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.05396825075149536,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "glass_recurrent_103_wrong_loss",
+      "source_group": "glass/recurrent",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.03095237910747528,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "glass_recurrent_103_skip_update",
+      "source_group": "glass/recurrent",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.05396825075149536,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "glass_recurrent_103_zero_weights",
+      "source_group": "glass/recurrent",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.05396825075149536,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "balance_dense_28_repeat",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.02758622169494629,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_28_narrow",
+      "source_group": "balance/dense",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.30000001192092896,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_dense_28_wider",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_28_shallower",
+      "source_group": "balance/dense",
+      "expected": "layer_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.0942528247833252,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_dense_28_deep",
+      "source_group": "balance/dense",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.06666666269302368,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_dense_28_moderate_dropout",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_28_strong_dropout",
+      "source_group": "balance/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.294252872467041,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_dense_28_moderate_decay",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": -0.0057471394538879395,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_28_strong_decay",
+      "source_group": "balance/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.31149423122406006,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_dense_28_wrong_loss",
+      "source_group": "balance/dense",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.30000001192092896,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "balance_dense_28_skip_update",
+      "source_group": "balance/dense",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.6218390762805939,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "balance_dense_28_zero_weights",
+      "source_group": "balance/dense",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.610344797372818,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "balance_dense_74_repeat",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.005747079849243164,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_74_narrow",
+      "source_group": "balance/dense",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.5712643563747406,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_dense_74_wider",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_74_shallower",
+      "source_group": "balance/dense",
+      "expected": "layer_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.17241376638412476,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_dense_74_deep",
+      "source_group": "balance/dense",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.2551724314689636,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_dense_74_moderate_dropout",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.03333330154418945,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_74_strong_dropout",
+      "source_group": "balance/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.2666666507720947,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_dense_74_moderate_decay",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.005747079849243164,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_74_strong_decay",
+      "source_group": "balance/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.2781609296798706,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_dense_74_wrong_loss",
+      "source_group": "balance/dense",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.2551724314689636,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "balance_dense_74_skip_update",
+      "source_group": "balance/dense",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.5712643563747406,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "balance_dense_74_zero_weights",
+      "source_group": "balance/dense",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.5712643563747406,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "balance_dense_103_repeat",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.005747079849243164,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_103_narrow",
+      "source_group": "balance/dense",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.350574791431427,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_dense_103_wider",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.02758634090423584,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_103_shallower",
+      "source_group": "balance/dense",
+      "expected": "layer_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.22183912992477417,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_dense_103_deep",
+      "source_group": "balance/dense",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.08850574493408203,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_dense_103_moderate_dropout",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_103_strong_dropout",
+      "source_group": "balance/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.24942535161972046,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_dense_103_moderate_decay",
+      "source_group": "balance/dense",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_dense_103_strong_decay",
+      "source_group": "balance/dense",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.32758629322052,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_dense_103_wrong_loss",
+      "source_group": "balance/dense",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.3218391537666321,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "balance_dense_103_skip_update",
+      "source_group": "balance/dense",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.6494253575801849,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "balance_dense_103_zero_weights",
+      "source_group": "balance/dense",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.6494253575801849,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "balance_recurrent_28_repeat",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.20574712753295898,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_28_narrow",
+      "source_group": "balance/recurrent",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.19540229439735413,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_recurrent_28_wider",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.33908045291900635,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_28_shallower",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.12298846244812012,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_28_deep",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": -0.017241358757019043,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_28_moderate_dropout",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.011494219303131104,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_28_strong_dropout",
+      "source_group": "balance/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.13218393921852112,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_recurrent_28_moderate_decay",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_28_strong_decay",
+      "source_group": "balance/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.29310342669487,
+      "baseline": "optimization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_recurrent_28_wrong_loss",
+      "source_group": "balance/recurrent",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.011494219303131104,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "balance_recurrent_28_skip_update",
+      "source_group": "balance/recurrent",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.29310342669487,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "balance_recurrent_28_zero_weights",
+      "source_group": "balance/recurrent",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.29310342669487,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "balance_recurrent_74_repeat",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.01609194278717041,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_74_narrow",
+      "source_group": "balance/recurrent",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.3597700893878937,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_recurrent_74_wider",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.010344743728637695,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_74_shallower",
+      "source_group": "balance/recurrent",
+      "expected": "layer_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.17126435041427612,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_recurrent_74_deep",
+      "source_group": "balance/recurrent",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.27931034564971924,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_recurrent_74_moderate_dropout",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0436781644821167,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_74_strong_dropout",
+      "source_group": "balance/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.1988505721092224,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_recurrent_74_moderate_decay",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_74_strong_decay",
+      "source_group": "balance/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.5149424970149994,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_recurrent_74_wrong_loss",
+      "source_group": "balance/recurrent",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.19310343265533447,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "balance_recurrent_74_skip_update",
+      "source_group": "balance/recurrent",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.5149424970149994,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "balance_recurrent_74_zero_weights",
+      "source_group": "balance/recurrent",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.5149424970149994,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "balance_recurrent_103_repeat",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.03333336114883423,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_103_narrow",
+      "source_group": "balance/recurrent",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.38735634088516235,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_recurrent_103_wider",
+      "source_group": "balance/recurrent",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.03908038139343262,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_103_shallower",
+      "source_group": "balance/recurrent",
+      "expected": "layer_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.1551724076271057,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_recurrent_103_deep",
+      "source_group": "balance/recurrent",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.2551724314689636,
+      "baseline": "layer_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "balance_recurrent_103_moderate_dropout",
+      "source_group": "balance/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.10574716329574585,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_103_strong_dropout",
+      "source_group": "balance/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.24942529201507568,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_recurrent_103_moderate_decay",
+      "source_group": "balance/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.06666666269302368,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "balance_recurrent_103_strong_decay",
+      "source_group": "balance/recurrent",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.32413792610168457,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "balance_recurrent_103_wrong_loss",
+      "source_group": "balance/recurrent",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.24942529201507568,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "balance_recurrent_103_skip_update",
+      "source_group": "balance/recurrent",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.5770114958286285,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "balance_recurrent_103_zero_weights",
+      "source_group": "balance/recurrent",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.5770114958286285,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    }
+  ]
+}

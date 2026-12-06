@@ -50,3 +50,5 @@ The fallback combines the continued Llama adapter with measured differences betw
 On the separate 120-case optimizer-step benchmark, adding the step measurements raised the hybrid from **43 correct suggestions out of 50** to **71 out of 76**. [Hybrid telemetry comparison](results/step_probe_v1/RESULTS.md#llama-experiments)
 
 An external check uses published training runs and a separate reproduction of a reported MNIST error. [Published-run evaluation and MNIST replay](results/real_training_v1/RESULTS.md)
+
+For layer and regularization changes, the optional `--network-telemetry` experiment uses a PyTorch model summary and a validation gap. [Training and held-out results](results/network_v2/RESULTS.md)

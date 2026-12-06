@@ -530,15 +530,16 @@ function renderPairedExplanation(explanation) {
     const items = $('paired-explanation-signals');
     items.replaceChildren();
     const steps = explanation?.step_signals;
-    panel.hidden = !explanation?.signals?.length && !steps?.length;
+    const network = explanation?.network_signals;
+    panel.hidden = !explanation?.signals?.length && !steps?.length && !network?.length;
     if (panel.hidden) return;
-    panel.querySelector('h4').textContent = steps?.length ? 'Mätningar vid optimerarstegen' : 'Mätningar som vägde tyngst';
-    if (steps?.length) {
-      const followUp = stepFollowUpText(explanation.step_follow_up);
-      $('paired-explanation-context').textContent = [
-        followUp, 'A är referensen. Mätvärdena gäller gradienter och ett urval av vikter.'
-      ].filter(Boolean).join(' ');
-      for (const signal of steps) {
+    if (steps?.length || network?.length) {
+      panel.querySelector('h4').textContent = steps?.length
+        ? 'Mätningar vid optimerarstegen' : 'Modellskillnader och validering';
+      $('paired-explanation-context').textContent = steps?.length
+        ? [stepFollowUpText(explanation.step_follow_up), 'A är referensen. Mätvärdena gäller gradienter och ett urval av vikter.'].filter(Boolean).join(' ')
+        : 'A är referensen. B visar ändringarna i modellen och hur valideringen gick.';
+      for (const signal of steps?.length ? steps : network) {
         const format = value => signal.fraction ? `${number(100 * value)} %` : number(value);
         const line = document.createElement('li');
         line.textContent = `${signal.name} · A ${format(signal.reference)} · B ${format(signal.target)}`;
@@ -546,6 +547,7 @@ function renderPairedExplanation(explanation) {
       }
       return;
     }
+    panel.querySelector('h4').textContent = 'Mätningar som vägde tyngst';
     const alternative = AREAS[explanation.alternative_category]?.title?.toLowerCase();
     $('paired-explanation-context').textContent = alternative
       ? `Modellens nästa alternativ var ”${alternative}”. A är referensen och B är körningen som analyseras.`
@@ -606,7 +608,8 @@ $('paired-predict').addEventListener('click',async()=>{
       reference_run_id:chosen[0].run_id,target_run_id:chosen[1].run_id,trusted_reference:true})});
     if (compared !== chosen) return;
     renderPairedExplanation(result.status === 'suggestion' ? result.explanation : null);
-    const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell', step_probe: 'Mätning av optimerarsteg' };
+    const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell',
+      step_probe: 'Mätning av optimerarsteg', network: 'Jämförelse av modellstruktur' };
     const modelName = modelNames[result.source] || 'Modellförslag';
     if (result.category === 'no_injected_fault') {
       $('paired-result').textContent = `${modelName}: Ingen injicerad ändring identifierades. Fortsätt granska kurvorna om träningen avviker.`;

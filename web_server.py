@@ -170,6 +170,8 @@ def main():
                         help="Enable the frozen paired telemetry head for comparable logs without recorded settings.")
     parser.add_argument("--cpu", action="store_true")
     parser.add_argument("--cpu-telemetry", action="store_true", help="Use the portable paired telemetry model.")
+    parser.add_argument("--network-telemetry", action="store_true",
+                        help="Enable experimental layer and regularization suggestions for saved model summaries.")
     parser.add_argument("--no-quantization", action="store_true")
     storage = parser.add_mutually_exclusive_group()
     storage.add_argument("--runs-db", type=Path, default=PROJECT_DIR / "runs" / "modeldoctor.sqlite3")
@@ -192,6 +194,8 @@ def main():
         parser.error("--hybrid-adapter-dir requires --hybrid-model-dir.")
     if args.hybrid_telemetry_freeze and (not args.hybrid_model_dir or not args.hybrid_telemetry_freeze.is_file()):
         parser.error("--hybrid-telemetry-freeze requires an existing freeze file and --hybrid-model-dir.")
+    if args.network_telemetry and not (args.cpu_telemetry or args.hybrid_model_dir):
+        parser.error("--network-telemetry requires --cpu-telemetry or --hybrid-model-dir.")
     with ExitStack() as stack:
         database = args.runs_db
         if args.demo:
@@ -200,7 +204,8 @@ def main():
                                      run_store=RunStore(database), inference_enabled=not args.disable_model,
                                      paired_model_dir=args.paired_model_dir,
                                      hybrid_model_dir=args.hybrid_model_dir, hybrid_adapter_dir=args.hybrid_adapter_dir,
-                                     hybrid_telemetry_freeze=args.hybrid_telemetry_freeze, cpu_telemetry=args.cpu_telemetry)
+                                     hybrid_telemetry_freeze=args.hybrid_telemetry_freeze, cpu_telemetry=args.cpu_telemetry,
+                                     network_telemetry=args.network_telemetry)
         if args.demo:
             try:
                 result = load_demo_runs(service)

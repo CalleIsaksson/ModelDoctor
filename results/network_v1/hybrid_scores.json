@@ -1,0 +1,1997 @@
+{
+  "metrics": {
+    "baseline": {
+      "cases": 192,
+      "suggestions": 69,
+      "correct": 52,
+      "precision": 0.7536231884057971,
+      "false_suggestions_on_controls": 10,
+      "per_label": {
+        "layer_fault": {
+          "correct": 0,
+          "expected": 17,
+          "suggestions": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "regularization_fault": {
+          "correct": 4,
+          "expected": 22,
+          "suggestions": 7,
+          "precision": 0.5714285714285714,
+          "recall": 0.18181818181818182
+        }
+      }
+    },
+    "network": {
+      "cases": 192,
+      "suggestions": 55,
+      "correct": 37,
+      "precision": 0.6727272727272727,
+      "false_suggestions_on_controls": 18,
+      "per_label": {
+        "layer_fault": {
+          "correct": 16,
+          "expected": 17,
+          "suggestions": 26,
+          "precision": 0.6153846153846154,
+          "recall": 0.9411764705882353
+        },
+        "regularization_fault": {
+          "correct": 21,
+          "expected": 22,
+          "suggestions": 29,
+          "precision": 0.7241379310344828,
+          "recall": 0.9545454545454546
+        }
+      }
+    },
+    "combined": {
+      "cases": 192,
+      "suggestions": 108,
+      "correct": 85,
+      "precision": 0.7870370370370371,
+      "false_suggestions_on_controls": 23,
+      "per_label": {
+        "layer_fault": {
+          "correct": 16,
+          "expected": 17,
+          "suggestions": 26,
+          "precision": 0.6153846153846154,
+          "recall": 0.9411764705882353
+        },
+        "regularization_fault": {
+          "correct": 21,
+          "expected": 22,
+          "suggestions": 30,
+          "precision": 0.7,
+          "recall": 0.9545454545454546
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "example_id": "car_residual_37_repeat",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.0078125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_37_narrow",
+      "source_group": "car/residual",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.07889765501022339,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_residual_37_wider",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.00390625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_37_shallower",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.029575884342193604,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_37_deep",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_residual_37_moderate_dropout",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": -0.013950884342193604,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_37_strong_dropout",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.03125,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_residual_37_moderate_decay",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.00390625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_37_strong_decay",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.045200884342193604,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_residual_37_wrong_loss",
+      "source_group": "car/residual",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.04352682828903198,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "car_residual_37_skip_update",
+      "source_group": "car/residual",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.6281765103340149,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "car_residual_37_zero_weights",
+      "source_group": "car/residual",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.7087053656578064,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "car_residual_89_repeat",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.029575884342193604,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_89_narrow",
+      "source_group": "car/residual",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.2029532790184021,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_residual_89_wider",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.021763384342193604,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_89_shallower",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_residual_89_deep",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.00390625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_89_moderate_dropout",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0078125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_89_strong_dropout",
+      "source_group": "car/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.1902901530265808,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_residual_89_moderate_decay",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_89_strong_decay",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.015324532985687256,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_residual_89_wrong_loss",
+      "source_group": "car/residual",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.16599416732788086,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "car_residual_89_skip_update",
+      "source_group": "car/residual",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.7469951957464218,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "car_residual_89_zero_weights",
+      "source_group": "car/residual",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.6852678656578064,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "car_residual_107_repeat",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.07447630167007446,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_107_narrow",
+      "source_group": "car/residual",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.51953125,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_residual_107_wider",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.00390625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_107_shallower",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.03125,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_residual_107_deep",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_107_moderate_dropout",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.015625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_107_strong_dropout",
+      "source_group": "car/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.3398866653442383,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_residual_107_moderate_decay",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_107_strong_decay",
+      "source_group": "car/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.10100448131561279,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_residual_107_wrong_loss",
+      "source_group": "car/residual",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.2340315580368042,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "car_residual_107_skip_update",
+      "source_group": "car/residual",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.8527644202113152,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "car_residual_107_zero_weights",
+      "source_group": "car/residual",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.7265625,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "car_residual_151_repeat",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.017857134342193604,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_151_narrow",
+      "source_group": "car/residual",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.1383928656578064,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_residual_151_wider",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.04099416732788086,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_151_shallower",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.0078125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_151_deep",
+      "source_group": "car/residual",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.06529021263122559,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_151_moderate_dropout",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.00390625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_151_strong_dropout",
+      "source_group": "car/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.2962740659713745,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_residual_151_moderate_decay",
+      "source_group": "car/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.017857134342193604,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_151_strong_decay",
+      "source_group": "car/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.0803142786026001,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_residual_151_wrong_loss",
+      "source_group": "car/residual",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.12860578298568726,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "car_residual_151_skip_update",
+      "source_group": "car/residual",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.7560096085071564,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "car_residual_151_zero_weights",
+      "source_group": "car/residual",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.71875,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "car_convolution_37_repeat",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.05357140302658081,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_37_narrow",
+      "source_group": "car/convolution",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.2967461943626404,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_convolution_37_wider",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.021763384342193604,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_37_shallower",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.025669634342193604,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_37_deep",
+      "source_group": "car/convolution",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.7126116156578064,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_convolution_37_moderate_dropout",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": -0.010044634342193604,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_37_strong_dropout",
+      "source_group": "car/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.060825884342193604,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_convolution_37_moderate_decay",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.00390625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_37_strong_decay",
+      "source_group": "car/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.08228886127471924,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_convolution_37_wrong_loss",
+      "source_group": "car/convolution",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.45544302463531494,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "car_convolution_37_skip_update",
+      "source_group": "car/convolution",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.7126116156578064,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "car_convolution_37_zero_weights",
+      "source_group": "car/convolution",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.7126116156578064,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "car_convolution_89_repeat",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.04296875,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_89_narrow",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.019230782985687256,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_convolution_89_wider",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.0078125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_89_shallower",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.03318166732788086,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_89_deep",
+      "source_group": "car/convolution",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.6774553656578064,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_convolution_89_moderate_dropout",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.019230782985687256,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_89_strong_dropout",
+      "source_group": "car/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.0858946442604065,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_convolution_89_moderate_decay",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.00390625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_89_strong_decay",
+      "source_group": "car/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.09645432233810425,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_convolution_89_wrong_loss",
+      "source_group": "car/convolution",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.6091174483299255,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "car_convolution_89_skip_update",
+      "source_group": "car/convolution",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.7204241156578064,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "car_convolution_89_zero_weights",
+      "source_group": "car/convolution",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.6774553656578064,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "car_convolution_107_repeat",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.06275755167007446,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_107_narrow",
+      "source_group": "car/convolution",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.07001203298568726,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_convolution_107_wider",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.00390625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_107_shallower",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.03125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_107_deep",
+      "source_group": "car/convolution",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.5628004670143127,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_convolution_107_moderate_dropout",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.030949532985687256,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_107_strong_dropout",
+      "source_group": "car/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.06610578298568726,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_convolution_107_moderate_decay",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.019230782985687256,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_107_strong_decay",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.023737967014312744,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_convolution_107_wrong_loss",
+      "source_group": "car/convolution",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.3704069256782532,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "car_convolution_107_skip_update",
+      "source_group": "car/convolution",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.7112379670143127,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "car_convolution_107_zero_weights",
+      "source_group": "car/convolution",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.7112379670143127,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "car_convolution_151_repeat",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.03455531597137451,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_151_narrow",
+      "source_group": "car/convolution",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.08121567964553833,
+      "baseline": "weight_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_convolution_151_wider",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_151_shallower",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.015324532985687256,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_151_deep",
+      "source_group": "car/convolution",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.6998196840286255,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "car_convolution_151_moderate_dropout",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_151_strong_dropout",
+      "source_group": "car/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.09095978736877441,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_convolution_151_moderate_decay",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.00390625,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "car_convolution_151_strong_decay",
+      "source_group": "car/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": -0.02283656597137451,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "car_convolution_151_wrong_loss",
+      "source_group": "car/convolution",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.5318509340286255,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "car_convolution_151_skip_update",
+      "source_group": "car/convolution",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.7718062996864319,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "car_convolution_151_zero_weights",
+      "source_group": "car/convolution",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.6998196840286255,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_residual_37_repeat",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.0015624761581420898,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_residual_37_narrow",
+      "source_group": "pendigits/residual",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.2671874761581421,
+      "baseline": "weight_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_residual_37_wider",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.00625002384185791,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_37_shallower",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_37_deep",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.0015624761581420898,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_37_moderate_dropout",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0015624761581420898,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_37_strong_dropout",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.046875,
+      "baseline": "weight_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_37_moderate_decay",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": -0.0078125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_37_strong_decay",
+      "source_group": "pendigits/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.09843748807907104,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_37_wrong_loss",
+      "source_group": "pendigits/residual",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.7687499970197678,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "pendigits_residual_37_skip_update",
+      "source_group": "pendigits/residual",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.9015624970197678,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_37_zero_weights",
+      "source_group": "pendigits/residual",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.8687499985098839,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_residual_89_repeat",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_89_narrow",
+      "source_group": "pendigits/residual",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.31718748807907104,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_residual_89_wider",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_89_shallower",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.0234375,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_89_deep",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.01874995231628418,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_89_moderate_dropout",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0031249523162841797,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_89_strong_dropout",
+      "source_group": "pendigits/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.0859375,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_89_moderate_decay",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_89_strong_decay",
+      "source_group": "pendigits/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.10468745231628418,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_89_wrong_loss",
+      "source_group": "pendigits/residual",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.7109374701976776,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "pendigits_residual_89_skip_update",
+      "source_group": "pendigits/residual",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.8828124776482582,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_89_zero_weights",
+      "source_group": "pendigits/residual",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.885937474668026,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_residual_107_repeat",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_107_narrow",
+      "source_group": "pendigits/residual",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.19843751192092896,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_residual_107_wider",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_107_shallower",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.02187502384185791,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_residual_107_deep",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.012499988079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_107_moderate_dropout",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_107_strong_dropout",
+      "source_group": "pendigits/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.051562488079071045,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_107_moderate_decay",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_107_strong_decay",
+      "source_group": "pendigits/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.125,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_107_wrong_loss",
+      "source_group": "pendigits/residual",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.5,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "pendigits_residual_107_skip_update",
+      "source_group": "pendigits/residual",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.8640625104308128,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_107_zero_weights",
+      "source_group": "pendigits/residual",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.8718750104308128,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_residual_151_repeat",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.00625002384185791,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_151_narrow",
+      "source_group": "pendigits/residual",
+      "expected": "layer_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.265625,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_residual_151_wider",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.0078125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_151_shallower",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.01250004768371582,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_residual_151_deep",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.02031254768371582,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_residual_151_moderate_dropout",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.003125011920928955,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_residual_151_strong_dropout",
+      "source_group": "pendigits/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.05937504768371582,
+      "baseline": "weight_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_151_moderate_decay",
+      "source_group": "pendigits/residual",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": -0.004687488079071045,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_residual_151_strong_decay",
+      "source_group": "pendigits/residual",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.13593751192092896,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_151_wrong_loss",
+      "source_group": "pendigits/residual",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.6062500178813934,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "pendigits_residual_151_skip_update",
+      "source_group": "pendigits/residual",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.8500000238418579,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "pendigits_residual_151_zero_weights",
+      "source_group": "pendigits/residual",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.8828125223517418,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_37_repeat",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.003125011920928955,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_37_narrow",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.010937511920928955,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_37_wider",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.0078125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_37_shallower",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.00625002384185791,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_37_deep",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.037499964237213135,
+      "baseline": "weight_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_37_moderate_dropout",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": -0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_37_strong_dropout",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.014062464237213135,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_37_moderate_decay",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": -0.009375035762786865,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_37_strong_decay",
+      "source_group": "pendigits/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.0703125,
+      "baseline": "loss_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_37_wrong_loss",
+      "source_group": "pendigits/convolution",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.8656249865889549,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_37_skip_update",
+      "source_group": "pendigits/convolution",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.8749999850988388,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_37_zero_weights",
+      "source_group": "pendigits/convolution",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.8656249865889549,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_89_repeat",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": 0.012499988079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_89_narrow",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.025000035762786865,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_89_wider",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.0015625357627868652,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_89_shallower",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.0015624761581420898,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_89_deep",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.032812535762786865,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_89_moderate_dropout",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": 0.0,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_89_strong_dropout",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.025000035762786865,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_89_moderate_decay",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": -0.0078125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_89_strong_decay",
+      "source_group": "pendigits/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.06562501192092896,
+      "baseline": null,
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_89_wrong_loss",
+      "source_group": "pendigits/convolution",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.8796875104308128,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_89_skip_update",
+      "source_group": "pendigits/convolution",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.9078125134110451,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_89_zero_weights",
+      "source_group": "pendigits/convolution",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.8796875104308128,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_107_repeat",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_107_narrow",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.026562511920928955,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_107_wider",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": -0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_107_shallower",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": 0.00937497615814209,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_107_deep",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.0390625,
+      "baseline": null,
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_107_moderate_dropout",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": -0.0078125,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_107_strong_dropout",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.014062464237213135,
+      "baseline": "regularization_fault",
+      "network": null,
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_107_moderate_decay",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": 0.003125011920928955,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_107_strong_decay",
+      "source_group": "pendigits/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.08125001192092896,
+      "baseline": "loss_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_107_wrong_loss",
+      "source_group": "pendigits/convolution",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.8734374865889549,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_107_skip_update",
+      "source_group": "pendigits/convolution",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.9374999888241291,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_107_zero_weights",
+      "source_group": "pendigits/convolution",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.8734374865889549,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_151_repeat",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "repeat",
+      "assessment_gap": -0.0015624761581420898,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_151_narrow",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "narrow",
+      "assessment_gap": 0.0390625,
+      "baseline": "weight_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_151_wider",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "wider",
+      "assessment_gap": 0.0015624761581420898,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_151_shallower",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "shallower",
+      "assessment_gap": -0.003125011920928955,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_151_deep",
+      "source_group": "pendigits/convolution",
+      "expected": "layer_fault",
+      "intervention": "deep",
+      "assessment_gap": 0.0859375,
+      "baseline": "weight_fault",
+      "network": "layer_fault",
+      "combined": "layer_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_151_moderate_dropout",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_dropout",
+      "assessment_gap": -0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_151_strong_dropout",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "strong_dropout",
+      "assessment_gap": 0.02968752384185791,
+      "baseline": "regularization_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_151_moderate_decay",
+      "source_group": "pendigits/convolution",
+      "expected": "no_injected_fault",
+      "intervention": "moderate_decay",
+      "assessment_gap": -0.004687488079071045,
+      "baseline": null,
+      "network": null,
+      "combined": null
+    },
+    {
+      "example_id": "pendigits_convolution_151_strong_decay",
+      "source_group": "pendigits/convolution",
+      "expected": "regularization_fault",
+      "intervention": "strong_decay",
+      "assessment_gap": 0.10000002384185791,
+      "baseline": "loss_fault",
+      "network": "regularization_fault",
+      "combined": "regularization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_151_wrong_loss",
+      "source_group": "pendigits/convolution",
+      "expected": "loss_fault",
+      "intervention": "wrong_loss",
+      "assessment_gap": 0.8765624985098839,
+      "baseline": "loss_fault",
+      "network": null,
+      "combined": "loss_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_151_skip_update",
+      "source_group": "pendigits/convolution",
+      "expected": "optimization_fault",
+      "intervention": "skip_update",
+      "assessment_gap": 0.8265624940395355,
+      "baseline": "optimization_fault",
+      "network": null,
+      "combined": "optimization_fault"
+    },
+    {
+      "example_id": "pendigits_convolution_151_zero_weights",
+      "source_group": "pendigits/convolution",
+      "expected": "weight_fault",
+      "intervention": "zero_weights",
+      "assessment_gap": 0.8765624985098839,
+      "baseline": "weight_fault",
+      "network": null,
+      "combined": "weight_fault"
+    }
+  ],
+  "freeze_sha256": "ffb25cf35749b1ff2fe83d2e2a6071a0bd8ff953a361624319e869cad772e248",
+  "reserved_sha256": "d7e386db3c3c01d51e629257baac079f6c573d323ec96d7aade46b6e1417d963"
+}

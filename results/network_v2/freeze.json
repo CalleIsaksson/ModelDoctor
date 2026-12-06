@@ -1,0 +1,38 @@
+{
+  "checksums": {
+    "models/modeldoctor_network_v1/policy.json": "8c780bb0d4eca707060d840a91ac416ca6fecab67abe1442d9615efd3714177d",
+    "network_policy.py": "68ce337c56c25dbd36c09a13bfcc0dba8f7bb4ce35c9a3a70cdfaf011ce0ec75",
+    "experiments/validate_network_policy.py": "85b23a2be3e28959f4a3aebc6d29e5cbaea089702f890b02f090e0ea11837e53",
+    "results/network_v1/freeze.json": "ffb25cf35749b1ff2fe83d2e2a6071a0bd8ff953a361624319e869cad772e248",
+    "results/network_v1/reserved.json": "d7e386db3c3c01d51e629257baac079f6c573d323ec96d7aade46b6e1417d963",
+    "data/network_holdout_v2/beans.zip": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+    "data/network_holdout_v2/chess.zip": "bd2c3201aa5a70369bc4ab047180be3dda1805073a483d372cd7b1f31d0f1eb2"
+  },
+  "calibration": {
+    "layer_fault": {
+      "development": {
+        "correct": 25,
+        "warnings": 25,
+        "groups": 6
+      },
+      "reserved": {
+        "correct": 16,
+        "warnings": 17,
+        "groups": 4
+      }
+    },
+    "regularization_fault": {
+      "development": {
+        "correct": 14,
+        "warnings": 14,
+        "groups": 5
+      },
+      "reserved": {
+        "correct": 10,
+        "warnings": 11,
+        "groups": 4
+      }
+    }
+  },
+  "rule": "Require >=85% precision, six correct suggestions and two groups in both prior development and the exploratory reserve."
+}

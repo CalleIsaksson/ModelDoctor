@@ -1,0 +1,20 @@
+{
+  "checksums": {
+    "models/modeldoctor_network_v1/model.json": "56ddbce90e8345b0525e35ef4739661aabc534068ab2872dbff4a57eaeda733f",
+    "models/modeldoctor_cpu_telemetry_v1/model.json": "ac65cad9b45d74f431a4c547436a3ad310d7d9e2a897e79841c7ea4aa46c75ea",
+    "models/modeldoctor_step_probe_v1/model.json": "c330bf955ac704edeea69f421bdf00318a8811c395dcda526e1d21d83b7db16b",
+    "results/network_v1/train.json": "cce3799bb998ce6e4b6f71c45d7eccef4391f0be3fa9fccede178039965627d4",
+    "results/network_v1/development.json": "7b02df5c80b9ec91ee21d0840c55c59ea464b8d6ebe9993cbbc8496a189b994d",
+    "results/network_v1/development_scores.json": "ddd34981a379439101a48a7623d50d0ed19bc47885e845399fe77832626fdb9c",
+    "data/network_holdout_v1/car.zip": "1559d51dcf327f4f8c71b711ceed7fd95a382fc8d8e1998667f4f23b82860403",
+    "data/network_holdout_v1/pendigits.zip": "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+    "experiments/fit_network_diagnostics.py": "cf2fb5a69515fb0fe22a34f5ce14e826ef245e50496b917ecac0913a602b56c2",
+    "experiments/network_benchmark.py": "c957a3aec152c2ccc4a1c61cd9ac5a2cc8e59349328a1ef8ec672e4fed316311",
+    "network_diagnostics.py": "5aa9f8d34f198cd5baca694cca21dad87002690aaaa387a1bfc5ddf2951d84f1",
+    "sdk/modeldoctor_client/model_context.py": "1f4be9035a8606abfa51ae719cf229caeb3e436d5519b0e4634bfedfd224e34a",
+    "generate_aligned_telemetry_50.py": "20efafc76c886933e09b25c8cf718c70124c2490e4c208a2486ef5afa82ff9fd",
+    "fault_data.py": "315c6f5f78026d6f04cac0126fb253ffd0f6f7e505446d5d078aa1cad25de281"
+  },
+  "target": "An isolated capacity or regularization change with an assessment drop of at least five points.",
+  "policy": "Per category: lowest development threshold with at least 85% precision, 10 correct suggestions and three independent source groups."
+}

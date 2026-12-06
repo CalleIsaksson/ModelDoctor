@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "model_sha256": "56ddbce90e8345b0525e35ef4739661aabc534068ab2872dbff4a57eaeda733f",
+  "minimum_validation_gap": {
+    "layer_fault": 0.05,
+    "regularization_fault": 0.075
+  }
+}

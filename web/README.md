@@ -237,6 +237,28 @@ suggests a code check when the target has missing gradients, gradients with
 no observed updates, or constant sampled starting weights. Two or more measured
 epochs covering at least half the run are required.
 
+### Measure layer and regularization changes
+
+Gather the model summary after initializing the PyTorch model and optimizer.
+Add it to the SDK configuration for each run.
+
+```python
+from modeldoctor_client import Run
+from modeldoctor_client.model_context import MODEL_CONTEXT, model_context
+
+config = {MODEL_CONTEXT: model_context(model, optimizer), "learning_rate": 0.001}
+run = Run("experiment", project="classifier", dataset="images-v2 / split-42",
+          architecture="CNN", metric_name="accuracy", config=config)
+```
+
+Log `train_loss`, `val_loss`, `train_acc` and `val_acc` through at least three
+epochs. Use the same epoch numbers, dataset split, architecture family and
+other recorded settings on both runs. Add `--network-telemetry` to the CPU or
+hybrid server command to enable experimental suggestions based on the
+summary and curves. The summary describes
+explicit PyTorch dropout modules and optimizer groups. Compare one kind of
+change at a time and verify the suggestion with a matched rerun.
+
 ## Checks
 
 ```powershell

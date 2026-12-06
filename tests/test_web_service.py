@@ -210,6 +210,36 @@ class WebServiceTests(unittest.TestCase):
             self.assertIn("dying_relu", str(error.exception))
             self.assertNotIn("mean_grad,", str(error.exception))
 
+    def test_network_route_uses_matching_runs_with_optional_model_context(self):
+        from sdk.modeldoctor_client import normalize_csv
+        from sdk.modeldoctor_client.model_context import MODEL_CONTEXT
+
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            service.cpu_telemetry = True
+            prefix = "epoch,train_loss,val_loss,train_acc,val_acc\n0,1.5,1.5,.4,.4\n"
+            context = {"parameters": 850, "parameterized_modules": 4, "dropout_max": .1, "weight_decay_max": .01}
+            target_context = {**context, "dropout_max": .9}
+            runs["reference"].update(csv=normalize_csv(prefix + "1,.9,.9,.8,.8\n2,.4,.5,.9,.85\n"),
+                                     config={MODEL_CONTEXT: context})
+            runs["target"].update(csv=normalize_csv(prefix + "1,1.4,1.4,.4,.4\n2,1.4,1.4,.4,.4\n"),
+                                  config={MODEL_CONTEXT: target_context})
+            with patch.object(service, "_diagnose_network",
+                              return_value=("regularization_fault", {"network_signals": []})) as diagnose:
+                with self.assertRaisesRegex(ValueError, "träningssignaler"):
+                    service.analyze_paired("reference", "target", True)
+                diagnose.assert_not_called()
+                service.network_telemetry = True
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual((result["status"], result["category"], result["source"]),
+                                 ("suggestion", "regularization_fault", "network"))
+                self.assertEqual(diagnose.call_args.args[-2:], (target_context, context))
+                runs["target"]["config"]["learning_rate"] = .001
+                diagnose.reset_mock()
+                with self.assertRaisesRegex(ValueError, "träningssignaler"):
+                    service.analyze_paired("reference", "target", True)
+                diagnose.assert_not_called()
+
     def test_paired_analysis_explains_missing_model_dependencies(self):
         with tempfile.TemporaryDirectory() as directory:
             service, _ = self.paired_fixture(directory)

@@ -13,9 +13,15 @@ __pycache__/
 !/models/modeldoctor_step_probe_v1/
 /models/modeldoctor_step_probe_v1/*
 !/models/modeldoctor_step_probe_v1/model.json
+!/models/modeldoctor_network_v1/
+/models/modeldoctor_network_v1/*
+!/models/modeldoctor_network_v1/model.json
+!/models/modeldoctor_network_v1/policy.json
 /ModelDoctor-demo.zip
 data/lcbench/
 /data/real_training_inputs_v1/
+/data/network_holdout_v1/*.zip
+/data/network_holdout_v2/*.zip
 data/*.zip
 data/deep4ge/raw/
 data/external_candidates/*/files/

@@ -11,6 +11,14 @@ test('optimizer checks distinguish missing gradients from weights that did not m
   assert.equal(stepFollowUpText('future_code'), '');
 });
 
+test('model context displays measured differences with readable labels', () => {
+  const run = {report:{inspection:{best_validation:null}}, config:{
+    modeldoctor_model_context:{parameters:80, dropout_max:.1}
+  }};
+  const changed = {...run, config:{modeldoctor_model_context:{parameters:32, dropout_max:.1}}};
+  assert.deepEqual(comparison(run, changed).settings, [{key:'Antal parametrar', a:80, b:32}]);
+});
+
 test('paired CPU uncertainty explains incompatible inputs and preserves the generic fallback', () => {
   assert.match(pairedUncertaintyText('different_configuration'), /olika registrerade inställningar/);
   assert.match(pairedUncertaintyText('different_epoch_counts'), /olika många loggade epoker/);
