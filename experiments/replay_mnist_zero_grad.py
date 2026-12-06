@@ -41,7 +41,7 @@ def load_mnist(path, device):
             tensors(x_test[:2000], y_test[:2000]))
 
 
-def replay(data, seed, clear_gradients):
+def replay(data, seed, clear_gradients, *, include_log=False):
     torch.manual_seed(seed)
     (tx, ty), (vx, vy), (ax, ay) = data
     model = nn.Sequential(nn.Conv2d(1, 32, 3), nn.ReLU(), nn.Conv2d(32, 64, 3), nn.MaxPool2d(2),
@@ -81,9 +81,12 @@ def replay(data, seed, clear_gradients):
     with torch.inference_mode():
         hits = torch.cat([model(inputs).argmax(dim=1) for inputs in ax.split(128)]) == ay
     observed = log_to_input(history, "CNN")
-    return {"observed": observed, "step": summarize_probe(history),
-            "logged_accuracy": history[-1]["val_acc"], "assessment_accuracy": float(hits.float().mean()),
-            "input_sha256": input_hash(observed)}
+    result = {"observed": observed, "step": summarize_probe(history),
+              "logged_accuracy": history[-1]["val_acc"], "assessment_accuracy": float(hits.float().mean()),
+              "input_sha256": input_hash(observed)}
+    if include_log:
+        result["log"] = history
+    return result
 
 
 def main(path, out):

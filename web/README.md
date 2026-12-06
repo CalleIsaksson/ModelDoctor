@@ -190,11 +190,13 @@ The CPU and Llama telemetry models use measured logs. CatBoost's hyperparameter
 route also uses recorded setting changes. The SDK collects training signals and
 metadata such as project and dataset names.
 
-With `--cpu-telemetry`, `POST /api/paired-analyze` returns `uncertainty_reason`
-when it abstains. `different_configuration`, `different_epoch_counts` and
-`insufficient_curve_points` describe why the pair could not be scored.
-`uncertain_model` means the model scored the pair and withheld a suggestion.
-The field is `null` when the response contains a suggestion.
+In CPU telemetry and hybrid modes, `POST /api/paired-analyze` can return HTTP
+200 with `status: "uncertain"`. The reason `identical_observations` indicates
+that the available diagnostic measurements are identical. The reason
+`missing_training_signals` includes the internal measurements missing from at
+least one of the logs. Both saved runs remain available for chart comparison
+and CSV export. The CPU route also reports `different_configuration`,
+`different_epoch_counts`, `insufficient_curve_points` and `uncertain_model`.
 
 ### Measure optimizer steps in PyTorch
 

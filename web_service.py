@@ -48,6 +48,12 @@ def _matching_schedule(target_log, ref_log):
     return True
 
 
+def _paired_uncertain(reference_id, target_id, mode, reason, **details):
+    return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
+            "status": "uncertain", "category": None, "source": None, "mode": mode,
+            "explanation": None, "uncertainty_reason": reason, **details}
+
+
 def prepare_upload(csv_text, architecture):
     if not isinstance(csv_text, str) or len(csv_text.encode("utf-8")) > MAX_UPLOAD_BYTES:
         raise ValueError("CSV-filen får vara högst 5 MB.")
@@ -195,7 +201,10 @@ class ModelDoctorService:
                         "status": "suggestion", "category": label, "source": source,
                         "mode": "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry",
                         "explanation": explanation}
+        telemetry_mode = "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry" if self.cpu_telemetry else None
         if input_hash(ref_input) == input_hash(target_input):
+            if telemetry_mode:
+                return _paired_uncertain(reference_id, target_id, telemetry_mode, "identical_observations")
             raise ValueError("Referensen och körningen måste innehålla olika mätningar.")
         if missing_signals:
             sparse_intervention = False
@@ -203,6 +212,9 @@ class ModelDoctorService:
                 from hybrid_inference import intervention_features
                 sparse_intervention = intervention_features(target_input, ref_input, target_config, ref_config) is not None
             if not sparse_intervention:
+                if telemetry_mode:
+                    return _paired_uncertain(reference_id, target_id, telemetry_mode, "missing_training_signals",
+                                             missing_signals=sorted(missing_signals))
                 raise ValueError("Båda körningarna behöver 22 uppmätta interna träningssignaler. "
                                  "Saknas i minst en körning: " + ", ".join(sorted(missing_signals)) + ".")
         if self.hybrid_model_dir is not None:

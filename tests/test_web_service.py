@@ -190,8 +190,8 @@ class WebServiceTests(unittest.TestCase):
                 {**runs["target"], "csv": runs["target"]["csv"].replace(",6,0,0,", ",0,,,")},
             ):
                 with patch.object(service.run_store, "get", side_effect=lambda run_id: changed if run_id == "target" else runs[run_id]):
-                    with self.assertRaises(ValueError):
-                        service.analyze_paired("reference", "target", True)
+                    result = service.analyze_paired("reference", "target", True)
+                    self.assertEqual((result["status"], result["category"]), ("uncertain", None))
 
     def test_paired_analysis_rejects_identical_or_missing_signals(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -226,8 +226,8 @@ class WebServiceTests(unittest.TestCase):
                                   config={MODEL_CONTEXT: target_context})
             with patch.object(service, "_diagnose_network",
                               return_value=("regularization_fault", {"network_signals": []})) as diagnose:
-                with self.assertRaisesRegex(ValueError, "träningssignaler"):
-                    service.analyze_paired("reference", "target", True)
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["uncertainty_reason"], "missing_training_signals")
                 diagnose.assert_not_called()
                 service.network_telemetry = True
                 result = service.analyze_paired("reference", "target", True)
@@ -236,8 +236,8 @@ class WebServiceTests(unittest.TestCase):
                 self.assertEqual(diagnose.call_args.args[-2:], (target_context, context))
                 runs["target"]["config"]["learning_rate"] = .001
                 diagnose.reset_mock()
-                with self.assertRaisesRegex(ValueError, "träningssignaler"):
-                    service.analyze_paired("reference", "target", True)
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["uncertainty_reason"], "missing_training_signals")
                 diagnose.assert_not_called()
 
     def test_paired_analysis_explains_missing_model_dependencies(self):
@@ -260,8 +260,10 @@ class WebServiceTests(unittest.TestCase):
             with patch.object(service, "status", return_value={"paired_available": True}), \
                  patch.object(service, "_diagnose_steps", wraps=service._diagnose_steps) as probe, \
                  patch("hybrid_inference.HybridModel") as load:
-                with self.assertRaisesRegex(ValueError, "träningssignaler"):
-                    service.analyze_paired("reference", "target", True)
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual((result["status"], result["category"]), ("uncertain", None))
+                self.assertEqual(result["uncertainty_reason"], "missing_training_signals")
+                self.assertIn("mean_grad", result["missing_signals"])
                 load.assert_not_called()
                 runs["target"]["config"] = {**config, "learning_rate": .0001}
                 probe.reset_mock()
@@ -270,6 +272,16 @@ class WebServiceTests(unittest.TestCase):
                 self.assertEqual(result["source"], "catboost")
                 probe.assert_not_called()
                 self.assertTrue(load.return_value.predict.call_args.kwargs["intervention_only"])
+
+    def test_telemetry_abstains_when_the_observations_match(self):
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            service.cpu_telemetry = True
+            runs["target"]["csv"] = runs["reference"]["csv"]
+            result = service.analyze_paired("reference", "target", True)
+            self.assertEqual((result["status"], result["category"], result["uncertainty_reason"]),
+                             ("uncertain", None, "identical_observations"))
+            self.assertIsNone(service.cpu_telemetry_loaded)
 
     def test_opt_in_paired_telemetry_only_runs_when_hybrid_abstains_without_settings(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -389,6 +401,28 @@ class WebHTTPTests(unittest.TestCase):
             analyze.assert_called_once_with("a", "b", True)
             self.assertEqual(self.request("POST", "/api/paired-analyze", payload,
                 {"Content-Type": "application/json", "Origin": "https://other.example"})[0], 403)
+
+    def test_sparse_runs_remain_readable_after_http_diagnosis_abstains(self):
+        from run_store import RunStore
+        from sdk.modeldoctor_client import normalize_csv
+
+        with tempfile.TemporaryDirectory() as work, patch.object(self.service, "cpu_telemetry", True), \
+                patch.object(self.service, "run_store", RunStore(Path(work) / "runs.db")):
+            for name, loss in (("saved-reference", ".48"), ("saved-target", ".91")):
+                status, _ = self.request("POST", "/api/runs", {
+                    "run_id": name, "status": "completed", "project": "test", "dataset": "same split",
+                    "architecture": "FNN", "metric_name": "accuracy",
+                    "csv": normalize_csv(f"epoch,train_loss,val_loss\n0,1,1\n1,.7,{loss}\n"),
+                })
+                self.assertEqual(status, 200)
+            status, body = self.request("POST", "/api/paired-analyze", {
+                "reference_run_id": "saved-reference", "target_run_id": "saved-target", "trusted_reference": True})
+            result = json.loads(body)
+            self.assertEqual((status, result["status"], result["uncertainty_reason"]),
+                             (200, "uncertain", "missing_training_signals"))
+            status, body = self.request("GET", "/api/runs/saved-target")
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body)["report"]["curves"]["val_loss"], [1., .91])
 
 
 if __name__ == "__main__":

@@ -23,6 +23,8 @@ test('paired CPU uncertainty explains incompatible inputs and preserves the gene
   assert.match(pairedUncertaintyText('different_configuration'), /olika registrerade inställningar/);
   assert.match(pairedUncertaintyText('different_epoch_counts'), /olika många loggade epoker/);
   assert.match(pairedUncertaintyText('insufficient_curve_points'), /train_acc och val_acc/);
+  assert.match(pairedUncertaintyText('missing_training_signals'), /optimerarstegen/);
+  assert.match(pairedUncertaintyText('identical_observations'), /samma diagnostiska mätningar/);
   assert.match(pairedUncertaintyText('uncertain_model'), /inget kategoriförslag/);
   assert.equal(pairedUncertaintyText(undefined), pairedUncertaintyText('uncertain_model'));
 });
