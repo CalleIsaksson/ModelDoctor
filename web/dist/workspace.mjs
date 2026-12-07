@@ -138,6 +138,7 @@ const stepFollowUps = new Map([
   ['missing_gradients', 'Gradienter saknades vid de uppmätta stegen. Kontrollera att loss.backward() körs och att gradienterna finns kvar när du mäter.'],
   ['gradients_without_updates', 'Gradienter fanns vid mätningen. Urvalet av vikter stod still. Kontrollera att optimizer.step() körs och om gradskalningen hoppar över steget.'],
   ['constant_initialization', 'Alla uppmätta startvikter hade samma värde. Kontrollera hur modellen initialiserar vikterna före första träningssteget.'],
+  ['gradients_carried_between_updates', 'Gradienter fanns kvar vid starten av uppdateringsfönster. Kontrollera att optimizer.zero_grad() körs före första backward i varje planerat fönster.'],
 ]);
 
 export function stepFollowUpText(reason) {

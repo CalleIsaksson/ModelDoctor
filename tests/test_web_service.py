@@ -432,6 +432,29 @@ class WebHTTPTests(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertEqual(json.loads(body)["report"]["curves"]["val_loss"], [1., .91])
 
+    def test_paired_endpoint_detects_carry_over_from_saved_window_measurements(self):
+        from run_store import RunStore
+        from sdk.modeldoctor_client import normalize_csv
+
+        with tempfile.TemporaryDirectory() as work, patch.object(self.service, "cpu_telemetry", True), \
+                patch.object(self.service, "run_store", RunStore(Path(work) / "runs.db")):
+            for name, dirty in (("saved-reference", 0), ("saved-target", 4)):
+                text = ("epoch,train_loss,val_loss,reset_windows,reset_windows_with_gradients\n"
+                        f"0,1,1,4,{dirty}\n1,.7,.5,4,{dirty}\n")
+                status, _ = self.request("POST", "/api/runs", {
+                    "run_id": name, "status": "completed", "project": "test", "dataset": "same split",
+                    "architecture": "FNN", "metric_name": "accuracy", "csv": normalize_csv(text),
+                })
+                self.assertEqual(status, 200)
+            status, body = self.request("POST", "/api/paired-analyze", {
+                "reference_run_id": "saved-reference", "target_run_id": "saved-target", "trusted_reference": True})
+            result = json.loads(body)
+            self.assertEqual((status, result["category"], result["source"]),
+                             (200, "optimization_fault", "gradient_reset"))
+            self.assertEqual(result["explanation"]["step_follow_up"], "gradients_carried_between_updates")
+            self.assertEqual((result["explanation"]["step_signals"][0]["reference"],
+                              result["explanation"]["step_signals"][0]["target"]), (0, 1))
+
 
 if __name__ == "__main__":
     unittest.main()

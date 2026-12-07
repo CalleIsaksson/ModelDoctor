@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from fault_data import CURVES
 from run_store import RunStore
 from sdk.modeldoctor_client import COLUMNS, csv_text, normalize_csv
+from sdk.modeldoctor_client.gradient_reset_probe import RESET_COLUMNS
 from sdk.modeldoctor_client.step_probe import PROBE_COLUMNS, StepProbe
 from web_service import ModelDoctorService
 
@@ -101,8 +102,10 @@ def ambiguity_controls():
     return results
 
 
-def as_csv(rows, *, curves_only=False):
+def as_csv(rows, *, curves_only=False, omit_resets=False):
     columns = ("epoch", *CURVES) if curves_only else (*COLUMNS, *PROBE_COLUMNS)
+    if not curves_only and not omit_resets and any("reset_windows" in row for row in rows):
+        columns += RESET_COLUMNS
     return normalize_csv(csv_text([{key: row.get(key, "") for key in columns} for row in rows], columns))
 
 
@@ -111,7 +114,7 @@ def pair(incident, seed, expected, target, reference, architecture="FNN", metric
             "architecture": architecture, "metric": metric, **settings}
 
 
-def collect(mnist, destination):
+def collect(mnist, destination, *, measure_resets=False):
     import torch
     from experiments.replay_mnist_zero_grad import load_mnist, replay
 
@@ -133,7 +136,8 @@ def collect(mnist, destination):
             pair("missing_backward", seed, "optimization_fault", broken, reference),
             pair("missing_backward", seed, None, alternative, reference),
         ))
-        broken, reference = (replay(data, seed, fixed, include_log=True) for fixed in (False, True))
+        broken, reference = (replay(data, seed, fixed, include_log=True, measure_resets=measure_resets)
+                             for fixed in (False, True))
         if reference["assessment_accuracy"] - broken["assessment_accuracy"] < .05:
             raise ValueError("The gradient reset repair did not reproduce.")
         mnist_pairs.append((seed, broken["log"], reference["log"]))
@@ -159,7 +163,7 @@ def collect(mnist, destination):
                        "ambiguity": ambiguity_controls()})
 
 
-def inspect_pair(service, case, view, run_tag):
+def inspect_pair(service, case, view, run_tag, *, omit_resets=False):
     ids = []
     for side in ("reference", "target"):
         run_id = f"{run_tag}-{side}"
@@ -167,7 +171,7 @@ def inspect_pair(service, case, view, run_tag):
         run = service.ingest({"run_id": run_id, "project": "incident-audit", "dataset": "matched-data",
                               "architecture": case["architecture"], "metric_name": case["metric"],
                               "status": "completed", "config": case.get(f"{side}_config", {}) if view == "available" else {},
-                              "csv": as_csv(rows, curves_only=view == "curves")})["run"]
+                              "csv": as_csv(rows, curves_only=view == "curves", omit_resets=omit_resets)})["run"]
         stored = service.run_store.get(run_id)
         if stored["input_sha256"] != run["input_sha256"] or any(
                 curve != [float(r[key]) for r in rows] for key, curve in stored["report"]["curves"].items()):
@@ -182,7 +186,7 @@ def inspect_pair(service, case, view, run_tag):
     return {key: result.get(key) for key in ("status", "category", "source", "uncertainty_reason")}
 
 
-def evaluate(fixtures, destination):
+def evaluate(fixtures, destination, *, omit_resets=False):
     data = json.loads(fixtures.read_text(encoding="utf-8"))
     rows = []
     with TemporaryDirectory() as work:
@@ -190,7 +194,7 @@ def evaluate(fixtures, destination):
                                      hybrid_adapter_dir=ADAPTER, hybrid_telemetry_freeze=FREEZE)
         for index, case in enumerate(data["pairs"]):
             for view in ("curves", "available"):
-                result = inspect_pair(service, case, view, f"{index}-{view}")
+                result = inspect_pair(service, case, view, f"{index}-{view}", omit_resets=omit_resets)
                 rows.append({**{key: case[key] for key in ("incident", "seed", "expected")}, "view": view, **result})
         same = data["ambiguity"]
         example = pair("controlled_ambiguity", 142, None, same["missing_step"], same["zero_initialization"],
@@ -215,7 +219,12 @@ def evaluate(fixtures, destination):
     files = (ROOT / "web_service.py", ROOT / "run_store.py", ROOT / "fault_data.py",
              ROOT / "models/modeldoctor_step_probe_v1/model.json", FREEZE, HYBRID / "policy.json",
              HYBRID / "intervention.cbm", ADAPTER / "adapter_model.safetensors")
+    from gradient_reset_diagnostics import MODEL_PATH as RESET_MODEL_PATH
+    if RESET_MODEL_PATH.is_file():
+        files += (RESET_MODEL_PATH, ROOT / "gradient_reset_diagnostics.py",
+                  ROOT / "sdk/modeldoctor_client/gradient_reset_probe.py")
     save(destination, {"fixture_sha256": digest(fixtures), "device": data["device"], "torch": data["torch"],
+                       "omit_reset_telemetry": omit_resets,
                        "artifacts": {file.relative_to(ROOT).as_posix(): digest(file) for file in files}, "summary": summary,
                        "ambiguity": {**ambiguity, "metric_logs_identical": True,
                                      "causes": ["optimizer_step_skipped", "all_weights_initialized_to_zero"],
@@ -231,8 +240,10 @@ if __name__ == "__main__":
     mode.add_argument("--collect", type=Path, metavar="MNIST_NPZ")
     mode.add_argument("--report", type=Path)
     parser.add_argument("--fixtures", type=Path, default=DEFAULT_FIXTURES)
+    parser.add_argument("--measure-resets", action="store_true", help="Collect optional reset telemetry for MNIST")
+    parser.add_argument("--omit-reset-telemetry", action="store_true", help="Score the same fixtures without reset columns")
     args = parser.parse_args()
     if args.collect:
-        collect(args.collect, args.fixtures)
+        collect(args.collect, args.fixtures, measure_resets=args.measure_resets)
     else:
-        evaluate(args.fixtures, args.report)
+        evaluate(args.fixtures, args.report, omit_resets=args.omit_reset_telemetry)

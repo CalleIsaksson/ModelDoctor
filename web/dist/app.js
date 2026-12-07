@@ -627,7 +627,8 @@ $('paired-predict').addEventListener('click',async()=>{
     renderPairedExplanation(result.status === 'suggestion' ? result.explanation : null);
     renderPairedMissingSignals(result);
     const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell',
-      step_probe: 'Mätning av optimerarsteg', network: 'Jämförelse av modellstruktur' };
+      step_probe: 'Mätning av optimerarsteg', gradient_reset: 'Mätning före backward',
+      network: 'Jämförelse av modellstruktur' };
     const modelName = modelNames[result.source] || 'Modellförslag';
     if (result.category === 'no_injected_fault') {
       $('paired-result').textContent = `${modelName}: Ingen injicerad ändring identifierades. Fortsätt granska kurvorna om träningen avviker.`;

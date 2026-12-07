@@ -22,7 +22,7 @@ Import a CSV or record each epoch with the PyTorch SDK. The local app keeps trai
 
 ## What we have verified
 
-The hybrid identified **two of three reported incidents** with the available optimizer measurements or settings. It missed a gradient reset bug on MNIST. With metric curves alone, it withheld a diagnosis across these replays. In a separate controlled check, two different faults produced identical training and validation curves. [Product audit](results/incident_audit_v1/RESULTS.md)
+In an audit of **three reported incidents**, the hybrid identified two with the original measurements and all three after adding gradient reset measurements to the MNIST logs. It withheld diagnosis across all comparisons with metric curves alone. [Gradient reset evaluation](results/gradient_reset_v1/RESULTS.md) · [Earlier product audit](results/incident_audit_v1/RESULTS.md)
 
 Controlled results are available for [optimizer and initialization faults](results/step_probe_v1/RESULTS.md), [layer and regularization changes](results/network_v2/RESULTS.md), and [configuration-based hyperparameter warnings](results/hybrid_v2/RESULTS.md).
 

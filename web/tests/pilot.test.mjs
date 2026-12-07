@@ -7,6 +7,7 @@ test('optimizer checks distinguish missing gradients from weights that did not m
   assert.match(stepFollowUpText('missing_gradients'), /loss\.backward/);
   assert.match(stepFollowUpText('gradients_without_updates'), /optimizer\.step/);
   assert.match(stepFollowUpText('constant_initialization'), /startvikter hade samma värde/);
+  assert.match(stepFollowUpText('gradients_carried_between_updates'), /optimizer\.zero_grad/);
   assert.equal(stepFollowUpText(undefined), '');
   assert.equal(stepFollowUpText('future_code'), '');
 });

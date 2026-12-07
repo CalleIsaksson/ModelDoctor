@@ -4,10 +4,12 @@ import {test} from 'node:test';
 import {analyzeCsv, normalizeUploadCsv, parseCsv, parseNumber, REQUIRED_COLUMNS} from '../dist/csv.mjs';
 
 test('expanded upload preserves a measured zero separately from an absent step signal', () => {
-  const upload = normalizeUploadCsv('epoch,train_loss,probe_steps,probe_update_fraction\n0,1,8,0\n1,1,0,\n');
+  const upload = normalizeUploadCsv('epoch,train_loss,probe_steps,probe_update_fraction,reset_windows,reset_windows_with_gradients\n0,1,8,0,8,0\n1,1,0,,,\n');
   const rows = parseCsv(upload.csv);
   assert.deepEqual(rows.map(row => row.probe_update_fraction), ['0', '']);
   assert.deepEqual(rows.map(row => row.probe_steps), ['8', '0']);
+  assert.deepEqual(rows.map(row => row.reset_windows), ['8', '']);
+  assert.deepEqual(rows.map(row => row.reset_windows_with_gradients), ['0', '']);
 });
 
 const fixture = readFileSync(new URL('../dist/examples/rnn_training_log.csv', import.meta.url), 'utf8');

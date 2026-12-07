@@ -210,22 +210,32 @@ metric, epoch numbers and recorded settings.
 
 ```python
 from modeldoctor_client import Run
+from modeldoctor_client.gradient_reset_probe import GradientResetProbe
 from modeldoctor_client.step_probe import StepProbe
 
 probe = StepProbe(model)
+reset_probe = GradientResetProbe(model)
 with Run("investigation", project="classifier", dataset="images-v2 / split-42",
          architecture="CNN", metric_name="accuracy", step_probe=True) as run:
     for epoch in range(epochs):
         for inputs, targets in train_loader:
             optimizer.zero_grad(set_to_none=True)
+            reset_probe.observe_start()
             loss = criterion(model(inputs), targets)
             loss.backward()
             with probe.measure():
                 optimizer.step()
         train_loss, val_loss, train_acc, val_acc = evaluate_epoch()
         run.log(epoch, train_loss=train_loss, val_loss=val_loss,
-                train_acc=train_acc, val_acc=val_acc, signals=probe.end_epoch())
+                train_acc=train_acc, val_acc=val_acc,
+                signals={**probe.end_epoch(), **reset_probe.end_epoch()})
 ```
+
+With intentional gradient accumulation, call `observe_start()` only before
+the first backward of each planned update window, after the expected reset.
+It samples gradients already present at that point. The comparison requires
+matching measured window counts per epoch and a reference with no sampled
+carry-over. The suggested check covers sampled dense gradients.
 
 With gradient accumulation, wrap only the boundary where an update is expected,
 including the final partial accumulation if your loop updates there. With

@@ -112,6 +112,7 @@ class ModelDoctorService:
         self.cpu_telemetry = cpu_telemetry
         self.cpu_telemetry_loaded = None
         self.step_diagnostics_loaded = None
+        self.gradient_reset_loaded = None
         self.network_diagnostics_loaded = None
         self.network_telemetry = network_telemetry
 
@@ -195,6 +196,9 @@ class ModelDoctorService:
         if (step_enabled or self.network_telemetry) and target_config == ref_config:
             suggestion = self._diagnose_steps(target_log, ref_log) if step_enabled else None
             source = "step_probe"
+            if suggestion is None and step_enabled:
+                suggestion = self._diagnose_gradient_reset(target_log, ref_log)
+                source = "gradient_reset"
             if suggestion is None and self.network_telemetry and target_context is not None and ref_context is not None:
                 suggestion = self._diagnose_network(target_log, ref_log, target_input, ref_input, target_context, ref_context)
                 source = "network"
@@ -301,6 +305,19 @@ class ModelDoctorService:
             if self.network_diagnostics_loaded is None:
                 self.network_diagnostics_loaded = ValidatedNetworkModel()
             return self.network_diagnostics_loaded.predict(target, reference, target_context, ref_context)
+
+    def _diagnose_gradient_reset(self, target_log, ref_log):
+        from gradient_reset_diagnostics import MODEL_PATH, GradientResetModel, explain_gradient_reset, reset_features
+
+        features = reset_features(target_log, ref_log)
+        if features is None or not MODEL_PATH.is_file() or not _matching_schedule(target_log, ref_log):
+            return None
+        with self.lock:
+            if self.gradient_reset_loaded is None:
+                self.gradient_reset_loaded = GradientResetModel(MODEL_PATH)
+            if not self.gradient_reset_loaded.predict(*features):
+                return None
+        return "optimization_fault", explain_gradient_reset(*features)
 
     def adapter_fingerprint(self):
         names = ("modeldoctor_config.json", "adapter_model.safetensors", "adapter_model.bin")

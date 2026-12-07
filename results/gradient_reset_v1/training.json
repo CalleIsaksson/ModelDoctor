@@ -1,0 +1,70 @@
+{
+  "torch": "2.13.0+cu130",
+  "training_cases": 54,
+  "development_cases": 36,
+  "programs": {
+    "train": [
+      [
+        "banknote",
+        "dense"
+      ],
+      [
+        "ionosphere",
+        "recurrent"
+      ],
+      [
+        "spambase",
+        "dense"
+      ]
+    ],
+    "development": [
+      [
+        "seeds",
+        "recurrent"
+      ],
+      [
+        "glass",
+        "dense"
+      ]
+    ],
+    "heldout": [
+      [
+        "letters",
+        "residual"
+      ],
+      [
+        "gamma",
+        "convolution"
+      ]
+    ]
+  },
+  "seeds": {
+    "train": [
+      11,
+      48,
+      101
+    ],
+    "development": [
+      23,
+      57,
+      91
+    ],
+    "heldout": [
+      17,
+      74,
+      135
+    ]
+  },
+  "training_data_sha256": [
+    "46d52186b84e20be52918adb93e8fb9926b34795ff7504c24350ae0616a04bbd",
+    "b1ef93de71f97714d3d7d4f58fc9f718da7bbc8ac8a150eff2778616a8097b12",
+    "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9"
+  ],
+  "development_data_sha256": [
+    "1f3f83c0d8485ae9148061389d19628607e3f5660e3d6f40ec9102fb398bb12f",
+    "499c07a17115bf63100bb19cc1fdefad7f464bf5dc2b168930fa2071fd6b6e65"
+  ],
+  "threshold": 0.7,
+  "model_sha256": "ba11b4a4a4d1d2fa722e528b0142b0951eeb8a9549e7a376a3a1afa762e93850",
+  "recipe_sha256": "256f04e12b3ed589080566b958e0f5fa6993c175cf8ec80e68022f579d9de20d"
+}

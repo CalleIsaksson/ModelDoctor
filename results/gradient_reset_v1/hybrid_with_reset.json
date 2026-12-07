@@ -1,0 +1,412 @@
+{
+  "fixture_sha256": "aef4a3c64d9deb3888f4f324a1bcc66e89a9416bd528b4940fe0d9dbe20ff977",
+  "device": "cuda",
+  "torch": "2.13.0+cu130",
+  "omit_reset_telemetry": false,
+  "artifacts": {
+    "web_service.py": "b8a6f319d107d08a78f7414252e5ae12ad2bcb389fc8a3f1517dafea0f445094",
+    "run_store.py": "13b818fa3604c6c337447688de8a0df39f26293a759bf97841571621aa8f5b00",
+    "fault_data.py": "315c6f5f78026d6f04cac0126fb253ffd0f6f7e505446d5d078aa1cad25de281",
+    "models/modeldoctor_step_probe_v1/model.json": "c330bf955ac704edeea69f421bdf00318a8811c395dcda526e1d21d83b7db16b",
+    "results/paired_evidence_v1/freeze.json": "3e86c086e8701fb3bf064e6a47cfe6929f79ccc054fdd0560e59d91347ac48b8",
+    "models/modeldoctor_hybrid_v2/policy.json": "b4240fed6d56d7e29b541c0e3b543a8178a39552dea94d8899541f80c8824e51",
+    "models/modeldoctor_hybrid_v2/intervention.cbm": "af9dd0f1d6d0946128ce01936516303397d30e4c1a8b2c6a21508266da6c5556",
+    "models/modeldoctor_overnight_v5/adapter_model.safetensors": "abddfe1ca68d800b7ef8c39ed579c52db5b6187c90e0b9a1f40300b8482e48f8",
+    "models/modeldoctor_gradient_reset_v1.json": "ba11b4a4a4d1d2fa722e528b0142b0951eeb8a9549e7a376a3a1afa762e93850",
+    "gradient_reset_diagnostics.py": "e3016051451d6d576e8bf9b86650dfec06c958d3d2020f6a2d85f16ef8b0ec19",
+    "sdk/modeldoctor_client/gradient_reset_probe.py": "9ec04ddad7623566bcec7207cacb78077b71aec9cd5ee88f40d8d72932e90e20"
+  },
+  "summary": {
+    "curves": {
+      "incident_groups": 3,
+      "incident_groups_correct_on_all_seeds": 0,
+      "correct_fault_runs": 0,
+      "false_alarms_on_repaired_controls": 0,
+      "uncertain": 18,
+      "rejected": 0
+    },
+    "available": {
+      "incident_groups": 3,
+      "incident_groups_correct_on_all_seeds": 3,
+      "correct_fault_runs": 9,
+      "false_alarms_on_repaired_controls": 0,
+      "uncertain": 9,
+      "rejected": 0
+    }
+  },
+  "ambiguity": {
+    "status": "uncertain",
+    "category": null,
+    "source": null,
+    "uncertainty_reason": "identical_observations",
+    "metric_logs_identical": true,
+    "causes": [
+      "optimizer_step_skipped",
+      "all_weights_initialized_to_zero"
+    ],
+    "healthy_final_validation_loss": 0.004050638526678085,
+    "faulty_final_validation_loss": 0.3242649734020233
+  },
+  "predictions": [
+    {
+      "incident": "missing_backward",
+      "seed": 7,
+      "expected": "optimization_fault",
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 7,
+      "expected": "optimization_fault",
+      "view": "available",
+      "status": "suggestion",
+      "category": "optimization_fault",
+      "source": "step_probe",
+      "uncertainty_reason": null
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 7,
+      "expected": null,
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 7,
+      "expected": null,
+      "view": "available",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 42,
+      "expected": "optimization_fault",
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 42,
+      "expected": "optimization_fault",
+      "view": "available",
+      "status": "suggestion",
+      "category": "optimization_fault",
+      "source": "step_probe",
+      "uncertainty_reason": null
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 42,
+      "expected": null,
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 42,
+      "expected": null,
+      "view": "available",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 113,
+      "expected": "optimization_fault",
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 113,
+      "expected": "optimization_fault",
+      "view": "available",
+      "status": "suggestion",
+      "category": "optimization_fault",
+      "source": "step_probe",
+      "uncertainty_reason": null
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 113,
+      "expected": null,
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_backward",
+      "seed": 113,
+      "expected": null,
+      "view": "available",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 7,
+      "expected": "optimization_fault",
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 7,
+      "expected": "optimization_fault",
+      "view": "available",
+      "status": "suggestion",
+      "category": "optimization_fault",
+      "source": "gradient_reset",
+      "uncertainty_reason": null
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 7,
+      "expected": null,
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 7,
+      "expected": null,
+      "view": "available",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 42,
+      "expected": "optimization_fault",
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 42,
+      "expected": "optimization_fault",
+      "view": "available",
+      "status": "suggestion",
+      "category": "optimization_fault",
+      "source": "gradient_reset",
+      "uncertainty_reason": null
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 42,
+      "expected": null,
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 42,
+      "expected": null,
+      "view": "available",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 113,
+      "expected": "optimization_fault",
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 113,
+      "expected": "optimization_fault",
+      "view": "available",
+      "status": "suggestion",
+      "category": "optimization_fault",
+      "source": "gradient_reset",
+      "uncertainty_reason": null
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 113,
+      "expected": null,
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "missing_zero_grad",
+      "seed": 113,
+      "expected": null,
+      "view": "available",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 7,
+      "expected": "hyperparameter_fault",
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 7,
+      "expected": "hyperparameter_fault",
+      "view": "available",
+      "status": "suggestion",
+      "category": "hyperparameter_fault",
+      "source": "catboost",
+      "uncertainty_reason": null
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 7,
+      "expected": null,
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 7,
+      "expected": null,
+      "view": "available",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 42,
+      "expected": "hyperparameter_fault",
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 42,
+      "expected": "hyperparameter_fault",
+      "view": "available",
+      "status": "suggestion",
+      "category": "hyperparameter_fault",
+      "source": "catboost",
+      "uncertainty_reason": null
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 42,
+      "expected": null,
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 42,
+      "expected": null,
+      "view": "available",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 113,
+      "expected": "hyperparameter_fault",
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 113,
+      "expected": "hyperparameter_fault",
+      "view": "available",
+      "status": "suggestion",
+      "category": "hyperparameter_fault",
+      "source": "catboost",
+      "uncertainty_reason": null
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 113,
+      "expected": null,
+      "view": "curves",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    },
+    {
+      "incident": "low_learning_rate",
+      "seed": 113,
+      "expected": null,
+      "view": "available",
+      "status": "uncertain",
+      "category": null,
+      "source": null,
+      "uncertainty_reason": "missing_training_signals"
+    }
+  ]
+}

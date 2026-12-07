@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 import uuid
 import warnings
 
+from .gradient_reset_probe import RESET_COLUMNS
 from .step_probe import PROBE_COLUMNS
 
 __version__ = "0.2.0"
@@ -39,7 +40,7 @@ def normalize_csv(text):
         raise ValueError("CSV needs epoch and train_loss columns.")
     if len(set(reader.fieldnames)) != len(reader.fieldnames):
         raise ValueError("CSV headers must be unique.")
-    columns = (*COLUMNS, *(name for name in PROBE_COLUMNS if name in reader.fieldnames))
+    columns = (*COLUMNS, *(name for name in (*PROBE_COLUMNS, *RESET_COLUMNS) if name in reader.fieldnames))
     rows = []
     for row in reader:
         if None in row or any(value is None for value in row.values()):
@@ -74,7 +75,7 @@ class Run:
         if architecture not in {"FNN", "CNN", "RNN", "unknown"}:
             raise ValueError("Unsupported architecture.")
         self.endpoint, self.token, self.timeout = endpoint, token, timeout
-        self.signals = (*SIGNALS, *PROBE_COLUMNS) if step_probe else SIGNALS
+        self.signals = (*SIGNALS, *PROBE_COLUMNS, *RESET_COLUMNS) if step_probe else SIGNALS
         self.columns = ("epoch", *CURVES, *self.signals)
         self.directory = Path(data_dir)
         self.rows, self.revision = [], 0

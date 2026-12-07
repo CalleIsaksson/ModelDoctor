@@ -1,0 +1,537 @@
+{
+  "training_sha256": "456cac37b57b67e42d35db1c13de6e373daec5afcc368d0f589d647ad21e1350",
+  "results": {
+    "parent": {
+      "heldout": {
+        "correct": 0,
+        "total": 36,
+        "predictions": [
+          {
+            "example_id": "letters_17_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.33410544609020204
+          },
+          {
+            "example_id": "letters_17_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.33410544609020204
+          },
+          {
+            "example_id": "letters_17_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.4174763523098641
+          },
+          {
+            "example_id": "letters_17_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.3797625672094953
+          },
+          {
+            "example_id": "letters_17_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.3065515639079177
+          },
+          {
+            "example_id": "letters_17_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.37380191181507255
+          },
+          {
+            "example_id": "letters_74_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.3363814958884634
+          },
+          {
+            "example_id": "letters_74_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.3363814958884634
+          },
+          {
+            "example_id": "letters_74_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.3960867926960403
+          },
+          {
+            "example_id": "letters_74_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.36551332130976777
+          },
+          {
+            "example_id": "letters_74_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.2561614887245543
+          },
+          {
+            "example_id": "letters_74_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.392182921701684
+          },
+          {
+            "example_id": "letters_135_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.29600141519775564
+          },
+          {
+            "example_id": "letters_135_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.29600141519775564
+          },
+          {
+            "example_id": "letters_135_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.4296538723138821
+          },
+          {
+            "example_id": "letters_135_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.3086300226846697
+          },
+          {
+            "example_id": "letters_135_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.301976709670659
+          },
+          {
+            "example_id": "letters_135_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.3427021600297425
+          },
+          {
+            "example_id": "gamma_17_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.33016294089872705
+          },
+          {
+            "example_id": "gamma_17_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.33016294089872705
+          },
+          {
+            "example_id": "gamma_17_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.43881786327365124
+          },
+          {
+            "example_id": "gamma_17_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.39656802050854334
+          },
+          {
+            "example_id": "gamma_17_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.422359930727131
+          },
+          {
+            "example_id": "gamma_17_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "layer_fault",
+            "confidence": 0.4012209822715665
+          },
+          {
+            "example_id": "gamma_74_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.5263067377849394
+          },
+          {
+            "example_id": "gamma_74_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.5263067377849394
+          },
+          {
+            "example_id": "gamma_74_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.4390046401834681
+          },
+          {
+            "example_id": "gamma_74_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.41607559510364844
+          },
+          {
+            "example_id": "gamma_74_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.5605918618748963
+          },
+          {
+            "example_id": "gamma_74_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.35460632359757666
+          },
+          {
+            "example_id": "gamma_135_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "layer_fault",
+            "confidence": 0.2537637469915994
+          },
+          {
+            "example_id": "gamma_135_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "layer_fault",
+            "confidence": 0.2537637469915994
+          },
+          {
+            "example_id": "gamma_135_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.395909509681782
+          },
+          {
+            "example_id": "gamma_135_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "layer_fault",
+            "confidence": 0.34086715497412434
+          },
+          {
+            "example_id": "gamma_135_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.4278234207229287
+          },
+          {
+            "example_id": "gamma_135_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.36767943353586735
+          }
+        ]
+      },
+      "mnist": {
+        "correct": 0,
+        "total": 6,
+        "predictions": [
+          {
+            "example_id": "mnist_7_reported_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "loss_fault",
+            "confidence": 0.26322017433434
+          },
+          {
+            "example_id": "mnist_7_repaired_control",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "layer_fault",
+            "confidence": 0.23146049848931466
+          },
+          {
+            "example_id": "mnist_42_reported_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.28350563186883954
+          },
+          {
+            "example_id": "mnist_42_repaired_control",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.2634641807063443
+          },
+          {
+            "example_id": "mnist_113_reported_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "regularization_fault",
+            "confidence": 0.2683881504262491
+          },
+          {
+            "example_id": "mnist_113_repaired_control",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "layer_fault",
+            "confidence": 0.3135494175827053
+          }
+        ]
+      }
+    },
+    "continued": {
+      "heldout": {
+        "correct": 26,
+        "total": 36,
+        "predictions": [
+          {
+            "example_id": "letters_17_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.46195537096931083
+          },
+          {
+            "example_id": "letters_17_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.46195537096931083
+          },
+          {
+            "example_id": "letters_17_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.4593084096737262
+          },
+          {
+            "example_id": "letters_17_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.5335590724605856
+          },
+          {
+            "example_id": "letters_17_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.5762084637692606
+          },
+          {
+            "example_id": "letters_17_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.6321696139460317
+          },
+          {
+            "example_id": "letters_74_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.4464464926879079
+          },
+          {
+            "example_id": "letters_74_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.4464464926879079
+          },
+          {
+            "example_id": "letters_74_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.45424523579138615
+          },
+          {
+            "example_id": "letters_74_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.6357632436399112
+          },
+          {
+            "example_id": "letters_74_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.4751454792736621
+          },
+          {
+            "example_id": "letters_74_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.6288483244884515
+          },
+          {
+            "example_id": "letters_135_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.4635618579677752
+          },
+          {
+            "example_id": "letters_135_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.4635618579677752
+          },
+          {
+            "example_id": "letters_135_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.4163805651506093
+          },
+          {
+            "example_id": "letters_135_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.6287903849969733
+          },
+          {
+            "example_id": "letters_135_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.6302732369170996
+          },
+          {
+            "example_id": "letters_135_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.5115340359757885
+          },
+          {
+            "example_id": "gamma_17_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.5280913581794009
+          },
+          {
+            "example_id": "gamma_17_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.5280913581794009
+          },
+          {
+            "example_id": "gamma_17_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.45764173762668103
+          },
+          {
+            "example_id": "gamma_17_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.46451266081157633
+          },
+          {
+            "example_id": "gamma_17_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.4660006402601401
+          },
+          {
+            "example_id": "gamma_17_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.43342025353795643
+          },
+          {
+            "example_id": "gamma_74_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.5059661517725126
+          },
+          {
+            "example_id": "gamma_74_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.5059661517725126
+          },
+          {
+            "example_id": "gamma_74_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.4381851550484475
+          },
+          {
+            "example_id": "gamma_74_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.6635203995710904
+          },
+          {
+            "example_id": "gamma_74_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.44390660811615396
+          },
+          {
+            "example_id": "gamma_74_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.5558917367986023
+          },
+          {
+            "example_id": "gamma_135_reset_to_none",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.4764795548066127
+          },
+          {
+            "example_id": "gamma_135_reset_in_place",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.4764795548066127
+          },
+          {
+            "example_id": "gamma_135_planned_accumulation",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.6019831093377034
+          },
+          {
+            "example_id": "gamma_135_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.4804950491047506
+          },
+          {
+            "example_id": "gamma_135_intermittent_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.4471373689046871
+          },
+          {
+            "example_id": "gamma_135_missing_reset_with_accumulation",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.6835917642363203
+          }
+        ]
+      },
+      "mnist": {
+        "correct": 6,
+        "total": 6,
+        "predictions": [
+          {
+            "example_id": "mnist_7_reported_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.4619805161521812
+          },
+          {
+            "example_id": "mnist_7_repaired_control",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.511757954214109
+          },
+          {
+            "example_id": "mnist_42_reported_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.4509514809191276
+          },
+          {
+            "example_id": "mnist_42_repaired_control",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.5779061947608453
+          },
+          {
+            "example_id": "mnist_113_reported_missing_reset",
+            "expected_diagnosis": "optimization_fault",
+            "predicted_diagnosis": "optimization_fault",
+            "confidence": 0.4109729434987281
+          },
+          {
+            "example_id": "mnist_113_repaired_control",
+            "expected_diagnosis": "no_injected_fault",
+            "predicted_diagnosis": "no_injected_fault",
+            "confidence": 0.5971197699499341
+          }
+        ]
+      }
+    }
+  }
+}

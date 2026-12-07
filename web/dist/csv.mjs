@@ -7,7 +7,7 @@ export const SIGNALS = ['large_weight_count', 'acc_gap_too_big', 'loss_oscillati
   'gradient_median', 'adjusted_lr', 'mean_activation', 'std_activation', 'mean_grad', 'std_grad'];
 export const REQUIRED_COLUMNS = ['epoch', ...CURVES, ...SIGNALS];
 const PROBE_COLUMNS = ['probe_steps', 'probe_grad_fraction', 'probe_update_fraction',
-  'probe_initial_zero_fraction', 'probe_initial_std'];
+  'probe_initial_zero_fraction', 'probe_initial_std', 'reset_windows', 'reset_windows_with_gradients'];
 export const MAX_BYTES = 5 * 1024 * 1024;
 
 export function parseCsv(text, requiredColumns = REQUIRED_COLUMNS) {

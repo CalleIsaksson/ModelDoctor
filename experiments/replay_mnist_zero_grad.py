@@ -12,6 +12,7 @@ from torch.nn import functional as F
 
 from cpu_telemetry import CpuTelemetryModel
 from fault_data import DYNAMIC_FEATURES, input_hash, log_to_input
+from sdk.modeldoctor_client.gradient_reset_probe import GradientResetProbe
 from sdk.modeldoctor_client.step_probe import StepProbe
 from step_diagnostics import StepDiagnosticModel, summarize_probe
 
@@ -41,13 +42,14 @@ def load_mnist(path, device):
             tensors(x_test[:2000], y_test[:2000]))
 
 
-def replay(data, seed, clear_gradients, *, include_log=False):
+def replay(data, seed, clear_gradients, *, include_log=False, measure_resets=False):
     torch.manual_seed(seed)
     (tx, ty), (vx, vy), (ax, ay) = data
     model = nn.Sequential(nn.Conv2d(1, 32, 3), nn.ReLU(), nn.Conv2d(32, 64, 3), nn.MaxPool2d(2),
                           nn.Flatten(), nn.Linear(9216, 128), nn.ReLU(), nn.Linear(128, 10), nn.LogSoftmax(dim=1)).to(tx.device)
     optimizer = torch.optim.Adam(model.parameters(), lr=.01)
     step_probe = StepProbe(model)
+    reset_probe = GradientResetProbe(model) if measure_resets else None
     history, previous = [], None
     for epoch in range(5):
         model.train()
@@ -55,6 +57,8 @@ def replay(data, seed, clear_gradients, *, include_log=False):
         for inputs, expected in zip(tx.split(30), ty.split(30), strict=True):
             if clear_gradients:
                 optimizer.zero_grad(set_to_none=True)
+            if reset_probe:
+                reset_probe.observe_start()
             predicted = model(inputs)
             loss = F.cross_entropy(predicted, expected)
             loss.backward()
@@ -76,7 +80,7 @@ def replay(data, seed, clear_gradients, *, include_log=False):
                    "gradient_vanish": int(float(gradients.abs().mean()) < 1e-4),
                    "cons_mean_weight_count": int(previous is None or moments[0] == previous[0]),
                    "cons_std_weight_count": int(previous is None or moments[1] == previous[1])}
-        history.append({**row, **step_probe.end_epoch()})
+        history.append({**row, **step_probe.end_epoch(), **(reset_probe.end_epoch() if reset_probe else {})})
         previous = moments
     with torch.inference_mode():
         hits = torch.cat([model(inputs).argmax(dim=1) for inputs in ax.split(128)]) == ay
