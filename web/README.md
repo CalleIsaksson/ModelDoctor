@@ -193,10 +193,13 @@ metadata such as project and dataset names.
 In CPU telemetry and hybrid modes, `POST /api/paired-analyze` can return HTTP
 200 with `status: "uncertain"`. The reason `identical_observations` indicates
 that the available diagnostic measurements are identical. The reason
-`missing_training_signals` includes the internal measurements missing from at
-least one of the logs. Both saved runs remain available for chart comparison
-and CSV export. The CPU route also reports `different_configuration`,
-`different_epoch_counts`, `insufficient_curve_points` and `uncertain_model`.
+`missing_training_signals` includes the combined `missing_signals` list and
+`missing_signals_by_run` with separate lists for the `reference` and `target`
+logs. Open **Visa saknade mätningar** in the comparison to see which CSV
+columns need data for the full telemetry analysis. Both saved runs remain
+available for chart comparison and CSV export. The CPU route also reports
+`different_configuration`, `different_epoch_counts`, `insufficient_curve_points`
+and `uncertain_model`.
 
 ### Measure optimizer steps in PyTorch
 

@@ -408,11 +408,12 @@ class WebHTTPTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as work, patch.object(self.service, "cpu_telemetry", True), \
                 patch.object(self.service, "run_store", RunStore(Path(work) / "runs.db")):
-            for name, loss in (("saved-reference", ".48"), ("saved-target", ".91")):
+            for name, loss, signal in (("saved-reference", ".48", "mean_gradient"),
+                                       ("saved-target", ".91", "std_grad")):
                 status, _ = self.request("POST", "/api/runs", {
                     "run_id": name, "status": "completed", "project": "test", "dataset": "same split",
                     "architecture": "FNN", "metric_name": "accuracy",
-                    "csv": normalize_csv(f"epoch,train_loss,val_loss\n0,1,1\n1,.7,{loss}\n"),
+                    "csv": normalize_csv(f"epoch,train_loss,val_loss,{signal}\n0,1,1,0\n1,.7,{loss},\n"),
                 })
                 self.assertEqual(status, 200)
             status, body = self.request("POST", "/api/paired-analyze", {
@@ -420,6 +421,13 @@ class WebHTTPTests(unittest.TestCase):
             result = json.loads(body)
             self.assertEqual((status, result["status"], result["uncertainty_reason"]),
                              (200, "uncertain", "missing_training_signals"))
+            missing = result["missing_signals_by_run"]
+            self.assertIn("std_grad", missing["reference"])
+            self.assertNotIn("mean_gradient", missing["reference"])
+            self.assertIn("mean_gradient", missing["target"])
+            self.assertNotIn("std_grad", missing["target"])
+            self.assertEqual(result["missing_signals"], sorted(set(missing["reference"]) | set(missing["target"])))
+            self.assertNotIn("adjusted_lr", result["missing_signals"])
             status, body = self.request("GET", "/api/runs/saved-target")
             self.assertEqual(status, 200)
             self.assertEqual(json.loads(body)["report"]["curves"]["val_loss"], [1., .91])

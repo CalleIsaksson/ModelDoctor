@@ -182,12 +182,15 @@ class ModelDoctorService:
         target_log, target_input = prepare_upload(target["csv"], target["architecture"])
         target_config, ref_config = dict(target.get("config", {})), dict(reference.get("config", {}))
         target_context, ref_context = target_config.pop(MODEL_CONTEXT, None), ref_config.pop(MODEL_CONTEXT, None)
-        missing_signals = set()
-        for log in (ref_log, target_log):
+        missing_by_run = {}
+        for side, log in (("reference", ref_log), ("target", target_log)):
             if any(sum(parse_number(row[column]) is not None for row in log) < 2 for column in ("train_loss", "val_loss")):
                 raise ValueError("Båda körningarna behöver minst två uppmätta train_loss- och val_loss-värden.")
-            missing_signals.update(key for key in DYNAMIC_FEATURES if key != "adjusted_lr"
-                                   and not any(parse_number(row[key]) is not None for row in log))
+            missing_by_run[side] = sorted(
+                key for key in DYNAMIC_FEATURES if key != "adjusted_lr"
+                and not any(parse_number(row[key]) is not None for row in log)
+            )
+        missing_signals = sorted(set(missing_by_run["reference"]) | set(missing_by_run["target"]))
         step_enabled = self.cpu_telemetry or self.hybrid_telemetry_freeze is not None
         if (step_enabled or self.network_telemetry) and target_config == ref_config:
             suggestion = self._diagnose_steps(target_log, ref_log) if step_enabled else None
@@ -214,9 +217,9 @@ class ModelDoctorService:
             if not sparse_intervention:
                 if telemetry_mode:
                     return _paired_uncertain(reference_id, target_id, telemetry_mode, "missing_training_signals",
-                                             missing_signals=sorted(missing_signals))
+                                             missing_signals=missing_signals, missing_signals_by_run=missing_by_run)
                 raise ValueError("Båda körningarna behöver 22 uppmätta interna träningssignaler. "
-                                 "Saknas i minst en körning: " + ", ".join(sorted(missing_signals)) + ".")
+                                 "Saknas i minst en körning: " + ", ".join(missing_signals) + ".")
         if self.hybrid_model_dir is not None:
             from hybrid_inference import HybridModel
             with self.lock:

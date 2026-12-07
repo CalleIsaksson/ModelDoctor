@@ -117,12 +117,21 @@ const uncertaintyMessages = new Map([
   ['different_configuration', 'Körningarna har olika registrerade inställningar. Granska skillnaderna nedan eller välj en jämförbar referens.'],
   ['different_epoch_counts', 'Körningarna har olika många loggade epoker. Välj en referens med lika många epoker.'],
   ['insufficient_curve_points', 'Båda körningarna behöver minst två uppmätta värden för varje tränings- och valideringskurva. Kontrollera särskilt train_acc och val_acc.'],
-  ['missing_training_signals', 'Kurvorna är sparade. En diagnos kräver mer underlag. Komplettera med mätningar från träningen, till exempel vid optimerarstegen.'],
+  ['missing_training_signals', 'Kurvorna är sparade. Öppna listan nedan för att se vilka mätningar som saknas för modellanalysen.'],
   ['identical_observations', 'Körningarna har samma diagnostiska mätningar. Komplettera med fler mätningar eller välj en annan referens.'],
 ]);
 
 export function pairedUncertaintyText(reason) {
   return uncertaintyMessages.get(reason) ?? 'Modellen är osäker och ger inget kategoriförslag. Granska kurvorna och ändringarna nedan.';
+}
+
+export function pairedMissingSignalRows(result) {
+  if (result?.uncertainty_reason !== 'missing_training_signals') return [];
+  const missing = result.missing_signals_by_run;
+  const rows = missing
+    ? [['A · Referens', missing.reference], ['B · Undersökt körning', missing.target]]
+    : [['Minst en körning', result.missing_signals]];
+  return rows.filter(([, signals]) => signals?.length);
 }
 
 const stepFollowUps = new Map([

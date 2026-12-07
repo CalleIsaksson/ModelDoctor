@@ -1,7 +1,7 @@
 import {analyzeCsv, normalizeUploadCsv, SIGNALS, MAX_BYTES} from './csv.mjs';
 import {DEMOS, makeDemo} from './demo.mjs';
 import {assessTraining} from './assessment.mjs';
-import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
+import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
 import {AREAS, categoryResult, reviewPlan} from './guidance.mjs';
 import {renderTrainingChart} from './chart.mjs';
 
@@ -558,6 +558,21 @@ function renderPairedExplanation(explanation) {
       items.append(line);
     }
 }
+function renderPairedMissingSignals(result) {
+  const panel = $('paired-missing-signals');
+  const list = $('paired-missing-signals-list');
+  const rows = pairedMissingSignalRows(result);
+  list.replaceChildren();
+  panel.hidden = rows.length === 0;
+  if (panel.hidden) panel.open = false;
+  for (const [label, signals] of rows) {
+    const row = document.createElement('li');
+    const title = document.createElement('strong');
+    title.textContent = label;
+    row.append(title, document.createElement('br'), signals.join(', '));
+    list.append(row);
+  }
+}
 function renderComparison(a,b) {
     const result = comparison(a,b); compared=[a,b];
     $('comparison-panel').hidden=false; $('comparison-description').textContent='Valideringsloss över epoker, tillsammans med ändrade träningsinställningar.';
@@ -582,6 +597,7 @@ function renderComparison(a,b) {
     $('paired-trusted').checked = false; $('paired-trusted').disabled = !eligibility.ready;
     $('paired-predict').disabled = true; $('paired-result').textContent = '';
     renderPairedExplanation(null);
+    renderPairedMissingSignals(null);
     drawComparison(a,b);
 }
 $('compare-runs').addEventListener('click',async()=>{
@@ -603,11 +619,13 @@ $('paired-predict').addEventListener('click',async()=>{
   if (!compared || !$('paired-trusted').checked) return;
   const chosen = compared; $('paired-predict').disabled = true; $('paired-result').textContent = 'Analyserar jämförelsen…';
   renderPairedExplanation(null);
+  renderPairedMissingSignals(null);
   try {
     const result = await apiRequest('/api/paired-analyze',{method:'POST',body:JSON.stringify({api_version:1,
       reference_run_id:chosen[0].run_id,target_run_id:chosen[1].run_id,trusted_reference:true})});
     if (compared !== chosen) return;
     renderPairedExplanation(result.status === 'suggestion' ? result.explanation : null);
+    renderPairedMissingSignals(result);
     const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell',
       step_probe: 'Mätning av optimerarsteg', network: 'Jämförelse av modellstruktur' };
     const modelName = modelNames[result.source] || 'Modellförslag';

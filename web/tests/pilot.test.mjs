@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {analyzeCsv, REQUIRED_COLUMNS} from '../dist/csv.mjs';
-import {comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedUncertaintyText, stepFollowUpText} from '../dist/workspace.mjs';
+import {comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from '../dist/workspace.mjs';
 
 test('optimizer checks distinguish missing gradients from weights that did not move', () => {
   assert.match(stepFollowUpText('missing_gradients'), /loss\.backward/);
@@ -23,10 +23,24 @@ test('paired CPU uncertainty explains incompatible inputs and preserves the gene
   assert.match(pairedUncertaintyText('different_configuration'), /olika registrerade inställningar/);
   assert.match(pairedUncertaintyText('different_epoch_counts'), /olika många loggade epoker/);
   assert.match(pairedUncertaintyText('insufficient_curve_points'), /train_acc och val_acc/);
-  assert.match(pairedUncertaintyText('missing_training_signals'), /optimerarstegen/);
+  assert.match(pairedUncertaintyText('missing_training_signals'), /vilka mätningar som saknas/);
   assert.match(pairedUncertaintyText('identical_observations'), /samma diagnostiska mätningar/);
   assert.match(pairedUncertaintyText('uncertain_model'), /inget kategoriförslag/);
   assert.equal(pairedUncertaintyText(undefined), pairedUncertaintyText('uncertain_model'));
+});
+
+test('missing telemetry lists each affected run and supports the older combined list', () => {
+  const reason = {uncertainty_reason:'missing_training_signals'};
+  assert.deepEqual(pairedMissingSignalRows({...reason,
+    missing_signals_by_run:{reference:['std_grad'],target:['mean_gradient']},
+  }), [['A · Referens', ['std_grad']], ['B · Undersökt körning', ['mean_gradient']]]);
+  assert.deepEqual(pairedMissingSignalRows({...reason,
+    missing_signals_by_run:{reference:[],target:['mean_gradient']},
+  }), [['B · Undersökt körning', ['mean_gradient']]]);
+  assert.deepEqual(pairedMissingSignalRows({...reason, missing_signals:['mean_gradient']}),
+    [['Minst en körning', ['mean_gradient']]]);
+  assert.deepEqual(pairedMissingSignalRows(null), []);
+  assert.deepEqual(pairedMissingSignalRows({uncertainty_reason:'identical_observations'}), []);
 });
 
 function log(train, validation) {
