@@ -307,17 +307,19 @@ class ModelDoctorService:
             return self.network_diagnostics_loaded.predict(target, reference, target_context, ref_context)
 
     def _diagnose_gradient_reset(self, target_log, ref_log):
-        from gradient_reset_diagnostics import MODEL_PATH, GradientResetModel, explain_gradient_reset, reset_features
+        from gradient_reset_diagnostics import (
+            MODEL_PATH, GradientResetModel, compare_reset_measurements, explain_gradient_reset,
+        )
 
-        features = reset_features(target_log, ref_log)
-        if features is None or not MODEL_PATH.is_file() or not _matching_schedule(target_log, ref_log):
+        observed = compare_reset_measurements(target_log, ref_log)
+        if observed is None or not MODEL_PATH.is_file() or not _matching_schedule(target_log, ref_log):
             return None
         with self.lock:
             if self.gradient_reset_loaded is None:
                 self.gradient_reset_loaded = GradientResetModel(MODEL_PATH)
-            if not self.gradient_reset_loaded.predict(*features):
+            if not self.gradient_reset_loaded.predict(*observed.rates):
                 return None
-        return "optimization_fault", explain_gradient_reset(*features)
+        return "optimization_fault", explain_gradient_reset(observed, target_log)
 
     def adapter_fingerprint(self):
         names = ("modeldoctor_config.json", "adapter_model.safetensors", "adapter_model.bin")

@@ -438,9 +438,9 @@ class WebHTTPTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as work, patch.object(self.service, "cpu_telemetry", True), \
                 patch.object(self.service, "run_store", RunStore(Path(work) / "runs.db")):
-            for name, dirty in (("saved-reference", 0), ("saved-target", 4)):
+            for name, middle, last in (("saved-reference", 0, 0), ("saved-target", 5, 7)):
                 text = ("epoch,train_loss,val_loss,reset_windows,reset_windows_with_gradients\n"
-                        f"0,1,1,4,{dirty}\n1,.7,.5,4,{dirty}\n")
+                        f"3,1,1,4,0\n10,.8,.7,5,{middle}\n15,.7,.5,7,{last}\n")
                 status, _ = self.request("POST", "/api/runs", {
                     "run_id": name, "status": "completed", "project": "test", "dataset": "same split",
                     "architecture": "FNN", "metric_name": "accuracy", "csv": normalize_csv(text),
@@ -453,7 +453,11 @@ class WebHTTPTests(unittest.TestCase):
                              (200, "optimization_fault", "gradient_reset"))
             self.assertEqual(result["explanation"]["step_follow_up"], "gradients_carried_between_updates")
             self.assertEqual((result["explanation"]["step_signals"][0]["reference"],
-                              result["explanation"]["step_signals"][0]["target"]), (0, 1))
+                              result["explanation"]["step_signals"][0]["target"]), (0, .75))
+            self.assertEqual(result["explanation"]["gradient_reset"], {
+                "measured_windows_per_run": 16, "reference_windows_with_gradients": 0,
+                "target_windows_with_gradients": 12, "first_target_epoch": 10,
+            })
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {analyzeCsv, REQUIRED_COLUMNS} from '../dist/csv.mjs';
-import {comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from '../dist/workspace.mjs';
+import {comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from '../dist/workspace.mjs';
 
 test('optimizer checks distinguish missing gradients from weights that did not move', () => {
   assert.match(stepFollowUpText('missing_gradients'), /loss\.backward/);
@@ -10,6 +10,16 @@ test('optimizer checks distinguish missing gradients from weights that did not m
   assert.match(stepFollowUpText('gradients_carried_between_updates'), /optimizer\.zero_grad/);
   assert.equal(stepFollowUpText(undefined), '');
   assert.equal(stepFollowUpText('future_code'), '');
+});
+
+test('gradient reset evidence shows actual counts and keeps epoch zero', () => {
+  const evidence = {measured_windows_per_run: 12, reference_windows_with_gradients: 0,
+    target_windows_with_gradients: 9, first_target_epoch: 0};
+  const rows = gradientResetEvidenceRows(evidence);
+  assert.match(rows[0], /A 0 av 12 · B 9 av 12/);
+  assert.match(rows[1], /i B var 0\./);
+  assert.deepEqual(gradientResetEvidenceRows({...evidence, first_target_epoch:null}), [rows[0]]);
+  assert.deepEqual(gradientResetEvidenceRows(undefined), []);
 });
 
 test('model context displays measured differences with readable labels', () => {

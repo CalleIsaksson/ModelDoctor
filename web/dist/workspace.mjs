@@ -144,3 +144,11 @@ const stepFollowUps = new Map([
 export function stepFollowUpText(reason) {
   return stepFollowUps.get(reason) ?? '';
 }
+
+export function gradientResetEvidenceRows(evidence) {
+  if (!evidence) return [];
+  const {measured_windows_per_run: windows, reference_windows_with_gradients: reference,
+    target_windows_with_gradients: target, first_target_epoch: epoch} = evidence;
+  const counts = `Uppdateringsfönster med kvarvarande gradienter · A ${reference} av ${windows} · B ${target} av ${windows}`;
+  return epoch == null ? [counts] : [counts, `Första uppmätta epoken med kvarvarande gradienter i B var ${epoch}.`];
+}

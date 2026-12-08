@@ -1,5 +1,6 @@
 """Classify repeated gradient carry-over across intended update windows."""
 
+from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
@@ -24,18 +25,38 @@ def reset_observations(log):
     return observed if len(observed) >= 2 else None
 
 
-def reset_features(target, reference):
+@dataclass(frozen=True)
+class ResetMeasurement:
+    windows: int
+    target_with_gradients: int
+    reference_with_gradients: int
+    first_target_index: int | None
+
+    @property
+    def rates(self):
+        return self.target_with_gradients / self.windows, self.reference_with_gradients / self.windows
+
+
+def compare_reset_measurements(target, reference):
     """Return measurements only when the observed schedules match."""
     target_rows, reference_rows = reset_observations(target), reset_observations(reference)
     if target_rows is None or reference_rows is None:
         return None
     counts = [count for count, _ in target_rows]
-    if counts != [count for count, _ in reference_rows] or sum(counts) < 8:
-        return None
     windows = sum(counts)
-    target_rate = sum(dirty for _, dirty in target_rows) / windows
-    reference_rate = sum(dirty for _, dirty in reference_rows) / windows
-    return target_rate, reference_rate
+    if counts != [count for count, _ in reference_rows] or windows < 8:
+        return None
+    return ResetMeasurement(
+        windows=windows,
+        target_with_gradients=sum(dirty for _, dirty in target_rows),
+        reference_with_gradients=sum(dirty for _, dirty in reference_rows),
+        first_target_index=next((index for index, (_, dirty) in enumerate(target_rows) if dirty), None),
+    )
+
+
+def reset_features(target, reference):
+    observed = compare_reset_measurements(target, reference)
+    return observed.rates if observed is not None else None
 
 
 class GradientResetModel:
@@ -54,11 +75,20 @@ class GradientResetModel:
         return logit >= math.log(self.threshold / (1 - self.threshold))
 
 
-def explain_gradient_reset(target_rate, reference_rate):
+def explain_gradient_reset(observed, target_log):
+    target_rate, reference_rate = observed.rates
+    first_epoch = (int(float(target_log[observed.first_target_index]["epoch"]))
+                   if observed.first_target_index is not None else None)
     return {
         "step_signals": [
             {"name": "Uppdateringsfönster med kvarvarande gradienter",
              "target": target_rate, "reference": reference_rate, "fraction": True}
         ],
         "step_follow_up": "gradients_carried_between_updates",
+        "gradient_reset": {
+            "measured_windows_per_run": observed.windows,
+            "reference_windows_with_gradients": observed.reference_with_gradients,
+            "target_windows_with_gradients": observed.target_with_gradients,
+            "first_target_epoch": first_epoch,
+        },
     }

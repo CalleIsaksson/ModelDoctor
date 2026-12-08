@@ -235,7 +235,9 @@ With intentional gradient accumulation, call `observe_start()` only before
 the first backward of each planned update window, after the expected reset.
 It samples gradients already present at that point. The comparison requires
 matching measured window counts per epoch and a reference with no sampled
-carry-over. The suggested check covers sampled dense gradients.
+carry-over. The suggested check covers sampled dense gradients. The
+comparison shows affected windows out of all measured windows in each run
+and the first recorded target epoch with carry-over.
 
 With gradient accumulation, wrap only the boundary where an update is expected,
 including the final partial accumulation if your loop updates there. With

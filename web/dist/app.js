@@ -1,7 +1,7 @@
 import {analyzeCsv, normalizeUploadCsv, SIGNALS, MAX_BYTES} from './csv.mjs';
 import {DEMOS, makeDemo} from './demo.mjs';
 import {assessTraining} from './assessment.mjs';
-import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
+import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
 import {AREAS, categoryResult, reviewPlan} from './guidance.mjs';
 import {renderTrainingChart} from './chart.mjs';
 
@@ -533,6 +533,17 @@ function renderPairedExplanation(explanation) {
     const network = explanation?.network_signals;
     panel.hidden = !explanation?.signals?.length && !steps?.length && !network?.length;
     if (panel.hidden) return;
+    const resetRows = gradientResetEvidenceRows(explanation.gradient_reset);
+    if (resetRows.length) {
+      panel.querySelector('h4').textContent = 'Gradienter före första backward';
+      $('paired-explanation-context').textContent = stepFollowUpText(explanation.step_follow_up);
+      for (const text of resetRows) {
+        const line = document.createElement('li');
+        line.textContent = text;
+        items.append(line);
+      }
+      return;
+    }
     if (steps?.length || network?.length) {
       panel.querySelector('h4').textContent = steps?.length
         ? 'Mätningar vid optimerarstegen' : 'Modellskillnader och validering';
