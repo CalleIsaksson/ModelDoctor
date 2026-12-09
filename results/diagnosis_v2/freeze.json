@@ -1,0 +1,70 @@
+{
+  "training": {
+    "programs": [
+      "banknote",
+      "beans",
+      "car",
+      "chess",
+      "gamma",
+      "ionosphere",
+      "letters",
+      "pendigits",
+      "segmentation",
+      "spambase",
+      "vehicles"
+    ],
+    "data_sha256": [
+      "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+      "1559d51dcf327f4f8c71b711ceed7fd95a382fc8d8e1998667f4f23b82860403",
+      "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+      "252e0a78333c108d0ea54537b61154aa781e95a15675e65ddf9b76993617191d",
+      "3b5f07a334697b6cace4fbae22940393a18fee596e73f68d97ce5973d52dc60f",
+      "41bc174b5a27df2c8644b634cfe52a41d89745432a5a44c9a35848455ce874d7",
+      "46d52186b84e20be52918adb93e8fb9926b34795ff7504c24350ae0616a04bbd",
+      "66ca807d5be5e3403cf035a579e85113880c3019d6cde825670deff05a4a71e0",
+      "b1ef93de71f97714d3d7d4f58fc9f718da7bbc8ac8a150eff2778616a8097b12",
+      "bd2c3201aa5a70369bc4ab047180be3dda1805073a483d372cd7b1f31d0f1eb2",
+      "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9"
+    ]
+  },
+  "development": {
+    "programs": [
+      "balance",
+      "glass",
+      "seeds",
+      "wifi",
+      "wine_red"
+    ],
+    "data_sha256": [
+      "1f3f83c0d8485ae9148061389d19628607e3f5660e3d6f40ec9102fb398bb12f",
+      "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+      "499c07a17115bf63100bb19cc1fdefad7f464bf5dc2b168930fa2071fd6b6e65",
+      "4f8ec31ea68c2f9e63f397b4c24cc1e345022b6886ab8f1bd69dd359b230125e",
+      "afb3e4f3674409642e6606e14faf4cb66edc3a8c74034839f1cee4e017c59a4e"
+    ]
+  },
+  "llama": true,
+  "policy": "Measured step diagnoses take priority. For eligible, instrumented pairs the forest decides whether to issue a calibrated diagnosis.",
+  "acceptance": "Require higher accuracy and macro F1 than the current policy, alert precision within one percentage point and no more than three percentage points higher false-alert rate on controls.",
+  "checksums": {
+    "results/network_v1/train.json": "cce3799bb998ce6e4b6f71c45d7eccef4391f0be3fa9fccede178039965627d4",
+    "results/network_v1/reserved.json": "d7e386db3c3c01d51e629257baac079f6c573d323ec96d7aade46b6e1417d963",
+    "results/network_v2/reserved.json": "347203ff46a35ec5356e4db211f02f884818521f1357e3ac4d0d3a9fd3d3934f",
+    "results/step_probe_v1/train.json": "90acfe65767a97d7b0c5d6f57050877047ccf7dc8d9b0424f52a6ddd7094d8a0",
+    "results/step_probe_v1/reserved.json": "73e184f615861b061467eb6af9e29d56e257cd082a5112f1b47e570454568ab8",
+    "results/paired_evidence_v1/train.json": "2134fb4902f508537e0dae41d8cb49e30df92f905be583077d8bd70ffa3cf97b",
+    "results/paired_evidence_v1/reserved.json": "139fc668bc5998686d6b1b54521e97eda3cd3bd3701124b37fc6ecdafb37f37b",
+    "models/modeldoctor_cpu_telemetry_v1/model.json": "ac65cad9b45d74f431a4c547436a3ad310d7d9e2a897e79841c7ea4aa46c75ea",
+    "models/modeldoctor_step_probe_v1/model.json": "c330bf955ac704edeea69f421bdf00318a8811c395dcda526e1d21d83b7db16b",
+    "paired_diagnosis_v2.py": "fe93ed02f18d206c6d968b0a5827b381e41f39ee4dcc4f3864ea34347b46fb90",
+    "experiments/train_diagnosis_v2.py": "a8336875069db8a5d300b734b8160c0b89cbe80b3214bf048151d8b4bdbea43c",
+    "experiments/collect_diagnosis_v2.py": "ec9d41925e34a20ea545307cb46ad98e699c6075c209974b3d66d3eeb2a167d9",
+    "runs/diagnosis_v2/development.json": "b86f8dceb85e03cb27570fb51d80915b22ae8cf67ce02431465ea80b9a81b861",
+    "runs/diagnosis_v2/development_scores.json": "5b7e96b2ef01c18d2944af73222cd4956ebd458eedb7bcc8457e08522d1ade1f",
+    "runs/diagnosis_v2/paired_diagnosis.npz": "56c7fa988bccf0afa54ba33f1d8143e28d32f89f9298464ca396ec21ff6257b7",
+    "runs/diagnosis_v2/llama_training.json": "717d30f5699f0ed0173f770aede0fdc9e0ec22057ea2db6cd27a6989ebe4cf88",
+    "experiments/finetune_diagnosis_v2.py": "ad589db2f61e93f8551f4606890344c2943b1211d0ff0813226e51e99346bac7",
+    "models/llama_paired_evidence_v1/adapter_model.safetensors": "8507941f99cf00781966cf7bba9530f9929cc74e84d8802efa50952a21cb1e65",
+    "runs/diagnosis_v2/llama_adapter/adapter_model.safetensors": "8951a962a3851003f75f60708fc8bfc07c6da159d5c89343d579d99fc6f1846a"
+  }
+}

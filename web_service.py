@@ -111,6 +111,7 @@ class ModelDoctorService:
         self.hybrid_telemetry_loaded = None
         self.cpu_telemetry = cpu_telemetry
         self.cpu_telemetry_loaded = None
+        self.paired_diagnosis_loaded = None
         self.step_diagnostics_loaded = None
         self.gradient_reset_loaded = None
         self.network_diagnostics_loaded = None
@@ -224,6 +225,19 @@ class ModelDoctorService:
                                              missing_signals=missing_signals, missing_signals_by_run=missing_by_run)
                 raise ValueError("Båda körningarna behöver 22 uppmätta interna träningssignaler. "
                                  "Saknas i minst en körning: " + ", ".join(missing_signals) + ".")
+        instrumented_mode = (self.cpu_telemetry if self.hybrid_model_dir is None else
+                             self.hybrid_telemetry_freeze is not None and not (target_config or ref_config))
+        if (instrumented_mode and not missing_signals
+                and _cpu_telemetry_input_issue(target_input, ref_input, target_config, ref_config) is None):
+            decision = self._diagnose_instrumented(target_log, ref_log, target_input, ref_input,
+                                                   target_context, ref_context)
+            if decision is not None:
+                label, = decision
+                if label is None:
+                    return _paired_uncertain(reference_id, target_id, telemetry_mode, "uncertain_model")
+                return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
+                        "status": "suggestion", "category": label, "source": "paired_diagnosis", "mode": telemetry_mode,
+                        "explanation": None, "uncertainty_reason": None}
         if self.hybrid_model_dir is not None:
             from hybrid_inference import HybridModel
             with self.lock:
@@ -279,6 +293,25 @@ class ModelDoctorService:
         return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
                 **result, "model_sha256": config["model_sha256"],
                 "note": "Experimentellt förslag utifrån en användarvald referens; inte en fastställd grundorsak."}
+
+    def _diagnose_instrumented(self, target_log, ref_log, target, reference, target_context, ref_context):
+        from step_diagnostics import summarize_probe
+
+        probe, reference_probe = summarize_probe(target_log), summarize_probe(ref_log)
+        if probe is None or reference_probe is None or not _matching_schedule(target_log, ref_log):
+            return None
+        from paired_diagnosis_v2 import MODEL_PATH, PairedDiagnosisModel
+
+        if not MODEL_PATH.is_file():
+            return None
+        with self.lock:
+            if self.paired_diagnosis_loaded is None:
+                self.paired_diagnosis_loaded = PairedDiagnosisModel()
+            label = self.paired_diagnosis_loaded.predict({
+                **target, "trusted_reference": reference, "probe": probe, "reference_probe": reference_probe,
+                "model_context": target_context, "reference_context": ref_context,
+            })
+        return (label,)
 
     def _diagnose_steps(self, target_log, ref_log):
         from step_diagnostics import MODEL_PATH, StepDiagnosticModel, explain_steps, summarize_probe

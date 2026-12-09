@@ -210,6 +210,29 @@ class WebServiceTests(unittest.TestCase):
             self.assertIn("dying_relu", str(error.exception))
             self.assertNotIn("mean_grad,", str(error.exception))
 
+    def test_instrumented_pair_preserves_the_trained_models_abstention(self):
+        from sdk.modeldoctor_client.step_probe import PROBE_COLUMNS
+
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            service.cpu_telemetry = True
+            for run in runs.values():
+                header, *rows = run["csv"].splitlines()
+                run["csv"] = "\n".join([header + "," + ",".join(PROBE_COLUMNS),
+                                         *(row + ",6,1,1,0,0.22" for row in rows)])
+            with patch("paired_diagnosis_v2.PairedDiagnosisModel") as load:
+                predict = load.return_value.predict
+                predict.side_effect = ["regularization_fault", None]
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual((result["status"], result["category"], result["source"]),
+                                 ("suggestion", "regularization_fault", "paired_diagnosis"))
+                self.assertEqual(predict.call_args.args[0]["probe"]["probe_update_fraction"], 1.)
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual((result["status"], result["category"], result["uncertainty_reason"]),
+                                 ("uncertain", None, "uncertain_model"))
+                self.assertIsNone(service.cpu_telemetry_loaded)
+                load.assert_called_once()
+
     def test_network_route_uses_matching_runs_with_optional_model_context(self):
         from sdk.modeldoctor_client import normalize_csv
         from sdk.modeldoctor_client.model_context import MODEL_CONTEXT
