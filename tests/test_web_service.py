@@ -241,6 +241,36 @@ class WebServiceTests(unittest.TestCase):
                 self.assertIsNone(service.cpu_telemetry_loaded)
                 load.assert_called_once()
 
+    def test_measured_model_change_runs_only_after_the_comparison_model_abstains(self):
+        from sdk.modeldoctor_client.model_context import MODEL_CONTEXT
+        from sdk.modeldoctor_client.step_probe import PROBE_COLUMNS
+
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            service.cpu_telemetry = True
+            context = {"parameters": 850, "parameterized_modules": 4, "dropout_max": .1, "weight_decay_max": .01}
+            target_context = {**context, "parameters": 180}
+            for name, run in runs.items():
+                header, *rows = run["csv"].splitlines()
+                run["csv"] = "\n".join([header + "," + ",".join(PROBE_COLUMNS),
+                                         *(row + ",6,1,1,0,0.22" for row in rows)])
+                run["config"] = {MODEL_CONTEXT: target_context if name == "target" else context}
+            evidence = {"network_signals": [{"name": "Antal parametrar", "reference": 850, "target": 180, "fraction": False}]}
+            artifact = Path(directory) / "model_change.json"
+            artifact.write_text("fixture", encoding="utf-8")
+            with patch("paired_diagnosis_v2.PairedDiagnosisModel") as existing, \
+                 patch("model_change_diagnostics.MODEL_PATH", artifact), \
+                 patch("model_change_diagnostics.ModelChangeDiagnostic") as specialist:
+                existing.return_value.predict.side_effect = ["loss_fault", None]
+                specialist.return_value.predict.return_value = ("layer_fault", evidence)
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual((result["category"], result["source"]), ("loss_fault", "paired_diagnosis"))
+                specialist.assert_not_called()
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual((result["category"], result["source"]), ("layer_fault", "model_change"))
+                self.assertEqual(result["explanation"], evidence)
+                self.assertEqual(specialist.return_value.predict.call_args.args[-2:], (target_context, context))
+
     def test_network_route_uses_matching_runs_with_optional_model_context(self):
         from sdk.modeldoctor_client import normalize_csv
         from sdk.modeldoctor_client.model_context import MODEL_CONTEXT

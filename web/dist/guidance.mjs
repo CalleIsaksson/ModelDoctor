@@ -51,6 +51,10 @@ export function categoryResult(report,exampleCategory=null) {
   return null;
 }
 
+export function pairedNextCheck(category) {
+  return areaSteps(category, 'unknown', 'general')[0] ?? null;
+}
+
 export function reviewPlan(report,{exampleCategory=null,area='auto',task='unknown'}={}) {
   const category=categoryResult(report,exampleCategory), findings=report.inspection?.findings || [], checks=[];
   const has=id=>findings.some(item=>item.id===id);

@@ -4,6 +4,8 @@ ModelDoctor compares two neural-network training runs and suggests where to inve
 
 On **288 PyTorch run pairs from three held-out programs**, the instrumented model reached **95.8% accuracy** and **0.859 macro-F1**. The faults were introduced under controlled conditions and both runs included optimizer-step measurements. The model found 4 of 9 layer faults and 5 of 11 regularization faults. [Benchmark and limitations](results/diagnosis_v2/RESULTS.md)
 
+On a further 420 pairs with new fault severities, the capacity specialist found three more layer faults with no additional false alerts. Regularization remained undetected in that test. [Latest evaluation](results/diagnosis_v3/RESULTS.md)
+
 ![ModelDoctor comparing two measured UCI Rice runs, showing their validation curves and suggesting a check of the loss function.](docs/images/cpu-demo.png)
 
 ## What the demo shows

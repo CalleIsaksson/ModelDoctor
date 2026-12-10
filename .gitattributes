@@ -37,3 +37,6 @@ models/modeldoctor_paired_v2/*.json -text
 /models/modeldoctor_paired_diagnosis_v2.npz binary
 /paired_diagnosis_v2.py -text
 /results/diagnosis_v2/*.json -text
+/models/modeldoctor_model_change_v1.json -text
+/model_change_diagnostics.py -text
+/results/diagnosis_v3/*.json -text

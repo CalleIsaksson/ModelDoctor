@@ -15,6 +15,7 @@ __pycache__/
 !/models/modeldoctor_step_probe_v1/model.json
 !/models/modeldoctor_gradient_reset_v1.json
 !/models/modeldoctor_paired_diagnosis_v2.npz
+!/models/modeldoctor_model_change_v1.json
 !/models/modeldoctor_network_v1/
 /models/modeldoctor_network_v1/*
 !/models/modeldoctor_network_v1/model.json

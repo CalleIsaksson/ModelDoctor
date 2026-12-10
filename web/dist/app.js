@@ -2,7 +2,7 @@ import {analyzeCsv, normalizeUploadCsv, SIGNALS, MAX_BYTES} from './csv.mjs';
 import {DEMOS, makeDemo} from './demo.mjs';
 import {assessTraining} from './assessment.mjs';
 import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
-import {AREAS, categoryResult, reviewPlan} from './guidance.mjs';
+import {AREAS, categoryResult, pairedNextCheck, reviewPlan} from './guidance.mjs';
 import {renderTrainingChart} from './chart.mjs';
 
 const $ = id => document.getElementById(id);
@@ -525,6 +525,30 @@ const telemetrySignals = {
   mean_gradient_last: 'Gradientmått vid slutet (mean_gradient)',
   std_activation_mean: 'Genomsnittlig aktiveringsspridning',
 };
+
+function renderPairedStatus(text = '', tone = '', category = null) {
+  const status = $('paired-result');
+  status.textContent = text;
+  status.dataset.tone = tone;
+  const next = $('paired-next-check');
+  const check = category ? pairedNextCheck(category) : null;
+  next.hidden = !check;
+  next.open = false;
+  $('paired-next-check-title').textContent = check ? check.title : '';
+  $('paired-next-check-body').textContent = check ? check.how : '';
+}
+
+function appendPairedMeasurement(items, name, reference, target) {
+  const row = document.createElement('li');
+  row.className = 'paired-measurement';
+  for (const text of [name, `A · ${reference}`, `B · ${target}`]) {
+    const column = document.createElement('span');
+    column.textContent = text;
+    row.append(column);
+  }
+  items.append(row);
+}
+
 function renderPairedExplanation(explanation) {
     const panel = $('paired-explanation');
     const items = $('paired-explanation-signals');
@@ -549,12 +573,10 @@ function renderPairedExplanation(explanation) {
         ? 'Mätningar vid optimerarstegen' : 'Modellskillnader och validering';
       $('paired-explanation-context').textContent = steps?.length
         ? [stepFollowUpText(explanation.step_follow_up), 'A är referensen. Mätvärdena gäller gradienter och ett urval av vikter.'].filter(Boolean).join(' ')
-        : 'A är referensen. B visar ändringarna i modellen och hur valideringen gick.';
+        : 'Loggade modellskillnader tillsammans med det uppmätta valideringsresultatet.';
       for (const signal of steps?.length ? steps : network) {
         const format = value => signal.fraction ? `${number(100 * value)} %` : number(value);
-        const line = document.createElement('li');
-        line.textContent = `${signal.name} · A ${format(signal.reference)} · B ${format(signal.target)}`;
-        items.append(line);
+        appendPairedMeasurement(items, signal.name, format(signal.reference), format(signal.target));
       }
       return;
     }
@@ -564,9 +586,8 @@ function renderPairedExplanation(explanation) {
       ? `Modellens nästa alternativ var ”${alternative}”. A är referensen och B är körningen som analyseras.`
       : 'A är referensen. Värdena visar uppmätta skillnader mellan körningarna.';
     for (const signal of explanation.signals) {
-      const line = document.createElement('li');
-      line.textContent = `${telemetrySignals[signal.signal] ?? signal.signal} · A ${number(signal.reference)} · B ${number(signal.target)}`;
-      items.append(line);
+      appendPairedMeasurement(items, telemetrySignals[signal.signal] ?? signal.signal,
+                              number(signal.reference), number(signal.target));
     }
 }
 function renderPairedMissingSignals(result) {
@@ -602,11 +623,12 @@ function renderComparison(a,b) {
       $('comparison-summary').textContent += ` Första gemensamma epok med olika loggad learning rate: ${rates.epoch} (A: ${rates.reference}, B: ${rates.target}). Kontrollera om schemat ändrades avsiktligt.`;
     }
     $('paired-box').hidden = !(state.api.local && state.api.paired_available);
-    $('paired-context').textContent = `A: ${a.name} · B: ${b.name}`;
+    $('paired-reference-name').textContent = a.name;
+    $('paired-target-name').textContent = b.name;
     $('paired-note').textContent = eligibility.reason;
     $('paired-note').hidden = !eligibility.reason;
     $('paired-trusted').checked = false; $('paired-trusted').disabled = !eligibility.ready;
-    $('paired-predict').disabled = true; $('paired-result').textContent = '';
+    $('paired-predict').disabled = true; renderPairedStatus();
     renderPairedExplanation(null);
     renderPairedMissingSignals(null);
     drawComparison(a,b);
@@ -628,7 +650,7 @@ $('paired-swap').addEventListener('click',()=>{
 $('paired-trusted').addEventListener('change',()=>{ $('paired-predict').disabled = !$('paired-trusted').checked || !compared; });
 $('paired-predict').addEventListener('click',async()=>{
   if (!compared || !$('paired-trusted').checked) return;
-  const chosen = compared; $('paired-predict').disabled = true; $('paired-result').textContent = 'Analyserar jämförelsen…';
+  const chosen = compared; $('paired-predict').disabled = true; renderPairedStatus('Analyserar jämförelsen…', 'working');
   renderPairedExplanation(null);
   renderPairedMissingSignals(null);
   try {
@@ -639,16 +661,17 @@ $('paired-predict').addEventListener('click',async()=>{
     renderPairedMissingSignals(result);
     const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell',
       step_probe: 'Mätning av optimerarsteg', gradient_reset: 'Mätning före backward',
-      network: 'Jämförelse av modellstruktur', paired_diagnosis: 'Tränad jämförelsemodell' };
+      network: 'Jämförelse av modellstruktur', paired_diagnosis: 'Tränad jämförelsemodell',
+      model_change: 'Modell för uppmätta ändringar' };
     const modelName = modelNames[result.source] || 'Modellförslag';
     if (result.category === 'no_injected_fault') {
-      $('paired-result').textContent = `${modelName}: Ingen injicerad ändring identifierades. Fortsätt granska kurvorna om träningen avviker.`;
+      renderPairedStatus('Ingen injicerad ändring identifierades. Fortsätt granska kurvorna om träningen avviker.', 'uncertain');
+    } else if (result.status === 'suggestion' && Object.hasOwn(AREAS, result.category)) {
+      renderPairedStatus(`${AREAS[result.category].title} · ${modelName} föreslår att du granskar området.`, 'suggestion', result.category);
     } else {
-      $('paired-result').textContent = result.status === 'suggestion' && AREAS[result.category]
-        ? `${modelName}: ${AREAS[result.category].title}. Granska området i kod och konfiguration.`
-        : pairedUncertaintyText(result.uncertainty_reason);
+      renderPairedStatus(pairedUncertaintyText(result.uncertainty_reason), 'uncertain');
     }
-  } catch (error) { if (compared === chosen) $('paired-result').textContent = error.message; }
+  } catch (error) { if (compared === chosen) renderPairedStatus(error.message, 'error'); }
   finally { if (compared === chosen) $('paired-predict').disabled = !$('paired-trusted').checked; }
 });
 $('confirm-delete').addEventListener('click',async()=>{

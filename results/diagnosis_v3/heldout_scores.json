@@ -1,0 +1,4406 @@
+{
+  "pairs": 420,
+  "metrics": {
+    "before": {
+      "accuracy": 0.8404761904761905,
+      "macro_f1": 0.6859880510823907,
+      "alerts": 95,
+      "correct_alerts": 94,
+      "alert_precision": 0.9894736842105263,
+      "false_alerts_on_controls": 1,
+      "by_category": {
+        "no_injected_fault": {
+          "precision": 0.796923076923077,
+          "recall": 0.9961538461538462,
+          "f1": 0.8854700854700854,
+          "support": 260
+        },
+        "layer_fault": {
+          "precision": 0.8888888888888888,
+          "recall": 0.18181818181818182,
+          "f1": 0.3018867924528302,
+          "support": 44
+        },
+        "loss_fault": {
+          "precision": 1.0,
+          "recall": 0.8666666666666667,
+          "f1": 0.9285714285714286,
+          "support": 30
+        },
+        "optimization_fault": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "weight_fault": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "regularization_fault": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 26
+        }
+      }
+    },
+    "after": {
+      "accuracy": 0.8476190476190476,
+      "macro_f1": 0.7019104892816234,
+      "alerts": 98,
+      "correct_alerts": 97,
+      "alert_precision": 0.9897959183673469,
+      "false_alerts_on_controls": 1,
+      "by_category": {
+        "no_injected_fault": {
+          "precision": 0.8043478260869565,
+          "recall": 0.9961538461538462,
+          "f1": 0.8900343642611683,
+          "support": 260
+        },
+        "layer_fault": {
+          "precision": 0.9166666666666666,
+          "recall": 0.25,
+          "f1": 0.39285714285714285,
+          "support": 44
+        },
+        "loss_fault": {
+          "precision": 1.0,
+          "recall": 0.8666666666666667,
+          "f1": 0.9285714285714286,
+          "support": 30
+        },
+        "optimization_fault": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "weight_fault": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "regularization_fault": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 26
+        }
+      }
+    },
+    "llama_before_forced": {
+      "accuracy": 0.3761904761904762,
+      "macro_f1": 0.37615148865148856,
+      "alerts": 347,
+      "correct_alerts": 88,
+      "alert_precision": 0.25360230547550433,
+      "false_alerts_on_controls": 190,
+      "by_category": {
+        "no_injected_fault": {
+          "precision": 0.958904109589041,
+          "recall": 0.2692307692307692,
+          "f1": 0.42042042042042044,
+          "support": 260
+        },
+        "layer_fault": {
+          "precision": 0.09,
+          "recall": 0.20454545454545456,
+          "f1": 0.125,
+          "support": 44
+        },
+        "loss_fault": {
+          "precision": 0.3170731707317073,
+          "recall": 0.8666666666666667,
+          "f1": 0.4642857142857143,
+          "support": 30
+        },
+        "optimization_fault": {
+          "precision": 0.3,
+          "recall": 0.9,
+          "f1": 0.45,
+          "support": 30
+        },
+        "weight_fault": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "support": 30
+        },
+        "regularization_fault": {
+          "precision": 0.15,
+          "recall": 0.23076923076923078,
+          "f1": 0.18181818181818182,
+          "support": 26
+        }
+      }
+    },
+    "llama_after_forced": {
+      "accuracy": 0.4166666666666667,
+      "macro_f1": 0.4991861259986299,
+      "alerts": 348,
+      "correct_alerts": 105,
+      "alert_precision": 0.3017241379310345,
+      "false_alerts_on_controls": 190,
+      "by_category": {
+        "no_injected_fault": {
+          "precision": 0.9722222222222222,
+          "recall": 0.2692307692307692,
+          "f1": 0.42168674698795183,
+          "support": 260
+        },
+        "layer_fault": {
+          "precision": 0.14285714285714285,
+          "recall": 0.6136363636363636,
+          "f1": 0.2317596566523605,
+          "support": 44
+        },
+        "loss_fault": {
+          "precision": 0.5789473684210527,
+          "recall": 0.7333333333333333,
+          "f1": 0.6470588235294118,
+          "support": 30
+        },
+        "optimization_fault": {
+          "precision": 0.65,
+          "recall": 0.8666666666666667,
+          "f1": 0.7428571428571429,
+          "support": 30
+        },
+        "weight_fault": {
+          "precision": 0.7407407407407407,
+          "recall": 0.6666666666666666,
+          "f1": 0.7017543859649122,
+          "support": 30
+        },
+        "regularization_fault": {
+          "precision": 0.18518518518518517,
+          "recall": 0.38461538461538464,
+          "f1": 0.25,
+          "support": 26
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "example_id": "transfusion_residual_38_repeat",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_bottleneck",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_quarter_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_double_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_one_layer",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_many_layers",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_no_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_more_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_extreme_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_more_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_extreme_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_wrong_loss",
+      "source_group": "transfusion/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_skip_update",
+      "source_group": "transfusion/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_residual_38_zero_weights",
+      "source_group": "transfusion/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_repeat",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_bottleneck",
+      "source_group": "transfusion/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_quarter_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_double_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_one_layer",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_many_layers",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_no_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_more_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_extreme_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_more_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_extreme_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_wrong_loss",
+      "source_group": "transfusion/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_skip_update",
+      "source_group": "transfusion/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "transfusion_residual_73_zero_weights",
+      "source_group": "transfusion/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_repeat",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_bottleneck",
+      "source_group": "transfusion/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": "layer_fault",
+      "after": "layer_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_quarter_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_double_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_one_layer",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_many_layers",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_no_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_more_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_extreme_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_more_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_extreme_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_wrong_loss",
+      "source_group": "transfusion/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_skip_update",
+      "source_group": "transfusion/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "transfusion_residual_132_zero_weights",
+      "source_group": "transfusion/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_repeat",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_bottleneck",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_quarter_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_double_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_one_layer",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_many_layers",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_no_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_more_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_extreme_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_more_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_extreme_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_wrong_loss",
+      "source_group": "transfusion/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_skip_update",
+      "source_group": "transfusion/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "transfusion_residual_245_zero_weights",
+      "source_group": "transfusion/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_repeat",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_bottleneck",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "bottleneck",
+      "before": "layer_fault",
+      "after": "layer_fault",
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_quarter_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_double_width",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_one_layer",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_many_layers",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_no_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_more_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_extreme_dropout",
+      "source_group": "transfusion/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_more_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_extreme_decay",
+      "source_group": "transfusion/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_wrong_loss",
+      "source_group": "transfusion/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_skip_update",
+      "source_group": "transfusion/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "transfusion_residual_318_zero_weights",
+      "source_group": "transfusion/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_repeat",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_bottleneck",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_quarter_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_double_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_one_layer",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_many_layers",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_no_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_more_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_extreme_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_more_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_extreme_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_wrong_loss",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_skip_update",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_38_zero_weights",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_repeat",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_bottleneck",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_quarter_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_double_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_one_layer",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_many_layers",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_no_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_more_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_extreme_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_more_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_extreme_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_wrong_loss",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_skip_update",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_73_zero_weights",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_repeat",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_bottleneck",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_quarter_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_double_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_one_layer",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_many_layers",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_no_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_more_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_extreme_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_more_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_extreme_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_wrong_loss",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_skip_update",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_132_zero_weights",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_repeat",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_bottleneck",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": "layer_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_quarter_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_double_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_one_layer",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_many_layers",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_no_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_more_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_extreme_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_more_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_extreme_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_wrong_loss",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_skip_update",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_245_zero_weights",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_repeat",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_bottleneck",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": "layer_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_quarter_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_double_width",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_one_layer",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_many_layers",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_no_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_more_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_extreme_dropout",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_more_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_extreme_decay",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_wrong_loss",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_skip_update",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "transfusion_convolution_318_zero_weights",
+      "source_group": "transfusion/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "climate_residual_38_repeat",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_38_bottleneck",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_38_quarter_width",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_38_double_width",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_38_one_layer",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_residual_38_many_layers",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_38_no_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_38_more_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_38_extreme_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_38_more_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_38_extreme_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_38_wrong_loss",
+      "source_group": "climate/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_38_skip_update",
+      "source_group": "climate/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_38_zero_weights",
+      "source_group": "climate/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_repeat",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_bottleneck",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_73_quarter_width",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_double_width",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_one_layer",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_many_layers",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_no_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_more_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_extreme_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_more_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_extreme_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_73_wrong_loss",
+      "source_group": "climate/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_residual_73_skip_update",
+      "source_group": "climate/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_73_zero_weights",
+      "source_group": "climate/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_132_repeat",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "climate_residual_132_bottleneck",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_132_quarter_width",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_132_double_width",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_132_one_layer",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_residual_132_many_layers",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_132_no_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "climate_residual_132_more_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_132_extreme_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_132_more_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_132_extreme_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_residual_132_wrong_loss",
+      "source_group": "climate/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_residual_132_skip_update",
+      "source_group": "climate/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_132_zero_weights",
+      "source_group": "climate/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_245_repeat",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_245_bottleneck",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_residual_245_quarter_width",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_245_double_width",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_245_one_layer",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_245_many_layers",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_245_no_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "climate_residual_245_more_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_245_extreme_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_245_more_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_245_extreme_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_245_wrong_loss",
+      "source_group": "climate/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_residual_245_skip_update",
+      "source_group": "climate/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_245_zero_weights",
+      "source_group": "climate/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_repeat",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_bottleneck",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": "layer_fault",
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_quarter_width",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_double_width",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_one_layer",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_many_layers",
+      "source_group": "climate/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_no_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_more_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_extreme_dropout",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_more_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_extreme_decay",
+      "source_group": "climate/residual",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_residual_318_wrong_loss",
+      "source_group": "climate/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_residual_318_skip_update",
+      "source_group": "climate/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_residual_318_zero_weights",
+      "source_group": "climate/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_repeat",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_bottleneck",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_quarter_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_double_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_one_layer",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_many_layers",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_no_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_more_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_extreme_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_more_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_extreme_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_wrong_loss",
+      "source_group": "climate/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_skip_update",
+      "source_group": "climate/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_38_zero_weights",
+      "source_group": "climate/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_repeat",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_bottleneck",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_quarter_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_double_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_one_layer",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_many_layers",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_no_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_more_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_extreme_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_more_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_extreme_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_wrong_loss",
+      "source_group": "climate/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_skip_update",
+      "source_group": "climate/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_73_zero_weights",
+      "source_group": "climate/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_repeat",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_bottleneck",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_quarter_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_double_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_one_layer",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_many_layers",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_no_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_more_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_extreme_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_more_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_extreme_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_wrong_loss",
+      "source_group": "climate/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_skip_update",
+      "source_group": "climate/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_132_zero_weights",
+      "source_group": "climate/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_repeat",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_bottleneck",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_quarter_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_double_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_one_layer",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_many_layers",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_no_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_more_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_extreme_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_more_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_extreme_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_wrong_loss",
+      "source_group": "climate/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_skip_update",
+      "source_group": "climate/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_245_zero_weights",
+      "source_group": "climate/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_repeat",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_bottleneck",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_quarter_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_double_width",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_one_layer",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_many_layers",
+      "source_group": "climate/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_no_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_more_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_extreme_dropout",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_more_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_extreme_decay",
+      "source_group": "climate/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_wrong_loss",
+      "source_group": "climate/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_skip_update",
+      "source_group": "climate/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "climate_convolution_318_zero_weights",
+      "source_group": "climate/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_repeat",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_bottleneck",
+      "source_group": "occupancy/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": "layer_fault",
+      "after": "layer_fault",
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_quarter_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_double_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_one_layer",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_many_layers",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_no_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_more_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_extreme_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_more_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_extreme_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_wrong_loss",
+      "source_group": "occupancy/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_skip_update",
+      "source_group": "occupancy/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_residual_38_zero_weights",
+      "source_group": "occupancy/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_repeat",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_bottleneck",
+      "source_group": "occupancy/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": "layer_fault",
+      "after": "layer_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_quarter_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_double_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_one_layer",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_many_layers",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_no_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_more_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_extreme_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_more_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_extreme_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_wrong_loss",
+      "source_group": "occupancy/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_skip_update",
+      "source_group": "occupancy/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_residual_73_zero_weights",
+      "source_group": "occupancy/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_repeat",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_bottleneck",
+      "source_group": "occupancy/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_quarter_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_double_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_one_layer",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_many_layers",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_no_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_more_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_extreme_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_more_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_extreme_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_wrong_loss",
+      "source_group": "occupancy/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_skip_update",
+      "source_group": "occupancy/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_residual_132_zero_weights",
+      "source_group": "occupancy/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_repeat",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_bottleneck",
+      "source_group": "occupancy/residual",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_quarter_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_double_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_one_layer",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_many_layers",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_no_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_more_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_extreme_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_more_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_extreme_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_wrong_loss",
+      "source_group": "occupancy/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_skip_update",
+      "source_group": "occupancy/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_residual_245_zero_weights",
+      "source_group": "occupancy/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_repeat",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_bottleneck",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "bottleneck",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_quarter_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_double_width",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_one_layer",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_many_layers",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_no_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_more_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_extreme_dropout",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_more_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_extreme_decay",
+      "source_group": "occupancy/residual",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_wrong_loss",
+      "source_group": "occupancy/residual",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_skip_update",
+      "source_group": "occupancy/residual",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_residual_318_zero_weights",
+      "source_group": "occupancy/residual",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_repeat",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_bottleneck",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": "layer_fault",
+      "after": "layer_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_quarter_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_double_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_one_layer",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_many_layers",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_no_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_more_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_extreme_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_more_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_extreme_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_wrong_loss",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_skip_update",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_38_zero_weights",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_repeat",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_bottleneck",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": "layer_fault",
+      "after": "layer_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_quarter_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_double_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_one_layer",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_many_layers",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_no_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_more_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_extreme_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_more_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_extreme_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_wrong_loss",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_skip_update",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_73_zero_weights",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_repeat",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_bottleneck",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": "layer_fault",
+      "after": "layer_fault",
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_quarter_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_double_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_one_layer",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_many_layers",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_no_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_more_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_extreme_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "layer_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_more_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_extreme_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_wrong_loss",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_skip_update",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_132_zero_weights",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_repeat",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_bottleneck",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": "layer_fault",
+      "after": "layer_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_quarter_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_double_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_one_layer",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_many_layers",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_no_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_more_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_extreme_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_more_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_extreme_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "regularization_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_wrong_loss",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_skip_update",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_245_zero_weights",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_repeat",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "repeat",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_bottleneck",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "layer_fault",
+      "intervention": "bottleneck",
+      "before": "layer_fault",
+      "after": "layer_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_quarter_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "quarter_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_double_width",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "double_width",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_one_layer",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "one_layer",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_many_layers",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "many_layers",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_no_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "no_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_more_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "no_injected_fault",
+      "llama_after_forced": "no_injected_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_extreme_dropout",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_dropout",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "regularization_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_more_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "more_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "layer_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_extreme_decay",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "no_injected_fault",
+      "intervention": "extreme_decay",
+      "before": null,
+      "after": null,
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "regularization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_wrong_loss",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "loss_fault",
+      "intervention": "wrong_loss",
+      "before": "loss_fault",
+      "after": "loss_fault",
+      "llama_before_forced": "loss_fault",
+      "llama_after_forced": "loss_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_skip_update",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "optimization_fault",
+      "intervention": "skip_update",
+      "before": "optimization_fault",
+      "after": "optimization_fault",
+      "llama_before_forced": "optimization_fault",
+      "llama_after_forced": "optimization_fault"
+    },
+    {
+      "example_id": "occupancy_convolution_318_zero_weights",
+      "source_group": "occupancy/convolution",
+      "diagnosis": "weight_fault",
+      "intervention": "zero_weights",
+      "before": "weight_fault",
+      "after": "weight_fault",
+      "llama_before_forced": "weight_fault",
+      "llama_after_forced": "weight_fault"
+    }
+  ],
+  "evaluation_sources": {
+    "programs": [
+      "climate",
+      "occupancy",
+      "transfusion"
+    ],
+    "data_sha256": [
+      "4ae3f46aa98eedff564a9f6924d1635173e2fd2c816004342a9be93076d3a81a",
+      "95c39e2e05972bdc8a9c6fe521184cc8284578885d5b3e0c553d3f7dd9543221",
+      "fe8c0c2b79d1beedf31fbca2db8a97cec3c1b773ee29ed3357a2ff1dc8dd12d0"
+    ]
+  },
+  "benchmark_sha256": "10004042894779d2a3736f60456e0e19ddd52dc49c669493df119dcd7f06b693",
+  "promotion_passed": true,
+  "freeze_sha256": "ec4d3a52e7c927e13e6d8a96fcf2017350f9054404c293eff4579bdf51c1bcf9"
+}

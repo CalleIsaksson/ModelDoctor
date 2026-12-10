@@ -112,6 +112,7 @@ class ModelDoctorService:
         self.cpu_telemetry = cpu_telemetry
         self.cpu_telemetry_loaded = None
         self.paired_diagnosis_loaded = None
+        self.model_change_loaded = None
         self.step_diagnostics_loaded = None
         self.gradient_reset_loaded = None
         self.network_diagnostics_loaded = None
@@ -232,12 +233,12 @@ class ModelDoctorService:
             decision = self._diagnose_instrumented(target_log, ref_log, target_input, ref_input,
                                                    target_context, ref_context)
             if decision is not None:
-                label, = decision
+                label, source, explanation = decision
                 if label is None:
                     return _paired_uncertain(reference_id, target_id, telemetry_mode, "uncertain_model")
                 return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
-                        "status": "suggestion", "category": label, "source": "paired_diagnosis", "mode": telemetry_mode,
-                        "explanation": None, "uncertainty_reason": None}
+                        "status": "suggestion", "category": label, "source": source, "mode": telemetry_mode,
+                        "explanation": explanation, "uncertainty_reason": None}
         if self.hybrid_model_dir is not None:
             from hybrid_inference import HybridModel
             with self.lock:
@@ -301,6 +302,7 @@ class ModelDoctorService:
         if probe is None or reference_probe is None or not _matching_schedule(target_log, ref_log):
             return None
         from paired_diagnosis_v2 import MODEL_PATH, PairedDiagnosisModel
+        from network_diagnostics import LABELS as CHANGE_LABELS, context_category, observations
 
         if not MODEL_PATH.is_file():
             return None
@@ -311,7 +313,20 @@ class ModelDoctorService:
                 **target, "trusted_reference": reference, "probe": probe, "reference_probe": reference_probe,
                 "model_context": target_context, "reference_context": ref_context,
             })
-        return (label,)
+            if label is not None:
+                context = (observations(target, reference, target_context, ref_context)
+                           if label in CHANGE_LABELS else None)
+                return label, "paired_diagnosis", context[2] if context is not None and context[0] == label else None
+            if context_category(target_context, ref_context) == "layer_fault":
+                from model_change_diagnostics import MODEL_PATH as CHANGE_MODEL_PATH, ModelChangeDiagnostic
+
+                if CHANGE_MODEL_PATH.is_file():
+                    if self.model_change_loaded is None:
+                        self.model_change_loaded = ModelChangeDiagnostic()
+                    result = self.model_change_loaded.predict(target, reference, target_context, ref_context)
+                    if result is not None:
+                        return result[0], "model_change", result[1]
+        return None, None, None
 
     def _diagnose_steps(self, target_log, ref_log):
         from step_diagnostics import MODEL_PATH, StepDiagnosticModel, explain_steps, summarize_probe
