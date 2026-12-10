@@ -27,6 +27,18 @@ The continued Llama adapter improved from 21.9% to 35.1% accuracy and from 0.222
 
 We replayed four held-out pairs through the saved-run API in both CPU and hybrid modes. Three produced the expected layer, regularization and loss diagnoses and the fourth produced no alert. In a separate regression check, the hybrid also diagnosed all nine fault runs from the earlier incident audit and left all nine repaired controls without alerts. [Incident audit](../gradient_reset_v1/RESULTS.md)
 
+## Which measurements mattered
+
+We replayed the same 288 frozen pairs after removing selected measurements from both runs. The audit verified the model checksums and reproduced every original diagnosis before comparing the reduced inputs.
+
+| CPU input | Accuracy | Macro-F1 | False alerts | Regularization detected |
+|---|---:|---:|---:|---:|
+| Optimizer steps and model summaries | 95.8% | 0.859 | 1 | 5/11 |
+| Optimizer steps with model summaries omitted | 95.5% | 0.844 | 1 | 4/11 |
+| Original training telemetry without optimizer steps | 87.8% | 0.751 | 22 | 4/11 |
+
+Record optimizer steps in both runs to use the instrumented model. All three rows retain the original training curves and internal signals. Removing the optional model summary changed one diagnosis. Removing optimizer steps switched the CPU path to its existing fallback and changed 28 diagnoses. These results apply to the same three controlled benchmarks and the CPU fallback. [Audit metrics](instrumentation_audit.json) · [SDK logging instructions](../../web/README.md#measure-optimizer-steps-in-pytorch)
+
 ## Reproduce the benchmark
 
 Use the analysis environment from the project root. Put the UCI test archives in `runs/` with the names shown in the collector. Save UCI's `seeds_dataset.txt` as `data/uci_expanded_inputs_v1/seeds.txt`. [Collector and archive URLs](../../experiments/collect_diagnosis_v2.py) · [UCI Seeds](https://archive.ics.uci.edu/dataset/236/seeds)
@@ -40,3 +52,5 @@ python -m experiments.train_diagnosis_v2 heldout
 ```
 
 For the full GPU comparison, run `python -m experiments.finetune_diagnosis_v2` before freezing, add `--llama` to the freeze command and add `--hybrid --llama` to the final score command. Use the existing local hybrid and Llama weights. The new LoRA weights are saved locally under `runs/diagnosis_v2/llama_adapter`. [Freeze manifest](freeze.json) · [LoRA training results](llama_training.json) · [Held-out predictions](heldout_scores.json)
+
+To replay the instrumentation audit with the same held-out measurements, run `python -m experiments.audit_diagnosis_instrumentation`.
