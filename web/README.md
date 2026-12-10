@@ -100,6 +100,17 @@ The UI accepts the token through **Koppla in träningen** and keeps it in page
 memory. This does not replace multi-user identity/permissions or HTTPS for an
 internet product.
 
+### Experimental Llama and CatBoost hybrid
+
+The hybrid combines a fine-tuned Llama 3.2 1B adapter with a CatBoost specialist for recorded hyperparameter changes. Run it from the project directory with the saved local adapters, hybrid artifacts, and the GPU environment.
+
+```powershell
+python -m pip install -r requirements-gpu.txt -r requirements-app.txt
+python web_server.py --hybrid-model-dir models/modeldoctor_hybrid_v2 --hybrid-telemetry-freeze results/paired_evidence_v1/freeze.json
+```
+
+Use comparable runs with the same data split and metric. [Hybrid evaluation](../results/hybrid_v2/RESULTS.md) · [SDK optimizer measurements](#measure-optimizer-steps-in-pytorch)
+
 ## API contract (version 1)
 
 `GET /api/status` returns model availability, mode, required columns, history

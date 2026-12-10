@@ -1,8 +1,10 @@
 """Run the ModelDoctor website locally; no extra web-framework dependencies."""
 
 import argparse
+import csv
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import io
 import json
 import hmac
 import os
@@ -12,6 +14,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
+from fault_data import CURVES, DYNAMIC_FEATURES
 from web_service import MAX_UPLOAD_BYTES, ModelDoctorService
 from run_store import RunStore
 
@@ -151,9 +154,18 @@ def load_demo_runs(service):
         dataset, reference_file, target_file = "XOR", "fnn_xor__101__baseline.csv", "fnn_xor__101__weight_zero.csv"
     common = {"project": "ModelDoctor demo", "dataset": dataset, "architecture": "FNN",
               "metric_name": "accuracy", "status": "completed", "source": "measured training example"}
-    for run_id, name, file in (("reference", "A - Reference", reference_file), ("target", "B - Investigate", target_file)):
-        log = (raw / file).read_text(encoding="utf-8")
-        service.ingest({**common, "run_id": run_id, "name": name, "csv": log})
+    reference = (raw / reference_file).read_text(encoding="utf-8")
+    target = (raw / target_file).read_text(encoding="utf-8")
+    service.ingest({**common, "run_id": "reference", "name": "A - Reference", "csv": reference})
+    service.ingest({**common, "run_id": "target", "name": "B - Investigate", "csv": target})
+    if service.cpu_telemetry:
+        # Show how the same measured run looks when only its training curves were recorded.
+        curves = io.StringIO(newline="")
+        writer = csv.DictWriter(curves, fieldnames=("epoch", *CURVES, *DYNAMIC_FEATURES), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows({key: row[key] for key in ("epoch", *CURVES)}
+                         for row in csv.DictReader(io.StringIO(target)))
+        service.ingest({**common, "run_id": "curves-only", "name": "C - Curves only", "csv": curves.getvalue()})
     return service.analyze_paired("reference", "target", trusted_reference=True)
 
 

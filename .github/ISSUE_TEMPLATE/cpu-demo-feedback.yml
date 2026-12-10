@@ -1,0 +1,28 @@
+name: CPU demo feedback
+description: Tell us what happened when you tried ModelDoctor for the first time.
+title: "[CPU demo] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Python version
+      placeholder: Windows 11, Python 3.14
+    validations:
+      required: true
+  - type: textarea
+    id: first-run
+    attributes:
+      label: How far did you get?
+      description: Follow the README on a fresh checkout. Share roughly how long it took and the first place you paused or needed help. If a command failed, include the command and error without private paths or logs.
+    validations:
+      required: true
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: What did the comparison tell you?
+      description: If you reached the app, say what you understood from the loss suggestion and the curves-only example, and what you would check next.
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Would you try it on your own training?
+      description: Describe a recent training problem where it might help, and what would make it practical to try.

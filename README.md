@@ -1,40 +1,54 @@
 # ModelDoctor
 
-ModelDoctor saves neural-network training and validation metrics, compares runs with a trusted reference, and suggests where to investigate when the measurements support a diagnosis.
+ModelDoctor compares two neural-network training runs and suggests where to investigate when a run behaves unexpectedly. It shows the reference, the run under investigation, and the measurements behind its suggestion.
 
-[Project history](README_HISTORY.md) · [README commits](https://github.com/CalleIsaksson/ModelDoctor/commits/main/README.md)
+On **288 PyTorch run pairs from three held-out programs**, the instrumented model reached **95.8% accuracy** and **0.859 macro-F1**. The faults were introduced under controlled conditions and both runs included optimizer-step measurements. The model found 4 of 9 layer faults and 5 of 11 regularization faults. [Benchmark and limitations](results/diagnosis_v2/RESULTS.md)
+
+![ModelDoctor comparing two measured UCI Rice runs, showing their validation curves and suggesting a check of the loss function.](docs/images/cpu-demo.png)
+
+## What the demo shows
+
+- **A + B — Check the loss function.** Two PyTorch runs use the same UCI Rice data. B deliberately uses L1 loss on its logits. ModelDoctor suggests checking the loss function and points to measurements including the logged mean gradient, which moved from 0.0002 in A to −0.0176 in B. The runs use different objectives, so their loss magnitudes need to be interpreted separately. [Demo data and provenance](data/cpu_telemetry_holdout_v1/README.md)
+- **A + C — Insufficient measurements.** C contains B’s exact loss and accuracy curves with the internal measurements omitted. ModelDoctor displays the curves, leaves the cause open, and lists the measurements missing from C.
 
 ## Run the CPU demo
 
-From the project directory on Windows, run these commands with Python 3.14.
+Use Git and Python 3.14. The demo installs NumPy and uses the logs and model already in the repository. No GPU or API key is required.
+
+**Windows PowerShell**
 
 ```powershell
-python -m venv .venv
+git clone --depth 1 https://github.com/CalleIsaksson/ModelDoctor.git
+cd ModelDoctor
+py -3.14 -m venv .venv
 .\.venv\Scripts\python -m pip install numpy
-.\.venv\Scripts\python web_server.py --cpu-telemetry --demo --once
+.\.venv\Scripts\python web_server.py --cpu-telemetry --demo
 ```
 
-The terminal prints `loss_fault` for two measured training runs from the held-out UCI Rice benchmark. Omit `--once` to open the local app at **http://127.0.0.1:8000**. Under **Körningar**, select **A - Reference** and **B - Investigate**, click **Jämför valda körningar** and confirm the reference to run the diagnosis.
+<details>
+<summary>macOS or Linux</summary>
 
-## Save your own training runs
-
-Import a CSV or record each epoch with the PyTorch SDK. The local app keeps training and validation loss, metric values and run settings in its history. Open any saved run to export the CSV or a JSON report. [SDK and log format](web/README.md)
-
-## What we have verified
-
-On 288 pairs of measured PyTorch runs from three held-out programs, the instrumented model reached **95.8% accuracy** and **0.859 macro-F1**. The previous CPU route scored **87.8%** and **0.751** on the same pairs. The faults were introduced under controlled conditions. [Benchmark and per-category results](results/diagnosis_v2/RESULTS.md)
-
-In an audit of **three reported incidents**, the hybrid identified two with the original measurements and all three after adding gradient reset measurements to the MNIST logs. It withheld diagnosis across all comparisons with metric curves alone. [Gradient reset evaluation](results/gradient_reset_v1/RESULTS.md) · [Earlier product audit](results/incident_audit_v1/RESULTS.md)
-
-Controlled results are available for [optimizer and initialization faults](results/step_probe_v1/RESULTS.md), [layer and regularization changes](results/network_v2/RESULTS.md), and [configuration-based hyperparameter warnings](results/hybrid_v2/RESULTS.md).
-
-## Try the experimental hybrid
-
-The hybrid uses a fine-tuned Llama 3.2 1B adapter and a CatBoost specialist for recorded hyperparameter changes. The CPU and hybrid modes also use a trained comparison model when both runs provide matching optimizer-step measurements and full training telemetry. The public checkout includes the CPU demo, training code and evaluation reports. Run the hybrid from the project directory with its saved local model artifacts and GPU environment.
-
-```powershell
-python -m pip install -r requirements-gpu.txt -r requirements-app.txt
-python web_server.py --hybrid-model-dir models/modeldoctor_hybrid_v2 --hybrid-telemetry-freeze results/paired_evidence_v1/freeze.json
+```sh
+git clone --depth 1 https://github.com/CalleIsaksson/ModelDoctor.git
+cd ModelDoctor
+python3.14 -m venv .venv
+.venv/bin/python -m pip install numpy
+.venv/bin/python web_server.py --cpu-telemetry --demo
 ```
 
-Use comparable runs with the same data split and metric. [Record relevant settings and training measurements](web/README.md#measure-optimizer-steps-in-pytorch) · [Published-run CatBoost study](results/real_training_v1/RESULTS.md)
+</details>
+
+1. Open [the local app](http://127.0.0.1:8000) and click **Körningar** (Runs).
+2. Select **A - Reference** first, then **B - Investigate**. Click **Jämför valda körningar** (Compare selected runs).
+3. Check the box confirming A is your reference, then click **Analysera B med A som referens** (Analyze B against A). The suggestion should say **Lossfunktion**.
+4. Deselect B, select **C - Curves only**, and repeat the comparison to see which measurements are missing.
+
+For a terminal-only check, add `--once` to the last command. Expect `Measured UCI Rice training example: loss_fault`.
+
+## Try it with your training
+
+Import a CSV or record epochs with the PyTorch SDK. Use a known reference from the same program and dataset split. [SDK and log format](web/README.md)
+
+Trying ModelDoctor for the first time? Follow the demo on a fresh checkout and tell me where you got stuck, what you understood from the result, and whether it would help with a real training run. [Share first-run feedback](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=cpu-demo-feedback.yml)
+
+[Project history](README_HISTORY.md) · [README commits](https://github.com/CalleIsaksson/ModelDoctor/commits/main/README.md) · [Run the experimental hybrid](web/README.md#experimental-llama-and-catboost-hybrid) · [Reported incident audit](results/gradient_reset_v1/RESULTS.md)
