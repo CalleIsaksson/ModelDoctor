@@ -26,6 +26,11 @@ Transfer the archive only to the owner's private server workspace. Extract it
 at the ModelDoctor checkout root. Keep the model bundle and Hugging Face cache
 out of Git and out of the web root. [Llama 3.2 Community License](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct#llama-32-community-license-agreement)
 
+If the Drive file was uploaded to a different cloud than the Studio, use
+`lightning cp lit://<org>/<teamspace>/uploads/<archive> ~/private-hybrid.tar`
+in the Studio terminal. Drive uploads on another cloud do not appear in the
+Studio's `/teamspace/uploads` mount.
+
 ## Start the API
 
 Lightning Studios already have a Conda environment. Use the existing Python
@@ -49,3 +54,9 @@ Set `window.MODELDOCTOR_HYBRID_BASE` in `web/dist/config.js` to the verified
 public HTTPS origin. Publish the static site. **Jämför två loggar** then sends
 the normalized CSVs and optional configuration there when the user confirms
 the reference. The built-in CPU demo remains available in the browser.
+
+For a temporary demo while Lightning's public-port tools are unavailable, bind
+the API to `127.0.0.1` and run `cloudflared tunnel --url http://127.0.0.1:8080`
+in the Studio. The quick tunnel URL changes when the tunnel restarts. A sleeping
+Studio stops the API. Keep the generated URL in the deployed site configuration
+and reverify it before using it after a restart. [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) · [Lightning auto sleep](https://lightning.ai/docs/platform/build/ai-studio/auto-sleep)

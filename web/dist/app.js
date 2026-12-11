@@ -591,7 +591,7 @@ function uploadEndpoint() {
 function openPairUpload() {
   $('pair-upload-error').hidden = true;
   $('pair-upload-location').textContent = uploadEndpoint()
-    ? 'De två loggarna skickas till hybridservern för analys. Appen lägger dem inte i någon serverhistorik.'
+    ? 'De två loggarna skickas till hybridservern för analys och sparas inte i någon serverhistorik. Om molnservern är otillgänglig kan webbläsaren göra en grundläggande analys.'
     : 'CSV-filerna analyseras med CPU-modellen i webbläsaren.';
   showDialog('pair-upload-dialog');
 }
@@ -780,15 +780,21 @@ $('paired-predict').addEventListener('click',async()=>{
         ...(localToken ? {Authorization:`Bearer ${localToken}`} : {})},
         signal:AbortSignal.timeout(120000), credentials:'omit', body:JSON.stringify({api_version:1,
           trusted_reference:true, architecture:chosen[0].architecture, metric_name:chosen[0].metric_name,
-          reference:upload(chosen[0]), target:upload(chosen[1])})});
-      const payload = await response.json().catch(() => null);
-      if (!response.ok || !payload || payload.api_version !== 1)
+          reference:upload(chosen[0]), target:upload(chosen[1])})}).catch(error => {
+        if (state.api.local) throw error;
+        return null;
+      });
+      const payload = await response?.json().catch(() => null);
+      if (response?.ok && payload?.api_version === 1) result = payload;
+      else if (state.api.local || (response?.status >= 400 && response.status < 500 && response.status !== 429 && payload?.error))
         throw new Error(payload?.error || 'Hybridservern svarar inte just nu. Försök igen om en stund.');
-      result = payload;
-    } else if (browserDiagnosis || direct) {
+    }
+    const usingFallback = Boolean(endpoint && !result);
+    const serviceNote = usingFallback ? 'Hybridservern är otillgänglig. Visar webbläsarens analys. ' : '';
+    if (!result && (browserDiagnosis || direct)) {
       browserModel ??= new BrowserTelemetryModel(await fetchBrowserAsset('./models/cpu-telemetry.json', 'json'));
       result = compareBrowserRuns(browserModel, ...chosen);
-    } else {
+    } else if (!result) {
       result = await apiRequest('/api/paired-analyze',{method:'POST',body:JSON.stringify({api_version:1,
         reference_run_id:chosen[0].run_id,target_run_id:chosen[1].run_id,trusted_reference:true})});
     }
@@ -801,11 +807,11 @@ $('paired-predict').addEventListener('click',async()=>{
       model_change: 'Modell för uppmätta ändringar', browser_cpu: 'CPU-modellen i webbläsaren' };
     const modelName = modelNames[result.source] || 'Modellförslag';
     if (result.category === 'no_injected_fault') {
-      renderPairedStatus('Ingen injicerad ändring identifierades. Fortsätt granska kurvorna om träningen avviker.', 'uncertain');
+      renderPairedStatus(`${serviceNote}Ingen avvikelse identifierades. Fortsätt granska kurvorna om träningen avviker.`, 'uncertain');
     } else if (result.status === 'suggestion' && Object.hasOwn(AREAS, result.category)) {
-      renderPairedStatus(`${AREAS[result.category].title} · ${modelName} föreslår att du granskar området.`, 'suggestion', result.category);
+      renderPairedStatus(`${serviceNote}${AREAS[result.category].title} · ${modelName} föreslår att du granskar området.`, 'suggestion', result.category);
     } else {
-      renderPairedStatus(pairedUncertaintyText(result.uncertainty_reason), 'uncertain');
+      renderPairedStatus(`${serviceNote}${pairedUncertaintyText(result.uncertainty_reason)}`, 'uncertain');
     }
   } catch (error) {
     if (compared === chosen) renderPairedStatus(error instanceof TypeError || error.name === 'TimeoutError'

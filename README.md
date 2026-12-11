@@ -2,7 +2,7 @@
 
 ModelDoctor compares two neural-network training runs and suggests where to investigate when a run behaves unexpectedly. It shows the reference, the run under investigation, and the measurements behind its suggestion.
 
-[Open the public CPU demo](https://modeldoctor-lab.tommy491567.chatgpt.site/) and click **Prova diagnosen**. The browser runs the original CPU telemetry model. The instrumented model and hybrid run through the local Python server.
+[Open ModelDoctor](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Jämför två loggar** to upload your own CSVs. When the cloud hybrid is available, ModelDoctor compares them using the fine-tuned Llama and CatBoost pipeline. It displays the diagnosis, which model produced it, and how to verify the suggested action. **Prova diagnosen** runs the example in the browser.
 
 On **288 PyTorch run pairs from three held-out programs**, the instrumented model reached **95.8% accuracy** and **0.859 macro-F1**. The faults were introduced under controlled conditions and both runs included optimizer-step measurements. The model found 4 of 9 layer faults and 5 of 11 regularization faults. [Benchmark and limitations](results/diagnosis_v2/RESULTS.md)
 

@@ -47,8 +47,9 @@ The portable CPU model infers a diagnosis from the supplied CSV measurements dir
 in the browser. The curves-only copy demonstrates when it abstains. [Open the public demo](https://modeldoctor-lab.tommy491567.chatgpt.site/)
 
 **Jämför två loggar** opens the two-file upload. It shows the diagnosis, model
-source, concrete checks and how to verify the result. The hosted hybrid endpoint
-is optional. Without a configured endpoint, this flow uses the browser CPU model.
+source, concrete checks and how to verify the result. When the configured hosted
+hybrid is unavailable, the page labels the result as a browser analysis. The
+free Studio can sleep after inactivity, which makes the cloud hybrid unavailable.
 [Hosted hybrid setup](../deployment/HOSTED_HYBRID.md)
 
 The curve demo uses three clearly labelled **illustrative scenarios**, generated
