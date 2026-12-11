@@ -4,6 +4,7 @@ import {assessTraining} from './assessment.mjs';
 import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
 import {AREAS, categoryResult, pairedNextCheck, reviewPlan} from './guidance.mjs';
 import {renderTrainingChart} from './chart.mjs';
+import {BrowserTelemetryModel, compareBrowserRuns, fetchBrowserAsset, loadMeasuredDemo} from './browser_diagnosis.mjs';
 
 const $ = id => document.getElementById(id);
 const state = {csv: '', name: '', example: null, report: null, chart: 'loss', examples: [], api: {available: false}, busy: false, version: 0, currentRun:null, runs:[], selected:new Set(), token:'', viewMode:'demo', originalCsv:'', importInfo:null,ownDraft:null};
@@ -17,6 +18,7 @@ function resetExploration() {
 }
 const browserRuns = new BrowserRuns();
 const API_BASE = (window.MODELDOCTOR_API_BASE || '').replace(/\/$/, '');
+const browserDiagnosis = !window.MODELDOCTOR_API_ENABLED;
 const number = value => value === null || value === undefined ? '—' : Math.abs(value) >= 1e5 || (Math.abs(value) < 0.0001 && value !== 0) ? value.toExponential(2) : new Intl.NumberFormat('sv-SE', {maximumFractionDigits: 4}).format(value);
 const svgNS = 'http://www.w3.org/2000/svg';
 const svgElement = (name, attributes = {}, content) => {
@@ -203,7 +205,11 @@ for (const dialog of document.querySelectorAll('dialog')) {
 }
 $('nav-analysis').addEventListener('click',openOwn);
 $('nav-home').addEventListener('click',()=>showView('home'));
-for(const id of ['nav-demo','start-demo','empty-demo','mode-demo'])$(id).addEventListener('click',()=>loadExample(makeDemo('diverging')));
+for (const id of ['nav-demo', 'start-demo']) $(id).addEventListener('click', () => {
+  if (browserDiagnosis) openMeasuredDemo();
+  else loadExample(makeDemo('diverging'));
+});
+for (const id of ['empty-demo', 'mode-demo']) $(id).addEventListener('click', () => loadExample(makeDemo('diverging')));
 for(const id of ['start-own','home-upload','mode-own'])$(id).addEventListener('click',openOwn);
 for(const id of ['home-connect','nav-connect'])$(id).addEventListener('click',()=>showDialog('connect-dialog'));
 $('model-details-button').addEventListener('click',()=>showDialog('model-details-dialog'));
@@ -266,6 +272,13 @@ async function initialize() {
       $('sidebar-model').firstChild.textContent = 'Referensmodell tillgänglig';
       $('sidebar-model').querySelector('small').textContent = 'Jämför två sparade körningar';
     }
+  }
+  if (browserDiagnosis) {
+    $('start-demo').lastChild.textContent = 'Prova diagnosen';
+    $('model-status').lastChild.textContent = ' CPU-modell i webbläsaren';
+    $('sidebar-model').firstChild.textContent = 'CPU-modell i webbläsaren';
+    $('sidebar-model').querySelector('small').textContent = 'Jämför två sparade körningar';
+    $('paired-requirements-help').textContent = 'Webbläsarens CPU-modell behöver fyra uppmätta kurvor och interna träningssignaler i båda körningarna. Jämför samma program, dataset och valideringsmått.';
   }
   if (exampleResult.status === 'fulfilled') {
     state.examples = exampleResult.value;
@@ -405,10 +418,13 @@ async function apiRequest(path, options = {}) {
 
 async function getRun(id) { return state.api.local ? apiRequest(`/api/runs/${id}`) : browserRuns.get(id); }
 
-let refreshing = false;
-async function refreshRuns() {
-  if (refreshing) return;
-  refreshing = true;
+let refreshing = null;
+function refreshRuns() {
+  refreshing ??= syncRuns().finally(() => { refreshing = null; });
+  return refreshing;
+}
+
+async function syncRuns() {
   try {
     state.runs = state.api.local ? (await apiRequest('/api/runs')).runs : await browserRuns.list();
     $('history-error').hidden = true;
@@ -426,7 +442,6 @@ async function refreshRuns() {
       }
     }
   } catch (error) { $('history-error').textContent = error.message; $('history-error').hidden = false; }
-  finally { refreshing = false; }
 }
 
 function renderRuns() {
@@ -496,6 +511,29 @@ function drawComparison(a, b) {
 }
 
 let compared = null, pendingDelete = null;
+
+async function openMeasuredDemo() {
+  const buttons = ['nav-demo', 'start-demo'].map($);
+  if (buttons.some(button => button.disabled)) return;
+  buttons.forEach(button => { button.disabled = true; });
+  try {
+    const runs = await loadMeasuredDemo();
+    await browserRuns.saveExamples(runs);
+    await refreshing;
+    await refreshRuns();
+    $('project-filter').value = 'ModelDoctor demo';
+    state.selected = new Set(runs.slice(0, 2).map(run => run.run_id));
+    showView('runs');
+    renderRuns();
+    renderComparison(runs[0], runs[1]);
+    $('comparison-panel').scrollIntoView({behavior:'smooth', block:'start'});
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    buttons.forEach(button => { button.disabled = false; });
+  }
+}
+
 $('nav-runs').addEventListener('click',()=>{ showView('runs'); refreshRuns(); });
 for (const id of ['connect-button','empty-connect']) $(id).addEventListener('click',()=>showDialog('connect-dialog'));
 $('refresh-runs').addEventListener('click',refreshRuns);
@@ -622,7 +660,7 @@ function renderComparison(a,b) {
     if (rates) {
       $('comparison-summary').textContent += ` Första gemensamma epok med olika loggad learning rate: ${rates.epoch} (A: ${rates.reference}, B: ${rates.target}). Kontrollera om schemat ändrades avsiktligt.`;
     }
-    $('paired-box').hidden = !(state.api.local && state.api.paired_available);
+    $('paired-box').hidden = !(browserDiagnosis || (state.api.local && state.api.paired_available));
     $('paired-reference-name').textContent = a.name;
     $('paired-target-name').textContent = b.name;
     $('paired-note').textContent = eligibility.reason;
@@ -648,21 +686,28 @@ $('paired-swap').addEventListener('click',()=>{
   renderRuns(); renderComparison(b,a);
 });
 $('paired-trusted').addEventListener('change',()=>{ $('paired-predict').disabled = !$('paired-trusted').checked || !compared; });
+let browserModel;
 $('paired-predict').addEventListener('click',async()=>{
   if (!compared || !$('paired-trusted').checked) return;
   const chosen = compared; $('paired-predict').disabled = true; renderPairedStatus('Analyserar jämförelsen…', 'working');
   renderPairedExplanation(null);
   renderPairedMissingSignals(null);
   try {
-    const result = await apiRequest('/api/paired-analyze',{method:'POST',body:JSON.stringify({api_version:1,
-      reference_run_id:chosen[0].run_id,target_run_id:chosen[1].run_id,trusted_reference:true})});
+    let result;
+    if (browserDiagnosis) {
+      browserModel ??= new BrowserTelemetryModel(await fetchBrowserAsset('./models/cpu-telemetry.json', 'json'));
+      result = compareBrowserRuns(browserModel, ...chosen);
+    } else {
+      result = await apiRequest('/api/paired-analyze',{method:'POST',body:JSON.stringify({api_version:1,
+        reference_run_id:chosen[0].run_id,target_run_id:chosen[1].run_id,trusted_reference:true})});
+    }
     if (compared !== chosen) return;
     renderPairedExplanation(result.status === 'suggestion' ? result.explanation : null);
     renderPairedMissingSignals(result);
     const modelNames = { llama: 'Llama', catboost: 'CatBoost', cpu_telemetry: 'Telemetrimodell',
       step_probe: 'Mätning av optimerarsteg', gradient_reset: 'Mätning före backward',
       network: 'Jämförelse av modellstruktur', paired_diagnosis: 'Tränad jämförelsemodell',
-      model_change: 'Modell för uppmätta ändringar' };
+      model_change: 'Modell för uppmätta ändringar', browser_cpu: 'CPU-modellen i webbläsaren' };
     const modelName = modelNames[result.source] || 'Modellförslag';
     if (result.category === 'no_injected_fault') {
       renderPairedStatus('Ingen injicerad ändring identifierades. Fortsätt granska kurvorna om träningen avviker.', 'uncertain');

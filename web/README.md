@@ -12,8 +12,9 @@ python web_server.py --disable-model
 ```
 
 Open http://127.0.0.1:8000. The server binds to localhost by default. The static
-site can also run without Python; CSV parsing and curves then run in the browser.
-The local server serves the same interface and adds the model API.
+site can run without Python. CSV parsing, charts and the portable CPU telemetry model
+run in the browser. The local server serves the same interface and adds the model API,
+including the opt-in Llama and CatBoost hybrid.
 
 CSV selection validates the file and displays loss, source metrics, gradient
 and learning-rate curves. Toggle series, show the last ten epochs, select an
@@ -41,7 +42,11 @@ checks expose their evidence and explicit heuristic thresholds, independently
 of the classifier. Missing measurements stay missing. Feedback on saved model
 predictions is kept for manual review and is never fed into training automatically.
 
-The first demo uses three clearly labelled **illustrative scenarios**, generated
+The public site's **Prova diagnosen** button opens a measured comparison from UCI Rice.
+The portable CPU model infers a diagnosis from the supplied CSV measurements directly
+in the browser. The curves-only copy demonstrates when it abstains. [Open the public demo](https://modeldoctor-lab.tommy491567.chatgpt.site/)
+
+The curve demo uses three clearly labelled **illustrative scenarios**, generated
 only for the interface by `demo.mjs`. Play/pause progressively reveals each
 scenario's 24 rounds; the displayed assessment covers the full scenario, as
 stated beside playback. No model inference is requested and no mutation label
@@ -88,9 +93,9 @@ Llama adapter is opt-in with a separate training environment and saved weights, 
 models/modeldoctor_deep4ge_v2`. `--disable-model` disables both model paths.
 Collection never triggers inference and no Llama weights are downloaded on startup.
 
-For future internet inference, host the Python API behind the website's own
-authenticated HTTPS origin. The hosted static version currently performs
-browser-only data inspection. Sites hosting does not run this local Python
+For future internet access to the full inference API, host the Python API behind
+the website's own authenticated HTTPS origin. The hosted static version performs
+inspection and portable CPU inference in the browser. Sites hosting does not run this local Python
 model server. `dist/config.js` reserves an API-origin setting for a later
 authenticated deployment. The local server overrides that file to enable its
 same-origin API. Cross-origin browser writes are rejected by the local server.

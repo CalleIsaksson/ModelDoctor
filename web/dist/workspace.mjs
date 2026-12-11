@@ -12,7 +12,7 @@ export class BrowserRuns {
     return new Promise((resolve, reject) => {
       const transaction = database.transaction('runs', mode);
       const request = operation(transaction.objectStore('runs'));
-      transaction.oncomplete = () => { database.close(); resolve(request.result); };
+      transaction.oncomplete = () => { database.close(); resolve(request?.result); };
       transaction.onerror = () => { database.close(); reject(new Error('Historiken kunde inte sparas. Kontrollera webbläsarens lagringsutrymme.')); };
       transaction.onabort = transaction.onerror;
     });
@@ -20,6 +20,9 @@ export class BrowserRuns {
   async list() { return (await this.transaction('readonly', store => store.getAll())).sort((a,b) => b.updated_at.localeCompare(a.updated_at)); }
   async get(id) { const run = await this.transaction('readonly', store => store.get(id)); if (!run) throw new Error('Körningen finns inte.'); return run; }
   async save(run) { await this.transaction('readwrite', store => store.put(run)); return run; }
+  async saveExamples(runs) {
+    await this.transaction('readwrite', store => runs.forEach(run => store.put(run)));
+  }
   async delete(id) { await this.transaction('readwrite', store => store.delete(id)); }
 }
 
@@ -89,6 +92,11 @@ function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
   if (value && typeof value === 'object') return Object.keys(value).sort().map(key=>[key,canonical(value[key])]);
   return value;
+}
+
+export function sameRecordedSettings(reference = {}, target = {}) {
+  const settings = config => Object.fromEntries(Object.entries(config ?? {}).filter(([key]) => key !== modelContextKey));
+  return JSON.stringify(canonical(settings(reference))) === JSON.stringify(canonical(settings(target)));
 }
 
 export function configurationChangeEvidence(reference, target) {
