@@ -53,7 +53,10 @@ export function comparison(a, b) {
     }
   }
   const av = a.report.inspection.best_validation, bv = b.report.inspection.best_validation;
-  return {warnings, settings, best_delta:av && bv ? bv.value - av.value : null,
+  const differentLoss = configurationChangeEvidence(a.config, b.config)
+    .some(change => change.key === 'loss' || change.key === 'loss_function');
+  return {warnings, settings, different_loss: differentLoss,
+    best_delta:av && bv && !differentLoss ? bv.value - av.value : null,
     interpretation:'Skillnader beskriver körningarna. De bevisar inte att en ändrad inställning orsakade resultatet.'};
 }
 

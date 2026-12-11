@@ -723,7 +723,9 @@ function renderComparison(a,b) {
     const evidence=configurationChangeEvidence(a.config,b.config);
     $('config-evidence').hidden=!evidence.length; $('config-evidence-list').replaceChildren();
     for (const item of evidence) { const line=document.createElement('li'); line.textContent=`${item.title} (${item.key})`; $('config-evidence-list').append(line); }
-    $('comparison-summary').textContent=result.best_delta === null ? 'Båda körningarna behöver valideringsloss för att visa skillnaden.' : `B:s lägsta valideringsloss minus A:s: ${number(result.best_delta)}. Negativt betyder lägre loss för B, förutsatt jämförbara lossdefinitioner och valideringsdata.`;
+    $('comparison-summary').textContent = result.different_loss
+      ? 'Körningarna har olika registrerade lossfunktioner. Lossvärdena kan ha olika innebörd och jämförs därför inte numeriskt.'
+      : result.best_delta === null ? 'Båda körningarna behöver valideringsloss för att visa skillnaden.' : `B:s lägsta valideringsloss minus A:s: ${number(result.best_delta)}. Negativt betyder lägre loss för B, förutsatt jämförbara lossdefinitioner och valideringsdata.`;
     $('config-differences').replaceChildren();
     for (const setting of result.settings.length ? result.settings : [{key:'Inga registrerade skillnader',a:null,b:null}]) {
       const row=document.createElement('tr'); for (const value of [setting.key,setting.a,setting.b]) { const cell=document.createElement('td'); cell.textContent=value === null ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value); row.append(cell); } $('config-differences').append(row);
