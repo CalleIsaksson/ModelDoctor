@@ -1,0 +1,2168 @@
+{
+  "benchmark_sha256": "10004042894779d2a3736f60456e0e19ddd52dc49c669493df119dcd7f06b693",
+  "model_sha256": "721e1d13cc328379f5d55219d68899bd25b057b97d9b73859ecf3ce3600c7040",
+  "summary": {
+    "pairs": 150,
+    "faults": 26,
+    "controls": 124,
+    "ordinary": {
+      "faults_with_gap_of_at_least_five_points": 7,
+      "correct_alerts": 0,
+      "false_alerts": 0
+    },
+    "balanced": {
+      "faults_with_gap_of_at_least_five_points": 20,
+      "correct_alerts": 12,
+      "false_alerts": 0
+    }
+  },
+  "programs": {
+    "climate": {
+      "pairs": 50,
+      "faults": 23,
+      "controls": 27,
+      "ordinary": {
+        "faults_with_gap_of_at_least_five_points": 7,
+        "correct_alerts": 0,
+        "false_alerts": 0
+      },
+      "balanced": {
+        "faults_with_gap_of_at_least_five_points": 19,
+        "correct_alerts": 12,
+        "false_alerts": 0
+      }
+    },
+    "occupancy": {
+      "pairs": 50,
+      "faults": 1,
+      "controls": 49,
+      "ordinary": {
+        "faults_with_gap_of_at_least_five_points": 0,
+        "correct_alerts": 0,
+        "false_alerts": 0
+      },
+      "balanced": {
+        "faults_with_gap_of_at_least_five_points": 0,
+        "correct_alerts": 0,
+        "false_alerts": 0
+      }
+    },
+    "transfusion": {
+      "pairs": 50,
+      "faults": 2,
+      "controls": 48,
+      "ordinary": {
+        "faults_with_gap_of_at_least_five_points": 0,
+        "correct_alerts": 0,
+        "false_alerts": 0
+      },
+      "balanced": {
+        "faults_with_gap_of_at_least_five_points": 1,
+        "correct_alerts": 0,
+        "false_alerts": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "example_id": "transfusion_residual_38_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.021701455116271973,
+      "ordinary": {
+        "last_three_gap": 1.4802973661668753e-16,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.008103333333333351,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_38_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.006076335906982422,
+      "ordinary": {
+        "last_three_gap": 0.0033333333333334103,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.020830000000000053,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_38_extreme_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.008680582046508789,
+      "ordinary": {
+        "last_three_gap": 0.05333333333333338,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.04571333333333327,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_38_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.013888955116271973,
+      "ordinary": {
+        "last_three_gap": 0.006666666666666672,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.011283333333333312,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_38_extreme_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0026041269302368164,
+      "ordinary": {
+        "last_three_gap": -0.01999999999999987,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.0075266666666666815,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_73_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.006666666666666672,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.007229999999999996,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_73_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.012152791023254395,
+      "ordinary": {
+        "last_three_gap": -0.0033333333333334103,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.00144666666666667,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_73_extreme_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.029513835906982422,
+      "ordinary": {
+        "last_three_gap": 0.006666666666666672,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.08015000000000001,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_73_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0034722089767456055,
+      "ordinary": {
+        "last_three_gap": -0.0033333333333334103,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.006653333333333252,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_73_extreme_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0043402910232543945,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0060766666666666564,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_132_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.006666666666666672,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.005210000000000085,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_132_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": -0.016666666666666757,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.008969999999999997,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_132_extreme_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.03125,
+      "ordinary": {
+        "last_three_gap": -0.013333333333333345,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.024599999999999955,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_132_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": -0.0033333333333334103,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.006656666666666755,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_132_extreme_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0234375,
+      "ordinary": {
+        "last_three_gap": -0.006666666666666672,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.011286666666666742,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_245_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0034722089767456055,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.024303333333333416,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_245_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.006076395511627197,
+      "ordinary": {
+        "last_three_gap": 0.016666666666666757,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.027199999999999964,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_245_extreme_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.05989581346511841,
+      "ordinary": {
+        "last_three_gap": 0.15333333333333332,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.08738666666666672,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_245_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.021701395511627197,
+      "ordinary": {
+        "last_three_gap": 0.009999999999999934,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.00578666666666668,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_245_extreme_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0008680224418640137,
+      "ordinary": {
+        "last_three_gap": 0.05333333333333323,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.03356333333333339,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_318_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.013333333333333345,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.010416666666666666,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_318_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0034722089767456055,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.002026666666666621,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_318_extreme_dropout",
+      "program": "transfusion",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.05555558204650879,
+      "ordinary": {
+        "last_three_gap": 0.03333333333333336,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.07668000000000001,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_318_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0033333333333332624,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.004629999999999986,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_residual_318_extreme_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.03038191795349121,
+      "ordinary": {
+        "last_three_gap": 0.040000000000000036,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.005209999999999937,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_38_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.009548664093017578,
+      "ordinary": {
+        "last_three_gap": 0.0033333333333332624,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.0054966666666666315,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_38_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0043402910232543945,
+      "ordinary": {
+        "last_three_gap": 0.0033333333333332624,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.004629999999999986,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_38_extreme_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.03125,
+      "ordinary": {
+        "last_three_gap": 0.0433333333333333,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.013596666666666701,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_38_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": -0.0033333333333334103,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.002606666666666646,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_38_extreme_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.029513835906982422,
+      "ordinary": {
+        "last_three_gap": -0.0433333333333333,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.029806666666666686,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_73_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.019965291023254395,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.008106666666666632,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_73_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.012152791023254395,
+      "ordinary": {
+        "last_three_gap": -0.010000000000000083,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.007813333333333302,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_73_extreme_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.018229186534881592,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.010130000000000047,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_73_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.006076455116271973,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_73_extreme_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.013888955116271973,
+      "ordinary": {
+        "last_three_gap": 0.0033333333333332624,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.0034766666666666466,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_132_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.026041686534881592,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0020299999999999763,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_132_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.0033333333333332624,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.002603333333333365,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_132_extreme_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.04079866409301758,
+      "ordinary": {
+        "last_three_gap": 0.013333333333333345,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.019963333333333406,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_132_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0017360448837280273,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.002023333333333414,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_132_extreme_decay",
+      "program": "transfusion",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.05642366409301758,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.018226666666666762,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_245_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.013333333333333345,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.022566666666666624,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_245_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.010000000000000083,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.017939999999999994,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_245_extreme_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.04253476858139038,
+      "ordinary": {
+        "last_three_gap": 0.03333333333333351,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.02806999999999989,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_245_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.013333333333333345,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.010413333333333163,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_245_extreme_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.009548604488372803,
+      "ordinary": {
+        "last_three_gap": 0.05666666666666679,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.013889999999999958,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_318_no_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0043402910232543945,
+      "ordinary": {
+        "last_three_gap": -0.0033333333333332624,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.005493333333333202,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_318_more_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.009548604488372803,
+      "ordinary": {
+        "last_three_gap": 0.006666666666666672,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.013313333333333363,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_318_extreme_dropout",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.019965291023254395,
+      "ordinary": {
+        "last_three_gap": 0.08000000000000007,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.050346666666666685,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_318_more_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.019965291023254395,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.008099999999999921,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "transfusion_convolution_318_extreme_decay",
+      "program": "transfusion",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.026909708976745605,
+      "ordinary": {
+        "last_three_gap": 0.02666666666666669,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.010709999999999997,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_38_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.047750000000000035,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_38_more_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.01826666666666658,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.07407999999999992,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_38_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.3177083730697632,
+      "ordinary": {
+        "last_three_gap": 0.04109999999999999,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.3099,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_38_more_decay",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_38_extreme_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.1510416865348816,
+      "ordinary": {
+        "last_three_gap": -0.009133333333333363,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.09028333333333327,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_73_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.03993058204650879,
+      "ordinary": {
+        "last_three_gap": -0.009133333333333363,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.037039999999999886,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_73_more_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.03993058204650879,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.11140333333333323,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_73_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.2074652910232544,
+      "ordinary": {
+        "last_three_gap": -0.08218999999999992,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.11226666666666674,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_73_more_decay",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0078125,
+      "ordinary": {
+        "last_three_gap": -0.013700000000000045,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.05555999999999998,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_73_extreme_decay",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0234375,
+      "ordinary": {
+        "last_three_gap": -0.06849333333333323,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.19820999999999986,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_132_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.055555522441864014,
+      "ordinary": {
+        "last_three_gap": -0.02283333333333326,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.06076333333333336,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_132_more_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.027399999999999942,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.06336666666666672,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_132_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.3498263955116272,
+      "ordinary": {
+        "last_three_gap": 0.013700000000000045,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.21469999999999997,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_132_more_decay",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.013699999999999898,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.023726666666666674,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_132_extreme_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.0954861044883728,
+      "ordinary": {
+        "last_three_gap": -0.018266666666666726,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.010413333333333311,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_245_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.0045666666666666815,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.00260666666666672,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_245_more_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.04774308204650879,
+      "ordinary": {
+        "last_three_gap": -0.0045666666666666815,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.050346666666666685,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_245_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.3177083730697632,
+      "ordinary": {
+        "last_three_gap": 0.03653333333333331,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.30729333333333325,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_residual_245_more_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.05555558204650879,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.03182999999999995,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_245_extreme_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.1510416865348816,
+      "ordinary": {
+        "last_three_gap": -0.009133333333333363,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.09027999999999992,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_318_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.10329854488372803,
+      "ordinary": {
+        "last_three_gap": -0.022830000000000055,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.013020000000000032,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_318_more_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.11111116409301758,
+      "ordinary": {
+        "last_three_gap": 0.013693333333333335,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.03964333333333325,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_318_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.2942708730697632,
+      "ordinary": {
+        "last_three_gap": 0.06849333333333336,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.3732666666666666,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_residual_318_more_decay",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.009126666666666653,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.005213333333333144,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_residual_318_extreme_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.1276041865348816,
+      "ordinary": {
+        "last_three_gap": 0.009126666666666653,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.13252666666666654,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_38_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.03993058204650879,
+      "ordinary": {
+        "last_three_gap": 0.013700000000000045,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.023726666666666674,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_38_more_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.015625,
+      "ordinary": {
+        "last_three_gap": 0.0045666666666666815,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.013310000000000008,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_38_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.2543402910232544,
+      "ordinary": {
+        "last_three_gap": 0.05936666666666671,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.2884866666666667,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_convolution_38_more_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.0954861044883728,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_38_extreme_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.2543402910232544,
+      "ordinary": {
+        "last_three_gap": 0.05936666666666671,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.2884866666666667,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_convolution_73_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.01649308204650879,
+      "ordinary": {
+        "last_three_gap": -0.04109999999999999,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.08796333333333332,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_73_more_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.03211808204650879,
+      "ordinary": {
+        "last_three_gap": -0.07762333333333322,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0512099999999999,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_73_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.2543402910232544,
+      "ordinary": {
+        "last_three_gap": -0.07762333333333322,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.28993,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_convolution_73_more_decay",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0234375,
+      "ordinary": {
+        "last_three_gap": -0.009133333333333363,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.005209999999999937,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_73_extreme_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.2543402910232544,
+      "ordinary": {
+        "last_three_gap": -0.07762333333333322,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.28993,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_convolution_132_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.0045666666666666815,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.002603333333333365,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_132_more_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.039930522441864014,
+      "ordinary": {
+        "last_three_gap": 0.018266666666666726,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.07407333333333337,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_132_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.3420138955116272,
+      "ordinary": {
+        "last_three_gap": 0.05023333333333335,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.3469333333333333,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_132_more_decay",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.032118022441864014,
+      "ordinary": {
+        "last_three_gap": 0.0045666666666666815,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.034433333333333316,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_132_extreme_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.3420138955116272,
+      "ordinary": {
+        "last_three_gap": 0.05023333333333335,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.3469333333333333,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_convolution_245_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.015625,
+      "ordinary": {
+        "last_three_gap": -0.0045666666666666815,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.03442999999999996,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_245_more_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.2309027910232544,
+      "ordinary": {
+        "last_three_gap": 0.03653333333333331,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.29138000000000003,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_convolution_245_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.2309027910232544,
+      "ordinary": {
+        "last_three_gap": 0.03653333333333331,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.29138000000000003,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_convolution_245_more_decay",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.03211808204650879,
+      "ordinary": {
+        "last_three_gap": 0.027399999999999942,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.1747700000000001,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_245_extreme_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.2309027910232544,
+      "ordinary": {
+        "last_three_gap": 0.03653333333333331,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.29138000000000003,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_convolution_318_no_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": -0.0228266666666667,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.02893666666666661,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_318_more_dropout",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.03993058204650879,
+      "ordinary": {
+        "last_three_gap": -0.02739333333333338,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.015626666666666605,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_318_extreme_dropout",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.3098958730697632,
+      "ordinary": {
+        "last_three_gap": 0.05023333333333335,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.3469333333333333,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "climate_convolution_318_more_decay",
+      "program": "climate",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.01591666666666658,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "climate_convolution_318_extreme_decay",
+      "program": "climate",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.3098958730697632,
+      "ordinary": {
+        "last_three_gap": 0.05023333333333335,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.3469333333333333,
+        "specialist_alert": true
+      }
+    },
+    {
+      "example_id": "occupancy_residual_38_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_38_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_38_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_38_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_38_extreme_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_73_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_73_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_73_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_73_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_73_extreme_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_132_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_132_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_132_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.0026033333333332167,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.0026033333333332167,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_132_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.007809999999999946,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.007809999999999946,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_132_extreme_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.015625,
+      "ordinary": {
+        "last_three_gap": 0.01042000000000017,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.01042000000000017,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_245_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_245_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_245_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.015625,
+      "ordinary": {
+        "last_three_gap": -0.013026666666666742,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.013026666666666742,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_245_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_245_extreme_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.015625,
+      "ordinary": {
+        "last_three_gap": -0.00782000000000016,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.00782000000000016,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_318_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_318_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_318_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_318_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_residual_318_extreme_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": -0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.002603333333333365,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.002603333333333365,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_38_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.005210000000000085,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.005210000000000085,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_38_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.002603333333333365,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.002603333333333365,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_38_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.015625,
+      "ordinary": {
+        "last_three_gap": 0.005206666666666582,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.005206666666666582,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_38_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.002603333333333365,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.002603333333333365,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_38_extreme_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.002603333333333365,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.002603333333333365,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_73_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_73_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_73_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_73_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_73_extreme_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_132_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_132_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_132_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.015625,
+      "ordinary": {
+        "last_three_gap": 0.026046666666666773,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.026046666666666773,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_132_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_132_extreme_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.015625,
+      "ordinary": {
+        "last_three_gap": 0.020836666666666837,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.020836666666666837,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_245_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.015630000000000106,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.015630000000000106,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_245_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": -0.015630000000000106,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.015630000000000106,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_245_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0078125,
+      "ordinary": {
+        "last_three_gap": -0.007816666666666658,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": -0.007816666666666658,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_245_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_245_extreme_decay",
+      "program": "occupancy",
+      "expected": "regularization_fault",
+      "assessment_gap": 0.0703125,
+      "ordinary": {
+        "last_three_gap": 0.015623333333333248,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.015623333333333248,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_318_no_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_318_more_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_318_extreme_dropout",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.01562666666666675,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.01562666666666675,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_318_more_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.0,
+      "ordinary": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.0,
+        "specialist_alert": false
+      }
+    },
+    {
+      "example_id": "occupancy_convolution_318_extreme_decay",
+      "program": "occupancy",
+      "expected": "no_injected_fault",
+      "assessment_gap": 0.03125,
+      "ordinary": {
+        "last_three_gap": 0.08073333333333332,
+        "specialist_alert": false
+      },
+      "balanced": {
+        "last_three_gap": 0.08073333333333332,
+        "specialist_alert": false
+      }
+    }
+  ]
+}
