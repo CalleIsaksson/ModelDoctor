@@ -28,13 +28,15 @@ out of Git and out of the web root. [Llama 3.2 Community License](https://huggin
 
 ## Start the API
 
+Lightning Studios already have a Conda environment. Use the existing Python
+there. On a server without a prepared Python environment, create one first.
+
 ```sh
-python -m venv .venv
-.venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv/bin/python -m pip install -r requirements.txt -r requirements-app.txt
+python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python3 -m pip install -r requirements.txt -r requirements-app.txt
 export HF_HUB_CACHE="$PWD/hf-cache"
 export HF_HUB_OFFLINE=1
-.venv/bin/python hosted_hybrid.py --host 0.0.0.0 --port 8080
+python3 hosted_hybrid.py --host 0.0.0.0 --port 8080
 ```
 
 Expose only port 8080 through the provider's HTTPS proxy. `GET /healthz`
