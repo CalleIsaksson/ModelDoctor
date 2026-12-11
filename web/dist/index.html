@@ -89,11 +89,13 @@
         <label class="paired-check"><input id="paired-trusted" type="checkbox"> A är min kända referenskörning för samma program och dataset.</label>
         <button id="paired-predict" type="button" class="button button-primary" disabled>Analysera B med A som referens</button>
         <p id="paired-result" role="status" aria-live="polite"></p>
-        <details id="paired-next-check" class="paired-explanation" hidden>
-          <summary id="paired-next-check-title"></summary>
+        <section id="paired-next-check" class="paired-explanation" hidden aria-labelledby="paired-next-check-title">
+          <h4>Rekommenderad kontroll</h4>
+          <h5 id="paired-next-check-title"></h5>
           <p id="paired-next-check-body"></p>
-          <p id="paired-next-check-verify"></p>
-        </details>
+          <p><strong>Följ upp</strong> <span id="paired-next-check-verify"></span></p>
+        </section>
+        <p id="paired-limitations" class="paired-limitations" hidden>Förslaget är en utgångspunkt för felsökning, inte en fastställd orsak. Jämför samma data och mätningar, och verifiera en ändring i en ny körning. Testerna omfattar kontrollerade fel och ett begränsat antal program. <a href="https://github.com/CalleIsaksson/ModelDoctor/blob/main/results/diagnosis_v2/RESULTS.md">Se resultat och begränsningar</a>.</p>
       <details id="paired-missing-signals" class="paired-explanation" hidden>
         <summary>Visa saknade mätningar</summary>
         <p>För fullständig telemetrianalys behöver varje kolumn minst ett uppmätt värde i den angivna körningen.</p>

@@ -9,6 +9,9 @@
 .paired-box h3{font-size:18px}.paired-box p,.paired-check{font-size:13px}
 .paired-explanation{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
 .paired-explanation h4{font-size:14px;margin:0}
+.paired-explanation h5{font-size:14px;margin:8px 0 0;color:var(--text)}
+.paired-box .paired-limitations{font-size:13px;line-height:1.55;border-left:3px solid #b0874b;padding:10px 12px;background:#fbf3e6;color:var(--text)}
+.paired-limitations a{color:var(--teal);text-decoration:underline}
 .paired-explanation ul{font-size:13px;line-height:1.55;padding-left:18px;margin:8px 0 0;overflow-wrap:anywhere}
 #paired-context{font-weight:600;color:var(--text);overflow-wrap:anywhere}
 #paired-swap{margin:0 0 4px}

@@ -573,10 +573,10 @@ function renderPairedStatus(text = '', tone = '', category = null) {
   const status = $('paired-result');
   status.textContent = text;
   status.dataset.tone = tone;
+  $('paired-limitations').hidden = !['suggestion', 'uncertain'].includes(tone);
   const next = $('paired-next-check');
   const check = category ? pairedNextCheck(category) : null;
   next.hidden = !check;
-  next.open = Boolean(check);
   $('paired-next-check-title').textContent = check ? check.title : '';
   $('paired-next-check-body').textContent = check ? check.how : '';
   $('paired-next-check-verify').textContent = check ? check.verify : '';
