@@ -9,6 +9,7 @@ import threading
 
 from fault_data import CURVES, DYNAMIC_FEATURES, FAULT_LABELS, input_hash, log_to_input, parse_number, read_log
 from inspection import inspect_report
+from run_store import RunStore
 from sdk.modeldoctor_client.model_context import MODEL_CONTEXT
 
 
@@ -128,23 +129,27 @@ class ModelDoctorService:
                 available = settings.get("task") == "deep4ge_fault_category" and settings.get("labels") == list(FAULT_LABELS)
             except (ValueError, OSError):
                 pass
-        paired_files = [self.paired_model_dir / name for name in ("modeldoctor_config.json", "triage_policy.json", "model.cbm")]
-        if self.hybrid_model_dir is not None:
-            paired_files = [self.hybrid_model_dir / "policy.json", self.hybrid_model_dir / "hyperparameter.cbm",
-                            self.hybrid_adapter_dir / "modeldoctor_config.json",
-                            self.hybrid_adapter_dir / "adapter_model.safetensors"]
-        elif self.cpu_telemetry:
-            from cpu_telemetry import MODEL
-            paired_files = [MODEL]
-        paired_available = bool(self.inference_enabled and self.run_store and all(path.is_file() for path in paired_files))
         paired_mode = "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry" if self.cpu_telemetry else "catboost"
-        return {"api_version": 1, "available": available, "paired_available": paired_available,
+        return {"api_version": 1, "available": available,
+                "paired_available": bool(self.run_store and self.paired_model_available()),
                 "paired_mode": paired_mode,
                 "mode": "llama" if available else "preview",
                 "model": "ModelDoctor · Llama" if available else None, "max_upload_bytes": MAX_UPLOAD_BYTES,
                 "required_columns": ["epoch", *CURVES, *DYNAMIC_FEATURES],
                 "history_enabled": self.run_store is not None, "inference_enabled": self.inference_enabled,
                 "product_version": "0.2.0"}
+
+    def paired_model_available(self):
+        if self.hybrid_model_dir is not None:
+            files = [self.hybrid_model_dir / "policy.json", self.hybrid_model_dir / "hyperparameter.cbm",
+                     self.hybrid_adapter_dir / "modeldoctor_config.json",
+                     self.hybrid_adapter_dir / "adapter_model.safetensors"]
+        elif self.cpu_telemetry:
+            from cpu_telemetry import MODEL
+            files = [MODEL]
+        else:
+            files = [self.paired_model_dir / name for name in ("modeldoctor_config.json", "triage_policy.json", "model.cbm")]
+        return self.inference_enabled and all(path.is_file() for path in files)
 
     def ingest(self, payload):
         if self.run_store is None:
@@ -173,6 +178,30 @@ class ModelDoctorService:
         if not isinstance(reference_id, str) or not isinstance(target_id, str) or not reference_id or reference_id == target_id:
             raise ValueError("Välj två olika sparade körningar.")
         reference, target = self.run_store.get(reference_id), self.run_store.get(target_id)
+        return self._compare_runs(reference, target, reference_id, target_id)
+
+    def analyze_upload_pair(self, payload):
+        """Analyze a single request's CSVs without adding them to run history."""
+        if not isinstance(payload, dict) or payload.get("api_version", 1) != 1:
+            raise ValueError("API-versionen stöds inte. Använd version 1.")
+        if self.hybrid_model_dir is None or not self.paired_model_available():
+            raise ValueError("Hybridmodellen är inte tillgänglig.")
+        if payload.get("trusted_reference") is not True:
+            raise ValueError("Bekräfta att A är en känd referenskörning för samma program och dataset.")
+        if payload.get("architecture") not in ("FNN", "CNN", "RNN"):
+            raise ValueError("Ange en arkitektur för båda körningarna.")
+        common = {"project": "uploaded comparison", "dataset": "same split confirmed",
+                  "architecture": payload.get("architecture"), "metric_name": payload.get("metric_name")}
+        runs = []
+        for side in ("reference", "target"):
+            upload = payload.get(side)
+            if not isinstance(upload, dict) or not isinstance(upload.get("csv"), str):
+                raise ValueError("Ladda upp en CSV-fil för vardera körningen.")
+            _, _, metadata = RunStore.validate_metadata({**common, "run_id": side, "config": upload.get("config", {})})
+            runs.append({**metadata, "csv": upload["csv"]})
+        return self._compare_runs(*runs, "reference", "target")
+
+    def _compare_runs(self, reference, target, reference_id, target_id):
         if reference["status"] != "completed" or target["status"] != "completed":
             raise ValueError("Båda körningarna måste vara avslutade.")
         for key, title in (("project", "projekt"), ("dataset", "dataset"), ("architecture", "arkitektur"), ("metric_name", "mått")):

@@ -19,6 +19,7 @@ function resetExploration() {
 const browserRuns = new BrowserRuns();
 const API_BASE = (window.MODELDOCTOR_API_BASE || '').replace(/\/$/, '');
 const browserDiagnosis = !window.MODELDOCTOR_API_ENABLED;
+const HYBRID_BASE = (window.MODELDOCTOR_HYBRID_BASE || '').replace(/\/$/, '');
 const number = value => value === null || value === undefined ? '—' : Math.abs(value) >= 1e5 || (Math.abs(value) < 0.0001 && value !== 0) ? value.toExponential(2) : new Intl.NumberFormat('sv-SE', {maximumFractionDigits: 4}).format(value);
 const svgNS = 'http://www.w3.org/2000/svg';
 const svgElement = (name, attributes = {}, content) => {
@@ -210,7 +211,9 @@ for (const id of ['nav-demo', 'start-demo']) $(id).addEventListener('click', () 
   else loadExample(makeDemo('diverging'));
 });
 for (const id of ['empty-demo', 'mode-demo']) $(id).addEventListener('click', () => loadExample(makeDemo('diverging')));
-for(const id of ['start-own','home-upload','mode-own'])$(id).addEventListener('click',openOwn);
+for(const id of ['home-upload','mode-own'])$(id).addEventListener('click',openOwn);
+$('start-own').addEventListener('click', openPairUpload);
+$('edit-pair-upload').addEventListener('click', openPairUpload);
 for(const id of ['home-connect','nav-connect'])$(id).addEventListener('click',()=>showDialog('connect-dialog'));
 $('model-details-button').addEventListener('click',()=>showDialog('model-details-dialog'));
 $('input-upload').addEventListener('click',()=>selectInputRoute('upload'));
@@ -263,6 +266,7 @@ async function initialize() {
     $('history-mode').textContent = 'Sparade körningar lagras i din lokala databas. Python-klientens uppdateringar visas här automatiskt.';
     $('save-location').textContent = 'Loggen och angivna inställningar sparas i den lokala serverns databas.';
     $('auth-section').hidden = !state.api.auth_required;
+    $('llama-attribution').hidden = !(state.api.paired_available && state.api.paired_mode === 'hybrid');
     if (state.api.available) {
       $('model-status').lastChild.textContent = ' Modellstöd tillgängligt';
       $('sidebar-model').firstChild.textContent = 'Modellstöd tillgängligt';
@@ -279,6 +283,7 @@ async function initialize() {
     $('sidebar-model').firstChild.textContent = 'CPU-modell i webbläsaren';
     $('sidebar-model').querySelector('small').textContent = 'Jämför två sparade körningar';
     $('paired-requirements-help').textContent = 'Webbläsarens CPU-modell behöver fyra uppmätta kurvor och interna träningssignaler i båda körningarna. Jämför samma program, dataset och valideringsmått.';
+    $('llama-attribution').hidden = !HYBRID_BASE;
   }
   if (exampleResult.status === 'fulfilled') {
     state.examples = exampleResult.value;
@@ -571,10 +576,78 @@ function renderPairedStatus(text = '', tone = '', category = null) {
   const next = $('paired-next-check');
   const check = category ? pairedNextCheck(category) : null;
   next.hidden = !check;
-  next.open = false;
+  next.open = Boolean(check);
   $('paired-next-check-title').textContent = check ? check.title : '';
   $('paired-next-check-body').textContent = check ? check.how : '';
+  $('paired-next-check-verify').textContent = check ? check.verify : '';
 }
+
+function uploadEndpoint() {
+  if (state.api.local && state.api.paired_available && state.api.paired_mode === 'hybrid')
+    return `${API_BASE}/api/compare-uploads`;
+  return HYBRID_BASE ? `${HYBRID_BASE}/api/compare-uploads` : null;
+}
+
+function openPairUpload() {
+  $('pair-upload-error').hidden = true;
+  $('pair-upload-location').textContent = uploadEndpoint()
+    ? 'De två loggarna skickas till hybridservern för analys. Appen lägger dem inte i någon serverhistorik.'
+    : 'CSV-filerna analyseras med CPU-modellen i webbläsaren.';
+  showDialog('pair-upload-dialog');
+}
+
+async function uploadedRun(side, common) {
+  const file = $(`pair-${side}-csv`).files[0];
+  if (!file || file.size > MAX_BYTES) throw new Error('Båda filerna måste vara CSV-filer på högst 5 MB.');
+  const settings = $(`pair-${side}-config`).value.trim();
+  let config;
+  try { config = settings ? JSON.parse(settings) : {}; }
+  catch { throw new Error(`${side === 'reference' ? 'A' : 'B'}: träningsinställningarna måste vara giltig JSON.`); }
+  if (!config || Array.isArray(config) || typeof config !== 'object')
+    throw new Error('Träningsinställningarna måste vara ett JSON-objekt.');
+  for (const key of ['learning_rate', 'batch_size', 'epochs']) {
+    const field = $(`pair-${side}-${key}`);
+    if (field.value !== '') {
+      if (!(field.valueAsNumber > 0)) throw new Error('Angivna träningsinställningar måste vara större än noll.');
+      config[key] = field.valueAsNumber;
+    }
+  }
+  if (new TextEncoder().encode(JSON.stringify(config)).length > 16384) {
+    throw new Error('Träningsinställningarna måste vara ett JSON-objekt på högst 16 KB.');
+  }
+  try {
+    const {csv} = normalizeUploadCsv(await file.text());
+    return {...common, run_id:`upload-${side}`, name:file.name, config, csv, report:analyzeCsv(csv, common.architecture)};
+  } catch (error) {
+    throw new Error(`${side === 'reference' ? 'A' : 'B'}: ${error.message}`);
+  }
+}
+
+$('pair-upload-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = $('submit-pair-upload');
+  if (submit.disabled || !$('pair-upload-trusted').checked) return;
+  submit.disabled = true;
+  $('pair-upload-error').hidden = true;
+  try {
+    const common = {architecture:$('pair-upload-architecture').value, metric_name:$('pair-upload-metric').value,
+      source:'direct-upload', project:'Direktjämförelse', dataset:'Gemensam valideringssplit', status:'completed'};
+    const runs = await Promise.all(['reference', 'target'].map(side => uploadedRun(side, common)));
+    if (!$('pair-upload-dialog').open) return;
+    $('pair-upload-dialog').close();
+    showView('runs');
+    renderComparison(...runs);
+    $('comparison-panel').scrollIntoView({behavior:'smooth', block:'start'});
+    $('paired-trusted').checked = true;
+    $('paired-trusted').dispatchEvent(new Event('change'));
+    $('paired-predict').click();
+  } catch (error) {
+    $('pair-upload-error').textContent = error.message;
+    $('pair-upload-error').hidden = false;
+  } finally {
+    submit.disabled = false;
+  }
+});
 
 function appendPairedMeasurement(items, name, reference, target) {
   const row = document.createElement('li');
@@ -660,7 +733,8 @@ function renderComparison(a,b) {
     if (rates) {
       $('comparison-summary').textContent += ` Första gemensamma epok med olika loggad learning rate: ${rates.epoch} (A: ${rates.reference}, B: ${rates.target}). Kontrollera om schemat ändrades avsiktligt.`;
     }
-    $('paired-box').hidden = !(browserDiagnosis || (state.api.local && state.api.paired_available));
+    $('paired-box').hidden = !(a.source === 'direct-upload' || browserDiagnosis || (state.api.local && state.api.paired_available));
+    $('edit-pair-upload').hidden = a.source !== 'direct-upload';
     $('paired-reference-name').textContent = a.name;
     $('paired-target-name').textContent = b.name;
     $('paired-note').textContent = eligibility.reason;
@@ -682,8 +756,11 @@ $('compare-runs').addEventListener('click',async()=>{
 $('paired-swap').addEventListener('click',()=>{
   if (!compared) return;
   const [a,b] = compared;
-  state.selected = new Set([b.run_id,a.run_id]);
-  renderRuns(); renderComparison(b,a);
+  if (a.source !== 'direct-upload') {
+    state.selected = new Set([b.run_id,a.run_id]);
+    renderRuns();
+  }
+  renderComparison(b,a);
 });
 $('paired-trusted').addEventListener('change',()=>{ $('paired-predict').disabled = !$('paired-trusted').checked || !compared; });
 let browserModel;
@@ -694,7 +771,21 @@ $('paired-predict').addEventListener('click',async()=>{
   renderPairedMissingSignals(null);
   try {
     let result;
-    if (browserDiagnosis) {
+    const direct = chosen[0].source === 'direct-upload';
+    const endpoint = direct && uploadEndpoint();
+    if (endpoint) {
+      const upload = run => ({csv:run.csv, config:run.config});
+      const localToken = state.api.local && new URL(endpoint, location.href).origin === location.origin ? state.token : '';
+      const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json',
+        ...(localToken ? {Authorization:`Bearer ${localToken}`} : {})},
+        signal:AbortSignal.timeout(120000), credentials:'omit', body:JSON.stringify({api_version:1,
+          trusted_reference:true, architecture:chosen[0].architecture, metric_name:chosen[0].metric_name,
+          reference:upload(chosen[0]), target:upload(chosen[1])})});
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload || payload.api_version !== 1)
+        throw new Error(payload?.error || 'Hybridservern svarar inte just nu. Försök igen om en stund.');
+      result = payload;
+    } else if (browserDiagnosis || direct) {
       browserModel ??= new BrowserTelemetryModel(await fetchBrowserAsset('./models/cpu-telemetry.json', 'json'));
       result = compareBrowserRuns(browserModel, ...chosen);
     } else {
@@ -716,7 +807,10 @@ $('paired-predict').addEventListener('click',async()=>{
     } else {
       renderPairedStatus(pairedUncertaintyText(result.uncertainty_reason), 'uncertain');
     }
-  } catch (error) { if (compared === chosen) renderPairedStatus(error.message, 'error'); }
+  } catch (error) {
+    if (compared === chosen) renderPairedStatus(error instanceof TypeError || error.name === 'TimeoutError'
+      ? 'Modellservern svarar inte just nu. Dina filer är kvar på sidan. Försök igen om en stund.' : error.message, 'error');
+  }
   finally { if (compared === chosen) $('paired-predict').disabled = !$('paired-trusted').checked; }
 });
 $('confirm-delete').addEventListener('click',async()=>{

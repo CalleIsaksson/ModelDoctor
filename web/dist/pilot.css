@@ -52,6 +52,18 @@
   border-bottom: 1px solid var(--border);
 }
 .paired-measurement span:not(:first-child) {font-variant-numeric: tabular-nums}
+#pair-upload-dialog {width: min(660px, calc(100% - 32px))}
+.pair-upload-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px}
+.pair-upload-grid label {display: grid; align-content: start; gap: 6px; min-width: 0; font-size: 14px}
+.pair-upload-grid input, .pair-upload-grid select, .pair-upload-grid textarea {
+  width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--border);
+  border-radius: 10px; background: #fff; color: var(--text); font: inherit;
+}
+.pair-upload-grid textarea {resize: vertical}
+.pair-upload-settings {margin: 16px 0}
+.pair-upload-settings summary {cursor: pointer; color: var(--teal); font-weight: 600}
+.pair-upload-settings p {font-size: 14px; margin: 8px 0}
+@media (max-width: 480px) {.pair-upload-grid {grid-template-columns: minmax(0, 1fr)}}
 @media (max-width: 480px) {
   .paired-measurement {grid-template-columns: repeat(2, minmax(0, 1fr))}
   .paired-measurement span:first-child {grid-column: 1 / -1}

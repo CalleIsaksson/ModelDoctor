@@ -1,0 +1,49 @@
+# Hosted ModelDoctor hybrid
+
+The public website can send a pair of CSVs to a separate HTTPS Python service.
+The service uses the same ModelDoctor Llama adapters, CatBoost policies and
+measured checks as the local hybrid. Each request supplies its own reference
+and target. It returns a result without writing CSVs, settings or results to a
+server history. There is one concurrent analysis per server process.
+
+The first CPU Studio on a free Lightning AI account is an option if its public
+port is available. Sign in with the owner's account and use the explicitly free
+CPU instance. [Lightning CPU Studios](https://platform.lightning.ai/studio) · [Public ports](https://lightning.ai/docs/platform/build/host-web-apps/)
+
+## Provision the private model files
+
+The repository includes public portable diagnostics. The hybrid checkpoint,
+comparison head and Llama adapters need to be copied into the cloud checkout.
+Prepare an archive on the machine that already has the trained models. Use the
+exact cached Llama snapshot identified by `base_model_revision` in
+`models/modeldoctor_overnight_v5/modeldoctor_config.json`.
+
+```powershell
+python deployment/pack_hybrid.py --out runs/private-hybrid.tar --base-snapshot <cached-snapshot-directory>
+```
+
+Transfer the archive only to the owner's private server workspace. Extract it
+at the ModelDoctor checkout root. Keep the model bundle and Hugging Face cache
+out of Git and out of the web root. [Llama 3.2 Community License](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct#llama-32-community-license-agreement)
+
+## Start the API
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/python -m pip install -r requirements.txt -r requirements-app.txt
+export HF_HUB_CACHE="$PWD/hf-cache"
+export HF_HUB_OFFLINE=1
+.venv/bin/python hosted_hybrid.py --host 0.0.0.0 --port 8080
+```
+
+Expose only port 8080 through the provider's HTTPS proxy. `GET /healthz`
+checks artifact availability. Verify actual inference with a matched Llama
+case and a recorded single-setting CatBoost case before linking the frontend.
+The default permitted origins are the published ModelDoctor domains. Use
+`--origin` for another frontend environment you control.
+
+Set `window.MODELDOCTOR_HYBRID_BASE` in `web/dist/config.js` to the verified
+public HTTPS origin. Publish the static site. **Jämför två loggar** then sends
+the normalized CSVs and optional configuration there when the user confirms
+the reference. The built-in CPU demo remains available in the browser.

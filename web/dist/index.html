@@ -34,7 +34,7 @@
   <main id="main">
     <div id="home-view">
       <section class="hero" aria-labelledby="home-title">
-        <div class="hero-copy"><span class="pill pill-mint"><span class="status-dot"></span>För dig som tränar AI-modeller</span><h1 id="home-title">Din modell tränar.<br><span>Men lär den sig rätt?</span></h1><p>ModelDoctor hjälper dig förstå resultaten från träningen. Se när utvecklingen går åt fel håll, få en begriplig bedömning och veta vad du ska kontrollera härnäst.</p><div class="hero-actions"><button id="start-demo" class="button button-primary"><svg><use href="#i-play"/></svg>Prova en demo</button><button id="start-own" class="button button-quiet">Använd med min träning<svg><use href="#i-arrow"/></svg></button></div><div class="hero-note"><svg><use href="#i-check"/></svg>Du behöver ingen egen logg för att prova.</div></div>
+        <div class="hero-copy"><span class="pill pill-mint"><span class="status-dot"></span>För dig som tränar AI-modeller</span><h1 id="home-title">Din modell tränar.<br><span>Men lär den sig rätt?</span></h1><p>ModelDoctor hjälper dig förstå resultaten från träningen. Se när utvecklingen går åt fel håll, få en begriplig bedömning och veta vad du ska kontrollera härnäst.</p><div class="hero-actions"><button id="start-demo" class="button button-primary"><svg><use href="#i-play"/></svg>Prova en demo</button><button id="start-own" class="button button-quiet">Jämför två loggar<svg><use href="#i-arrow"/></svg></button></div><div class="hero-note"><svg><use href="#i-check"/></svg>Du behöver ingen egen logg för att prova.</div></div>
         <div class="hero-visual" aria-label="Illustration: träningen förbättras medan resultatet på separat data försämras">
           <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>
           <div class="hero-chart-card"><div class="mini-card-header"><span class="mini-icon"><svg><use href="#i-chart"/></svg></span><div><strong>Mer träning. Bättre resultat?</strong><span>Så här kan kurvorna se ut.</span></div><span class="pill pill-small">EXEMPEL</span></div>
@@ -80,6 +80,7 @@
           <div><span>Körning B</span><strong id="paired-target-name"></strong></div>
         </div>
         <button id="paired-swap" type="button" class="text-button">Byt plats på A och B</button>
+        <button id="edit-pair-upload" type="button" class="text-button" hidden>Välj andra loggar</button>
         <details class="paired-requirements">
           <summary>Vilka mätningar behöver jag?</summary>
           <p id="paired-requirements-help">Jämför samma program, dataset och valideringsmått. Logga interna träningssignaler och optimerarsteg i båda körningarna. Modellsammanfattningar visar ändringar i lager och regularisering. I hybridläget kan kurvor räcka när en ändrad hyperparameter har dokumenterats.</p>
@@ -91,6 +92,7 @@
         <details id="paired-next-check" class="paired-explanation" hidden>
           <summary id="paired-next-check-title"></summary>
           <p id="paired-next-check-body"></p>
+          <p id="paired-next-check-verify"></p>
         </details>
       <details id="paired-missing-signals" class="paired-explanation" hidden>
         <summary>Visa saknade mätningar</summary>
@@ -99,8 +101,56 @@
       </details>
       <section id="paired-explanation" class="paired-explanation" hidden><h4>Mätningar som vägde tyngst</h4><p id="paired-explanation-context"></p><ul id="paired-explanation-signals"></ul></section></div><p id="comparison-description" class="section-intro"></p><div id="comparison-warning" class="comparison-warning" hidden></div><div id="comparison-legend" class="comparison-legend"></div><svg id="comparison-chart" viewBox="0 0 780 285" role="img" aria-label="Valideringsfel för två körningar"></svg><p id="comparison-summary"></p><details class="comparison-settings"><summary>Visa ändrade inställningar</summary><div class="history-scroll"><table><thead><tr><th>Ändrad inställning</th><th>A</th><th>B</th></tr></thead><tbody id="config-differences"></tbody></table></div></details><p class="small-note">Jämför samma dataset, split och lossdefinition. Skillnaden ensam bevisar ingen orsak.</p></section></section>
     </div>
-    <footer class="page-footer"><a class="brand" href="./"><span class="brand-mark"><svg><use href="#i-pulse"/></svg></span><span>ModelDoctor</span></a><span>Förstå körningen. Planera nästa.</span><div><span id="model-status"><span class="status-dot"></span> Kurvbedömning redo</span><button id="nav-guide" class="text-button">Begrepp och hjälp</button><button id="nav-connect" class="text-button">Python-guide</button></div><span id="sidebar-model" hidden>Pilot<small>Modellstöd efter träning</small></span></footer>
+    <footer class="page-footer"><a class="brand" href="./"><span class="brand-mark"><svg><use href="#i-pulse"/></svg></span><span>ModelDoctor</span></a><span>Förstå körningen. Planera nästa.</span><div><span id="model-status"><span class="status-dot"></span> Kurvbedömning redo</span><button id="nav-guide" class="text-button">Begrepp och hjälp</button><button id="nav-connect" class="text-button">Python-guide</button><a id="llama-attribution" href="https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct#llama-32-community-license-agreement" hidden>Built with Llama</a></div><span id="sidebar-model" hidden>Pilot<small>Modellstöd efter träning</small></span></footer>
   </main>
+  <dialog id="pair-upload-dialog" aria-labelledby="pair-upload-title">
+    <div class="dialog-header">
+      <h2 id="pair-upload-title">Jämför två träningsloggar</h2>
+      <button class="icon-button dialog-close" aria-label="Stäng"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <form id="pair-upload-form">
+      <p class="dialog-intro">Välj en fungerande referens och körningen du vill undersöka. Använd samma program, dataset, valideringssplit och resultatmått.</p>
+      <div class="pair-upload-grid">
+        <label>Referens A<input id="pair-reference-csv" type="file" accept=".csv,text/csv" required></label>
+        <label>Körning B<input id="pair-target-csv" type="file" accept=".csv,text/csv" required></label>
+        <label>Arkitektur
+          <select id="pair-upload-architecture" required>
+            <option value="">Välj arkitektur</option><option value="FNN">FNN / fullt kopplat</option>
+            <option value="CNN">CNN</option><option value="RNN">RNN</option>
+          </select>
+        </label>
+        <label>Resultatmått i train_acc och val_acc
+          <select id="pair-upload-metric" required>
+            <option value="accuracy">Accuracy</option><option value="balanced accuracy">Balanserad accuracy</option>
+            <option value="F1">F1</option><option value="other validation metric">Annat gemensamt mått</option>
+          </select>
+        </label>
+      </div>
+      <details class="pair-upload-settings">
+        <summary>Träningsinställningar för båda körningarna</summary>
+        <p>För hyperparameterdiagnos behövs learning rate, batchstorlek och antal epoker för båda loggarna. Börja med en körning där en av dessa ändrats.</p>
+        <div class="pair-upload-grid">
+          <label>Learning rate A<input id="pair-reference-learning_rate" type="number" step="any" min="0"></label>
+          <label>Learning rate B<input id="pair-target-learning_rate" type="number" step="any" min="0"></label>
+          <label>Batchstorlek A<input id="pair-reference-batch_size" type="number" step="1" min="1"></label>
+          <label>Batchstorlek B<input id="pair-target-batch_size" type="number" step="1" min="1"></label>
+          <label>Antal epoker A<input id="pair-reference-epochs" type="number" step="1" min="1"></label>
+          <label>Antal epoker B<input id="pair-target-epochs" type="number" step="1" min="1"></label>
+        </div>
+        <details class="pair-upload-settings">
+          <summary>Fler inställningar (JSON)</summary>
+          <div class="pair-upload-grid">
+            <label>A:s konfiguration<textarea id="pair-reference-config" maxlength="16384" rows="3"></textarea></label>
+            <label>B:s konfiguration<textarea id="pair-target-config" maxlength="16384" rows="3"></textarea></label>
+          </div>
+        </details>
+      </details>
+      <p id="pair-upload-location" class="small-note"></p>
+      <label class="paired-check"><input id="pair-upload-trusted" type="checkbox" required> A är en känd referens och loggarna är jämförbara.</label>
+      <p id="pair-upload-error" class="inline-error" role="alert" hidden></p>
+      <button id="submit-pair-upload" type="submit" class="button button-primary">Analysera loggarna</button>
+    </form>
+  </dialog>
   <dialog id="examples-dialog"><div class="dialog-header"><h2>Utforska riktiga träningsloggar.</h2><button class="icon-button dialog-close" aria-label="Stäng"><svg><use href="#i-close"/></svg></button></div><p class="dialog-intro">Tre publicerade loggar från Deep4ge-träningsspliten. Bedömningen bygger på deras kurvor; datasetets mutationskategori finns separat i rapportexporten.</p><div id="example-list" class="example-list"></div><p class="small-note">Publicerade loggar är inte bevis på ModelDoctors klassificeringskvalitet.</p></dialog>
   <dialog id="guide-dialog"><div class="dialog-header"><h2>Du behöver inte gissa vad orden betyder.</h2><button class="icon-button dialog-close" aria-label="Stäng"><svg><use href="#i-close"/></svg></button></div><div class="guide-section"><h3>Träning och validering</h3><p>Träning använder datan modellen lär sig från. Validering mäter resultatet på separat data, så att du kan följa hur modellen fungerar utanför träningsdatan.</p></div><div class="guide-section"><h3>Loss = ett mått på fel</h3><p>Det räknas ut av lossfunktionen du valt. Lägre är bättre inom samma jämförbara mätning. Olika lossfunktioner och skalor går inte alltid att jämföra direkt.</p></div><div class="guide-section"><h3>Epok = en träningsrunda</h3><p>En genomgång av träningsdatan. Varje rad i loggen beskriver en runda och dess uppmätta resultat.</p></div><div class="guide-section"><h3>Kom igång med en enkel CSV</h3><p>CSV är en tabellfil. Använd decimalpunkt och kommatecken mellan kolumnerna.</p><pre>epoch,train_loss,val_loss
 0,1.2,1.3

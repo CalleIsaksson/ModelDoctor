@@ -46,6 +46,11 @@ The public site's **Prova diagnosen** button opens a measured comparison from UC
 The portable CPU model infers a diagnosis from the supplied CSV measurements directly
 in the browser. The curves-only copy demonstrates when it abstains. [Open the public demo](https://modeldoctor-lab.tommy491567.chatgpt.site/)
 
+**Jämför två loggar** opens the two-file upload. It shows the diagnosis, model
+source, concrete checks and how to verify the result. The hosted hybrid endpoint
+is optional. Without a configured endpoint, this flow uses the browser CPU model.
+[Hosted hybrid setup](../deployment/HOSTED_HYBRID.md)
+
 The curve demo uses three clearly labelled **illustrative scenarios**, generated
 only for the interface by `demo.mjs`. Play/pause progressively reveals each
 scenario's 24 rounds; the displayed assessment covers the full scenario, as

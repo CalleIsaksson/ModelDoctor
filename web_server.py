@@ -77,7 +77,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         path = urlsplit(self.path).path
         parts = path.strip("/").split("/")
-        if path not in {"/api/analyze", "/api/runs", "/api/paired-analyze"} and not (len(parts) == 4 and parts[:2] == ["api", "runs"] and parts[-1] in {"analyze", "feedback"}):
+        if path not in {"/api/analyze", "/api/runs", "/api/paired-analyze", "/api/compare-uploads"} and not (len(parts) == 4 and parts[:2] == ["api", "runs"] and parts[-1] in {"analyze", "feedback"}):
             self.json_response({"error": "Endpoint saknas."}, 404)
             return
         if self.headers.get("Content-Type", "").split(";", 1)[0] != "application/json":
@@ -93,7 +93,8 @@ class Handler(SimpleHTTPRequestHandler):
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= MAX_UPLOAD_BYTES + 1024 * 1024:
+            limit = (2 if path == "/api/compare-uploads" else 1) * MAX_UPLOAD_BYTES + 1024 * 1024
+            if not 0 < length <= limit:
                 self.json_response({"error": "Filen är tom eller för stor."}, 413)
                 return
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
@@ -106,6 +107,8 @@ class Handler(SimpleHTTPRequestHandler):
             elif path == "/api/paired-analyze":
                 result = self.service.analyze_paired(payload.get("reference_run_id"), payload.get("target_run_id"),
                                                      payload.get("trusted_reference"))
+            elif path == "/api/compare-uploads":
+                result = self.service.analyze_upload_pair(payload)
             elif path == "/api/runs":
                 result = self.service.ingest(payload)
             elif self.service.run_store is None:

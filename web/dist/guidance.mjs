@@ -14,7 +14,7 @@ const controlled = 'Behåll samma data, split och övriga inställningar. Jämf�
 const pytorch = name => ({title:`PyTorch: ${name}`,url:`https://docs.pytorch.org/docs/stable/generated/torch.nn.${name}.html`});
 
 function lossSteps(task,source) {
-  let how='Skriv ned uppgiften, lossfunktionen, modellens sista aktivering och target-formatet. Kontrollera att de hör ihop enligt ramverkets dokumentation. Välj uppgift ovan för en mer specifik kontroll.';
+  let how='Skriv ned uppgiften, lossfunktionen, modellens sista aktivering och target-formatet. Kontrollera att de hör ihop enligt ramverkets dokumentation.';
   let links=[];
   if (task === 'multiclass') {
     how='Om du använder PyTorch CrossEntropyLoss: mata in logits utan en extra softmax. Kontrollera klassdimensionen. Targets kan vara klassindex eller klassfördelningar; kontrollera rätt shape, dtype och giltiga värden för det format du valt.';
