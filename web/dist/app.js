@@ -1,7 +1,7 @@
 import {analyzeCsv, normalizeUploadCsv, SIGNALS, MAX_BYTES} from './csv.mjs';
 import {DEMOS, makeDemo} from './demo.mjs';
 import {assessTraining} from './assessment.mjs';
-import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
+import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, hybridServerReady, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
 import {AREAS, categoryResult, pairedNextCheck, reviewPlan} from './guidance.mjs';
 import {renderTrainingChart} from './chart.mjs';
 import {BrowserTelemetryModel, compareBrowserRuns, fetchBrowserAsset, loadMeasuredDemo} from './browser_diagnosis.mjs';
@@ -775,12 +775,12 @@ $('paired-predict').addEventListener('click',async()=>{
     let result;
     const direct = chosen[0].source === 'direct-upload';
     const endpoint = direct && uploadEndpoint();
-    if (endpoint) {
+    if (endpoint && (state.api.local || await hybridServerReady(endpoint))) {
       const upload = run => ({csv:run.csv, config:run.config});
       const localToken = state.api.local && new URL(endpoint, location.href).origin === location.origin ? state.token : '';
       const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json',
         ...(localToken ? {Authorization:`Bearer ${localToken}`} : {})},
-        signal:AbortSignal.timeout(120000), credentials:'omit', body:JSON.stringify({api_version:1,
+        signal:AbortSignal.timeout(state.api.local ? 120000 : 30000), credentials:'omit', body:JSON.stringify({api_version:1,
           trusted_reference:true, architecture:chosen[0].architecture, metric_name:chosen[0].metric_name,
           reference:upload(chosen[0]), target:upload(chosen[1])})}).catch(error => {
         if (state.api.local) throw error;

@@ -1,7 +1,22 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {analyzeCsv, REQUIRED_COLUMNS} from '../dist/csv.mjs';
-import {comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from '../dist/workspace.mjs';
+import {comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, hybridServerReady, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from '../dist/workspace.mjs';
+
+test('hybrid availability requires a ready hybrid health response', async () => {
+  const endpoint = 'https://example.test/api/compare-uploads';
+  let checked;
+  const ready = async (url, options) => {
+    checked = {url, options};
+    return {ok:true, json:async () => ({api_version:1, ready:true, mode:'hybrid'})};
+  };
+  assert.equal(await hybridServerReady(endpoint, ready), true);
+  assert.equal(checked.url, 'https://example.test/healthz');
+  assert.equal(checked.options.credentials, 'omit');
+  assert.equal(await hybridServerReady(endpoint, async () => ({ok:false})), false);
+  assert.equal(await hybridServerReady(endpoint, async () => ({ok:true, json:async () => ({ready:false})})), false);
+  assert.equal(await hybridServerReady(endpoint, async () => { throw new Error('offline'); }), false);
+});
 
 test('optimizer checks distinguish missing gradients from weights that did not move', () => {
   assert.match(stepFollowUpText('missing_gradients'), /loss\.backward/);

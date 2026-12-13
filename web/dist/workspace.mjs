@@ -26,6 +26,20 @@ export class BrowserRuns {
   async delete(id) { await this.transaction('readwrite', store => store.delete(id)); }
 }
 
+export async function hybridServerReady(endpoint, fetcher = fetch) {
+  try {
+    const url = new URL(endpoint, globalThis.location?.href);
+    url.pathname = '/healthz';
+    url.search = '';
+    const response = await fetcher(url.href, {signal: AbortSignal.timeout(5000), credentials:'omit', cache:'no-store'});
+    if (!response.ok) return false;
+    const health = await response.json();
+    return health.api_version === 1 && health.ready === true && health.mode === 'hybrid';
+  } catch {
+    return false;
+  }
+}
+
 const modelContextKey = 'modeldoctor_model_context';
 const modelContextNames = {
   parameters: 'Antal parametrar',
