@@ -71,11 +71,15 @@ export function comparison(a, b) {
   const lossB = validationLossDefinition(b.config);
   const lossComparison = lossA === null || lossB === null ? 'unknown'
     : lossA === lossB ? 'matched' : 'different';
-  const sameSplit = (a.config?.validation_split ?? null) === (b.config?.validation_split ?? null);
-  if (!sameSplit) warnings.push('Körningarna har olika eller ofullständigt angivna valideringssplittar.');
-  return {warnings, settings, loss_comparison: lossComparison,
+  const [splitA, splitB] = [a.config?.validation_split, b.config?.validation_split].map(value =>
+    typeof value === 'string' ? value.trim() : '');
+  const missingSplit = [splitA, splitB].some(split => ['', 'unknown', 'unspecified'].includes(split.toLowerCase()));
+  const splitComparison = missingSplit ? 'unknown'
+    : splitA === splitB ? 'matched' : 'different';
+  if (splitComparison === 'different') warnings.push('Körningarna har olika angivna valideringssplittar.');
+  return {warnings, settings, loss_comparison: lossComparison, split_comparison: splitComparison,
     best_delta:av && bv && lossComparison === 'matched' && a.dataset && a.dataset !== 'unspecified'
-      && a.dataset === b.dataset && sameSplit ? bv.value - av.value : null,
+      && a.dataset === b.dataset && splitComparison === 'matched' ? bv.value - av.value : null,
     interpretation:'Skillnader beskriver körningarna. De bevisar inte att en ändrad inställning orsakade resultatet.'};
 }
 

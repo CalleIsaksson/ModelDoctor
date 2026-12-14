@@ -141,7 +141,7 @@
         </div>
         <details class="pair-upload-settings">
           <summary>Fler inställningar (JSON)</summary>
-          <p>Ange <code>loss</code> i båda loggarnas inställningar för att jämföra lossvärden. Om lossfunktionen är ändringen du undersöker, ange även <code>"modeldoctor_investigate": "loss"</code> för B.</p>
+          <p>För en numerisk skillnad behöver båda körningarna samma <code>loss</code> och ett matchande <code>validation_split</code> som identifierar vilka valideringsexempel som användes. Om du undersöker en ändrad lossfunktion, ange <code>"modeldoctor_investigate": "loss"</code> för B.</p>
           <div class="pair-upload-grid">
             <label>A:s konfiguration<textarea id="pair-reference-config" maxlength="16384" rows="3"></textarea></label>
             <label>B:s konfiguration<textarea id="pair-target-config" maxlength="16384" rows="3"></textarea></label>

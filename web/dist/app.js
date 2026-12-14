@@ -755,9 +755,14 @@ function renderComparison(a,b) {
       different: 'Körningarna har olika registrerade lossdefinitioner. Läs varje kurva utifrån sin egen lossfunktion.',
       unknown: 'Ange valideringens lossdefinition i båda körningarna för att visa en numerisk skillnad.',
     };
-    $('comparison-summary').textContent = lossSummary[result.loss_comparison] ?? (result.best_delta === null
-      ? 'En numerisk skillnad kräver valideringsloss från samma angivna dataset och valideringssplit.'
-      : `B:s lägsta valideringsloss minus A:s är ${number(result.best_delta)}. Kontrollera att valideringssplitten också är densamma.`);
+    const splitSummary = {
+      different: 'En numerisk skillnad kräver att båda körningarna använder samma valideringssplit.',
+      unknown: 'Ange samma valideringssplit i båda körningarnas metadata för att visa en numerisk skillnad.',
+    };
+    $('comparison-summary').textContent = lossSummary[result.loss_comparison] ?? splitSummary[result.split_comparison]
+      ?? (result.best_delta === null
+        ? 'En numerisk skillnad kräver uppmätt valideringsloss från samma angivna dataset.'
+        : `B:s lägsta valideringsloss minus A:s är ${number(result.best_delta)}.`);
     $('config-differences').replaceChildren();
     for (const setting of result.settings.length ? result.settings : [{key:'Inga registrerade skillnader',a:null,b:null}]) {
       const row=document.createElement('tr'); for (const value of [setting.key,setting.a,setting.b]) { const cell=document.createElement('td'); cell.textContent=value === null ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value); row.append(cell); } $('config-differences').append(row);

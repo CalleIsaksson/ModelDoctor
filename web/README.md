@@ -42,6 +42,9 @@ different/unspecified datasets and cannot establish causal effects. Inspection
 checks expose their evidence and explicit heuristic thresholds, independently
 of the classifier. Missing measurements stay missing. Feedback on saved model
 predictions is kept for manual review and is never fed into training automatically.
+The numerical validation loss difference requires the same dataset, recorded loss
+definition, and an explicit matching `validation_split` in both configurations.
+Use a split identifier that refers to the same validation examples in both runs.
 
 The public site's **Prova diagnosen** button opens a measured comparison from UCI Rice.
 The portable CPU model infers a diagnosis from the supplied CSV measurements directly

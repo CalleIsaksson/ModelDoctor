@@ -126,15 +126,28 @@ test('comparison warns about incompatible data and lists changed settings withou
 });
 test('comparison does not subtract validation loss across different recorded loss functions',()=>{
   const report=analyzeCsv(log([1,.8],[1,.9]));
-  const a={project:'p',dataset:'d',architecture:'FNN',metric_name:'accuracy',config:{loss:'cross_entropy'},report};
-  const b={...a,config:{loss:'l1'}};
+  const a={project:'p',dataset:'d',architecture:'FNN',metric_name:'accuracy',
+    config:{loss:'cross_entropy',validation_split:'fold-2'},report};
+  const b={...a,config:{...a.config,loss:'l1'}};
   assert.equal(comparison(a,b).loss_comparison,'different');
   assert.equal(comparison(a,b).best_delta,null);
-  assert.equal(comparison(a,{...b,config:{}}).loss_comparison,'unknown');
-  assert.equal(comparison(a,{...b,config:{}}).best_delta,null);
-  assert.equal(comparison(a,{...b,config:{loss:'cross_entropy',loss_options:{reduction:'sum'}}}).best_delta,null);
-  assert.equal(comparison(a,{...b,config:{loss:'cross_entropy',validation_split:'test'}}).best_delta,null);
-  assert.equal(comparison(a,{...b,config:{loss:'cross_entropy'}}).best_delta,0);
+  const unknownLoss={...b,config:{validation_split:'fold-2'}};
+  assert.equal(comparison(a,unknownLoss).loss_comparison,'unknown');
+  assert.equal(comparison(a,unknownLoss).best_delta,null);
+  assert.equal(comparison(a,{...b,config:{...a.config,loss_options:{reduction:'sum'}}}).best_delta,null);
+});
+test('a numerical loss difference requires a known matching validation split',()=>{
+  const run={project:'p',dataset:'d',architecture:'FNN',metric_name:'accuracy',
+    config:{loss:'cross_entropy'},report:analyzeCsv(log([1,.8],[1,.9]))};
+  const target={...run,report:analyzeCsv(log([1,.8],[1,.65]))};
+  const split=(item, value)=>({...item,config:{...item.config,validation_split:value}});
+  assert.equal(comparison(run,target).best_delta,null);
+  assert.equal(comparison(run,split(target,'fold-2')).best_delta,null);
+  for (const value of ['   ','unknown','Unspecified']) {
+    assert.equal(comparison(split(run,value),split(target,value)).best_delta,null);
+  }
+  assert.equal(comparison(split(run,'fold-1'),split(target,'fold-2')).best_delta,null);
+  assert.equal(comparison(split(run,'fold-2'),split(target,'fold-2')).best_delta,-.25);
 });
 test('reference analysis requires two completed, compatible, explicitly described runs',()=>{
   const a={run_id:'a',status:'completed',project:'p',dataset:'d1',architecture:'CNN',metric_name:'accuracy'};
