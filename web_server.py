@@ -159,8 +159,12 @@ def load_demo_runs(service):
               "metric_name": "accuracy", "status": "completed", "source": "measured training example"}
     reference = (raw / reference_file).read_text(encoding="utf-8")
     target = (raw / target_file).read_text(encoding="utf-8")
-    service.ingest({**common, "run_id": "reference", "name": "A - Reference", "csv": reference})
-    service.ingest({**common, "run_id": "target", "name": "B - Investigate", "csv": target})
+    reference_config = {"loss": "cross_entropy"} if service.cpu_telemetry else {}
+    target_config = {"loss": "l1_on_logits", "modeldoctor_investigate": "loss"} if service.cpu_telemetry else {}
+    service.ingest({**common, "run_id": "reference", "name": "A - Reference", "csv": reference,
+                    "config": reference_config})
+    service.ingest({**common, "run_id": "target", "name": "B - Investigate", "csv": target,
+                    "config": target_config})
     if service.cpu_telemetry:
         # Show how the same measured run looks when only its training curves were recorded.
         curves = io.StringIO(newline="")
@@ -168,7 +172,8 @@ def load_demo_runs(service):
         writer.writeheader()
         writer.writerows({key: row[key] for key in ("epoch", *CURVES)}
                          for row in csv.DictReader(io.StringIO(target)))
-        service.ingest({**common, "run_id": "curves-only", "name": "C - Curves only", "csv": curves.getvalue()})
+        service.ingest({**common, "run_id": "curves-only", "name": "C - Curves only", "csv": curves.getvalue(),
+                        "config": target_config})
     return service.analyze_paired("reference", "target", trusted_reference=True)
 
 

@@ -126,6 +126,8 @@ class WebServiceTests(unittest.TestCase):
                              ("uncertain", None, "missing_training_signals"))
             stored_target = service.run_store.get("target")
             stored_curves = service.run_store.get("curves-only")
+            self.assertEqual(service.run_store.get("reference")["config"]["loss"], "cross_entropy")
+            self.assertEqual(stored_target["config"]["loss"], "l1_on_logits")
             self.assertEqual(stored_curves["report"]["curves"], stored_target["report"]["curves"])
             self.assertFalse(curves_only["missing_signals_by_run"]["reference"])
             self.assertTrue(curves_only["missing_signals_by_run"]["target"])

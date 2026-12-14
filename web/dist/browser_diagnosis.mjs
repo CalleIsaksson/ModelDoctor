@@ -146,6 +146,7 @@ export async function loadMeasuredDemo() {
     const {csv} = normalizeUploadCsv(log);
     return {run_id, name, csv, created_at:stamp, updated_at:stamp, source:'measured training example',
       project:'ModelDoctor demo', dataset:'UCI Rice', metric_name:'accuracy', architecture:'FNN',
-      status:'completed', config:{}, report:analyzeCsv(csv, 'FNN')};
+      status:'completed', config:run_id === 'example-rice-reference' ? {loss:'cross_entropy'}
+        : {loss:'l1_on_logits', modeldoctor_investigate:'loss'}, report:analyzeCsv(csv, 'FNN')};
   });
 }

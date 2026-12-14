@@ -122,14 +122,17 @@ test('comparison warns about incompatible data and lists changed settings withou
   const result=comparison(a,b);
   assert.equal(result.warnings.length,1);
   assert.deepEqual(result.settings,[{key:'lr',a:.01,b:.001}]);
-  assert.ok(Math.abs(result.best_delta + .1) < 1e-12);
+  assert.equal(result.best_delta, null);
 });
 test('comparison does not subtract validation loss across different recorded loss functions',()=>{
   const report=analyzeCsv(log([1,.8],[1,.9]));
   const a={project:'p',dataset:'d',architecture:'FNN',metric_name:'accuracy',config:{loss:'cross_entropy'},report};
   const b={...a,config:{loss:'l1'}};
-  assert.equal(comparison(a,b).different_loss,true);
+  assert.equal(comparison(a,b).loss_comparison,'different');
   assert.equal(comparison(a,b).best_delta,null);
+  assert.equal(comparison(a,{...b,config:{}}).loss_comparison,'unknown');
+  assert.equal(comparison(a,{...b,config:{}}).best_delta,null);
+  assert.equal(comparison(a,{...b,config:{loss:'cross_entropy',loss_options:{reduction:'sum'}}}).best_delta,null);
   assert.equal(comparison(a,{...b,config:{loss:'cross_entropy'}}).best_delta,0);
 });
 test('reference analysis requires two completed, compatible, explicitly described runs',()=>{

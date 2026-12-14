@@ -67,10 +67,13 @@ export function comparison(a, b) {
     }
   }
   const av = a.report.inspection.best_validation, bv = b.report.inspection.best_validation;
-  const differentLoss = configurationChangeEvidence(a.config, b.config)
-    .some(change => change.key === 'loss' || change.key === 'loss_function');
-  return {warnings, settings, different_loss: differentLoss,
-    best_delta:av && bv && !differentLoss ? bv.value - av.value : null,
+  const lossA = validationLossDefinition(a.config);
+  const lossB = validationLossDefinition(b.config);
+  const lossComparison = lossA === null || lossB === null ? 'unknown'
+    : lossA === lossB ? 'matched' : 'different';
+  return {warnings, settings, loss_comparison: lossComparison,
+    best_delta:av && bv && lossComparison === 'matched' && a.dataset && a.dataset !== 'unspecified'
+      && a.dataset === b.dataset ? bv.value - av.value : null,
     interpretation:'Skillnader beskriver körningarna. De bevisar inte att en ändrad inställning orsakade resultatet.'};
 }
 
@@ -111,9 +114,23 @@ function canonical(value) {
   return value;
 }
 
+function validationLossDefinition(config) {
+  const loss = config?.validation_loss ?? config?.loss ?? config?.loss_function;
+  if (typeof loss !== 'string' || !loss.trim()) return null;
+  return JSON.stringify(canonical([loss.trim(), config.loss_options ?? null]));
+}
+
 export function sameRecordedSettings(reference = {}, target = {}) {
-  const settings = config => Object.fromEntries(Object.entries(config ?? {}).filter(([key]) => key !== modelContextKey));
-  return JSON.stringify(canonical(settings(reference))) === JSON.stringify(canonical(settings(target)));
+  const metadata = [modelContextKey, 'seed', 'modeldoctor_investigate'];
+  const settings = config => Object.fromEntries(Object.entries(config ?? {}).filter(([key]) => !metadata.includes(key)));
+  const a = settings(reference);
+  const b = settings(target);
+  if (target?.modeldoctor_investigate === 'loss' && Object.hasOwn(a, 'loss') && Object.hasOwn(b, 'loss')
+      && typeof a.loss === 'string' && a.loss.trim() && typeof b.loss === 'string' && b.loss.trim()) {
+    delete a.loss;
+    delete b.loss;
+  }
+  return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
 }
 
 export function configurationChangeEvidence(reference, target) {

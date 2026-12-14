@@ -19,7 +19,7 @@ MAX_EPOCHS = 10000
 
 
 def _cpu_telemetry_input_issue(target, reference, target_config, reference_config):
-    if target_config != reference_config:
+    if not _same_telemetry_settings(target_config, reference_config):
         return "different_configuration"
     if target["num_epochs"] != reference["num_epochs"]:
         return "different_epoch_counts"
@@ -27,6 +27,18 @@ def _cpu_telemetry_input_issue(target, reference, target_config, reference_confi
            for run in (target, reference) for key in CURVES):
         return "insufficient_curve_points"
     return None
+
+
+def _same_telemetry_settings(target, reference):
+    metadata = {"seed", "modeldoctor_investigate"}
+    a = {key: value for key, value in reference.items() if key not in metadata}
+    b = {key: value for key, value in target.items() if key not in metadata}
+    if target.get("modeldoctor_investigate") == "loss" and all(
+        isinstance(config.get("loss"), str) and config["loss"].strip() for config in (a, b)
+    ):
+        del a["loss"]
+        del b["loss"]
+    return a == b
 
 
 def _step_follow_up(label, target, reference):

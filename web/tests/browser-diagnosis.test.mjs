@@ -48,3 +48,14 @@ test('browser CPU abstains for duplicate logs, missing measurements and incompat
   assert.equal(compareBrowserRuns(modelState, reference, {...target, config:{learning_rate:.001}}).uncertainty_reason,
     'different_configuration');
 });
+
+test('browser separates seed metadata, a declared loss change and other changed settings', () => {
+  const a = {...reference,config:{seed:11,loss:'cross_entropy',learning_rate:.01}};
+  const b = {...target,config:{seed:12,loss:'l1_on_logits',learning_rate:.01}};
+  assert.equal(compareBrowserRuns(modelState,a,b).uncertainty_reason,'different_configuration');
+  assert.equal(compareBrowserRuns(modelState,a,{...b,config:{...b.config,loss:'cross_entropy'}}).category,'loss_fault');
+  const declared = {...b,config:{...b.config,modeldoctor_investigate:'loss'}};
+  assert.equal(compareBrowserRuns(modelState,a,declared).category,'loss_fault');
+  assert.equal(compareBrowserRuns(modelState,a,{...declared,config:{...declared.config,learning_rate:.02}}).uncertainty_reason,
+    'different_configuration');
+});
