@@ -4,9 +4,7 @@ ModelDoctor compares two neural-network training runs and suggests where to inve
 
 [Open ModelDoctor](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Jämför två loggar** to upload your own CSVs. When the cloud hybrid is available, ModelDoctor compares them using the fine-tuned Llama and CatBoost pipeline. It displays the diagnosis, which model produced it, and how to verify the suggested action. **Prova diagnosen** runs the example in the browser.
 
-On **288 PyTorch run pairs from three held-out programs**, the instrumented model reached **95.8% accuracy** and **0.859 macro-F1**. The faults were introduced under controlled conditions and both runs included optimizer-step measurements. The model found 4 of 9 layer faults and 5 of 11 regularization faults. [Benchmark and limitations](results/diagnosis_v2/RESULTS.md)
-
-On a further 420 pairs with new fault severities, the capacity specialist found three more layer faults with no additional false alerts. Regularization remained undetected in that test. [Latest evaluation](results/diagnosis_v3/RESULTS.md)
+On 420 controlled pairs from three held-out PyTorch programs, the instrumented Python model reached **84.8% accuracy** and **0.702 macro-F1**. It correctly diagnosed **97 of 160** labelled faults, including **11 of 44** layer faults and **0 of 26** regularization faults. It made one false alert on 260 controls. Three independently reported PyTorch update failures also produced the expected optimization suggestion in reduced SDK reproductions. [Results by route and diagnosis](results/DIAGNOSTIC_ROUTES.md)
 
 ![ModelDoctor comparing two measured UCI Rice runs, showing their validation curves and suggesting a check of the loss function.](docs/images/cpu-demo.png)
 
