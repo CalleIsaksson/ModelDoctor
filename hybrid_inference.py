@@ -156,10 +156,13 @@ def decide(hyper_score, llama_probabilities, policy):
 
 
 class HybridModel:
-    def __init__(self, directory, adapter_dir, cpu=False, quantize=True):
+    def __init__(self, directory, adapter_dir, cpu=False, quantize=True, *, enable_llama=True):
         self.specialist, self.policy = load_specialist(directory)
         self.intervention = (load_intervention_model(directory, self.policy)
                              if "intervention" in self.policy else None)
+        self.enable_llama = enable_llama
+        if not enable_llama:
+            return
         import torch
         from fault_classifier import load_saved_classifier
         weights = Path(adapter_dir) / "adapter_model.safetensors"
@@ -189,7 +192,6 @@ class HybridModel:
         return float(self.specialist.predict_proba(features, thread_count=2)[0, 1]), self.policy
 
     def predict(self, target, reference, target_config, reference_config, *, intervention_only=False):
-        from fault_classifier import predict_classifier_rows
         target_config = target_config if isinstance(target_config, dict) else {}
         reference_config = reference_config if isinstance(reference_config, dict) else {}
         known = set((*LLAMA_SETTINGS, *SETTINGS)) & target_config.keys() & reference_config.keys()
@@ -201,8 +203,7 @@ class HybridModel:
         label, source = decide(score, None, policy)
         if label is not None:
             return label, source
-        if policy is not self.policy:
-            # A known single hyperparameter change with inconclusive impact.
+        if policy is not self.policy or not self.enable_llama:
             return None, None
         text = (comparison_text(target, reference, target_config, reference_config, self.head_version)
                 if self.head is not None else None)
@@ -213,6 +214,7 @@ class HybridModel:
                 return LLAMA_LABELS[int(winner)], "llama"
             return None, None
         try:
+            from fault_classifier import predict_classifier_rows
             answer = predict_classifier_rows(self.model, self.tokenizer, [target],
                                              self.settings["max_length"], batch_size=1)[0]
         except ValueError as error:

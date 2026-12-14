@@ -334,6 +334,7 @@ class WebServiceTests(unittest.TestCase):
                 result = service.analyze_paired("reference", "target", True)
                 self.assertEqual(result["source"], "catboost")
                 probe.assert_not_called()
+                self.assertFalse(load.call_args.kwargs["enable_llama"])
                 self.assertTrue(load.return_value.predict.call_args.kwargs["intervention_only"])
 
     def test_telemetry_abstains_when_the_observations_match(self):
@@ -355,6 +356,10 @@ class WebServiceTests(unittest.TestCase):
             with patch.object(service, "status", return_value={"paired_available": True}), \
                  patch("paired_telemetry_inference.PairedTelemetryModel") as load:
                 load.return_value.predict.return_value = "optimization_fault"
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["status"], "uncertain")
+                load.assert_not_called()
+                service.experimental_llama = True
                 result = service.analyze_paired("reference", "target", True)
                 self.assertEqual((result["status"], result["category"], result["source"]),
                                  ("suggestion", "optimization_fault", "llama"))

@@ -191,7 +191,8 @@ def evaluate(fixtures, destination, *, omit_resets=False):
     rows = []
     with TemporaryDirectory() as work:
         service = ModelDoctorService(run_store=RunStore(Path(work) / "runs.db"), hybrid_model_dir=HYBRID,
-                                     hybrid_adapter_dir=ADAPTER, hybrid_telemetry_freeze=FREEZE)
+                                     hybrid_adapter_dir=ADAPTER, hybrid_telemetry_freeze=FREEZE,
+                                     experimental_llama=True)
         for index, case in enumerate(data["pairs"]):
             for view in ("curves", "available"):
                 result = inspect_pair(service, case, view, f"{index}-{view}", omit_resets=omit_resets)

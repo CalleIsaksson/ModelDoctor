@@ -105,7 +105,7 @@ def report_for_log(log, observed):
 class ModelDoctorService:
     def __init__(self, adapter_dir=None, cpu=False, quantize=True, run_store=None, inference_enabled=True,
                  paired_model_dir=None, hybrid_model_dir=None, hybrid_adapter_dir=None, hybrid_telemetry_freeze=None,
-                 cpu_telemetry=False, network_telemetry=False):
+                 cpu_telemetry=False, network_telemetry=False, experimental_llama=False):
         self.single_model_requested = adapter_dir is not None
         self.adapter_dir = Path(adapter_dir or PROJECT_DIR / "models" / "modeldoctor_deep4ge")
         self.cpu, self.quantize = cpu, quantize
@@ -120,6 +120,7 @@ class ModelDoctorService:
         self.hybrid_model_dir = Path(hybrid_model_dir) if hybrid_model_dir is not None else None
         self.hybrid_adapter_dir = Path(hybrid_adapter_dir or PROJECT_DIR / "models/modeldoctor_overnight_v5")
         self.hybrid_loaded = None
+        self.experimental_llama = experimental_llama
         self.hybrid_telemetry_freeze = Path(hybrid_telemetry_freeze) if hybrid_telemetry_freeze is not None else None
         self.hybrid_telemetry_loaded = None
         self.cpu_telemetry = cpu_telemetry
@@ -153,9 +154,10 @@ class ModelDoctorService:
 
     def paired_model_available(self):
         if self.hybrid_model_dir is not None:
-            files = [self.hybrid_model_dir / "policy.json", self.hybrid_model_dir / "hyperparameter.cbm",
-                     self.hybrid_adapter_dir / "modeldoctor_config.json",
-                     self.hybrid_adapter_dir / "adapter_model.safetensors"]
+            files = [self.hybrid_model_dir / "policy.json", self.hybrid_model_dir / "hyperparameter.cbm"]
+            if self.experimental_llama:
+                files.extend(self.hybrid_adapter_dir / name for name in
+                             ("modeldoctor_config.json", "adapter_model.safetensors"))
         elif self.cpu_telemetry:
             from cpu_telemetry import MODEL
             files = [MODEL]
@@ -285,10 +287,11 @@ class ModelDoctorService:
             with self.lock:
                 if self.hybrid_loaded is None:
                     self.hybrid_loaded = HybridModel(self.hybrid_model_dir, self.hybrid_adapter_dir,
-                                                     cpu=self.cpu, quantize=self.quantize)
+                                                     cpu=self.cpu, quantize=self.quantize,
+                                                     enable_llama=self.experimental_llama)
                 label, source = self.hybrid_loaded.predict(target_input, ref_input, target_config, ref_config,
                                                            intervention_only=bool(missing_signals))
-                if label is None and self.hybrid_telemetry_freeze is not None and not (
+                if label is None and self.experimental_llama and self.hybrid_telemetry_freeze is not None and not (
                         target_config or ref_config or missing_signals):
                     from paired_telemetry_inference import PairedTelemetryModel
                     if self.hybrid_telemetry_loaded is None:

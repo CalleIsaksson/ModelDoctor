@@ -184,10 +184,11 @@ def main():
     parser.add_argument("--adapter-dir", type=Path)
     parser.add_argument("--paired-model-dir", type=Path)
     parser.add_argument("--hybrid-model-dir", type=Path,
-                        help="Use the experimental Llama + CatBoost policy for paired analysis.")
+                        help="Use the experimental CatBoost intervention policy for paired analysis.")
     parser.add_argument("--hybrid-adapter-dir", type=Path)
     parser.add_argument("--hybrid-telemetry-freeze", type=Path,
-                        help="Enable the frozen paired telemetry head for comparable logs without recorded settings.")
+                        help="Add instrumented comparisons and the frozen research head when Llama is enabled.")
+    parser.add_argument("--experimental-llama", action="store_true", help="Enable the frozen Llama research models.")
     parser.add_argument("--cpu", action="store_true")
     parser.add_argument("--cpu-telemetry", action="store_true", help="Use the portable paired telemetry model.")
     parser.add_argument("--network-telemetry", action="store_true",
@@ -210,8 +211,10 @@ def main():
         parser.error("Choose one paired model.")
     if args.hybrid_model_dir and args.paired_model_dir:
         parser.error("Choose either --hybrid-model-dir or --paired-model-dir.")
-    if args.hybrid_adapter_dir and not args.hybrid_model_dir:
-        parser.error("--hybrid-adapter-dir requires --hybrid-model-dir.")
+    if args.experimental_llama and not args.hybrid_model_dir:
+        parser.error("--experimental-llama requires --hybrid-model-dir.")
+    if args.hybrid_adapter_dir and not args.experimental_llama:
+        parser.error("--hybrid-adapter-dir requires --experimental-llama.")
     if args.hybrid_telemetry_freeze and (not args.hybrid_model_dir or not args.hybrid_telemetry_freeze.is_file()):
         parser.error("--hybrid-telemetry-freeze requires an existing freeze file and --hybrid-model-dir.")
     if args.network_telemetry and not (args.cpu_telemetry or args.hybrid_model_dir):
@@ -225,7 +228,7 @@ def main():
                                      paired_model_dir=args.paired_model_dir,
                                      hybrid_model_dir=args.hybrid_model_dir, hybrid_adapter_dir=args.hybrid_adapter_dir,
                                      hybrid_telemetry_freeze=args.hybrid_telemetry_freeze, cpu_telemetry=args.cpu_telemetry,
-                                     network_telemetry=args.network_telemetry)
+                                     network_telemetry=args.network_telemetry, experimental_llama=args.experimental_llama)
         if args.demo:
             try:
                 result = load_demo_runs(service)

@@ -99,19 +99,20 @@ class HostedHybridHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    import torch
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8080")))
     parser.add_argument("--origin", action="append", default=[], help="Additional permitted frontend origin.")
     parser.add_argument("--gpu", action="store_true", help="Use the local CUDA adapter.")
+    parser.add_argument("--experimental-llama", action="store_true", help="Enable the frozen Llama research models.")
     args = parser.parse_args()
-    if not args.gpu:
+    if args.experimental_llama and not args.gpu:
+        import torch
         torch.set_num_threads(min(4, os.cpu_count() or 1))
     service = ModelDoctorService(cpu=not args.gpu, quantize=args.gpu,
                                  hybrid_model_dir=PROJECT_DIR / "models/modeldoctor_hybrid_v2",
-                                 hybrid_telemetry_freeze=PROJECT_DIR / "results/paired_evidence_v1/freeze.json")
+                                 hybrid_telemetry_freeze=PROJECT_DIR / "results/paired_evidence_v1/freeze.json",
+                                 experimental_llama=args.experimental_llama)
     if not service.paired_model_available():
         parser.error("The trained hybrid artifacts are missing.")
     origins = frozenset((*SITE_ORIGINS, *args.origin))

@@ -16,6 +16,12 @@ The instrumented v3 test covered 420 pairs across three held-out programs. Accur
 
 The CatBoost test used labelled reversals. It counts a changed hyperparameter as harmful when balanced accuracy dropped by at least five points on separate assessment data and restoring the original setting recovered performance. The Llama comparison head saw the changed field directly. Its reported 84/84 assignments include 12 controls classified as no injected fault. Routes are evaluated on controlled interventions, so the numbers cannot estimate how often a new user's logs will get a useful diagnosis.
 
+## What Llama adds on the same inputs
+
+The rule reads the exact configuration edits used to create the 84 saved Llama comparisons. It maps an isolated change in width, loss, optimizer updates, initialization or dropout to the corresponding category. Both the rule and Llama assigned **84/84** categories correctly, with **0/12** control alerts each. This measures recognition of a recorded change. Fault attribution requires evidence that the change harmed training. Reproduce the comparison with `python -m experiments.compare_configuration_rule`.
+
+On the separate gradient-reset holdout, both the measured classifier and the frozen threshold rule found **18/18** faults with **0/18** control alerts. The continued Llama adapter found **16/18** faults and alerted on **8/18** controls in forced-choice mode. Llama remains a frozen, opt-in research path until a matched evaluation shows a useful gain over these checks. [Gradient-reset comparison](gradient_reset_v1/RESULTS.md)
+
 ## Independently reported PyTorch incidents
 
 We reproduced three newly reviewed public PyTorch reports through the installed SDK, the HTTP ingestion endpoint and the default CPU paired API. Each report used its own reduced training program with generated inputs, three seeds, four epochs and a repaired reference. Each control compared two repaired runs with different minibatch orders. No thresholds were changed after running the audit.
