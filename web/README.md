@@ -225,6 +225,23 @@ and `uncertain_model`.
 
 ### Measure optimizer steps in PyTorch
 
+Run the [complete SDK example](../examples/pytorch_runs.py) against the local
+CPU telemetry server. It trains two small PyTorch models with the same data
+and initial parameters. In B the loop calls `backward()` and skips
+`optimizer.step()`. The SDK sends both runs to the API. The comparison reports
+gradients present and zero sampled weight updates in B.
+
+```sh
+python -m pip install -e sdk
+python examples/pytorch_runs.py
+```
+
+Use the numerical evidence to check the update boundary in the training loop.
+The CSV importer shows whether a log has validation points, broader telemetry,
+or measurements for the local optimizer and gradient-reset routes. A log with
+four curves can be plotted immediately. Broader diagnostics also need the
+measured internal signals listed in the [SDK schema](../sdk/modeldoctor_client/__init__.py).
+
 Install the SDK with `python -m pip install -e sdk` from the repository root.
 Create the probe after model initialization and before training. Use the same
 instrumentation on both runs, with matching dataset, architecture, split,

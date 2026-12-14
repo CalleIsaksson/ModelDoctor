@@ -1,4 +1,4 @@
-import {analyzeCsv, normalizeUploadCsv, SIGNALS, MAX_BYTES} from './csv.mjs';
+import {analyzeCsv, normalizeUploadCsv, trainingLogAnalyses, SIGNALS, MAX_BYTES} from './csv.mjs';
 import {DEMOS, makeDemo} from './demo.mjs';
 import {assessTraining} from './assessment.mjs';
 import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, hybridServerReady, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
@@ -152,7 +152,8 @@ async function loadFile(file) {
     const originalCsv=await file.text();if(version!==state.version)return;
     const imported=normalizeUploadCsv(originalCsv),report=analyzeCsv(imported.csv,$('architecture').value);
     Object.assign(state,{csv:imported.csv,name:file.name,report,originalCsv,importInfo:{provided_columns:imported.providedColumns,missing_columns:imported.missingColumns}});
-    $('selected-file-name').textContent=file.name+' · klar att granska';$('selected-file').hidden=false;
+    $('selected-file-name').textContent = `${file.name} · ${availableAnalyses(imported.csv)}`;
+    $('selected-file').hidden=false;
     render();$('analysis-results').scrollIntoView({behavior:'smooth',block:'start'});toast('Loggen är klar. Här är kurvorna och bedömningen.');
   }catch(error){showError(error.message);}
 }
@@ -594,6 +595,33 @@ function openPairUpload() {
     ? 'De två loggarna skickas till hybridservern för analys och sparas inte i någon serverhistorik. Om molnservern är otillgänglig kan webbläsaren göra en grundläggande analys.'
     : 'CSV-filerna analyseras med CPU-modellen i webbläsaren.';
   showDialog('pair-upload-dialog');
+}
+
+function availableAnalyses(csv) {
+  const support = trainingLogAnalyses(csv);
+  const descriptions = [support.validation ? 'Tränings- och valideringskurvor.' : 'Träningskurva. Komplettera med valideringsloss.'];
+  if (support.telemetry) descriptions.push('Har mätningar för bredare modelldiagnos mot en referens.');
+  else descriptions.push('Saknar underlag för bredare modelldiagnos.');
+  if (support.optimizer) descriptions.push('Har mätningar för lokala kontroller av optimizersteg.');
+  if (support.gradientReset) descriptions.push('Har mätningar för lokal kontroll av gradientnollställning.');
+  return descriptions.join(' ');
+}
+
+for (const side of ['reference', 'target']) {
+  const input = $(`pair-${side}-csv`);
+  const note = $(`pair-${side}-analyses`);
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    note.textContent = '';
+    if (!file) return;
+    try {
+      if (file.size > MAX_BYTES) throw new Error('Filen får vara högst 5 MB.');
+      const {csv} = normalizeUploadCsv(await file.text());
+      if (input.files[0] === file) note.textContent = availableAnalyses(csv);
+    } catch (error) {
+      if (input.files[0] === file) note.textContent = error.message;
+    }
+  });
 }
 
 async function uploadedRun(side, common) {

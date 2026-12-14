@@ -67,6 +67,23 @@ export function parseNumber(value) {
   return Number.isFinite(number) ? number : null;
 }
 
+export function trainingLogAnalyses(csv) {
+  const rows = parseCsv(csv);
+  const observed = (row, column) => Number.isFinite(parseNumber(row[column] ?? ''));
+  const hasTwo = column => rows.filter(row => observed(row, column)).length >= 2;
+  const hasProbe = (columns, count) => {
+    const measured = rows.filter(row => columns.every(column => observed(row, column)) && parseNumber(row[count]) > 0);
+    return measured.length >= Math.max(2, Math.ceil(rows.length / 2));
+  };
+  return {
+    validation: hasTwo('val_loss'),
+    telemetry: CURVES.every(hasTwo) && SIGNALS.filter(column => column !== 'adjusted_lr')
+      .every(column => rows.some(row => observed(row, column))),
+    optimizer: hasTwo('train_loss') && hasTwo('val_loss') && hasProbe(PROBE_COLUMNS.slice(0, 5), 'probe_steps'),
+    gradientReset: hasTwo('train_loss') && hasTwo('val_loss') && hasProbe(PROBE_COLUMNS.slice(5), 'reset_windows'),
+  };
+}
+
 export function analyzeCsv(text, architecture = 'unknown') {
   if (new TextEncoder().encode(text).length > MAX_BYTES) throw new Error('CSV-filen får vara högst 5 MB.');
   if (!['FNN', 'CNN', 'RNN', 'unknown'].includes(architecture)) throw new Error('Välj en giltig arkitektur.');

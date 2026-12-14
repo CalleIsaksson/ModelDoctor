@@ -113,8 +113,8 @@
     <form id="pair-upload-form">
       <p class="dialog-intro">Välj en fungerande referens och körningen du vill undersöka. Använd samma program, dataset, valideringssplit och resultatmått.</p>
       <div class="pair-upload-grid">
-        <label>Referens A<input id="pair-reference-csv" type="file" accept=".csv,text/csv" required></label>
-        <label>Körning B<input id="pair-target-csv" type="file" accept=".csv,text/csv" required></label>
+        <label>Referens A<input id="pair-reference-csv" type="file" accept=".csv,text/csv" aria-describedby="pair-reference-analyses" required><small id="pair-reference-analyses" role="status"></small></label>
+        <label>Körning B<input id="pair-target-csv" type="file" accept=".csv,text/csv" aria-describedby="pair-target-analyses" required><small id="pair-target-analyses" role="status"></small></label>
         <label>Arkitektur
           <select id="pair-upload-architecture" required>
             <option value="">Välj arkitektur</option><option value="FNN">FNN / fullt kopplat</option>
@@ -141,6 +141,7 @@
         </div>
         <details class="pair-upload-settings">
           <summary>Fler inställningar (JSON)</summary>
+          <p>Ange <code>loss</code> i båda loggarnas inställningar för att jämföra lossvärden. Om lossfunktionen är ändringen du undersöker, ange även <code>"modeldoctor_investigate": "loss"</code> för B.</p>
           <div class="pair-upload-grid">
             <label>A:s konfiguration<textarea id="pair-reference-config" maxlength="16384" rows="3"></textarea></label>
             <label>B:s konfiguration<textarea id="pair-target-config" maxlength="16384" rows="3"></textarea></label>
