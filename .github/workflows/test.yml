@@ -1,0 +1,36 @@
+name: CPU demo
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install CPU dependencies and SDK
+        run: |
+          python -m pip install numpy -e sdk
+          python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Run measured demo
+        run: python web_server.py --demo --once
+      - name: Verify the SDK and paired API
+        run: |
+          python -m unittest discover -s tests -p test_sdk_roundtrip.py
+          python -m unittest discover -s tests -p test_web_service.py
+          python -m unittest discover -s tests -p test_hosted_hybrid.py
+          python -m unittest discover -s tests -p test_hybrid_inference.py
+      - name: Verify browser diagnosis and loss comparison
+        run: node --test web/tests/*.test.mjs

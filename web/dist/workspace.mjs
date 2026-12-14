@@ -71,9 +71,11 @@ export function comparison(a, b) {
   const lossB = validationLossDefinition(b.config);
   const lossComparison = lossA === null || lossB === null ? 'unknown'
     : lossA === lossB ? 'matched' : 'different';
+  const sameSplit = (a.config?.validation_split ?? null) === (b.config?.validation_split ?? null);
+  if (!sameSplit) warnings.push('Körningarna har olika eller ofullständigt angivna valideringssplittar.');
   return {warnings, settings, loss_comparison: lossComparison,
     best_delta:av && bv && lossComparison === 'matched' && a.dataset && a.dataset !== 'unspecified'
-      && a.dataset === b.dataset ? bv.value - av.value : null,
+      && a.dataset === b.dataset && sameSplit ? bv.value - av.value : null,
     interpretation:'Skillnader beskriver körningarna. De bevisar inte att en ändrad inställning orsakade resultatet.'};
 }
 
@@ -117,7 +119,7 @@ function canonical(value) {
 function validationLossDefinition(config) {
   const loss = config?.validation_loss ?? config?.loss ?? config?.loss_function;
   if (typeof loss !== 'string' || !loss.trim()) return null;
-  return JSON.stringify(canonical([loss.trim(), config.loss_options ?? null]));
+  return JSON.stringify(canonical([loss.trim(), config.validation_loss_options ?? config.loss_options ?? null]));
 }
 
 export function sameRecordedSettings(reference = {}, target = {}) {

@@ -1,8 +1,9 @@
 # Hosted ModelDoctor hybrid
 
 The public website can send a pair of CSVs to a separate HTTPS Python service.
-The service uses the same ModelDoctor Llama adapters, CatBoost policies and
-measured checks as the local hybrid. Each request supplies its own reference
+The service uses the CatBoost intervention policy and measured checks from
+the local hybrid. Llama is a frozen research route enabled with
+`--experimental-llama`. Each request supplies its own reference
 and target. It returns a result without writing CSVs, settings or results to a
 server history. There is one concurrent analysis per server process.
 
@@ -45,8 +46,9 @@ python3 hosted_hybrid.py --host 0.0.0.0 --port 8080
 ```
 
 Expose only port 8080 through the provider's HTTPS proxy. `GET /healthz`
-checks artifact availability. Verify actual inference with a matched Llama
-case and a recorded single-setting CatBoost case before linking the frontend.
+checks artifact availability. Verify actual inference with a recorded
+single-setting CatBoost case before linking the frontend. To reproduce Llama
+results, add `--experimental-llama` and verify a matching Llama case separately.
 The default permitted origins are the published ModelDoctor domains. Use
 `--origin` for another frontend environment you control.
 

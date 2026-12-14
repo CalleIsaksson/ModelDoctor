@@ -146,6 +146,7 @@ class ModelDoctorService:
         return {"api_version": 1, "available": available,
                 "paired_available": bool(self.run_store and self.paired_model_available()),
                 "paired_mode": paired_mode,
+                "experimental_llama": self.experimental_llama,
                 "mode": "llama" if available else "preview",
                 "model": "ModelDoctor · Llama" if available else None, "max_upload_bytes": MAX_UPLOAD_BYTES,
                 "required_columns": ["epoch", *CURVES, *DYNAMIC_FEATURES],

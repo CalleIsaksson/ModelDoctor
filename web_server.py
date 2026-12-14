@@ -190,7 +190,7 @@ def main():
                         help="Add instrumented comparisons and the frozen research head when Llama is enabled.")
     parser.add_argument("--experimental-llama", action="store_true", help="Enable the frozen Llama research models.")
     parser.add_argument("--cpu", action="store_true")
-    parser.add_argument("--cpu-telemetry", action="store_true", help="Use the portable paired telemetry model.")
+    parser.add_argument("--cpu-telemetry", action="store_true", help="Explicitly select the default CPU telemetry route.")
     parser.add_argument("--network-telemetry", action="store_true",
                         help="Enable experimental layer and regularization suggestions for saved model summaries.")
     parser.add_argument("--no-quantization", action="store_true")
@@ -217,8 +217,9 @@ def main():
         parser.error("--hybrid-adapter-dir requires --experimental-llama.")
     if args.hybrid_telemetry_freeze and (not args.hybrid_model_dir or not args.hybrid_telemetry_freeze.is_file()):
         parser.error("--hybrid-telemetry-freeze requires an existing freeze file and --hybrid-model-dir.")
-    if args.network_telemetry and not (args.cpu_telemetry or args.hybrid_model_dir):
-        parser.error("--network-telemetry requires --cpu-telemetry or --hybrid-model-dir.")
+    cpu_telemetry = not (args.hybrid_model_dir or args.paired_model_dir)
+    if args.network_telemetry and args.paired_model_dir:
+        parser.error("--network-telemetry uses the CPU or hybrid telemetry route.")
     with ExitStack() as stack:
         database = args.runs_db
         if args.demo:
@@ -227,14 +228,14 @@ def main():
                                      run_store=RunStore(database), inference_enabled=not args.disable_model,
                                      paired_model_dir=args.paired_model_dir,
                                      hybrid_model_dir=args.hybrid_model_dir, hybrid_adapter_dir=args.hybrid_adapter_dir,
-                                     hybrid_telemetry_freeze=args.hybrid_telemetry_freeze, cpu_telemetry=args.cpu_telemetry,
+                                     hybrid_telemetry_freeze=args.hybrid_telemetry_freeze, cpu_telemetry=cpu_telemetry,
                                      network_telemetry=args.network_telemetry, experimental_llama=args.experimental_llama)
         if args.demo:
             try:
                 result = load_demo_runs(service)
             except (ValueError, FileNotFoundError) as error:
                 parser.exit(1, f"Demo: {error}\n")
-            print("Measured UCI Rice training example:" if args.cpu_telemetry else "Measured XOR training example:",
+            print("Measured UCI Rice training example:" if cpu_telemetry else "Measured XOR training example:",
                   result["category"] or result["status"], flush=True)
             if args.once:
                 return

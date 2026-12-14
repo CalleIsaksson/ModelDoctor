@@ -267,7 +267,7 @@ async function initialize() {
     $('history-mode').textContent = 'Sparade körningar lagras i din lokala databas. Python-klientens uppdateringar visas här automatiskt.';
     $('save-location').textContent = 'Loggen och angivna inställningar sparas i den lokala serverns databas.';
     $('auth-section').hidden = !state.api.auth_required;
-    $('llama-attribution').hidden = !(state.api.paired_available && state.api.paired_mode === 'hybrid');
+    $('llama-attribution').hidden = !(state.api.available || (state.api.paired_available && state.api.experimental_llama));
     if (state.api.available) {
       $('model-status').lastChild.textContent = ' Modellstöd tillgängligt';
       $('sidebar-model').firstChild.textContent = 'Modellstöd tillgängligt';
@@ -284,7 +284,7 @@ async function initialize() {
     $('sidebar-model').firstChild.textContent = 'CPU-modell i webbläsaren';
     $('sidebar-model').querySelector('small').textContent = 'Jämför två sparade körningar';
     $('paired-requirements-help').textContent = 'Webbläsarens CPU-modell behöver fyra uppmätta kurvor och interna träningssignaler i båda körningarna. Jämför samma program, dataset och valideringsmått.';
-    $('llama-attribution').hidden = !HYBRID_BASE;
+    $('llama-attribution').hidden = true;
   }
   if (exampleResult.status === 'fulfilled') {
     state.examples = exampleResult.value;
@@ -756,7 +756,7 @@ function renderComparison(a,b) {
       unknown: 'Ange valideringens lossdefinition i båda körningarna för att visa en numerisk skillnad.',
     };
     $('comparison-summary').textContent = lossSummary[result.loss_comparison] ?? (result.best_delta === null
-      ? 'En numerisk skillnad kräver valideringsloss från samma angivna dataset.'
+      ? 'En numerisk skillnad kräver valideringsloss från samma angivna dataset och valideringssplit.'
       : `B:s lägsta valideringsloss minus A:s är ${number(result.best_delta)}. Kontrollera att valideringssplitten också är densamma.`);
     $('config-differences').replaceChildren();
     for (const setting of result.settings.length ? result.settings : [{key:'Inga registrerade skillnader',a:null,b:null}]) {
@@ -840,6 +840,7 @@ $('paired-predict').addEventListener('click',async()=>{
       network: 'Jämförelse av modellstruktur', paired_diagnosis: 'Tränad jämförelsemodell',
       model_change: 'Modell för uppmätta ändringar', browser_cpu: 'CPU-modellen i webbläsaren' };
     const modelName = modelNames[result.source] || 'Modellförslag';
+    if (result.source === 'llama') $('llama-attribution').hidden = false;
     if (result.category === 'no_injected_fault') {
       renderPairedStatus(`${serviceNote}Ingen avvikelse identifierades. Fortsätt granska kurvorna om träningen avviker.`, 'uncertain');
     } else if (result.status === 'suggestion' && Object.hasOwn(AREAS, result.category)) {

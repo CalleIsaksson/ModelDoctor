@@ -2,11 +2,9 @@
 
 ModelDoctor compares two neural-network training runs and suggests where to investigate when a run behaves unexpectedly. It shows the reference, the run under investigation, and the measurements behind its suggestion.
 
-[Open ModelDoctor](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Jämför två loggar** to upload your own CSVs. When the cloud hybrid is available, ModelDoctor compares them using the fine-tuned Llama and CatBoost pipeline. It displays the diagnosis, which model produced it, and how to verify the suggested action. **Prova diagnosen** runs the example in the browser.
+[Open ModelDoctor](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Prova diagnosen** for the measured example or **Jämför två loggar** to try your own CSVs. The website analyzes them in your browser and displays a suggestion, a check, and the measurements behind it. Use the local CPU server below to try the PyTorch SDK and optimizer-step diagnosis.
 
 On 420 controlled pairs from three held-out PyTorch programs, the instrumented Python model reached **84.8% accuracy** and **0.702 macro-F1**. It correctly diagnosed **97 of 160** labelled faults, including **11 of 44** layer faults and **0 of 26** regularization faults. It made one false alert on 260 controls. Three independently reported PyTorch update failures also produced the expected optimization suggestion in reduced SDK reproductions. [Results by route and diagnosis](results/DIAGNOSTIC_ROUTES.md)
-
-![ModelDoctor comparing two measured UCI Rice runs, showing their validation curves and suggesting a check of the loss function.](docs/images/cpu-demo.png)
 
 ## What the demo shows
 
@@ -15,16 +13,16 @@ On 420 controlled pairs from three held-out PyTorch programs, the instrumented P
 
 ## Run the CPU demo
 
-Use Git and Python 3.14. The demo installs NumPy and uses the logs and model already in the repository. No GPU or API key is required.
+Use Git and Python 3.12 or newer. The demo uses NumPy and the logs and model already in the repository. No GPU or API key is required.
 
 **Windows PowerShell**
 
 ```powershell
 git clone --depth 1 https://github.com/CalleIsaksson/ModelDoctor.git
 cd ModelDoctor
-py -3.14 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install numpy
-.\.venv\Scripts\python web_server.py --cpu-telemetry --demo
+.\.venv\Scripts\python web_server.py --demo
 ```
 
 <details>
@@ -33,9 +31,9 @@ py -3.14 -m venv .venv
 ```sh
 git clone --depth 1 https://github.com/CalleIsaksson/ModelDoctor.git
 cd ModelDoctor
-python3.14 -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/python -m pip install numpy
-.venv/bin/python web_server.py --cpu-telemetry --demo
+.venv/bin/python web_server.py --demo
 ```
 
 </details>
@@ -49,7 +47,7 @@ For a terminal-only check, add `--once` to the last command. Expect `Measured UC
 
 ## Try it with your training
 
-Import a CSV or record epochs with the PyTorch SDK. Use a known reference from the same program and dataset split. [SDK and log format](web/README.md)
+Keep the CPU server running. In an environment with PyTorch, run `python -m pip install -e sdk` and `python -m examples.pytorch_runs` from the repository root. The example runs two actual training loops, shows the optimization diagnosis, and leaves both logs in **Körningar** for inspection. Use the same hooks around optimizer steps in your own loop. [SDK and log format](web/README.md#measure-optimizer-steps-in-pytorch)
 
 Trying ModelDoctor for the first time? Follow the demo on a fresh checkout and tell me where you got stuck, what you understood from the result, and whether it would help with a real training run. [Share first-run feedback](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=cpu-demo-feedback.yml)
 

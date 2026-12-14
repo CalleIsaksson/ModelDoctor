@@ -133,6 +133,7 @@ test('comparison does not subtract validation loss across different recorded los
   assert.equal(comparison(a,{...b,config:{}}).loss_comparison,'unknown');
   assert.equal(comparison(a,{...b,config:{}}).best_delta,null);
   assert.equal(comparison(a,{...b,config:{loss:'cross_entropy',loss_options:{reduction:'sum'}}}).best_delta,null);
+  assert.equal(comparison(a,{...b,config:{loss:'cross_entropy',validation_split:'test'}}).best_delta,null);
   assert.equal(comparison(a,{...b,config:{loss:'cross_entropy'}}).best_delta,0);
 });
 test('reference analysis requires two completed, compatible, explicitly described runs',()=>{

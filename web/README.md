@@ -8,7 +8,8 @@ to run the app. The source stays in this repository under `web/dist/`.
 From the repository root:
 
 ```powershell
-python web_server.py --disable-model
+python -m pip install numpy
+python web_server.py --demo
 ```
 
 Open http://127.0.0.1:8000. The server binds to localhost by default. The static
@@ -47,10 +48,8 @@ The portable CPU model infers a diagnosis from the supplied CSV measurements dir
 in the browser. The curves-only copy demonstrates when it abstains. [Open the public demo](https://modeldoctor-lab.tommy491567.chatgpt.site/)
 
 **Jämför två loggar** opens the two-file upload. It shows the diagnosis, model
-source, concrete checks and how to verify the result. When the configured hosted
-hybrid is unavailable, the page labels the result as a browser analysis. The
-free Studio can sleep after inactivity, which makes the cloud hybrid unavailable.
-[Hosted hybrid setup](../deployment/HOSTED_HYBRID.md)
+source, concrete checks and how to verify the result. The public default
+processes both CSVs in the browser, including when a hosted server is offline.
 
 The curve demo uses three clearly labelled **illustrative scenarios**, generated
 only for the interface by `demo.mjs`. Play/pause progressively reveals each
@@ -69,23 +68,21 @@ Attribution is in `dist/examples/ATTRIBUTION.md`.
 Install the CPU inference runtime, then start the local server:
 
 ```powershell
-python -m pip install -r requirements-app.txt
+python -m pip install numpy
 python web_server.py
 ```
 
-With the local `models/modeldoctor_paired_v2` artifacts present, select two
-completed runs with the same explicit project, dataset, architecture and metric.
+Select two completed runs with the same explicit project, dataset, architecture
+and metric.
 Confirm that A is a known reference for the same program; B is the run under
 investigation. The selection guide shows their order, and **Byt plats på A och B**
 reverses it while requiring a new reference confirmation. The reference analysis
 is shown before the comparison chart; configuration details can be expanded.
-Both runs need at least two measured training and validation losses and all 22
-internal training signals used by the model (excluding learning rate), each
-measured at least once. Refer to the Deep4ge data dictionary for their definitions;
-the app cannot verify the semantics of user-supplied values. The experimental model suggests only loss or
-weight categories when its policy accepts them; otherwise it reports uncertainty.
-The reference model runs on CPU for inference. Its validation limitations are
-documented in [RESULTAT.md](../results/short_approach/RESULTAT.md).
+Both runs need at least two measured training and validation losses. The SDK
+optimizer-step route can give a focused diagnosis with optimizer measurements.
+Broader suggestions require the 22 internal training signals and comparable
+settings. The app preserves observed zeros and reports when evidence is
+insufficient. [Evaluation by route](../results/DIAGNOSTIC_ROUTES.md)
 
 The comparison separately shows recognized fields present in both saved
 configurations when their values differ. For example, changing
