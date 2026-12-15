@@ -1,0 +1,30 @@
+name: PyTorch optimizer pilot
+description: Report what happened when you used ModelDoctor on your own training loop.
+title: "[Optimizer pilot] "
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup and first blocker
+      description: Share the operating system, Python and PyTorch versions, time to first working run, and the first place you stopped or needed help. Use a short description with private details removed.
+    validations:
+      required: true
+  - type: textarea
+    id: fault
+    attributes:
+      label: Optimizer fault and verified check
+      description: Summarize the symptom, ModelDoctor's first suggestion, the code check you tried, and what verified the fix. Record the time from first seeing the symptom to finding that check.
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Usual debugging process
+      description: Describe the first verified check and time on a separate unfamiliar fault of similar difficulty. State which method you tried first and whether you already knew either cause.
+  - type: textarea
+    id: control
+    attributes:
+      label: Healthy comparison
+      description: Describe a comparable healthy pair and report whether it produced a suggestion, an abstention or an error.
+    validations:
+      required: true

@@ -20,7 +20,7 @@ Use Git and Python 3.12 or newer. The demo uses NumPy and the logs and model alr
 ```powershell
 git clone --depth 1 https://github.com/CalleIsaksson/ModelDoctor.git
 cd ModelDoctor
-py -3.12 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python -m pip install numpy
 .\.venv\Scripts\python web_server.py --demo
 ```
@@ -50,5 +50,7 @@ For a terminal-only check, add `--once` to the last command. Expect `Measured UC
 Keep the CPU server running. In an environment with PyTorch, run `python -m pip install -e sdk` and `python -m examples.pytorch_runs` from the repository root. The example runs two actual training loops, shows the optimization diagnosis, and leaves both logs in **Körningar** for inspection. Use the same hooks around optimizer steps in your own loop. [SDK and log format](web/README.md#measure-optimizer-steps-in-pytorch)
 
 Trying ModelDoctor for the first time? Follow the demo on a fresh checkout and tell me where you got stuck, what you understood from the result, and whether it would help with a real training run. [Share first-run feedback](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=cpu-demo-feedback.yml)
+
+Using the optimizer probe on your own PyTorch loop? Share the first check that helped, how long it took and what the app said on a healthy run pair. [Optimizer pilot and results](results/optimizer_pilot/RESULTS.md)
 
 [Project history](README_HISTORY.md) · [README commits](https://github.com/CalleIsaksson/ModelDoctor/commits/main/README.md) · [Run the experimental hybrid](web/README.md#experimental-llama-and-catboost-hybrid) · [Reported incident audit](results/gradient_reset_v1/RESULTS.md)
