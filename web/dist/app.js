@@ -1,7 +1,7 @@
 import {analyzeCsv, normalizeUploadCsv, trainingLogAnalyses, SIGNALS, MAX_BYTES} from './csv.mjs';
 import {DEMOS, makeDemo} from './demo.mjs';
 import {assessTraining} from './assessment.mjs';
-import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, hybridServerReady, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
+import {BrowserRuns, comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, hybridServerReady, optimizerCheckText, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from './workspace.mjs';
 import {AREAS, categoryResult, pairedNextCheck, reviewPlan} from './guidance.mjs';
 import {renderTrainingChart} from './chart.mjs';
 import {BrowserTelemetryModel, compareBrowserRuns, fetchBrowserAsset, loadMeasuredDemo} from './browser_diagnosis.mjs';
@@ -851,7 +851,8 @@ $('paired-predict').addEventListener('click',async()=>{
     } else if (result.status === 'suggestion' && Object.hasOwn(AREAS, result.category)) {
       renderPairedStatus(`${serviceNote}${AREAS[result.category].title} · ${modelName} föreslår att du granskar området.`, 'suggestion', result.category);
     } else {
-      renderPairedStatus(`${serviceNote}${pairedUncertaintyText(result.uncertainty_reason)}`, 'uncertain');
+      const stepNote = optimizerCheckText(result);
+      renderPairedStatus(`${serviceNote}${[stepNote, pairedUncertaintyText(result.uncertainty_reason)].filter(Boolean).join(' ')}`, 'uncertain');
     }
   } catch (error) {
     if (compared === chosen) renderPairedStatus(error instanceof TypeError || error.name === 'TimeoutError'

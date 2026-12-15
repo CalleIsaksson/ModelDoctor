@@ -167,18 +167,31 @@ const uncertaintyMessages = new Map([
   ['insufficient_curve_points', 'Båda körningarna behöver minst två uppmätta värden för varje tränings- och valideringskurva. Kontrollera särskilt train_acc och val_acc.'],
   ['missing_training_signals', 'Kurvorna är sparade. Öppna listan nedan för att se vilka mätningar som saknas för modellanalysen.'],
   ['identical_observations', 'Körningarna har samma diagnostiska mätningar. Komplettera med fler mätningar eller välj en annan referens.'],
+  ['optimizer_epoch_mismatch', 'Optimerarproben behöver samma loggade epoker i A och B. Välj körningar med matchande epoker.'],
+  ['optimizer_learning_rate_mismatch', 'Optimerarproben behöver samma uppmätta learning rate vid matchande epoker.'],
+  ['optimizer_no_deviation_detected', 'Optimerarproben hittade ingen avvikelse som nådde gränsen för ett förslag. Granska kurvorna om problemet kvarstår.'],
 ]);
 
 export function pairedUncertaintyText(reason) {
   return uncertaintyMessages.get(reason) ?? 'Modellen är osäker och ger inget kategoriförslag. Granska kurvorna och ändringarna nedan.';
 }
 
+export function optimizerCheckText(result) {
+  const check = result.optimizer_check;
+  if (!check || check.status === 'suggestion') return '';
+  if (check.status === 'missing_measurements') {
+    const runs = check.insufficient_runs.map(side => side === 'reference' ? 'A' : 'B').join(' och ');
+    return `Tillräckliga mätningar av optimerarsteg saknas i ${runs}. Lägg till StepProbe runt de förväntade uppdateringarna.`;
+  }
+  const reason = `optimizer_${check.status}`;
+  return reason === result.uncertainty_reason ? '' : uncertaintyMessages.get(reason) ?? '';
+}
+
 export function pairedMissingSignalRows(result) {
-  if (result?.uncertainty_reason !== 'missing_training_signals') return [];
-  const missing = result.missing_signals_by_run;
+  const missing = result?.missing_signals_by_run;
   const rows = missing
     ? [['A · Referens', missing.reference], ['B · Undersökt körning', missing.target]]
-    : [['Minst en körning', result.missing_signals]];
+    : [['Minst en körning', result?.missing_signals]];
   return rows.filter(([, signals]) => signals?.length);
 }
 

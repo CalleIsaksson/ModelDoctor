@@ -230,6 +230,13 @@ available for chart comparison and CSV export. The CPU route also reports
 `different_configuration`, `different_epoch_counts`, `insufficient_curve_points`
 and `uncertain_model`.
 
+When the optimizer probe is enabled, `optimizer_check.status` reports its
+outcome. `epoch_mismatch` and `learning_rate_mismatch` identify incompatible
+comparisons. `no_deviation_detected` means the measured step check completed
+without a suggestion. `missing_measurements` includes `insufficient_runs`
+with each affected run. The separate `missing_signals_by_run` lists inputs
+needed for the wider telemetry model when they are available in the response.
+
 ### Measure optimizer steps in PyTorch
 
 Run the [complete SDK example](../examples/pytorch_runs.py) against the local
@@ -240,7 +247,7 @@ gradients present and zero sampled weight updates in B.
 
 ```sh
 python -m pip install -e sdk
-python examples/pytorch_runs.py
+python -m examples.pytorch_runs
 ```
 
 Use the numerical evidence to check the update boundary in the training loop.

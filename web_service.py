@@ -29,11 +29,11 @@ def _cpu_telemetry_input_issue(target, reference, target_config, reference_confi
     return None
 
 
-def _same_telemetry_settings(target, reference):
+def _same_telemetry_settings(target, reference, *, allow_loss_investigation=True):
     metadata = {"seed", "modeldoctor_investigate"}
     a = {key: value for key, value in reference.items() if key not in metadata}
     b = {key: value for key, value in target.items() if key not in metadata}
-    if target.get("modeldoctor_investigate") == "loss" and all(
+    if allow_loss_investigation and target.get("modeldoctor_investigate") == "loss" and all(
         isinstance(config.get("loss"), str) and config["loss"].strip() for config in (a, b)
     ):
         del a["loss"]
@@ -49,16 +49,14 @@ def _step_follow_up(label, target, reference):
     return None
 
 
-def _matching_schedule(target_log, ref_log):
-    if len(target_log) != len(ref_log):
-        return False
+def _schedule_issue(target_log, ref_log):
+    if [parse_number(row["epoch"]) for row in target_log] != [parse_number(row["epoch"]) for row in ref_log]:
+        return "epoch_mismatch"
     for a, b in zip(ref_log, target_log, strict=True):
-        if parse_number(a["epoch"]) != parse_number(b["epoch"]):
-            return False
         ref_rate, target_rate = parse_number(a["adjusted_lr"]), parse_number(b["adjusted_lr"])
         if ref_rate is not None and target_rate is not None and ref_rate != target_rate:
-            return False
-    return True
+            return "learning_rate_mismatch"
+    return None
 
 
 def _paired_uncertain(reference_id, target_id, mode, reason, **details):
@@ -239,9 +237,13 @@ class ModelDoctorService:
             )
         missing_signals = sorted(set(missing_by_run["reference"]) | set(missing_by_run["target"]))
         step_enabled = self.cpu_telemetry or self.hybrid_telemetry_freeze is not None
-        if (step_enabled or self.network_telemetry) and target_config == ref_config:
-            suggestion = self._diagnose_steps(target_log, ref_log) if step_enabled else None
+        step_check = {"status": "different_configuration"} if step_enabled else None
+        if (step_enabled or self.network_telemetry) and _same_telemetry_settings(
+                target_config, ref_config, allow_loss_investigation=False):
+            suggestion = None
             source = "step_probe"
+            if step_enabled:
+                step_check, suggestion = self._diagnose_steps(target_log, ref_log)
             if suggestion is None and step_enabled:
                 suggestion = self._diagnose_gradient_reset(target_log, ref_log)
                 source = "gradient_reset"
@@ -253,11 +255,18 @@ class ModelDoctorService:
                 return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
                         "status": "suggestion", "category": label, "source": source,
                         "mode": "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry",
-                        "explanation": explanation}
+                        "explanation": explanation, "optimizer_check": step_check}
         telemetry_mode = "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry" if self.cpu_telemetry else None
+        step_status = step_check["status"] if step_check else None
+        optimizer_reason = {
+            "epoch_mismatch": "optimizer_epoch_mismatch",
+            "learning_rate_mismatch": "optimizer_learning_rate_mismatch",
+            "no_deviation_detected": "optimizer_no_deviation_detected",
+        }.get(step_status)
         if input_hash(ref_input) == input_hash(target_input):
             if telemetry_mode:
-                return _paired_uncertain(reference_id, target_id, telemetry_mode, "identical_observations")
+                return _paired_uncertain(reference_id, target_id, telemetry_mode,
+                                         optimizer_reason or "identical_observations", optimizer_check=step_check)
             raise ValueError("Referensen och körningen måste innehålla olika mätningar.")
         if missing_signals:
             sparse_intervention = False
@@ -266,7 +275,8 @@ class ModelDoctorService:
                 sparse_intervention = intervention_features(target_input, ref_input, target_config, ref_config) is not None
             if not sparse_intervention:
                 if telemetry_mode:
-                    return _paired_uncertain(reference_id, target_id, telemetry_mode, "missing_training_signals",
+                    return _paired_uncertain(reference_id, target_id, telemetry_mode,
+                                             optimizer_reason or "missing_training_signals", optimizer_check=step_check,
                                              missing_signals=missing_signals, missing_signals_by_run=missing_by_run)
                 raise ValueError("Båda körningarna behöver 22 uppmätta interna träningssignaler. "
                                  "Saknas i minst en körning: " + ", ".join(missing_signals) + ".")
@@ -279,10 +289,11 @@ class ModelDoctorService:
             if decision is not None:
                 label, source, explanation = decision
                 if label is None:
-                    return _paired_uncertain(reference_id, target_id, telemetry_mode, "uncertain_model")
+                    return _paired_uncertain(reference_id, target_id, telemetry_mode, "uncertain_model",
+                                             optimizer_check=step_check)
                 return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
                         "status": "suggestion", "category": label, "source": source, "mode": telemetry_mode,
-                        "explanation": explanation, "uncertainty_reason": None}
+                        "explanation": explanation, "uncertainty_reason": None, "optimizer_check": step_check}
         if self.hybrid_model_dir is not None:
             from hybrid_inference import HybridModel
             with self.lock:
@@ -302,7 +313,7 @@ class ModelDoctorService:
                     source = "llama" if label is not None else None
             return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
                     "status": "suggestion" if label is not None else "uncertain", "category": label,
-                    "source": source, "mode": "hybrid",
+                    "source": source, "mode": "hybrid", "optimizer_check": step_check,
                     "note": "Experimentellt modellförslag. En utebliven diagnos bekräftar inte felfri träning."}
         if self.cpu_telemetry:
             from cpu_telemetry import CpuTelemetryModel
@@ -324,7 +335,7 @@ class ModelDoctorService:
             return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
                     "status": "suggestion" if label is not None else "uncertain", "category": label,
                     "source": "cpu_telemetry" if label is not None else None, "mode": "cpu_telemetry",
-                    "explanation": explanation, "uncertainty_reason": reason}
+                    "explanation": explanation, "uncertainty_reason": reason, "optimizer_check": step_check}
         from paired_inference import load_paired_model, paired_files, predict_paired
         fingerprint = tuple((path.name, path.stat().st_mtime_ns, path.stat().st_size) for path in paired_files(self.paired_model_dir))
         with self.lock:
@@ -344,7 +355,7 @@ class ModelDoctorService:
         from step_diagnostics import summarize_probe
 
         probe, reference_probe = summarize_probe(target_log), summarize_probe(ref_log)
-        if probe is None or reference_probe is None or not _matching_schedule(target_log, ref_log):
+        if probe is None or reference_probe is None or _schedule_issue(target_log, ref_log) is not None:
             return None
         from paired_diagnosis_v2 import MODEL_PATH, PairedDiagnosisModel
         from network_diagnostics import LABELS as CHANGE_LABELS, context_category, observations
@@ -377,22 +388,29 @@ class ModelDoctorService:
         from step_diagnostics import MODEL_PATH, StepDiagnosticModel, explain_steps, summarize_probe
 
         target, reference = summarize_probe(target_log), summarize_probe(ref_log)
-        if target is None or reference is None or not MODEL_PATH.is_file() or not _matching_schedule(target_log, ref_log):
-            return None
+        insufficient_runs = [side for side, observations in (("reference", reference), ("target", target))
+                             if observations is None]
+        if insufficient_runs:
+            return {"status": "missing_measurements", "insufficient_runs": insufficient_runs}, None
+        if not MODEL_PATH.is_file():
+            return {"status": "unavailable"}, None
+        issue = _schedule_issue(target_log, ref_log)
+        if issue:
+            return {"status": issue}, None
         with self.lock:
             if self.step_diagnostics_loaded is None:
                 self.step_diagnostics_loaded = StepDiagnosticModel()
             label = self.step_diagnostics_loaded.predict(target, reference)
         if label is None:
-            return None
+            return {"status": "no_deviation_detected"}, None
         explanation = explain_steps(target, reference)
         explanation["step_follow_up"] = _step_follow_up(label, target, reference)
-        return label, explanation
+        return {"status": "suggestion"}, (label, explanation)
 
     def _diagnose_network(self, target_log, ref_log, target, reference, target_context, ref_context):
         from network_policy import POLICY_PATH, ValidatedNetworkModel
 
-        if not POLICY_PATH.is_file() or not _matching_schedule(target_log, ref_log):
+        if not POLICY_PATH.is_file() or _schedule_issue(target_log, ref_log) is not None:
             return None
         with self.lock:
             if self.network_diagnostics_loaded is None:
@@ -405,7 +423,7 @@ class ModelDoctorService:
         )
 
         observed = compare_reset_measurements(target_log, ref_log)
-        if observed is None or not MODEL_PATH.is_file() or not _matching_schedule(target_log, ref_log):
+        if observed is None or not MODEL_PATH.is_file() or _schedule_issue(target_log, ref_log) is not None:
             return None
         with self.lock:
             if self.gradient_reset_loaded is None:

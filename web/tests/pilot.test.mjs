@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {analyzeCsv, REQUIRED_COLUMNS} from '../dist/csv.mjs';
-import {comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, hybridServerReady, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from '../dist/workspace.mjs';
+import {comparison, configurationChangeEvidence, firstRateDifference, gradientResetEvidenceRows, hybridServerReady, optimizerCheckText, pairedEligibility, pairedMissingSignalRows, pairedUncertaintyText, stepFollowUpText} from '../dist/workspace.mjs';
 
 test('hybrid availability requires a ready hybrid health response', async () => {
   const endpoint = 'https://example.test/api/compare-uploads';
@@ -25,6 +25,14 @@ test('optimizer checks distinguish missing gradients from weights that did not m
   assert.match(stepFollowUpText('gradients_carried_between_updates'), /optimizer\.zero_grad/);
   assert.equal(stepFollowUpText(undefined), '');
   assert.equal(stepFollowUpText('future_code'), '');
+});
+
+test('optimizer abstentions explain epochs, a completed check and missing measurements', () => {
+  assert.match(pairedUncertaintyText('optimizer_epoch_mismatch'), /samma loggade epoker/);
+  assert.match(pairedUncertaintyText('optimizer_no_deviation_detected'), /ingen avvikelse/);
+  assert.match(optimizerCheckText({optimizer_check:{status:'missing_measurements', insufficient_runs:['target']}}),
+    /saknas i B/);
+  assert.equal(optimizerCheckText({optimizer_check:{status:'epoch_mismatch'}, uncertainty_reason:'optimizer_epoch_mismatch'}), '');
 });
 
 test('gradient reset evidence shows actual counts and keeps epoch zero', () => {

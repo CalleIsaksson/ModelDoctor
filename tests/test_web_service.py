@@ -182,6 +182,7 @@ class WebServiceTests(unittest.TestCase):
             result = service.analyze_paired("reference", "target", True)
             self.assertEqual((result["status"], result["category"], result["source"]),
                              ("suggestion", "optimization_fault", "step_probe"))
+            self.assertEqual(result["optimizer_check"], {"status": "suggestion"})
             signals = result["explanation"]["step_signals"]
             self.assertEqual([(row["reference"], row["target"]) for row in signals[:2]], [(1, 0), (1, 0)])
             self.assertEqual(result["explanation"]["step_follow_up"], "missing_gradients")
@@ -194,14 +195,27 @@ class WebServiceTests(unittest.TestCase):
                 with patch.object(service.run_store, "get", side_effect=lambda run_id: changed if run_id == "target" else runs[run_id]):
                     result = service.analyze_paired("reference", "target", True)
                 self.assertEqual((result["category"], result["explanation"]["step_follow_up"]), (label, follow_up))
-            for changed in (
-                {**runs["target"], "config": {"learning_rate": .01}},
-                {**runs["target"], "csv": runs["target"]["csv"].replace(",0.1,", ",0.2,").replace(",.1,", ",.2,")},
-                {**runs["target"], "csv": runs["target"]["csv"].replace(",6,0,0,", ",0,,,")},
+            for name, csv, status, reason in (
+                ("rate", f"0,2,2,.2,6,1,0,0,0.22\n1,2,2,.2,6,1,0,0,0.22\n",
+                 "learning_rate_mismatch", "optimizer_learning_rate_mismatch"),
+                ("ep_state", "".join(f"{i},2,2,.1,6,1,0,0,0.22\n" for i in range(4)),
+                 "epoch_mismatch", "optimizer_epoch_mismatch"),
+                ("ep_positions", "1,2,2,.1,6,1,0,0,0.22\n2,2,2,.1,6,1,0,0,0.22\n",
+                 "epoch_mismatch", "optimizer_epoch_mismatch"),
+                ("healthy", "0,1.9,1.9,.1,6,1,1,0,0.22\n1,1.8,1.8,.1,6,1,1,0,0.22\n",
+                 "no_deviation_detected", "optimizer_no_deviation_detected"),
+                ("missing", "0,1.9,1.9,.1,0,,,,\n1,1.8,1.8,.1,0,,,,\n",
+                 "missing_measurements", "missing_training_signals"),
             ):
-                with patch.object(service.run_store, "get", side_effect=lambda run_id: changed if run_id == "target" else runs[run_id]):
+                with self.subTest(case=name):
+                    runs["target"]["csv"] = normalize_csv(f"{header}\n{csv}")
+                    runs["target"]["config"] = {"seed": 13} if name == "healthy" else {}
                     result = service.analyze_paired("reference", "target", True)
                     self.assertEqual((result["status"], result["category"]), ("uncertain", None))
+                    self.assertEqual(result["optimizer_check"]["status"], status)
+                    self.assertEqual(result["uncertainty_reason"], reason)
+                    if status == "missing_measurements":
+                        self.assertEqual(result["optimizer_check"]["insufficient_runs"], ["target"])
 
     def test_paired_analysis_rejects_identical_or_missing_signals(self):
         with tempfile.TemporaryDirectory() as directory:
