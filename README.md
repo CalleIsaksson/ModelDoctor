@@ -6,7 +6,11 @@ ModelDoctor flags numerical failures in a single training log and compares two P
 
 [Open ModelDoctor](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Prova diagnosen** for the measured example or **Jämför två loggar** to try your own CSVs. The website analyzes them in your browser and displays a suggestion, a check, and the measurements behind it. Use the local CPU server below to try the PyTorch SDK and optimizer-step diagnosis.
 
-On 420 controlled pairs from three held-out PyTorch programs, the instrumented Python model reached **84.8% accuracy** and **0.702 macro-F1**. It correctly diagnosed **97 of 160** labelled faults, including **11 of 44** layer faults and **0 of 26** regularization faults. It made one false alert on 260 controls. Three independently reported PyTorch update failures also produced the expected optimization suggestion in reduced SDK reproductions. [Results by route and diagnosis](results/DIAGNOSTIC_ROUTES.md)
+On 420 controlled pairs from three held-out PyTorch programs, the instrumented Python model reached **84.8% accuracy** and **0.702 macro-F1**. It correctly diagnosed **97 of 160** labelled faults, including **11 of 44** layer faults and **0 of 26** regularization faults. It made one false alert on 260 controls. Three independently reported PyTorch update failures also produced the expected optimization suggestion in reduced SDK reproductions. [Results by route and diagnosis](research/results/DIAGNOSTIC_ROUTES.md)
+
+## Where to start in the code
+
+The [local server](src/modeldoctor/api/web_server.py) serves [the web app](web/dist/) and calls [the diagnosis service](src/modeldoctor/api/web_service.py). The CPU demo needs the runtime, SDK, bundled models and example data. Training scripts and evaluation reports live under [research](research/README.md). [Repository map](docs/layout.md)
 
 ## What the demo shows
 
@@ -53,6 +57,6 @@ Keep the CPU server running. In an environment with PyTorch, run `python -m pip 
 
 Trying ModelDoctor for the first time? Follow the demo on a fresh checkout and tell me where you got stuck, what you understood from the result, and whether it would help with a real training run. [Share first-run feedback](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=cpu-demo-feedback.yml)
 
-Using the optimizer probe on your own PyTorch loop? Share the first check that helped, how long it took and what the app said on a healthy run pair. [Join the developer trial](docs/developer-trial.md) · [Three automated integration checks](results/optimizer_pilot/RESULTS.md)
+Using the optimizer probe on your own PyTorch loop? Share the first check that helped, how long it took and what the app said on a healthy run pair. [Join the developer trial](docs/developer-trial.md) · [Three automated integration checks](research/results/optimizer_pilot/RESULTS.md)
 
-[Project history](README_HISTORY.md) · [README commits](https://github.com/CalleIsaksson/ModelDoctor/commits/main/README.md) · [Run the experimental hybrid](web/README.md#experimental-llama-and-catboost-hybrid) · [Reported incident audit](results/gradient_reset_v1/RESULTS.md)
+[Project history](docs/README_HISTORY.md) · [README commits](https://github.com/CalleIsaksson/ModelDoctor/commits/main/README.md) · [Run the experimental hybrid](web/README.md#experimental-llama-and-catboost-hybrid) · [Reported incident audit](research/results/gradient_reset_v1/RESULTS.md)

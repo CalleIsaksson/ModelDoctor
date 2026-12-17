@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from web_service import ModelDoctorService
+from src.modeldoctor.api.web_service import ModelDoctorService
 
 
 ROOT = Path(__file__).resolve().parent

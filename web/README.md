@@ -26,7 +26,7 @@ in `runs/modeldoctor.sqlite3`; automatic client snapshots are stored in
 `runs/outbox`. Both are ignored by Git and separate from training data/adapters.
 In the hosted static demo, manually saved history uses browser IndexedDB. Downloads
 and report exports work in both modes. Neither static mode nor Sites receives
-Python training updates. See [PRODUCT_PILOT.md](../PRODUCT_PILOT.md) for setup.
+Python training updates. See [PRODUCT_PILOT.md](../docs/PRODUCT_PILOT.md) for setup.
 
 Upload accepts at least `epoch,train_loss`, with `val_loss` recommended. A simple
 three-column example template is linked at the upload step. `normalizeUploadCsv`
@@ -85,7 +85,7 @@ Both runs need at least two measured training and validation losses. The SDK
 optimizer-step route can give a focused diagnosis with optimizer measurements.
 Broader suggestions require the 22 internal training signals and comparable
 settings. The app preserves observed zeros and reports when evidence is
-insufficient. [Evaluation by route](../results/DIAGNOSTIC_ROUTES.md)
+insufficient. [Evaluation by route](../research/results/DIAGNOSTIC_ROUTES.md)
 
 The comparison separately shows recognized fields present in both saved
 configurations when their values differ. For example, changing
@@ -124,10 +124,10 @@ To reproduce the earlier Llama experiment, use the saved fine-tuned Llama 3.2 1B
 
 ```powershell
 python -m pip install -r requirements-gpu.txt -r requirements-app.txt
-python web_server.py --hybrid-model-dir models/modeldoctor_hybrid_v2 --experimental-llama --hybrid-telemetry-freeze results/paired_evidence_v1/freeze.json
+python web_server.py --hybrid-model-dir models/modeldoctor_hybrid_v2 --experimental-llama --hybrid-telemetry-freeze research/results/paired_evidence_v1/freeze.json
 ```
 
-Use comparable runs with the same data split and metric. [Same-input rule comparison](../results/DIAGNOSTIC_ROUTES.md#what-llama-adds-on-the-same-inputs) · [SDK optimizer measurements](#measure-optimizer-steps-in-pytorch)
+Use comparable runs with the same data split and metric. [Same-input rule comparison](../research/results/DIAGNOSTIC_ROUTES.md#what-llama-adds-on-the-same-inputs) · [SDK optimizer measurements](#measure-optimizer-steps-in-pytorch)
 
 ## API contract (version 1)
 
@@ -150,7 +150,11 @@ identifiers are never passed to the model. Limits: 5 MB of CSV and 10,000 epochs
 
 The response contains `api_version`, `architecture`, `num_epochs`, `epochs`,
 `curves`, `signals`, `data_quality`, `final`, `mode`, `model`, `diagnosis` and
-`warnings`. Missing/nonfinite measurements stay JSON `null`. `mode` is `preview`
+`warnings`. Curve arrays use JSON null for gaps and non-finite numbers. A reported NaN,
+infinity or overflowing scalar also sets mode to critical and populates
+numerical_issues with the first affected epoch per signal, the last finite
+value and optional grad_norm context. Paired comparisons report
+numerical_issues_by_run and suppress predictions. Blank cells carry no such alert. `mode` is `preview`
 until inference succeeds, then `llama`. `diagnosis` is either `null` or one of
 the eight supported categories. No confidence or invented repair recommendation
 is returned. The additive `inspection` field contains versioned pattern checks,
@@ -230,6 +234,13 @@ available for chart comparison and CSV export. The CPU route also reports
 `different_configuration`, `different_epoch_counts`, `insufficient_curve_points`
 and `uncertain_model`.
 
+When the reference has zero measured gradients or weight movement,
+invalid_reference lists the zero_signals in optimizer_check. The step
+comparison uses only jointly observed epochs. insufficient_overlap shows
+shared_epochs and required_epochs. Direct uploads to the local CPU server
+use these checks too. The standalone site displays the first measured
+difference per probe field and identifies the Python-only checks.
+
 When the optimizer probe is enabled, `optimizer_check.status` reports its
 outcome. `epoch_mismatch` and `learning_rate_mismatch` identify incompatible
 comparisons. `no_deviation_detected` means the measured step check completed
@@ -288,7 +299,7 @@ For lighter monitoring use `StepProbe(model, every_n_steps=50)` in both runs and
 the separate reset probe and its calls. The first step is always measured, then one
 random position per subsequent block. probe_steps counts sampled steps only.
 Both runs need valid measurements in the same two or more epochs covering at
-least half the log. Sparse sampling can miss brief faults. [GPU timings and misses](../results/sdk_overhead/RESULTS.md)
+least half the log. Sparse sampling can miss brief faults. [GPU timings and misses](../research/results/sdk_overhead/RESULTS.md)
 
 With intentional gradient accumulation, call `observe_start()` only before
 the first backward of each planned update window, after the expected reset.
@@ -348,7 +359,7 @@ with a mocked model. The JavaScript tests check CSV validity and target isolatio
 The last command requires Node and compares browser reports with Python for all
 three original demo logs and the missing-value template. Python-only app use
 does not require Node. Regenerate the public examples with
-`python prepare_web_examples.py`.
+`python -m research.experiments.prepare_web_examples`.
 
 The interface was checked in headless Edge at desktop and mobile sizes, including
 file selection, invalid uploads, demo switching, all chart tabs, report export,

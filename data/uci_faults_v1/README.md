@@ -35,7 +35,7 @@ program execution. Check the split manifests for dataset fingerprints, source
 and CSV hashes, baseline quality and the exact known changed settings.
 
 The frozen test was generated only after the compared models were fixed. Its
-[freeze and results](../../results/uci_frozen_holdout_v1/SUMMARY.md) document
+[freeze and results](../../research/results/uci_frozen_holdout_v1/SUMMARY.md) document
 the limited scope and prevent mistaking these results for general deployment
 accuracy. The previous Deep4ge holdout has also already been used and must not
 be reused for a claim of independent model selection.

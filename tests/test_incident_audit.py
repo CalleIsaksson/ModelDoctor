@@ -1,6 +1,6 @@
 import unittest
 
-from experiments.audit_incidents import ambiguity_controls, as_csv
+from research.experiments.audit_incidents import ambiguity_controls, as_csv
 
 
 class IncidentAuditTests(unittest.TestCase):

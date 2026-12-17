@@ -8,9 +8,9 @@ import torch
 
 from examples.pytorch_runs import diagnose, train_run
 from modeldoctor_client import Run
-from run_store import RunStore
-from web_server import Handler, PilotHTTPServer, load_demo_runs
-from web_service import ModelDoctorService
+from src.modeldoctor.storage.run_store import RunStore
+from src.modeldoctor.api.web_server import Handler, PilotHTTPServer, load_demo_runs
+from src.modeldoctor.api.web_service import ModelDoctorService
 
 
 class SdkRoundTripTests(unittest.TestCase):

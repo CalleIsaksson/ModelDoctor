@@ -9,10 +9,10 @@ import tempfile
 import threading
 import unittest
 
-from paired_inference import DEFAULT_MODEL_DIR, _load_local_dependencies
-from run_store import RunStore
-from web_server import Handler
-from web_service import ModelDoctorService
+from src.modeldoctor.inference.paired_inference import DEFAULT_MODEL_DIR, _load_local_dependencies
+from src.modeldoctor.storage.run_store import RunStore
+from src.modeldoctor.api.web_server import Handler
+from src.modeldoctor.api.web_service import ModelDoctorService
 
 
 ROOT = Path(__file__).resolve().parents[1]

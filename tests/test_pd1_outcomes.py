@@ -7,7 +7,7 @@ import tarfile
 import tempfile
 import unittest
 
-from experiments.fit_pd1_outcomes import MEMBER, METRICS, available_indices, inputs, make_pairs, read_trials
+from research.experiments.fit_pd1_outcomes import MEMBER, METRICS, available_indices, inputs, make_pairs, read_trials
 
 
 class PublishedOutcomeTests(unittest.TestCase):

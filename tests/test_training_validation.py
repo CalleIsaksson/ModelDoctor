@@ -4,7 +4,7 @@ import json
 import math
 import unittest
 
-from training_validation import step_validation_due, update_validation_state
+from research.experiments.training_validation import step_validation_due, update_validation_state
 
 
 def entry(step, loss, epoch=1):

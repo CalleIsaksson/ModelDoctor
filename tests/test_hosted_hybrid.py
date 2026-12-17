@@ -7,8 +7,8 @@ from threading import BoundedSemaphore, Thread
 import unittest
 from unittest.mock import Mock, patch
 
-from hosted_hybrid import HostedHybridHandler, MAX_PAIR_BYTES, PAIR_PATH
-from web_service import ModelDoctorService
+from src.modeldoctor.api.hosted_hybrid import HostedHybridHandler, MAX_PAIR_BYTES, PAIR_PATH
+from src.modeldoctor.api.web_service import ModelDoctorService
 
 
 ORIGIN = "https://modeldoctor.example"

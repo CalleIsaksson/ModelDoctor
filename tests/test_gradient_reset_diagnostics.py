@@ -1,6 +1,6 @@
 import unittest
 
-from gradient_reset_diagnostics import GradientResetModel, reset_features
+from src.modeldoctor.diagnostics.gradient_reset_diagnostics import GradientResetModel, reset_features
 from sdk.modeldoctor_client.gradient_reset_probe import GradientResetProbe
 
 

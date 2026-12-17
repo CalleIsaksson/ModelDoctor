@@ -26,8 +26,12 @@ jobs:
           python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
       - name: Run measured demo
         run: python web_server.py --demo --once
+      - name: Check runtime boundaries and browser parity
+        run: |
+          python -m unittest discover -s tests -p test_runtime.py
+          python verify_web_contract.py
       - name: Replay the frozen configuration comparison
-        run: python -m experiments.compare_configuration_rule
+        run: python -m research.experiments.compare_configuration_rule
       - name: Verify the SDK and paired API
         run: |
           python -m unittest discover -s tests -p test_sdk_roundtrip.py

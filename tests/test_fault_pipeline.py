@@ -4,14 +4,14 @@ import json
 import math
 import unittest
 
-from analysis_features import observed_features
-from check_token_lengths import check_row
-from fault_data import (CURVES, DYNAMIC_FEATURES, FAULT_LABELS, input_hash,
+from src.modeldoctor.telemetry.analysis_features import observed_features
+from research.experiments.check_token_lengths import check_row
+from src.modeldoctor.telemetry.fault_data import (CURVES, DYNAMIC_FEATURES, FAULT_LABELS, input_hash,
                         log_to_input, parse_number, read_log, validate_splits)
-from fault_metrics import classification_metrics
-from fault_prompts import create_input_messages, create_training_messages, extract_diagnosis
-from prepare_fault_data import remove_conflicting_inputs, split_by_program
-from train import sampling_weights
+from src.modeldoctor.inference.fault_metrics import classification_metrics
+from src.modeldoctor.inference.fault_prompts import create_input_messages, create_training_messages, extract_diagnosis
+from research.experiments.prepare_fault_data import remove_conflicting_inputs, split_by_program
+from research.experiments.train import sampling_weights
 
 
 def example(group, label_index=0):

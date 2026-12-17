@@ -2,8 +2,8 @@ import json
 import unittest
 from unittest.mock import patch
 
-from network_diagnostics import context_category, observations
-from network_policy import ValidatedNetworkModel, validation_gap
+from src.modeldoctor.diagnostics.network_diagnostics import context_category, observations
+from src.modeldoctor.diagnostics.network_policy import ValidatedNetworkModel, validation_gap
 
 
 REFERENCE = {"parameters": 1000, "parameterized_modules": 4, "dropout_max": .1, "weight_decay_max": .01}
@@ -46,7 +46,7 @@ class NetworkDiagnosticsTests(unittest.TestCase):
         similar = {"val_acc": "[0.1, 0.78, 0.83, 0.86]"}
         degraded = {"val_acc": "[0.3, 0.50, 0.64, 0.30]"}
         self.assertAlmostEqual(validation_gap(similar, reference), .02)
-        with patch("network_policy.NetworkDiagnosticModel") as tree:
+        with patch("src.modeldoctor.diagnostics.network_policy.NetworkDiagnosticModel") as tree:
             suggestion = ("regularization_fault", {})
             tree.return_value.predict.return_value = suggestion
             model = ValidatedNetworkModel()

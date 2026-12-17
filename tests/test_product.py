@@ -15,10 +15,10 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sdk"))
 from modeldoctor_client import COLUMNS, Run, normalize_csv, replay
-from assess_product import assess, read_records
-from run_store import RunStore
-from web_server import Handler
-from web_service import ModelDoctorService
+from research.experiments.assess_product import assess, read_records
+from src.modeldoctor.storage.run_store import RunStore
+from src.modeldoctor.api.web_server import Handler
+from src.modeldoctor.api.web_service import ModelDoctorService
 from watch_logs import scan
 
 
@@ -245,7 +245,7 @@ class ProductHTTPTests(unittest.TestCase):
 
 class ProductAssessmentTests(unittest.TestCase):
     def test_perfect_candidate_beats_reference_and_partial_predictions_are_rejected(self):
-        from fault_data import FAULT_LABELS
+        from src.modeldoctor.telemetry.fault_data import FAULT_LABELS
         expected = {f"id-{i}": {"diagnosis":label,"source_group":f"group-{i%2}"} for i,label in enumerate(FAULT_LABELS)}
         candidate = [{"example_id":key,"source_group":row["source_group"],"expected_diagnosis":row["diagnosis"],"predicted_diagnosis":row["diagnosis"]} for key,row in expected.items()]
         reference = [{**row,"predicted_diagnosis":"loss_fault"} for row in candidate]

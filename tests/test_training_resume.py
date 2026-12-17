@@ -8,8 +8,8 @@ import unittest
 from unittest.mock import patch
 
 from test_fault_pipeline import example
-from train import build_loader, tiny_model_and_tokenizer, train_adapters
-from training_checkpoints import adapter_state, load_checkpoint
+from research.experiments.train import build_loader, tiny_model_and_tokenizer, train_adapters
+from research.experiments.training_checkpoints import adapter_state, load_checkpoint
 
 
 class TrainingResumeTests(unittest.TestCase):
@@ -37,7 +37,7 @@ class TrainingResumeTests(unittest.TestCase):
         if validation_losses is None:
             result = train_adapters(model, *loaders, args, {"test": "resume", "seed": 42})
         else:
-            with patch("train.validation_loss", side_effect=validation_losses):
+            with patch("research.experiments.train.validation_loss", side_effect=validation_losses):
                 result = train_adapters(model, *loaders, args, {"test": "resume", "seed": 42})
         return result, adapter_state(model)
 

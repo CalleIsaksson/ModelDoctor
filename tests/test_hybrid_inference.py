@@ -1,7 +1,7 @@
 import unittest
 
-from fault_data import FAULT_LABELS
-from hybrid_inference import HybridModel, decide, intervention_features
+from src.modeldoctor.telemetry.fault_data import FAULT_LABELS
+from src.modeldoctor.inference.hybrid_inference import HybridModel, decide, intervention_features
 
 
 class HybridTests(unittest.TestCase):

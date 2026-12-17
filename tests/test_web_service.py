@@ -11,10 +11,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from fault_data import CURVES, DYNAMIC_FEATURES, INPUT_COLUMNS, log_to_input, read_log
-from web_server import Handler, load_demo_runs
-from web_service import ModelDoctorService, prepare_upload
-from build_paired_policy import make_policy
+from src.modeldoctor.telemetry.fault_data import FAULT_LABELS, CURVES, DYNAMIC_FEATURES, INPUT_COLUMNS, log_to_input, read_log
+from src.modeldoctor.api.web_server import Handler, load_demo_runs
+from src.modeldoctor.api.web_service import ModelDoctorService, prepare_upload
+from research.experiments.build_paired_policy import make_policy
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,9 +64,9 @@ class WebServiceTests(unittest.TestCase):
             root = Path(directory)
             adapter = root / "models/modeldoctor_deep4ge"
             adapter.mkdir(parents=True)
-            (adapter / "modeldoctor_config.json").write_text(json.dumps({"task": "deep4ge_fault_category", "labels": list(__import__('fault_data').FAULT_LABELS)}), encoding="utf-8")
+            (adapter / "modeldoctor_config.json").write_text(json.dumps({"task": "deep4ge_fault_category", "labels": list(FAULT_LABELS)}), encoding="utf-8")
             (adapter / "adapter_model.safetensors").write_bytes(b"fixture")
-            with patch("web_service.PROJECT_DIR", root):
+            with patch("src.modeldoctor.api.web_service.PROJECT_DIR", root):
                 self.assertFalse(ModelDoctorService().status()["available"])
                 self.assertTrue(ModelDoctorService(adapter).status()["available"])
 
@@ -106,8 +106,8 @@ class WebServiceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             service, runs = self.paired_fixture(directory)
             self.assertTrue(service.status()["paired_available"])
-            with patch("paired_inference.load_paired_model", return_value=("model", {"model_sha256": "fixture"}, {})) as load, \
-                 patch("paired_inference.predict_paired", return_value={"status": "suggestion", "category": "loss_fault"}) as predict:
+            with patch("src.modeldoctor.inference.paired_inference.load_paired_model", return_value=("model", {"model_sha256": "fixture"}, {})) as load, \
+                 patch("src.modeldoctor.inference.paired_inference.predict_paired", return_value={"status": "suggestion", "category": "loss_fault"}) as predict:
                 with self.assertRaisesRegex(ValueError, "Bekräfta"):
                     service.analyze_paired("reference", "target", False)
                 with self.assertRaisesRegex(ValueError, "två olika"):
@@ -125,7 +125,7 @@ class WebServiceTests(unittest.TestCase):
                 load.assert_called_once()
 
     def test_cpu_telemetry_demo_uses_portable_artifact_and_compares_saved_runs(self):
-        from run_store import RunStore
+        from src.modeldoctor.storage.run_store import RunStore
 
         with tempfile.TemporaryDirectory() as directory:
             service = ModelDoctorService(run_store=RunStore(Path(directory) / "runs.db"), cpu_telemetry=True)
@@ -161,7 +161,7 @@ class WebServiceTests(unittest.TestCase):
             self.assertIs(service.cpu_telemetry_loaded, model)
 
     def test_cpu_telemetry_disambiguates_ineligible_runs_from_model_uncertainty(self):
-        from run_store import RunStore
+        from src.modeldoctor.storage.run_store import RunStore
 
         with tempfile.TemporaryDirectory() as directory:
             service = ModelDoctorService(run_store=RunStore(Path(directory) / "runs.db"), cpu_telemetry=True)
@@ -303,7 +303,7 @@ class WebServiceTests(unittest.TestCase):
                 header, *rows = run["csv"].splitlines()
                 run["csv"] = "\n".join([header + "," + ",".join(PROBE_COLUMNS),
                                          *(row + ",6,1,1,0,0.22" for row in rows)])
-            with patch("paired_diagnosis_v2.PairedDiagnosisModel") as load:
+            with patch("src.modeldoctor.diagnostics.paired_diagnosis_v2.PairedDiagnosisModel") as load:
                 predict = load.return_value.predict
                 predict.side_effect = ["regularization_fault", None]
                 result = service.analyze_paired("reference", "target", True)
@@ -333,9 +333,9 @@ class WebServiceTests(unittest.TestCase):
             evidence = {"network_signals": [{"name": "Antal parametrar", "reference": 850, "target": 180, "fraction": False}]}
             artifact = Path(directory) / "model_change.json"
             artifact.write_text("fixture", encoding="utf-8")
-            with patch("paired_diagnosis_v2.PairedDiagnosisModel") as existing, \
-                 patch("model_change_diagnostics.MODEL_PATH", artifact), \
-                 patch("model_change_diagnostics.ModelChangeDiagnostic") as specialist:
+            with patch("src.modeldoctor.diagnostics.paired_diagnosis_v2.PairedDiagnosisModel") as existing, \
+                 patch("src.modeldoctor.diagnostics.model_change_diagnostics.MODEL_PATH", artifact), \
+                 patch("src.modeldoctor.diagnostics.model_change_diagnostics.ModelChangeDiagnostic") as specialist:
                 existing.return_value.predict.side_effect = ["loss_fault", None]
                 specialist.return_value.predict.return_value = ("layer_fault", evidence)
                 result = service.analyze_paired("reference", "target", True)
@@ -379,7 +379,7 @@ class WebServiceTests(unittest.TestCase):
     def test_paired_analysis_explains_missing_model_dependencies(self):
         with tempfile.TemporaryDirectory() as directory:
             service, _ = self.paired_fixture(directory)
-            with patch("paired_inference.load_paired_model", side_effect=RuntimeError("Installera CatBoost")):
+            with patch("src.modeldoctor.inference.paired_inference.load_paired_model", side_effect=RuntimeError("Installera CatBoost")):
                 with self.assertRaisesRegex(ValueError, "Installera CatBoost"):
                     service.analyze_paired("reference", "target", True)
 
@@ -395,7 +395,7 @@ class WebServiceTests(unittest.TestCase):
             runs["target"].update(csv=normalize_csv(curves + "1,1.4,1.5,0.5,0.4\n"), config=config)
             with patch.object(service, "status", return_value={"paired_available": True}), \
                  patch.object(service, "_diagnose_steps", wraps=service._diagnose_steps) as probe, \
-                 patch("hybrid_inference.HybridModel") as load:
+                 patch("src.modeldoctor.inference.hybrid_inference.HybridModel") as load:
                 result = service.analyze_paired("reference", "target", True)
                 self.assertEqual((result["status"], result["category"]), ("uncertain", None))
                 self.assertEqual(result["uncertainty_reason"], "missing_training_signals")
@@ -427,7 +427,7 @@ class WebServiceTests(unittest.TestCase):
             service.hybrid_telemetry_freeze = Path(directory) / "freeze.json"
             service.hybrid_loaded = SimpleNamespace(predict=lambda *args, **kwargs: (None, None))
             with patch.object(service, "status", return_value={"paired_available": True}), \
-                 patch("paired_telemetry_inference.PairedTelemetryModel") as load:
+                 patch("src.modeldoctor.inference.paired_telemetry_inference.PairedTelemetryModel") as load:
                 load.return_value.predict.return_value = "optimization_fault"
                 result = service.analyze_paired("reference", "target", True)
                 self.assertEqual(result["status"], "uncertain")
@@ -477,8 +477,8 @@ class WebServiceTests(unittest.TestCase):
             service = ModelDoctorService(directory)
             with patch.object(service, "status", return_value={"available": True}), \
                  patch.dict("sys.modules", torch=SimpleNamespace(cuda=SimpleNamespace(is_available=lambda: False))), \
-                 patch("adapter_inference.load_saved_adapter", return_value=("model", "tokenizer", {"curve_points": 12, "max_length": 4096})) as loader, \
-                 patch("adapter_inference.predict_rows", return_value=["Diagnosis: weight_fault"]) as predict:
+                 patch("src.modeldoctor.inference.adapter_inference.load_saved_adapter", return_value=("model", "tokenizer", {"curve_points": 12, "max_length": 4096})) as loader, \
+                 patch("src.modeldoctor.inference.adapter_inference.predict_rows", return_value=["Diagnosis: weight_fault"]) as predict:
                 result = service.analyze(CSV, "RNN")
                 service.analyze(CSV, "RNN")
                 self.assertEqual(result["mode"], "llama")
@@ -544,7 +544,7 @@ class WebHTTPTests(unittest.TestCase):
                 {"Content-Type": "application/json", "Origin": "https://other.example"})[0], 403)
 
     def test_sparse_runs_remain_readable_after_http_diagnosis_abstains(self):
-        from run_store import RunStore
+        from src.modeldoctor.storage.run_store import RunStore
         from sdk.modeldoctor_client import normalize_csv
 
         with tempfile.TemporaryDirectory() as work, patch.object(self.service, "cpu_telemetry", True), \
@@ -574,7 +574,7 @@ class WebHTTPTests(unittest.TestCase):
             self.assertEqual(json.loads(body)["report"]["curves"]["val_loss"], [1., .91])
 
     def test_paired_endpoint_detects_carry_over_from_saved_window_measurements(self):
-        from run_store import RunStore
+        from src.modeldoctor.storage.run_store import RunStore
         from sdk.modeldoctor_client import normalize_csv
 
         with tempfile.TemporaryDirectory() as work, patch.object(self.service, "cpu_telemetry", True), \

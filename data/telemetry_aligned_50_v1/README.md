@@ -30,4 +30,4 @@ Training the added-data activation specialist still found 0/146 activation
 cases on the one held-out original training program, at all explored thresholds
 from 0.1 to 0.9. The best hyperparameter variant improved a reused training-fold
 tradeoff but failed on the previously examined validation programs. Neither was
-deployed. See [the complete investigation](../../results/short_approach/shared_signal_specialists_v1/SUMMARY.md).
+deployed. See [the complete investigation](../../research/results/short_approach/shared_signal_specialists_v1/SUMMARY.md).

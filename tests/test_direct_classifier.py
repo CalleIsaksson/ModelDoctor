@@ -10,16 +10,16 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from classifier_inputs import INPUT_VERSION, classification_messages, compact_input, group_class_weights
-from experiments.paired_replay_inputs import evidence_messages, messages as paired_messages, with_references
-from fault_classifier import (TASK, add_classification_adapter, build_classifier_loader,
+from src.modeldoctor.inference.classifier_inputs import INPUT_VERSION, classification_messages, compact_input, group_class_weights
+from research.experiments.paired_replay_inputs import evidence_messages, messages as paired_messages, with_references
+from src.modeldoctor.inference.fault_classifier import (TASK, add_classification_adapter, build_classifier_loader,
     classification_loss, classifier_validation, encode_rows, load_saved_classifier,
     predict_classifier_rows, score_loader, tiny_classification_model)
-from fault_data import FAULT_LABELS
+from src.modeldoctor.telemetry.fault_data import FAULT_LABELS
 from test_fault_pipeline import example
-from train import train_adapters
-from train_fault_classifier import development_data, reproducibility
-from training_checkpoints import adapter_state
+from research.experiments.train import train_adapters
+from research.experiments.train_fault_classifier import development_data, reproducibility
+from research.experiments.training_checkpoints import adapter_state
 
 
 class DirectClassifierInputTests(unittest.TestCase):
@@ -186,7 +186,7 @@ class DirectClassifierTrainingTests(unittest.TestCase):
                 self.assertEqual(prepared.score.weight.dtype, torch.float32)
                 return prepared
             with patch("transformers.AutoTokenizer.from_pretrained", return_value=object()), \
-                 patch("fault_classifier.load_classification_base", return_value=base), \
+                 patch("src.modeldoctor.inference.fault_classifier.load_classification_base", return_value=base), \
                  patch("peft.PeftModel.from_pretrained", side_effect=load_adapter):
                 loaded, _, _ = load_saved_classifier(path)
             self.assertEqual(loaded.score.weight.dtype, torch.float32)
