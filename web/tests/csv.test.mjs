@@ -55,3 +55,15 @@ test('single log flags first non-finite value and suppresses paired predictions'
   }
   assert.equal(analyzeCsv(normalizeUploadCsv("epoch,train_loss\n1,\n").csv).numerical_issues, undefined);
 });
+
+import {optimizerCheckText} from '../dist/workspace.mjs';
+
+test('same curves with different weight updates show the measured difference', () => {
+  const run = value => normalizeUploadCsv('epoch,train_loss,val_loss,probe_steps,probe_grad_fraction,probe_update_fraction,probe_initial_zero_fraction,probe_initial_std\n' +
+    [1,2].map(epoch => [epoch,2,2,6,1,value,0,.2].join(',')).join('\n'));
+  const result = compareBrowserRuns(null, run(1), run(0));
+  assert.equal(result.uncertainty_reason, 'browser_telemetry_only');
+  assert.match(optimizerCheckText(result), /A 100 %, B 0 %.*optimizer.step.*Python-servern/);
+  assert.match(optimizerCheckText({optimizer_check:{status:'invalid_reference',
+    zero_signals:['probe_update_fraction']}}), /0 % för ändrade viktvärden/);
+});

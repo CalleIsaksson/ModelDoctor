@@ -112,12 +112,44 @@ function uncertain(reason, details = {}) {
   return {status:'uncertain', category:null, uncertainty_reason:reason, ...details};
 }
 
+// Display direct measurements without implying that the browser CPU classifier saw them.
+function probeEvidence(a, b) {
+  const keys = ['probe_steps', 'probe_grad_fraction', 'probe_update_fraction',
+    'probe_initial_zero_fraction', 'probe_initial_std', 'reset_windows', 'reset_windows_with_gradients'];
+  const hasData = row => keys.some(key => row[key]?.trim());
+  if (!a.some(hasData) && !b.some(hasData)) return null;
+  const byEpoch = new Map(a.map(row => [parseNumber(row.epoch), row]));
+  const differences = [];
+  for (const key of keys) {
+    for (const row of b) {
+      const epoch = parseNumber(row.epoch), ref = byEpoch.get(epoch);
+      if (!ref) continue;
+      const count = key.startsWith('reset') ? 'reset_windows' : 'probe_steps';
+      if (!(parseNumber(ref[count] ?? '') > 0 && parseNumber(row[count] ?? '') > 0)) continue;
+      const before = parseNumber(ref[key] ?? ''), after = parseNumber(row[key] ?? '');
+      if (before === null || after === null || before === after) continue;
+      if (key.endsWith('_fraction') && [before, after].some(v => v < 0 || v > 1)) continue;
+      differences.push({key, epoch, reference:before, target:after});
+      break;
+    }
+  }
+  return {status:'python_required', differences};
+}
+
 export function compareBrowserRuns(model, reference, target) {
   const a = parseCsv(reference.csv), b = parseCsv(target.csv);
   const issues = Object.fromEntries([['reference', numericalIssues(a)], ['target', numericalIssues(b)]]
     .filter(([, values]) => values.length));
   if (Object.keys(issues).length) return {status:'critical', category:null, source:'telemetry',
     uncertainty_reason:'non_finite_measurement', numerical_issues_by_run:issues};
+  const evidence = probeEvidence(a, b);
+  const result = compareTelemetry(model, reference, target, a, b);
+  if (!evidence) return result;
+  if (result.uncertainty_reason === 'identical_observations') result.uncertainty_reason = 'browser_telemetry_only';
+  return {...result, optimizer_check:evidence};
+}
+
+function compareTelemetry(model, reference, target, a, b) {
   const ref = observations(a), observed = observations(b);
   if (JSON.stringify(ref) === JSON.stringify(observed)) return uncertain('identical_observations');
   const missing = (input, count) => COMPARISON_SIGNALS.filter(key => input.fields[`${key}_missing`] === count).sort();

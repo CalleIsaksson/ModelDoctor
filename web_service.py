@@ -228,8 +228,8 @@ class ModelDoctorService:
         """Analyze a single request's CSVs without adding them to run history."""
         if not isinstance(payload, dict) or payload.get("api_version", 1) != 1:
             raise ValueError("API-versionen stöds inte. Använd version 1.")
-        if self.hybrid_model_dir is None or not self.paired_model_available():
-            raise ValueError("Hybridmodellen är inte tillgänglig.")
+        if (self.hybrid_model_dir is None and not self.cpu_telemetry) or not self.paired_model_available():
+            raise ValueError("Jämförelsemodellen är inte tillgänglig.")
         if payload.get("trusted_reference") is not True:
             raise ValueError("Bekräfta att A är en känd referenskörning för samma program och dataset.")
         if payload.get("architecture") not in ("FNN", "CNN", "RNN"):

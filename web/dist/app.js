@@ -588,14 +588,16 @@ function renderPairedStatus(text = '', tone = '', category = null) {
 }
 
 function uploadEndpoint() {
-  if (state.api.local && state.api.paired_available && state.api.paired_mode === 'hybrid')
+  if (state.api.local && state.api.paired_available && ['cpu_telemetry','hybrid'].includes(state.api.paired_mode))
     return `${API_BASE}/api/compare-uploads`;
   return HYBRID_BASE ? `${HYBRID_BASE}/api/compare-uploads` : null;
 }
 
 function openPairUpload() {
   $('pair-upload-error').hidden = true;
-  $('pair-upload-location').textContent = uploadEndpoint()
+  $('pair-upload-location').textContent = state.api.local && uploadEndpoint()
+    ? 'Python-servern jämför loggarna lokalt, inklusive mätningar av optimerarsteg. Filerna sparas inte i historiken.'
+    : uploadEndpoint()
     ? 'De två loggarna skickas till hybridservern för analys och sparas inte i någon serverhistorik. Om molnservern är otillgänglig kan webbläsaren göra en grundläggande analys.'
     : 'CSV-filerna analyseras med CPU-modellen i webbläsaren.';
   showDialog('pair-upload-dialog');
@@ -606,8 +608,8 @@ function availableAnalyses(csv) {
   const descriptions = [support.validation ? 'Tränings- och valideringskurvor.' : 'Träningskurva. Komplettera med valideringsloss.'];
   if (support.telemetry) descriptions.push('Har mätningar för bredare modelldiagnos mot en referens.');
   else descriptions.push('Saknar underlag för bredare modelldiagnos.');
-  if (support.optimizer) descriptions.push('Har mätningar för lokala kontroller av optimizersteg.');
-  if (support.gradientReset) descriptions.push('Har mätningar för lokal kontroll av gradientnollställning.');
+  if (support.optimizer) descriptions.push('Optimizersteg finns. Diagnosen kräver den lokala Python-servern.');
+  if (support.gradientReset) descriptions.push('Gradientnollställning kan kontrolleras med den lokala Python-servern.');
   return descriptions.join(' ');
 }
 
@@ -862,12 +864,12 @@ $('paired-predict').addEventListener('click',async()=>{
       model_change: 'Modell för uppmätta ändringar', browser_cpu: 'CPU-modellen i webbläsaren' };
     const modelName = modelNames[result.source] || 'Modellförslag';
     if (result.source === 'llama') $('llama-attribution').hidden = false;
+    const stepNote = optimizerCheckText(result);
     if (result.category === 'no_injected_fault') {
       renderPairedStatus(`${serviceNote}Ingen avvikelse identifierades. Fortsätt granska kurvorna om träningen avviker.`, 'uncertain');
     } else if (result.status === 'suggestion' && Object.hasOwn(AREAS, result.category)) {
-      renderPairedStatus(`${serviceNote}${AREAS[result.category].title} · ${modelName} föreslår att du granskar området.`, 'suggestion', result.category);
+      renderPairedStatus(`${serviceNote}${AREAS[result.category].title} · ${modelName} föreslår att du granskar området. ${stepNote}`, 'suggestion', result.category);
     } else {
-      const stepNote = optimizerCheckText(result);
       renderPairedStatus(`${serviceNote}${[stepNote, pairedUncertaintyText(result.uncertainty_reason)].filter(Boolean).join(' ')}`, 'uncertain');
     }
   } catch (error) {

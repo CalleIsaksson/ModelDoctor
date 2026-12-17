@@ -239,6 +239,9 @@ class WebServiceTests(unittest.TestCase):
             self.assertEqual((result["status"], result["category"], result["source"]),
                              ("suggestion", "optimization_fault", "step_probe"))
             self.assertEqual(result["optimizer_check"], {"status": "suggestion"})
+            direct = service.analyze_upload_pair({**runs, "trusted_reference": True,
+                                                  "architecture": "RNN", "metric_name": "accuracy"})
+            self.assertEqual(direct["category"], "optimization_fault")
             signals = result["explanation"]["step_signals"]
             self.assertEqual([(row["reference"], row["target"]) for row in signals[:2]], [(1, 0), (1, 0)])
             self.assertEqual(result["explanation"]["step_follow_up"], "missing_gradients")

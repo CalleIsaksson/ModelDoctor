@@ -166,6 +166,7 @@ const uncertaintyMessages = new Map([
   ['different_epoch_counts', 'Körningarna har olika många loggade epoker. Välj en referens med lika många epoker.'],
   ['insufficient_curve_points', 'Båda körningarna behöver minst två uppmätta värden för varje tränings- och valideringskurva. Kontrollera särskilt train_acc och val_acc.'],
   ['missing_training_signals', 'Kurvorna är sparade. Öppna listan nedan för att se vilka mätningar som saknas för modellanalysen.'],
+  ['browser_telemetry_only', 'Webbläsarens modell ser samma värden i sina egna indata.'],
   ['identical_observations', 'Körningarna har samma diagnostiska mätningar. Komplettera med fler mätningar eller välj en annan referens.'],
   ['invalid_reference', 'Välj en fungerande referens med uppmätta gradienter och viktuppdateringar.'],
   ['optimizer_insufficient_overlap', 'Mät optimerarstegen i båda körningarna under samma epoker.'],
@@ -181,6 +182,19 @@ export function pairedUncertaintyText(reason) {
 export function optimizerCheckText(result) {
   const check = result.optimizer_check;
   if (!check || check.status === 'suggestion') return '';
+  if (check.status === 'python_required') {
+    const names = {probe_update_fraction:'Ändrade viktvärden', probe_grad_fraction:'Tensorer med gradient',
+      probe_initial_zero_fraction:'Nollvärden vid start', probe_initial_std:'Standardavvikelse vid start',
+      probe_steps:'Uppmätta steg', reset_windows:'Uppdateringsfönster', reset_windows_with_gradients:'Fönster med gradienter'};
+    const evidence = check.differences.map(({key, epoch, reference, target}) => {
+      const fmt = value => key.endsWith('_fraction') ? Number((100 * value).toPrecision(5)) + ' %' : value;
+      return names[key] + ' vid epok ' + epoch + ': A ' + fmt(reference) + ', B ' + fmt(target) + '.';
+    });
+    if (check.differences.some(d => d.key === 'probe_update_fraction' && d.target === 0))
+      evidence.push('Kontrollera att optimizer.step() körs i B och att gradienter finns vid steget.');
+    evidence.push('För diagnos av optimerarsteg och gradientnollställning, starta den lokala Python-servern med python web_server.py och jämför filerna där.');
+    return evidence.join(' ');
+  }
   if (check.status === 'invalid_reference') {
     const names = {probe_grad_fraction:'parametertensorer med gradient', probe_update_fraction:'ändrade viktvärden'};
     return 'Referens A underkänd. Uppmätt andel var 0 % för ' + check.zero_signals.map(key => names[key]).join(' och ') + '.';
