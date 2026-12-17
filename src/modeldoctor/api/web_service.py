@@ -65,7 +65,7 @@ def _paired_uncertain(reference_id, target_id, mode, reason, **details):
             "explanation": None, "uncertainty_reason": reason, **details}
 
 
-def prepare_upload(csv_text, architecture):
+def _read_upload(csv_text, architecture):
     if not isinstance(csv_text, str) or len(csv_text.encode("utf-8")) > MAX_UPLOAD_BYTES:
         raise ValueError("CSV-filen får vara högst 5 MB.")
     if architecture not in {"FNN", "CNN", "RNN", "unknown"}:
@@ -74,10 +74,18 @@ def prepare_upload(csv_text, architecture):
     headers = next(reader, [])
     if len(headers) != len(set(headers)) or any(len(row) != len(headers) for row in reader if row):
         raise ValueError("CSV-filen har dubbla kolumnnamn eller fel antal kolumner på en rad.")
+    if not {"epoch", *CURVES, *DYNAMIC_FEATURES}.issubset(headers):
+        from sdk.modeldoctor_client import normalize_csv
+        csv_text = normalize_csv(csv_text)
     log = read_log(io.StringIO(csv_text.lstrip("\ufeff")))
     if len(log) > MAX_EPOCHS:
         raise ValueError("CSV-filen får innehålla högst 10 000 epoker.")
     observed = log_to_input(log, architecture)
+    return log, observed, csv_text
+
+
+def prepare_upload(csv_text, architecture):
+    log, observed, _ = _read_upload(csv_text, architecture)
     return log, observed
 
 
@@ -199,11 +207,11 @@ class ModelDoctorService:
         if self.run_store is None:
             raise ValueError("Körningshistoriken är inte aktiverad.")
         self.run_store.validate_metadata(payload)
-        log, observed = prepare_upload(payload.get("csv"), payload.get("architecture", "unknown"))
+        log, observed, normalized = _read_upload(payload.get("csv"), payload.get("architecture", "unknown"))
         result = report_for_log(log, observed)
         result["collection_status"] = payload.get("status", "completed")
         # Collection never triggers GPU inference, even at the end of a run.
-        payload = {**payload, "csv": payload["csv"].replace("\r\n", "\n").rstrip("\n") + "\n"}
+        payload = {**payload, "csv": normalized.replace("\r\n", "\n").rstrip("\n") + "\n"}
         return self.run_store.upsert(payload, result)
 
     def analyze_run(self, run_id):

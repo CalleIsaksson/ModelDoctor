@@ -526,6 +526,15 @@ class WebHTTPTests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/")[0], 200)
         self.assertIn("ENABLED = true", self.request("GET", "/config.js")[1])
 
+    def test_minimal_csv_returns_critical_measurement_over_http(self):
+        csv_text = (ROOT / "examples/non_finite.csv").read_text(encoding="utf-8")
+        status, body = self.request("POST", "/api/analyze", {"api_version": 1, "csv": csv_text, "architecture": "unknown"})
+        self.assertEqual(status, 200)
+        result = json.loads(body)
+        self.assertEqual(result["mode"], "critical")
+        self.assertEqual(result["numerical_issues"][0]["first_epoch"], 14)
+        self.assertEqual(result["numerical_issues"][0]["last_finite"], .4281)
+
     def test_invalid_requests_and_cross_origin_writes_are_rejected(self):
         self.assertEqual(self.request("POST", "/api/analyze", {"csv": "bad"})[0], 400)
         self.assertEqual(self.request("POST", "/api/analyze", {"api_version": 2})[0], 400)

@@ -144,7 +144,10 @@ availability, inference enabled/disabled and whether API authentication is requi
 }
 ```
 
-The example above abbreviates the CSV. Use all 28 columns listed in the template:
+A single log only requires epoch and train_loss. Add grad_norm to show the
+gradient norm before and at a numerical failure. Use blank cells for unknown
+values. NaN, inf and -inf are treated as reported numerical failures.
+For full telemetry use all 28 columns in the template:
 `epoch`, four curves and 23 dynamic measurements. Filenames, targets and source
 identifiers are never passed to the model. Limits: 5 MB of CSV and 10,000 epochs.
 

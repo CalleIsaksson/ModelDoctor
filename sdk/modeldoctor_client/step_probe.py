@@ -2,7 +2,6 @@
 
 from collections import defaultdict
 from contextlib import contextmanager
-import math
 from random import Random
 
 
@@ -84,7 +83,7 @@ class StepProbe:
             "probe_grad_fraction": self._gradient_total / (steps * len(self._parameters)) if steps else None,
             "probe_update_fraction": sum(map(int, self._update_total.values())) / (steps * self._sample_count) if steps else None,
             "probe_initial_zero_fraction": self._initial_zero_fraction,
-            "probe_initial_std": self._initial_std if math.isfinite(self._initial_std) else None,
+            "probe_initial_std": self._initial_std,
         }
         self._steps = self._gradient_total = 0
         self._update_total = {}

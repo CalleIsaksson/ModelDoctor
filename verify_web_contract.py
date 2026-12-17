@@ -17,10 +17,12 @@ def main():
     args = parser.parse_args()
     examples = json.loads((ROOT / "web/dist/examples/index.json").read_text(encoding="utf-8"))
     examples.append({"file": "template.csv", "architecture": "unknown"})
+    examples.append({"file": "non_finite.csv", "architecture": "unknown"})
     service = ModelDoctorService(ROOT / "models" / "contract-test-no-adapter")
     for example in examples:
-        csv_text = (ROOT / "web/dist/examples" / example["file"]).read_text(encoding="utf-8")
-        javascript = "import('./web/dist/csv.mjs').then(async ({analyzeCsv}) => { const fs = await import('node:fs'); console.log(JSON.stringify(analyzeCsv(fs.readFileSync(0,'utf8'),process.argv[1]))); });"
+        folder = "examples" if example["file"] == "non_finite.csv" else "web/dist/examples"
+        csv_text = (ROOT / folder / example["file"]).read_text(encoding="utf-8")
+        javascript = "import('./web/dist/csv.mjs').then(async ({analyzeCsv,normalizeUploadCsv}) => { const fs = await import('node:fs'); console.log(JSON.stringify(analyzeCsv(normalizeUploadCsv(fs.readFileSync(0,'utf8')).csv,process.argv[1]))); });"
         completed = subprocess.run([args.node, "-e", javascript, example["architecture"]], input=csv_text,
                                    text=True, encoding="utf-8", capture_output=True, check=True, cwd=ROOT)
         browser = json.loads(completed.stdout)
