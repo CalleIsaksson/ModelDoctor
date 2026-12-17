@@ -1,5 +1,5 @@
 name: PyTorch optimizer pilot
-description: Report what happened when you used ModelDoctor on your own training loop.
+description: Public feedback on your own training loop. Omit private details, data and logs.
 title: "[Optimizer pilot] "
 body:
   - type: textarea
@@ -15,7 +15,7 @@ body:
       label: Optimizer fault and verified check
       description: Summarize the symptom, ModelDoctor's first suggestion, the code check you tried, and what verified the fix. Record the time from first seeing the symptom to finding that check.
     validations:
-      required: true
+      required: false
   - type: textarea
     id: baseline
     attributes:
@@ -27,4 +27,10 @@ body:
       label: Healthy comparison
       description: Describe a comparable healthy pair and report whether it produced a suggestion, an abstention or an error.
     validations:
-      required: true
+      required: false
+
+  - type: textarea
+    id: reuse
+    attributes:
+      label: Follow-up after a week
+      description: Did you try the tool again unprompted on a new problem? Did you finish the comparison? Why or why not?

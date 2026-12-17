@@ -1,6 +1,8 @@
 # ModelDoctor
 
-ModelDoctor compares two neural-network training runs and suggests where to investigate when a run behaves unexpectedly. It shows the reference, the run under investigation, and the measurements behind its suggestion.
+ModelDoctor flags numerical failures in a single training log and compares two PyTorch runs to suggest what to check next.
+
+**Try one log.** Save [this three-row CSV](examples/non_finite.csv), open the [app](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Ladda upp en logg** under your own training. The example records a NaN at epoch 14 after a loss of 0.4281. The logged gradient norm jumps from 2.31 to 1847.62. Check the learning rate, gradient scale and mixed precision. These are possible causes. Only the measurements are known.
 
 [Open ModelDoctor](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Prova diagnosen** for the measured example or **Jämför två loggar** to try your own CSVs. The website analyzes them in your browser and displays a suggestion, a check, and the measurements behind it. Use the local CPU server below to try the PyTorch SDK and optimizer-step diagnosis.
 
@@ -51,6 +53,6 @@ Keep the CPU server running. In an environment with PyTorch, run `python -m pip 
 
 Trying ModelDoctor for the first time? Follow the demo on a fresh checkout and tell me where you got stuck, what you understood from the result, and whether it would help with a real training run. [Share first-run feedback](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=cpu-demo-feedback.yml)
 
-Using the optimizer probe on your own PyTorch loop? Share the first check that helped, how long it took and what the app said on a healthy run pair. [Optimizer pilot and results](results/optimizer_pilot/RESULTS.md)
+Using the optimizer probe on your own PyTorch loop? Share the first check that helped, how long it took and what the app said on a healthy run pair. [Join the developer trial](docs/developer-trial.md) · [Three automated integration checks](results/optimizer_pilot/RESULTS.md)
 
 [Project history](README_HISTORY.md) · [README commits](https://github.com/CalleIsaksson/ModelDoctor/commits/main/README.md) · [Run the experimental hybrid](web/README.md#experimental-llama-and-catboost-hybrid) · [Reported incident audit](results/gradient_reset_v1/RESULTS.md)

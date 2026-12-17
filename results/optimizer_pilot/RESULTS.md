@@ -1,4 +1,6 @@
-# Optimizer pilot on three PyTorch loops
+# Automated optimizer integration tests on three PyTorch loops
+
+All three SDK scripts took longer than the prepared direct checks. They performed different work. There are no human debugging times or repeat-use results in this dataset. [Developer trial protocol](../../docs/developer-trial.md)
 
 Three agents chose and instrumented separate PyTorch loops using the SDK documentation. Each used public training data and adapted a reported optimizer symptom. The comparisons ran through the SDK uploader and local paired API over HTTP. Each tester also ran a healthy control with a separate initialization seed.
 
