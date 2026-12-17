@@ -188,6 +188,27 @@ class WebServiceTests(unittest.TestCase):
                 self.assertIsNone(result["explanation"])
                 predict.assert_called_once()
 
+    def test_probe_aggregates_only_shared_epochs(self):
+        from sdk.modeldoctor_client import normalize_csv
+        from sdk.modeldoctor_client.step_probe import PROBE_COLUMNS
+        def log(updates):
+            return normalize_csv("epoch,train_loss,val_loss," + ",".join(PROBE_COLUMNS) + "\n" +
+                "".join(f"{i},2,2," + (f"6,1,{v},0,.22" if v is not None else ",,,,") + "\n"
+                        for i, v in enumerate(updates)))
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            service.cpu_telemetry = True
+            runs["reference"]["csv"] = log([1, 1, None, None])
+            for count, values in enumerate(([None, None, 0, 0], [1, None, 0, 0])):
+                runs["target"]["csv"] = log(values)
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["optimizer_check"], {"status": "insufficient_overlap",
+                                 "shared_epochs": count, "required_epochs": 2})
+                self.assertIsNone(result["category"])
+            runs["target"]["csv"] = log([0, 0, 1, 1])
+            result = service.analyze_paired("reference", "target", True)
+            self.assertEqual(result["explanation"]["step_signals"][1]["target"], 0)
+
     def test_recorded_optimizer_steps_can_supply_a_diagnosis_without_legacy_signals(self):
         from sdk.modeldoctor_client import normalize_csv
         from sdk.modeldoctor_client.step_probe import PROBE_COLUMNS

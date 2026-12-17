@@ -14,9 +14,9 @@ SIGNAL_NAMES = ("Parametertensorer med gradient", "Viktvärden som ändrades",
                 "Viktvärden som var noll vid start", "Standardavvikelse i startvikterna")
 
 
-def summarize_probe(log):
+def _valid_samples(log):
     samples = []
-    for row in log:
+    for index, row in enumerate(log):
         try:
             steps, gradients, updates, zeros, spread = (float(row[key]) for key in PROBE_COLUMNS)
         except (KeyError, TypeError, ValueError):
@@ -24,8 +24,34 @@ def summarize_probe(log):
         if (all(map(math.isfinite, (steps, gradients, updates, zeros, spread)))
                 and 1 <= steps < 2**53 and steps.is_integer() and 0 <= spread <= 3.403e38
                 and all(0 <= value <= 1 for value in (gradients, updates, zeros))):
-            samples.append((steps, gradients, updates, zeros, spread))
-    if len(samples) < 2 or len(samples) * 2 < len(log):
+            samples.append((index, (steps, gradients, updates, zeros, spread)))
+    return dict(samples)
+
+
+def summarize_probe(log):
+    return _summary(list(_valid_samples(log).values()), len(log))
+
+
+def paired_probes(target, reference):
+    """Align before aggregating. A blank/invalid row on either side excludes both."""
+    sides = {"reference": _valid_samples(reference), "target": _valid_samples(target)}
+    missing = [side for side, log in (("reference", reference), ("target", target))
+               if _summary(list(sides[side].values()), len(log)) is None]
+    if missing:
+        return None, None, {"status": "missing_measurements", "insufficient_runs": missing}
+    if [float(r["epoch"]) for r in target] != [float(r["epoch"]) for r in reference]:
+        return None, None, {"status": "epoch_mismatch"}
+    common = sorted(sides["reference"].keys() & sides["target"].keys())
+    required = max(2, (len(target) + 1) // 2)
+    if len(common) < required:
+        return None, None, {"status": "insufficient_overlap", "shared_epochs": len(common),
+                            "required_epochs": required}
+    return (_summary([sides["target"][i] for i in common], len(target)),
+            _summary([sides["reference"][i] for i in common], len(reference)), None)
+
+
+def _summary(samples, total):
+    if len(samples) < 2 or len(samples) * 2 < total:
         return None
     initial = samples[0][3:]
     if any(row[3:] != initial for row in samples):

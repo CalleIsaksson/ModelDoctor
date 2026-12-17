@@ -297,6 +297,7 @@ class ModelDoctorService:
         telemetry_mode = "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry" if self.cpu_telemetry else None
         step_status = step_check["status"] if step_check else None
         optimizer_reason = {
+            "insufficient_overlap": "optimizer_insufficient_overlap",
             "epoch_mismatch": "optimizer_epoch_mismatch",
             "learning_rate_mismatch": "optimizer_learning_rate_mismatch",
             "no_deviation_detected": "optimizer_no_deviation_detected",
@@ -390,9 +391,9 @@ class ModelDoctorService:
                 "note": "Experimentellt förslag utifrån en användarvald referens; inte en fastställd grundorsak."}
 
     def _diagnose_instrumented(self, target_log, ref_log, target, reference, target_context, ref_context):
-        from step_diagnostics import summarize_probe
+        from step_diagnostics import paired_probes
 
-        probe, reference_probe = summarize_probe(target_log), summarize_probe(ref_log)
+        probe, reference_probe, _ = paired_probes(target_log, ref_log)
         if probe is None or reference_probe is None or _schedule_issue(target_log, ref_log) is not None:
             return None
         from paired_diagnosis_v2 import MODEL_PATH, PairedDiagnosisModel
@@ -423,13 +424,11 @@ class ModelDoctorService:
         return None, None, None
 
     def _diagnose_steps(self, target_log, ref_log):
-        from step_diagnostics import MODEL_PATH, StepDiagnosticModel, explain_steps, summarize_probe
+        from step_diagnostics import MODEL_PATH, StepDiagnosticModel, explain_steps, paired_probes
 
-        target, reference = summarize_probe(target_log), summarize_probe(ref_log)
-        insufficient_runs = [side for side, observations in (("reference", reference), ("target", target))
-                             if observations is None]
-        if insufficient_runs:
-            return {"status": "missing_measurements", "insufficient_runs": insufficient_runs}, None
+        target, reference, issue = paired_probes(target_log, ref_log)
+        if issue:
+            return issue, None
         if not MODEL_PATH.is_file():
             return {"status": "unavailable"}, None
         issue = _schedule_issue(target_log, ref_log)
