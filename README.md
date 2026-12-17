@@ -2,7 +2,7 @@
 
 ModelDoctor flags numerical failures in a single training log and compares two PyTorch runs to suggest what to check next.
 
-**Try one log.** Save [this three-row CSV](examples/non_finite.csv), open the [app](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Ladda upp en logg** under your own training. The example records a NaN at epoch 14 after a loss of 0.4281. The logged gradient norm jumps from 2.31 to 1847.62. Check the learning rate, gradient scale and mixed precision. These are possible causes. Only the measurements are known.
+**Try one log.** Open the [app](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Se ett NaN-fel i en enda logg** or upload [this three-row CSV](examples/non_finite.csv). The example records a NaN at epoch 14 after a loss of 0.4281. The logged gradient norm jumps from 2.31 to 1847.62. Check the learning rate, gradient scale and mixed precision. These are possible causes. Only the measurements are known.
 
 [Open ModelDoctor](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Prova diagnosen** for the measured example or **Jämför två loggar** to try your own CSVs. The website analyzes them in your browser and displays a suggestion, a check, and the measurements behind it. Use the local CPU server below to try the PyTorch SDK and optimizer-step diagnosis.
 

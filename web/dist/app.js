@@ -88,6 +88,8 @@ function render() {
 
 function renderObservations() {
   const report = state.report, observations = [];
+  for (const issue of report.numerical_issues ?? [])
+    observations.push(['Numeriskt fel vid epok ' + issue.first_epoch, issue.signal + ' = ' + issue.value, true]);
   const startTrain = report.curves.train_loss[0], endTrain = report.final.train_loss;
   const startVal = report.curves.val_loss[0], endVal = report.final.val_loss;
   if ([startTrain, endTrain, startVal, endVal].every(value => value !== null)) {
@@ -96,7 +98,7 @@ function renderObservations() {
     else observations.push(['Jämför kurvornas utveckling', 'Första och sista värdet beskriver förändringen. Grafen visar även variationen mellan epokerna.', true]);
   } else observations.push(['Lossvärden saknas', 'Minst ett start- eller slutvärde saknas. Luckor i grafen visas utan att fyllas med noll.', true]);
   if (report.data_quality.missing_values) observations.push(['Vissa mätningar saknas', `${report.data_quality.missing_values} av ${report.data_quality.total_values} signalvärden saknas. Datatäckningen visar hur stor del som är uppmätt.`, true]);
-  else observations.push(['Alla signalvärden är uppmätta', 'Ingen saknad eller icke ändlig mätning hittades i de använda kolumnerna.', false]);
+  else if (!report.numerical_issues?.length) observations.push(['Alla signalvärden är uppmätta', 'Ingen saknad eller icke ändlig mätning hittades i de använda kolumnerna.', false]);
   $('observations').replaceChildren();
   for (const [title, description, warm] of observations) {
     const item = document.createElement('div'); item.className = 'observation';
@@ -125,6 +127,13 @@ function renderChart() {
     select(index) { stopPlayback(); exploration.reveal=null; exploration.index=index; renderChart(); },
   });
 }
+
+$('try-nan').addEventListener('click', async () => {
+  const csv = normalizeUploadCsv('epoch,train_loss,grad_norm\n12,0.51,2.1\n13,0.4281,2.31\n14,NaN,1847.62\n').csv;
+  await loadExample({id:'numeric-demo', name:'Numeriskt fel', file:'non_finite.csv',
+    csv, architecture:'unknown', illustrative:true});
+  if (state.example?.id === 'numeric-demo') $('diagnosis-title').scrollIntoView({block:'center'});
+});
 
 async function loadExample(example) {
   clearError();const version=++state.version;
