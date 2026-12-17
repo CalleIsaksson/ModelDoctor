@@ -64,7 +64,7 @@ def load_paired_model(model_dir=DEFAULT_MODEL_DIR):
 def predict_paired(model, config, policy, target, reference):
     """Return one supported suggestion or an explicit uncertain result."""
     np, _ = _load_local_dependencies()
-    from fast_fault_experiments import features_matrix
+    from numeric_features import features_matrix
     target_x, keys = features_matrix([target], config["feature_names"])
     reference_x, _ = features_matrix([reference], keys)
     delta = target_x - reference_x

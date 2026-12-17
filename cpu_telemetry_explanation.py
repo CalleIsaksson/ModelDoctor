@@ -3,7 +3,7 @@
 import math
 
 from cpu_telemetry import LABELS, measurements
-from experiments.paired_replay_inputs import evidence_values
+from paired_evidence import evidence_values
 
 
 def _standardized(row, state):

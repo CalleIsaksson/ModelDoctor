@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 from fault_data import FAULT_LABELS
-from fast_fault_experiments import features_matrix
+from numeric_features import features_matrix
 
 
 LLAMA_LABELS = tuple(label for label in FAULT_LABELS if label not in {"activation_fault", "hyperparameter_fault"})

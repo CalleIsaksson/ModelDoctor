@@ -40,7 +40,7 @@ class PairedTelemetryModel:
             adapter, cpu=cpu or not torch.cuda.is_available(), quantize=quantize)
 
     def predict(self, target, reference):
-        from experiments.fit_paired_evidence_head import features, representations
+        from paired_readout import features, representations
         from hybrid_inference import head_probabilities
 
         if target["num_epochs"] != reference["num_epochs"]:

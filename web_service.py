@@ -501,7 +501,7 @@ class ModelDoctorService:
             result["warnings"].append("Enbart kurvor och learning rate räcker inte som underlag för den tränade felklassificeraren. Träningssignaler saknas.")
             return result
         from fault_prompts import extract_diagnosis
-        from train import load_saved_adapter, predict_rows
+        from adapter_inference import load_saved_adapter, predict_rows
         import torch
         with self.lock:
             fingerprint = self.adapter_fingerprint()

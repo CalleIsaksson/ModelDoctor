@@ -477,8 +477,8 @@ class WebServiceTests(unittest.TestCase):
             service = ModelDoctorService(directory)
             with patch.object(service, "status", return_value={"available": True}), \
                  patch.dict("sys.modules", torch=SimpleNamespace(cuda=SimpleNamespace(is_available=lambda: False))), \
-                 patch("train.load_saved_adapter", return_value=("model", "tokenizer", {"curve_points": 12, "max_length": 4096})) as loader, \
-                 patch("train.predict_rows", return_value=["Diagnosis: weight_fault"]) as predict:
+                 patch("adapter_inference.load_saved_adapter", return_value=("model", "tokenizer", {"curve_points": 12, "max_length": 4096})) as loader, \
+                 patch("adapter_inference.predict_rows", return_value=["Diagnosis: weight_fault"]) as predict:
                 result = service.analyze(CSV, "RNN")
                 service.analyze(CSV, "RNN")
                 self.assertEqual(result["mode"], "llama")

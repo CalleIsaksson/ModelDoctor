@@ -10,7 +10,7 @@ from safetensors.torch import load_file, save_file
 
 from experiments.evaluate_paired_evidence import cutoff, metrics, save, selective, unique_records, verify_candidate
 from experiments.paired_evidence_benchmark import ROOT, sha
-from experiments.paired_replay_inputs import evidence_messages, evidence_values
+from paired_readout import features, representations
 from experiments.resume_llama import ACTIVE, curves_only
 from fault_classifier import build_classifier_loader, encode_rows, load_saved_classifier
 from paired_inference import _load_local_dependencies
@@ -21,22 +21,6 @@ def readout_paths(name):
             ROOT / "models" / name / "paired_readout.safetensors")
 
 
-def representations(model, tokenizer, settings, rows):
-    args = SimpleNamespace(max_length=settings["max_length"], batch_size=8, eval_batch_size=8, seed=42)
-    encoded = encode_rows(rows, tokenizer, args.max_length, message_builder=evidence_messages)
-    loader = build_classifier_loader(rows, tokenizer, args, encoded=encoded)
-    backbone = model.get_base_model().model
-    batches = []
-    with torch.inference_mode():
-        for batch in loader:
-            inputs = {key: batch[key].to(model.device) for key in ("input_ids", "attention_mask")}
-            hidden = backbone(**inputs, use_cache=False).last_hidden_state
-            ends = inputs["attention_mask"].sum(dim=1) - 1
-            batches.append(hidden[torch.arange(len(ends), device=model.device), ends].float().cpu())
-    observed = torch.tensor([[v for _, values in evidence_values(row) for v in values] for row in rows])
-    return torch.cat(batches), observed.sign() * observed.abs().log1p()
-
-
 def evidence_projection(embedding, observations):
     center = embedding.mean(0)
     _, _, vectors = torch.linalg.svd(embedding - center, full_matrices=False)
@@ -44,16 +28,6 @@ def evidence_projection(embedding, observations):
     filled = torch.where(observations.isfinite(), observations, means)
     return {"embedding_center": center, "embedding_basis": vectors[:64].T.contiguous(),
             "observed_center": means, "observed_scale": filled.std(dim=0).clamp_min(1e-6)}
-
-
-def features(embedding, observations, head):
-    if "embedding_basis" not in head:
-        return embedding
-    projected = (embedding - head["embedding_center"]) @ head["embedding_basis"]
-    available = observations.isfinite()
-    numeric = (torch.where(available, observations, head["observed_center"]) - head["observed_center"])
-    numeric = (numeric / head["observed_scale"]).clamp(-8, 8)
-    return torch.cat((projected, numeric, numeric.abs(), (~available).float()), dim=1)
 
 
 def assess(rows, embedding, observations, head, threshold, *, calibrate=False):

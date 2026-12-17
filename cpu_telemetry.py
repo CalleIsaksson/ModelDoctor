@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from experiments.paired_replay_inputs import PAIR_INPUT_VERSION, evidence_values
+from paired_evidence import PAIR_INPUT_VERSION, evidence_values
 from fault_data import CURVES, FAULT_LABELS
 
 
