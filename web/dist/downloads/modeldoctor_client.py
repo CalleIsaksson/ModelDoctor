@@ -18,7 +18,7 @@ SIGNALS = ("large_weight_count", "acc_gap_too_big", "loss_oscillation", "dying_r
     "gradient_vanish", "gradient_explode", "decrease_acc_count", "increase_loss_count",
     "cons_mean_weight_count", "cons_std_weight_count", "nan_weight_count", "nan_gradients_count",
     "saturated_activation", "mean_gradient", "gradient_std", "gradient_max", "gradient_min",
-    "gradient_median", "adjusted_lr", "mean_activation", "std_activation", "mean_grad", "std_grad")
+    "gradient_median", "adjusted_lr", "mean_activation", "std_activation", "mean_grad", "std_grad", "grad_norm")
 COLUMNS = ("epoch", *CURVES, *SIGNALS)
 
 
@@ -105,7 +105,7 @@ class Run:
                 # Caller passes scalars; we do not read GPU tensors or weights ourselves.
                 if not isinstance(value, (int, float)):
                     raise ValueError(f"{name} must be a Python numeric scalar or None.")
-                row[name] = value if math.isfinite(value) else ""
+                row[name] = value if math.isfinite(value) else str(value)
         self.rows.append(row)
         self._snapshot("running")
 

@@ -40,3 +40,18 @@ test('labels and identifiers in extra columns cannot become a prediction', () =>
   const csv = missingLog.split('\n').map((line, i) => `${line},${i === 0 ? 'diagnosis' : 'weight_fault'}`).join('\n');
   assert.equal(analyzeCsv(csv).diagnosis, null);
 });
+
+import {assessTraining} from '../dist/assessment.mjs';
+import {compareBrowserRuns} from '../dist/browser_diagnosis.mjs';
+
+test('single log flags first non-finite value and suppresses paired predictions', () => {
+  for (const [raw, value] of [['NaN','nan'], ['+Infinity','inf'], ['-inf','-inf'], ['1e999','inf']]) {
+    const {csv} = normalizeUploadCsv("epoch,train_loss,grad_norm\n12,.4281,2.31\n13,,\n14,"+raw+",1847.62\n15,NaN,\n");
+    const report = analyzeCsv(csv);
+    assert.deepEqual(report.numerical_issues, [{first_epoch:14, signal:'train_loss', value,
+      last_finite:.4281, previous_grad_norm:2.31, grad_norm:1847.62}]);
+    assert.match(assessTraining(report).summary, /2.31 → 1847.62/);
+    assert.equal(compareBrowserRuns(null, {csv}, {csv}).status, 'critical');
+  }
+  assert.equal(analyzeCsv(normalizeUploadCsv("epoch,train_loss\n1,\n").csv).numerical_issues, undefined);
+});

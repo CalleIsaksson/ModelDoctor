@@ -22,6 +22,26 @@ CSV = (ROOT / "web" / "dist" / "examples" / "rnn_training_log.csv").read_text(en
 
 
 class WebServiceTests(unittest.TestCase):
+    def test_non_finite_loss_survives_sdk_and_preempts_model(self):
+        from sdk.modeldoctor_client import Run, normalize_csv
+        with tempfile.TemporaryDirectory() as directory, patch("sdk.modeldoctor_client.post_snapshot"):
+            service, runs = self.paired_fixture(directory)
+            for value in ("nan", "inf", "-inf"):
+                with Run("collapse", data_dir=directory) as run:
+                    run.log(12, train_loss=.4281, signals={"grad_norm": 2.31})
+                    run.log(13)
+                    run.log(14, train_loss=float(value), signals={"grad_norm": 1847.62})
+                text = json.loads((Path(directory) / f"{run.run_id}.json").read_text())["csv"]
+                result = service.analyze(text, "RNN")
+                json.dumps(result, allow_nan=False)
+                self.assertEqual(result["numerical_issues"], [{"first_epoch": 14, "value": value,
+                    "last_finite": .4281, "signal": "train_loss", "grad_norm": 1847.62, "previous_grad_norm": 2.31}])
+                runs["target"]["csv"] = text
+                pair = service.analyze_paired("reference", "target", True)
+                self.assertEqual(pair["status"], "critical")
+                self.assertEqual(pair["numerical_issues_by_run"]["target"], result["numerical_issues"])
+            self.assertNotIn("numerical_issues", service.analyze(normalize_csv("epoch,train_loss\n1,\n"), "RNN"))
+
     def test_logged_activation_and_learning_rate_evidence_survives_api_conversion(self):
         reader = csv.DictReader(io.StringIO(CSV))
         rows = list(reader)

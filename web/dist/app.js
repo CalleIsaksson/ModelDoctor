@@ -67,6 +67,10 @@ function render() {
   $('technical-source').textContent=predicted?'Modellens experimentella kategori används för att välja ytterligare kontrollsteg. Den är inte samma sak som kurvbedömningen.':report.model_skip_reason==='insufficient_training_signals'?'Loggen räcker för kurvor, men interna träningssignaler saknas för den lärda modellen.':'Ingen modellprediktion har gjorts för den här loggen.';
   $('category-eyebrow').textContent=predicted?'Rå modellkategori':state.example?.category?'Datasetets experimentetikett (inte en diagnos)':'';
   $('category-code').textContent=result?.area || '';
+  if (report.numerical_issues?.length) {
+    $('diagnosis-note').textContent='Uppmätt i loggen. Kontrollera orsaken i träningskoden.';
+    $('technical-description').textContent='Modellförslag pausas vid numeriska fel.';
+  }
   $('demo-notice').hidden=!state.example;
   $('demo-notice').querySelector('span').textContent=state.example?.illustrative?'Illustrerad demo: värdena är skapade för att förklara mönstret. Bedömningen räknas från kurvorna; ingen AI-prediktion görs.':'Publicerad exempellogg. Bedömningen beskriver de uppmätta kurvorna, inte datasetets mutationsetikett.';
   $('demo-playback').hidden=!state.example?.illustrative;
@@ -782,6 +786,7 @@ function renderComparison(a,b) {
     $('paired-predict').disabled = true; renderPairedStatus();
     renderPairedExplanation(null);
     renderPairedMissingSignals(null);
+    showNumericalIssues([a,b]);
     drawComparison(a,b);
 }
 $('compare-runs').addEventListener('click',async()=>{
@@ -802,9 +807,20 @@ $('paired-swap').addEventListener('click',()=>{
   renderComparison(b,a);
 });
 $('paired-trusted').addEventListener('change',()=>{ $('paired-predict').disabled = !$('paired-trusted').checked || !compared; });
+function showNumericalIssues(runs) {
+  const messages = [];
+  runs.forEach(({report}, i) => {
+    if (!report.numerical_issues?.length) return;
+    const assessment = assessTraining(report);
+    messages.push((i ? 'B' : 'A') + ' · ' + assessment.title + '. ' + assessment.summary + ' ' + assessment.next);
+  });
+  if (messages.length) renderPairedStatus(messages.join(' '), 'error');
+  return messages.length > 0;
+}
 let browserModel;
 $('paired-predict').addEventListener('click',async()=>{
   if (!compared || !$('paired-trusted').checked) return;
+  if (showNumericalIssues(compared)) return;
   const chosen = compared; $('paired-predict').disabled = true; renderPairedStatus('Analyserar jämförelsen…', 'working');
   renderPairedExplanation(null);
   renderPairedMissingSignals(null);

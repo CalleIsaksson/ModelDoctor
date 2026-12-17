@@ -51,7 +51,7 @@ export function normalizeUploadCsv(text) {
   const missingColumns = REQUIRED_COLUMNS.filter(name => !providedColumns.includes(name));
   if (!missingColumns.length) return {csv:text,providedColumns,missingColumns};
   const escape = value => /[",\r\n]/.test(value) ? `"${value.replaceAll('"','""')}"` : value;
-  const columns = [...REQUIRED_COLUMNS, ...PROBE_COLUMNS.filter(name => providedColumns.includes(name))];
+  const columns = [...REQUIRED_COLUMNS, ...['grad_norm', ...PROBE_COLUMNS].filter(name => providedColumns.includes(name))];
   const csv = `${columns.join(',')}\n${rows.map(row=>columns.map(name=>escape(row[name] ?? '')).join(',')).join('\n')}\n`;
   return {csv,providedColumns,missingColumns};
 }
@@ -84,6 +84,27 @@ export function trainingLogAnalyses(csv) {
   };
 }
 
+export function numericalIssues(rows) {
+  const issues = new Map(), last = new Map();
+  for (const row of rows) {
+    for (const key of [...CURVES, ...SIGNALS, 'grad_norm', ...PROBE_COLUMNS]) {
+      let raw = (row[key] ?? '').trim().toLowerCase();
+      if (raw.startsWith('tf.tensor(')) raw = raw.slice(10).split(',')[0].trim();
+      if (!raw || issues.has(key)) continue;
+      const number = parseNumber(raw);
+      if (number === null) {
+        issues.set(key, {signal:key, first_epoch:parseNumber(row.epoch),
+          value:raw.includes('nan') ? 'nan' : raw.startsWith('-') ? '-inf' : 'inf',
+          last_finite:last.get(key) ?? null, previous_grad_norm:last.get('grad_norm') ?? null,
+          grad_norm:parseNumber(row.grad_norm ?? '')});
+      } else if (key !== 'grad_norm') last.set(key, number);
+    }
+    const norm = parseNumber(row.grad_norm ?? '');
+    if (norm !== null) last.set('grad_norm', norm);
+  }
+  return [...issues.values()];
+}
+
 export function analyzeCsv(text, architecture = 'unknown') {
   if (new TextEncoder().encode(text).length > MAX_BYTES) throw new Error('CSV-filen får vara högst 5 MB.');
   if (!['FNN', 'CNN', 'RNN', 'unknown'].includes(architecture)) throw new Error('Välj en giltig arkitektur.');
@@ -101,6 +122,9 @@ export function analyzeCsv(text, architecture = 'unknown') {
     final: Object.fromEntries(CURVES.map(name => [name, curves[name].at(-1)])),
     diagnosis: null, mode: 'preview', model: null,
     warnings: ['Källans train_acc/val_acc kan vara ett regressionsmått och visas som registrerade värden.']};
+  const issues = numericalIssues(rows);
+  if (issues.length) Object.assign(report, {numerical_issues:issues, model_skip_reason:'non_finite_measurement',
+    mode:'critical', recommended_checks:['learning_rate', 'exploding_gradients', 'mixed_precision_overflow']});
   report.inspection = inspectReport(report);
   return report;
 }

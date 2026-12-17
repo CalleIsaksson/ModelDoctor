@@ -1,5 +1,15 @@
 // A readable assessment of logged patterns. Independent of the experimental category classifier.
 export function assessTraining(report) {
+  const issue = report.numerical_issues?.[0];
+  if (issue) {
+    const evidence = [issue.signal + ' = ' + issue.value + '.'];
+    if (issue.last_finite !== null) evidence.push('Senaste ändliga värde: ' + issue.last_finite + '.');
+    if (issue.grad_norm !== null) evidence.push('Gradientnorm: ' +
+      (issue.previous_grad_norm === null ? '' : issue.previous_grad_norm + ' → ') + issue.grad_norm + '.');
+    return {version:'assessment-1', id:'non_finite_measurement', tone:'attention', source:'measured',
+      title:'Kritiskt numeriskt fel · första gången vid epok ' + issue.first_epoch,
+      summary:evidence.join(' '), next:'Kontrollera learning rate, exploderande gradienter och overflow vid blandad precision. Upprepa steget i FP32.'};
+  }
   const findings=report.inspection?.findings || [],has=id=>findings.some(f=>f.id===id);
   let id='inconclusive',title='Underlaget ger ingen tydlig bedömning',summary='Granska hela förloppet och resultatet på separat data innan du ändrar något.',next='Spara en referenskörning och jämför nästa ändring på samma valideringsdata.',tone='neutral';
   if(has('missing_validation')) {id='missing_validation';title='Resultatet på ny data saknas';summary='Du ser träningens utveckling, men loggen saknar valideringsloss. Därför går det inte att bedöma hur modellen fungerar på separat data.';next='Logga valideringsloss efter varje träningsrunda.';tone='attention';}

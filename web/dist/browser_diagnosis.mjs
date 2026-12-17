@@ -1,4 +1,4 @@
-import {analyzeCsv, CURVES, normalizeUploadCsv, parseCsv, parseNumber, SIGNALS} from './csv.mjs';
+import {numericalIssues, analyzeCsv, CURVES, normalizeUploadCsv, parseCsv, parseNumber, SIGNALS} from './csv.mjs';
 import {sameRecordedSettings} from './workspace.mjs';
 
 const LABELS = ['no_injected_fault', 'layer_fault', 'loss_fault', 'optimization_fault', 'weight_fault', 'regularization_fault'];
@@ -114,6 +114,10 @@ function uncertain(reason, details = {}) {
 
 export function compareBrowserRuns(model, reference, target) {
   const a = parseCsv(reference.csv), b = parseCsv(target.csv);
+  const issues = Object.fromEntries([['reference', numericalIssues(a)], ['target', numericalIssues(b)]]
+    .filter(([, values]) => values.length));
+  if (Object.keys(issues).length) return {status:'critical', category:null, source:'telemetry',
+    uncertainty_reason:'non_finite_measurement', numerical_issues_by_run:issues};
   const ref = observations(a), observed = observations(b);
   if (JSON.stringify(ref) === JSON.stringify(observed)) return uncertain('identical_observations');
   const missing = (input, count) => COMPARISON_SIGNALS.filter(key => input.fields[`${key}_missing`] === count).sort();

@@ -81,6 +81,33 @@ def prepare_upload(csv_text, architecture):
     return log, observed
 
 
+def numerical_issues(log):
+    """First occurrence per signal. Keep raw tokens in CSV and JSON-safe values in reports."""
+    from sdk.modeldoctor_client import SIGNALS, PROBE_COLUMNS, RESET_COLUMNS
+
+    issues, last = {}, {}
+    for row in log:
+        epoch = int(float(row["epoch"]))
+        for key in (*CURVES, *SIGNALS, *PROBE_COLUMNS, *RESET_COLUMNS):
+            raw = row.get(key, "").strip().lower()
+            if not raw or key in issues:
+                continue
+            if raw.startswith("tf.tensor("):
+                raw = raw[10:].split(",", 1)[0].strip()
+            if not raw:
+                continue
+            if parse_number(raw) is None:
+                issues[key] = {"signal": key, "first_epoch": epoch, "value": str(float(raw)),
+                               "last_finite": last.get(key), "previous_grad_norm": last.get("grad_norm"),
+                               "grad_norm": parse_number(row.get("grad_norm", ""))}
+            elif key != "grad_norm":
+                last[key] = parse_number(raw)
+        norm = parse_number(row.get("grad_norm", ""))
+        if norm is not None:
+            last["grad_norm"] = norm
+    return list(issues.values())
+
+
 def report_for_log(log, observed):
     epochs = [int(float(row["epoch"])) for row in log]
     curves = {column: [parse_number(row[column]) for row in log] for column in CURVES}
@@ -96,6 +123,10 @@ def report_for_log(log, observed):
             "final": {column: values[-1] for column, values in curves.items()},
             "diagnosis": None, "mode": "preview", "model": None,
             "warnings": ["Källans train_acc/val_acc kan vara ett regressionsmått och visas som registrerade värden."]}
+    issues = numerical_issues(log)
+    if issues:
+        result.update(numerical_issues=issues, model_skip_reason="non_finite_measurement",
+                      mode="critical", recommended_checks=["learning_rate", "exploding_gradients", "mixed_precision_overflow"])
     result["inspection"] = inspect_report(result)
     return result
 
@@ -225,6 +256,13 @@ class ModelDoctorService:
             raise ValueError("Ange en arkitektur för båda körningarna.")
         ref_log, ref_input = prepare_upload(reference["csv"], reference["architecture"])
         target_log, target_input = prepare_upload(target["csv"], target["architecture"])
+        issues = {side: found for side, log in (("reference", ref_log), ("target", target_log))
+                  if (found := numerical_issues(log))}
+        if issues:
+            return {"api_version": 1, "reference_run_id": reference_id, "target_run_id": target_id,
+                    "status": "critical", "mode": "measured", "category": None, "source": "telemetry",
+                    "uncertainty_reason": "non_finite_measurement", "numerical_issues_by_run": issues,
+                    "explanation": None}
         target_config, ref_config = dict(target.get("config", {})), dict(reference.get("config", {}))
         target_context, ref_context = target_config.pop(MODEL_CONTEXT, None), ref_config.pop(MODEL_CONTEXT, None)
         missing_by_run = {}
@@ -451,7 +489,7 @@ class ModelDoctorService:
     def analyze(self, csv_text, architecture):
         log, observed = prepare_upload(csv_text, architecture)
         result = report_for_log(log, observed)
-        if not self.status()["available"]:
+        if result.get("numerical_issues") or not self.status()["available"]:
             return result
         if not any(parse_number(row[key]) is not None for row in log for key in DYNAMIC_FEATURES if key != "adjusted_lr"):
             result["model_skip_reason"] = "insufficient_training_signals"
