@@ -266,7 +266,7 @@ from modeldoctor_client import Run
 from modeldoctor_client.gradient_reset_probe import GradientResetProbe
 from modeldoctor_client.step_probe import StepProbe
 
-probe = StepProbe(model)
+probe = StepProbe(model)  # every step for debugging
 reset_probe = GradientResetProbe(model)
 with Run("investigation", project="classifier", dataset="images-v2 / split-42",
          architecture="CNN", metric_name="accuracy", step_probe=True) as run:
@@ -283,6 +283,12 @@ with Run("investigation", project="classifier", dataset="images-v2 / split-42",
                 train_acc=train_acc, val_acc=val_acc,
                 signals={**probe.end_epoch(), **reset_probe.end_epoch()})
 ```
+
+For lighter monitoring use `StepProbe(model, every_n_steps=50)` in both runs and omit
+the separate reset probe and its calls. The first step is always measured, then one
+random position per subsequent block. probe_steps counts sampled steps only.
+Both runs need valid measurements in the same two or more epochs covering at
+least half the log. Sparse sampling can miss brief faults. [GPU timings and misses](../results/sdk_overhead/RESULTS.md)
 
 With intentional gradient accumulation, call `observe_start()` only before
 the first backward of each planned update window, after the expected reset.

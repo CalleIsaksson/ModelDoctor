@@ -14,6 +14,25 @@ from web_service import ModelDoctorService
 
 
 class SdkRoundTripTests(unittest.TestCase):
+    def test_sampled_steps_are_counted_without_changing_training(self):
+        from modeldoctor_client.step_probe import StepProbe
+        model = torch.nn.Linear(2, 1)
+        for bad in (0, -1, True, 1.5):
+            with self.assertRaises(ValueError):
+                StepProbe(model, every_n_steps=bad)
+        probe = StepProbe(model, every_n_steps=10)
+        before = model.weight.detach().clone()
+        with torch.no_grad():
+            for n, count in ((100, 10), (1, 1), (0, 0)):
+                for _ in range(n):
+                    with probe.measure():
+                        model.weight.add_(1)
+                result = probe.end_epoch()
+                self.assertEqual(result["probe_steps"], count)
+                if count:
+                    self.assertAlmostEqual(result["probe_update_fraction"], 2 / 3)
+        torch.testing.assert_close(model.weight, before + 101)
+
     def test_pytorch_diagnosis_abstention_and_rice_demo(self):
         torch.set_num_threads(1)
         with tempfile.TemporaryDirectory() as directory:

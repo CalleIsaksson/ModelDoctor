@@ -1,0 +1,291 @@
+{
+  "checks": {
+    "probe_1": {
+      "healthy": null,
+      "all": {
+        "prediction": "optimization_fault",
+        "update_fraction": 0.0
+      },
+      "alternate": {
+        "prediction": "optimization_fault",
+        "update_fraction": 0.5010467144795503
+      }
+    },
+    "probe_10": {
+      "healthy": null,
+      "all": {
+        "prediction": "optimization_fault",
+        "update_fraction": 0.0
+      },
+      "alternate": {
+        "prediction": null,
+        "update_fraction": 1.0
+      }
+    },
+    "probe_50": {
+      "healthy": null,
+      "all": {
+        "prediction": "optimization_fault",
+        "update_fraction": 0.0
+      },
+      "alternate": {
+        "prediction": null,
+        "update_fraction": 1.0
+      }
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "pytorch": "2.13.0+cu130",
+  "samples": 60000,
+  "epochs": 5,
+  "batch_size": 128,
+  "snapshot_volume": {
+    "epochs": 1000,
+    "bytes_written": 398935621,
+    "final_bytes": 794238
+  },
+  "trials": {
+    "plain": [
+      {
+        "seconds": 3.6556951999999683,
+        "final_train_loss": 0.0343790277838707,
+        "probe": null,
+        "steps": 0
+      },
+      {
+        "seconds": 3.7425248000000693,
+        "final_train_loss": 0.03446858003735542,
+        "probe": null,
+        "steps": 0
+      },
+      {
+        "seconds": 3.6688761999999997,
+        "final_train_loss": 0.034356795251369476,
+        "probe": null,
+        "steps": 0
+      },
+      {
+        "seconds": 3.884206400000039,
+        "final_train_loss": 0.03437909483909607,
+        "probe": null,
+        "steps": 0
+      },
+      {
+        "seconds": 3.696379699999966,
+        "final_train_loss": 0.034402668476104736,
+        "probe": null,
+        "steps": 0
+      }
+    ],
+    "sdk": [
+      {
+        "seconds": 3.6232056999999713,
+        "final_train_loss": 0.034339144825935364,
+        "probe": null,
+        "steps": 0
+      },
+      {
+        "seconds": 3.7563506999999845,
+        "final_train_loss": 0.034465521574020386,
+        "probe": null,
+        "steps": 0
+      },
+      {
+        "seconds": 3.6371732000000065,
+        "final_train_loss": 0.03442642465233803,
+        "probe": null,
+        "steps": 0
+      },
+      {
+        "seconds": 3.6679988999999296,
+        "final_train_loss": 0.0344318225979805,
+        "probe": null,
+        "steps": 0
+      },
+      {
+        "seconds": 3.826383299999975,
+        "final_train_loss": 0.03441054746508598,
+        "probe": null,
+        "steps": 0
+      }
+    ],
+    "probe_1": [
+      {
+        "seconds": 5.5076455999999325,
+        "final_train_loss": 0.03447156399488449,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9999750782266773,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 2345
+      },
+      {
+        "seconds": 6.003357899999969,
+        "final_train_loss": 0.03440834954380989,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9999806163985269,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 2345
+      },
+      {
+        "seconds": 5.653714400000013,
+        "final_train_loss": 0.034310176968574524,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9999750782266773,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 2345
+      },
+      {
+        "seconds": 5.597901099999945,
+        "final_train_loss": 0.034346990287303925,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9999806163985269,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 2345
+      },
+      {
+        "seconds": 6.168883900000083,
+        "final_train_loss": 0.03440302610397339,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9999861545703764,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 2345
+      }
+    ],
+    "probe_10": [
+      {
+        "seconds": 4.123868200000061,
+        "final_train_loss": 0.034282732754945755,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9999723680574744,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 235
+      },
+      {
+        "seconds": 4.470797800000014,
+        "final_train_loss": 0.03442788124084473,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 1.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 235
+      },
+      {
+        "seconds": 3.9175021000000925,
+        "final_train_loss": 0.03440581262111664,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9999171041724234,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 235
+      },
+      {
+        "seconds": 4.076613199999997,
+        "final_train_loss": 0.03436559811234474,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 1.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 235
+      },
+      {
+        "seconds": 3.987757600000009,
+        "final_train_loss": 0.034362100064754486,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9999171041724234,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 235
+      }
+    ],
+    "probe_50": [
+      {
+        "seconds": 4.094296699999973,
+        "final_train_loss": 0.03451797738671303,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9998701298701299,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 50
+      },
+      {
+        "seconds": 4.21262200000001,
+        "final_train_loss": 0.034470535814762115,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 1.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 50
+      },
+      {
+        "seconds": 3.9084760000000642,
+        "final_train_loss": 0.034563396126031876,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 1.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 50
+      },
+      {
+        "seconds": 3.795817599999964,
+        "final_train_loss": 0.03439740091562271,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 0.9998701298701299,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 50
+      },
+      {
+        "seconds": 3.805786600000033,
+        "final_train_loss": 0.03456965088844299,
+        "probe": {
+          "probe_grad_fraction": 1.0,
+          "probe_update_fraction": 1.0,
+          "probe_initial_zero_fraction": 0.0,
+          "probe_initial_std": 0.11589247733354568
+        },
+        "steps": 50
+      }
+    ]
+  },
+  "median_seconds": {
+    "plain": 3.696379699999966,
+    "sdk": 3.6679988999999296,
+    "probe_1": 5.653714400000013,
+    "probe_10": 4.076613199999997,
+    "probe_50": 3.9084760000000642
+  }
+}
