@@ -282,6 +282,10 @@ class ModelDoctorService:
             source = "step_probe"
             if step_enabled:
                 step_check, suggestion = self._diagnose_steps(target_log, ref_log)
+                if step_check["status"] == "invalid_reference":
+                    mode = "hybrid" if self.hybrid_model_dir is not None else "cpu_telemetry"
+                    return _paired_uncertain(reference_id, target_id, mode, "invalid_reference",
+                                             optimizer_check=step_check)
             if suggestion is None and step_enabled:
                 suggestion = self._diagnose_gradient_reset(target_log, ref_log)
                 source = "gradient_reset"
@@ -391,10 +395,10 @@ class ModelDoctorService:
                 "note": "Experimentellt förslag utifrån en användarvald referens; inte en fastställd grundorsak."}
 
     def _diagnose_instrumented(self, target_log, ref_log, target, reference, target_context, ref_context):
-        from step_diagnostics import paired_probes
+        from step_diagnostics import paired_probes, reference_issues
 
         probe, reference_probe, _ = paired_probes(target_log, ref_log)
-        if probe is None or reference_probe is None or _schedule_issue(target_log, ref_log) is not None:
+        if probe is None or reference_probe is None or reference_issues(reference_probe) or _schedule_issue(target_log, ref_log) is not None:
             return None
         from paired_diagnosis_v2 import MODEL_PATH, PairedDiagnosisModel
         from network_diagnostics import LABELS as CHANGE_LABELS, context_category, observations
@@ -424,11 +428,13 @@ class ModelDoctorService:
         return None, None, None
 
     def _diagnose_steps(self, target_log, ref_log):
-        from step_diagnostics import MODEL_PATH, StepDiagnosticModel, explain_steps, paired_probes
+        from step_diagnostics import MODEL_PATH, StepDiagnosticModel, explain_steps, paired_probes, reference_issues
 
         target, reference, issue = paired_probes(target_log, ref_log)
         if issue:
             return issue, None
+        if reasons := reference_issues(reference):
+            return {"status": "invalid_reference", "zero_signals": reasons}, None
         if not MODEL_PATH.is_file():
             return {"status": "unavailable"}, None
         issue = _schedule_issue(target_log, ref_log)

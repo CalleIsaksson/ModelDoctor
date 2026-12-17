@@ -75,6 +75,10 @@ def probe_features(target, reference):
     return target_values + reference_values + differences
 
 
+def reference_issues(reference):
+    return [key for key in ("probe_grad_fraction", "probe_update_fraction") if reference[key] <= 0]
+
+
 class StepDiagnosticModel:
     def __init__(self, path=MODEL_PATH):
         import numpy as np
@@ -105,7 +109,7 @@ class StepDiagnosticModel:
 
     def predict(self, target, reference):
         if (target is None or reference is None or target == reference
-                or reference["probe_grad_fraction"] <= 0 or reference["probe_update_fraction"] <= 0):
+                or reference_issues(reference)):
             return None
         scores = self.probabilities(target, reference)
         index = int(scores.argmax())

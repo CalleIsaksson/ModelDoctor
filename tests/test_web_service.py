@@ -188,6 +188,21 @@ class WebServiceTests(unittest.TestCase):
                 self.assertIsNone(result["explanation"])
                 predict.assert_called_once()
 
+    def test_invalid_reference_is_not_a_healthy_comparison(self):
+        from sdk.modeldoctor_client import normalize_csv
+        from sdk.modeldoctor_client.step_probe import PROBE_COLUMNS
+        with tempfile.TemporaryDirectory() as directory:
+            service, runs = self.paired_fixture(directory)
+            service.cpu_telemetry = True
+            for grad, update in ((0, 0), (1, 0), (0, 1)):
+                for side in runs:
+                    rows = "".join(f"{i},2,2,6,{grad},{update},0,.22\n" for i in range(2))
+                    runs[side]["csv"] = normalize_csv("epoch,train_loss,val_loss," + ",".join(PROBE_COLUMNS) + "\n" + rows)
+                result = service.analyze_paired("reference", "target", True)
+                self.assertEqual(result["uncertainty_reason"], "invalid_reference")
+                self.assertEqual(result["optimizer_check"]["zero_signals"],
+                                 [k for k, v in zip(PROBE_COLUMNS[1:3], (grad, update)) if not v])
+
     def test_probe_aggregates_only_shared_epochs(self):
         from sdk.modeldoctor_client import normalize_csv
         from sdk.modeldoctor_client.step_probe import PROBE_COLUMNS

@@ -167,6 +167,7 @@ const uncertaintyMessages = new Map([
   ['insufficient_curve_points', 'Båda körningarna behöver minst två uppmätta värden för varje tränings- och valideringskurva. Kontrollera särskilt train_acc och val_acc.'],
   ['missing_training_signals', 'Kurvorna är sparade. Öppna listan nedan för att se vilka mätningar som saknas för modellanalysen.'],
   ['identical_observations', 'Körningarna har samma diagnostiska mätningar. Komplettera med fler mätningar eller välj en annan referens.'],
+  ['invalid_reference', 'Välj en fungerande referens med uppmätta gradienter och viktuppdateringar.'],
   ['optimizer_insufficient_overlap', 'Mät optimerarstegen i båda körningarna under samma epoker.'],
   ['optimizer_epoch_mismatch', 'Optimerarproben behöver samma loggade epoker i A och B. Välj körningar med matchande epoker.'],
   ['optimizer_learning_rate_mismatch', 'Optimerarproben behöver samma uppmätta learning rate vid matchande epoker.'],
@@ -180,6 +181,10 @@ export function pairedUncertaintyText(reason) {
 export function optimizerCheckText(result) {
   const check = result.optimizer_check;
   if (!check || check.status === 'suggestion') return '';
+  if (check.status === 'invalid_reference') {
+    const names = {probe_grad_fraction:'parametertensorer med gradient', probe_update_fraction:'ändrade viktvärden'};
+    return 'Referens A underkänd. Uppmätt andel var 0 % för ' + check.zero_signals.map(key => names[key]).join(' och ') + '.';
+  }
   if (check.status === 'insufficient_overlap')
     return 'Gemensamma epoker med giltiga optimerarmätningar: ' + check.shared_epochs + '. Minst ' + check.required_epochs + ' krävs.';
   if (check.status === 'missing_measurements') {
