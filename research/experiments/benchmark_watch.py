@@ -1,0 +1,62 @@
+"""Compare the actual watch API with plain eager CUDA training on MNIST."""
+
+import argparse
+from contextlib import nullcontext
+import json
+from statistics import median
+from time import perf_counter
+
+import numpy as np
+import torch
+from torch import nn
+
+from modeldoctor_client import watch
+
+
+def train(x, y, mode, epochs):
+    torch.manual_seed(31)
+    model = nn.Sequential(nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+                          nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+                          nn.Flatten(), nn.Linear(32 * 7 * 7, 10)).cuda()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=.002)
+    objective = nn.CrossEntropyLoss()
+    torch.cuda.synchronize()
+    start = perf_counter()
+    with (nullcontext() if mode == "plain" else watch(model, optimizer)) as monitor:
+        for epoch in range(epochs):
+            for batch in torch.randperm(len(y), device="cuda").split(128):
+                optimizer.zero_grad(set_to_none=True)
+                loss = objective(model(x[batch]), y[batch])
+                if mode == "watch_loss":
+                    monitor.observe(loss, epoch=epoch)
+                loss.backward()
+                optimizer.step()
+    torch.cuda.synchronize()
+    return dict(seconds=perf_counter() - start, final_batch_loss=loss.item(),
+                summary=monitor.summary() if monitor else None)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mnist")
+    args = parser.parse_args()
+    torch.set_num_threads(1)
+    with np.load(args.mnist) as data:
+        x = torch.as_tensor(data["x_train"], device="cuda").float().unsqueeze(1) / 255
+        y = torch.as_tensor(data["y_train"], device="cuda", dtype=torch.long)
+    modes = ["plain", "watch", "watch_loss"]
+    trials = {mode: [] for mode in modes}
+    for mode in modes:
+        train(x[:4096], y[:4096], mode, 1)
+    for i in range(6):
+        order = modes[i % 3:] + modes[:i % 3]
+        for mode in order if i < 3 else reversed(order):
+            trials[mode].append(train(x, y, mode, 3))
+    print(json.dumps(dict(gpu=torch.cuda.get_device_name(), pytorch=torch.__version__,
+                          samples=len(y), epochs=3, trials=trials,
+                          medians={k: median(row["seconds"] for row in rows)
+                                   for k, rows in trials.items()}), indent=2))
+
+
+if __name__ == "__main__":
+    main()
