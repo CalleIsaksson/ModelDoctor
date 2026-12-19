@@ -1,4 +1,4 @@
-"""No ML dependencies, hooks, optimizer changes, or synchronous network in log()."""
+"""Local PyTorch monitoring and optional background uploads for logged runs."""
 
 import csv
 import hashlib
@@ -14,8 +14,9 @@ import warnings
 
 from .gradient_reset_probe import RESET_COLUMNS
 from .step_probe import PROBE_COLUMNS
+from .monitor import watch
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 CURVES = ("train_loss", "val_loss", "train_acc", "val_acc")
 SIGNALS = ("large_weight_count", "acc_gap_too_big", "loss_oscillation", "dying_relu",
     "gradient_vanish", "gradient_explode", "decrease_acc_count", "increase_loss_count",
