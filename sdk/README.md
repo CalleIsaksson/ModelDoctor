@@ -1,6 +1,13 @@
 # Monitor a PyTorch run locally
 
-Use an environment with PyTorch already installed. This beta targets standard eager PyTorch training on one CPU or CUDA device. From the repository root, install the local SDK and run the offline demo.
+Use an environment with PyTorch already installed. This beta targets standard eager PyTorch training on one CPU or CUDA device. Install this tested revision directly from GitHub and run the offline demo. The archive is about 21 MB. Only the SDK is installed.
+
+~~~sh
+python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/7ffa2f68c29398fba070c34b5b484395c3b71070.zip#subdirectory=sdk"
+python -m modeldoctor_client.demo
+~~~
+
+If you already cloned the beta branch, you can instead install from the repository root.
 
 ~~~sh
 python -m pip install ./sdk

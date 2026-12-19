@@ -1,6 +1,6 @@
 # ModelDoctor
 
-**PyTorch beta.** Catch non-finite loss during training and check whether sampled weights change. No server, uploads or account. In an existing PyTorch environment, run these commands from the repository root.
+**PyTorch beta.** Catch non-finite loss during training and check whether sampled weights change. No server, uploads or account. Use an existing PyTorch environment. [Install without cloning](sdk/README.md) or run these commands from the repository root.
 
 ~~~sh
 python -m pip install ./sdk
