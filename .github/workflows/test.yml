@@ -22,7 +22,7 @@ jobs:
           package-manager-cache: false
       - name: Install CPU dependencies and SDK
         run: |
-          python -m pip install numpy -e sdk
+          python -m pip install numpy ./sdk
           python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
       - name: Run measured demo
         run: python web_server.py --demo --once
@@ -34,6 +34,7 @@ jobs:
         run: python -m research.experiments.compare_configuration_rule
       - name: Verify the SDK and paired API
         run: |
+          python -m modeldoctor_client.demo
           python -m unittest discover -s tests -p test_watch.py
           python -m unittest discover -s tests -p test_sdk_roundtrip.py
           python -m unittest discover -s tests -p test_web_service.py

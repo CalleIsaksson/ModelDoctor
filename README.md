@@ -1,5 +1,16 @@
 # ModelDoctor
 
+**PyTorch beta.** Catch non-finite loss during training and check whether sampled weights change. No server, uploads or account. In an existing PyTorch environment, run these commands from the repository root.
+
+~~~sh
+python -m pip install ./sdk
+python -m modeldoctor_client.demo
+~~~
+
+The offline demo triggers two deliberate failures. [Monitor your own loop](sdk/README.md) · [GPU timings and limitations](research/results/sdk_overhead/WATCH.md)
+
+## Analyze existing CSV files
+
 ModelDoctor flags numerical failures in a single training log and compares two PyTorch runs to suggest what to check next.
 
 **Try one log.** Open the [app](https://modeldoctor-lab.tommy491567.chatgpt.site/) and choose **Se ett NaN-fel i en enda logg** or upload [this three-row CSV](examples/non_finite.csv). The example records a NaN at epoch 14 after a loss of 0.4281. The logged gradient norm jumps from 2.31 to 1847.62. Check the learning rate, gradient scale and mixed precision. These are possible causes. Only the measurements are known.
