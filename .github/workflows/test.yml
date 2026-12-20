@@ -34,7 +34,7 @@ jobs:
         run: python -m research.experiments.compare_configuration_rule
       - name: Verify the SDK and paired API
         run: |
-          python -m modeldoctor_client.demo
+          python -I -m modeldoctor_client.demo
           python -m unittest discover -s tests -p 'test_watch*.py'
           python -m unittest discover -s tests -p test_sdk_roundtrip.py
           python -m unittest discover -s tests -p test_web_service.py
