@@ -1,13 +1,17 @@
 # ModelDoctor
 
-**PyTorch beta.** Catch non-finite loss during training and check whether sampled weights change. No server, uploads or account. Use an existing PyTorch environment. [Install without cloning](sdk/README.md) or run these commands from the repository root.
+**PyTorch beta.** Find a layer that stopped updating while the rest of the model keeps training. Get a terminal warning with the layer name, last observed weight change and a suggested check. No server, uploads or account. Use an existing PyTorch environment. [Install without cloning](sdk/README.md) or run these commands from the repository root.
 
 ~~~sh
 python -m pip install ./sdk
 python -m modeldoctor_client.demo
 ~~~
 
-The offline demo triggers two deliberate failures. [Monitor your own loop](sdk/README.md) · [GPU timings and limitations](research/results/sdk_overhead/WATCH.md)
+The offline demo sets the encoder learning rate to zero. At step 6 you should see an encoder warning, even though the head keeps learning. At step 7 the demo deliberately introduces a NaN.
+
+On a controlled MNIST test the first warning identified the expected symptom and layer on 60/60 injected failures with 0/60 control alerts. These are five repeated fault types with declared layer expectations. Performance on unfamiliar projects remains unmeasured. [Reproduce the benchmark and log-watcher comparison](research/results/silent_layers/README.md)
+
+[Monitor your own loop](sdk/README.md) · [GPU timings and limitations](research/results/sdk_overhead/WATCH.md)
 
 ## Analyze existing CSV files
 
