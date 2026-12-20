@@ -69,4 +69,4 @@ These options add work and may synchronize CUDA. Start with one suspect module.
 - With a single AMP scaler and optimizer, save `before = scaler.get_scale()` before stepping. Call `monitor.observe_amp(before, scaler.get_scale())` after every scaler update. Three successive scale decreases without optimizer calls trigger a warning. Do not also require a step on every loss. Initial overflow can be temporary.
 - Use `on_alert=print` to inspect event dictionaries, including layer, sampled update fraction, gradient norm and last observed update when available. Pre-step events carry the upcoming step number.
 
-[Controlled layer evaluation](../research/results/silent_layers/README.md) · [GPU measurements](../research/results/sdk_overhead/WATCH.md) · [Report a redacted issue](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=optimizer-pilot.yml)
+[Controlled layer evaluation](../research/results/silent_layers/README.md) · [GPU measurements](../research/results/sdk_overhead/WATCH.md) · [Report a redacted issue](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml)

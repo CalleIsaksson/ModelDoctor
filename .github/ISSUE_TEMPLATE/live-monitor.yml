@@ -1,0 +1,37 @@
+name: Live PyTorch monitor feedback
+description: Help test local monitoring. Include failed installs and missed issues.
+title: "[Monitor] "
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Do not share private code, logs, dataset names, tokens or employer details.
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: What happened?
+      options:
+        - Setup blocked
+        - Helpful alert
+        - False alarm
+        - Missed issue
+        - Healthy run with no alerts
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Setup
+      description: Which Python, PyTorch and SDK versions, device and model family did you use? Where did you get stuck?
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Describe the symptom, sampling interval, approximate step count, expected layers, first warning and what you checked. Did a rerun confirm the cause?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Practical impact
+      description: How long did setup and diagnosis take? Did training slow down? Would you keep the monitor on for another run?

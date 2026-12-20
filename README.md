@@ -11,7 +11,7 @@ The offline demo sets the encoder learning rate to zero. At step 6 you should se
 
 **For short runs use `every_n_steps=1`.** On MNIST, default sampling localized 60/60 injected faults present from the start with 0/60 control alerts. When faults began at step 5 of 10, it missed 48/48. Checking every step localized all 48. These are repeated controlled cases with declared layer expectations. Performance on unfamiliar projects remains unmeasured. [Reproduce the benchmark and log-watcher comparison](research/results/silent_layers/README.md)
 
-[Monitor your own loop](sdk/README.md) · [GPU timings and limitations](research/results/sdk_overhead/WATCH.md)
+[Monitor your own loop](sdk/README.md) · [Report a missed issue or false alarm](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml) · [GPU timings and limitations](research/results/sdk_overhead/WATCH.md)
 
 ## Analyze existing CSV files
 
