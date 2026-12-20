@@ -102,3 +102,41 @@ class LayerTests(unittest.TestCase):
             self.assertEqual(len(self.events), 1)
         with self.assertRaises(ValueError):
             self.start(loss_batch_size=0)
+
+    def test_nonfinite_forward_before_loss_and_removal(self):
+        with self.start(activation_layers="encoder"):
+            self.model(torch.full((2, 2), float("inf")))
+        self.assertEqual(self.events[0]["code"], "non_finite_activation")
+        self.assertEqual(self.events[0]["next_step"], 1)
+        self.assertFalse(self.model.encoder._forward_hooks)
+
+    def test_inactive_relu(self):
+        self.model.add_module("relu", nn.ReLU())
+        with self.start(activation_layers=["relu"]):
+            for _ in range(3):
+                self.model.relu(torch.tensor([-1.]))
+        self.assertEqual(self.events[0]["code"], "inactive_relu")
+
+    def test_accumulation_windows(self):
+        with self.start() as monitor:
+            for i in range(6):
+                if i < 3:
+                    self.opt.zero_grad()
+                monitor.begin_window()
+                for _ in range(2):
+                    self.model(torch.ones(1, 2)).sum().backward()
+                self.opt.step()
+        self.assertEqual([e["code"] for e in self.events], ["gradient_carryover"])
+
+    def test_real_scaler_skips(self):
+        scaler = torch.amp.GradScaler("cpu")
+        with self.start() as monitor:
+            for _ in range(4):
+                self.opt.zero_grad()
+                loss = self.model(torch.ones(1, 2)).sum() * float("inf")
+                scaler.scale(loss).backward()
+                before = scaler.get_scale()
+                scaler.step(self.opt)
+                scaler.update()
+                monitor.observe_amp(before, scaler.get_scale())
+        self.assertEqual([e["code"] for e in self.events], ["amp_skips"])

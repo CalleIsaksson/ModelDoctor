@@ -1,4 +1,4 @@
-"""Local, opt-in PyTorch checks. No uploader, hooks on the optimizer only."""
+"""Local, opt-in PyTorch checks. No uploader, optional forward hooks."""
 
 from collections import Counter
 from copy import deepcopy
@@ -11,6 +11,8 @@ def _terminal(event):
     where = f"step {event['step']}" if event["step"] is not None else f"loss observation {event['observation']}"
     if event["epoch"] is not None:
         where = f"epoch {event['epoch']}, {where}"
+    if "next_step" in event:
+        where = f"before optimizer step {event['next_step']}"
     if event.get("layer"):
         where += f", layer {event['layer']}"
     print(f"[ModelDoctor | {where}] {event['message']}\nCheck: {event['check']}",
@@ -18,17 +20,19 @@ def _terminal(event):
 
 
 def watch(model, optimizer, *, every_n_steps=50, on_alert=None, expected_layers=(), ignore_layers=(),
-          loss_batch_size=1):
+          loss_batch_size=1, activation_layers=()):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     Call observe(loss, epoch=...) on every loss you want checked. Optimizer
     hooks alone cannot see a loss, a skipped step or an epoch boundary.
     """
-    return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers, loss_batch_size)
+    return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers,
+                           loss_batch_size, activation_layers)
 
 
 class TrainingMonitor:
-    def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers, loss_batch_size):
+    def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers,
+                           loss_batch_size, activation_layers):
         import torch
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
@@ -84,9 +88,16 @@ class TrainingMonitor:
         self._counts = Counter()
         self._last_alert = None
         self._closed = False
+        self._dirty_windows = self._scale_drops = self._last_amp_step = 0
         self._hooks = [optimizer.register_step_pre_hook(self._pre)]
         try:
             self._hooks.append(optimizer.register_step_post_hook(self._post))
+            names = [activation_layers] if isinstance(activation_layers, str) else activation_layers
+            modules = dict(model.named_modules())
+            for name in set(names):
+                if not name or name not in modules:
+                    raise ValueError(f"Unknown activation layer: {name}")
+                self._hooks.append(modules[name].register_forward_hook(self._activation_hook(name)))
         except Exception:
             self.close()
             raise
@@ -163,6 +174,68 @@ class TrainingMonitor:
                     loss_event=True, recorded=(epoch, index))
         if math.isfinite(value):
             self._last_loss = value
+
+    def _activation_hook(self, name):
+        inactive = 0
+
+        def inspect(module, inputs, output):
+            nonlocal inactive
+            if self._closed or self._disabled or not module.training or self._steps + 1 < self._next:
+                return
+            try:
+                if not self._torch.is_tensor(output):
+                    self._check("unsupported_output", True, "Activation check requires one tensor.",
+                                "Select a module with a single tensor output.", layer=name)
+                    return
+                values = output.detach()
+                if not values.numel():
+                    return
+                finite, any_nonzero = self._torch.stack([values.isfinite().all(), values.ne(0).any()]).tolist()
+                self._check("non_finite_activation", not finite, "Non-finite forward output.",
+                            "Inspect this module's inputs and replay in FP32.", layer=name,
+                            next_step=self._steps + 1)
+                if isinstance(module, self._torch.nn.ReLU):
+                    inactive = inactive + 1 if finite and not any_nonzero else 0
+                    self._check("inactive_relu", inactive >= 3, "All outputs zero on three sampled forwards.",
+                                "Check input scale, masks and bias before assuming a dead ReLU.",
+                                layer=name, next_step=self._steps + 1)
+            except Exception as error:
+                self._disable(error)
+        return inspect
+
+    def begin_window(self, *, epoch=None):
+        """Call after the expected reset, once per intended accumulation window."""
+        if self._closed:
+            raise RuntimeError("Monitor is closed")
+        self._epoch = epoch
+        if self._disabled or self._steps + 1 < self._next:
+            return
+        flags = []
+        for (p, offsets), group in zip(self._params, self._groups):
+            if group is None or p.grad is None or p.grad.layout != self._torch.strided:
+                continue
+            grad = p.grad.detach()
+            sample = (grad.view(-1).index_select(0, offsets) if grad.is_contiguous()
+                      else grad[self._torch.unravel_index(offsets, grad.shape)])
+            flags.append(sample.ne(0).any())
+        dirty = bool(flags) and self._torch.stack(flags).any().item()
+        self._dirty_windows = self._dirty_windows + 1 if dirty else 0
+        self._check("gradient_carryover", self._dirty_windows >= 3,
+                    "Nonzero gradients at the start of three sampled update windows.",
+                    "Check zero_grad() before the first backward in each accumulation window.",
+                    next_step=self._steps + 1)
+
+    def observe_amp(self, before_scale, after_scale):
+        """Report scaler changes after each GradScaler update for a single optimizer."""
+        if self._closed:
+            raise RuntimeError("Monitor is closed")
+        skipped = before_scale > after_scale and self._steps == self._last_amp_step
+        self._last_amp_step = self._steps
+        self._scale_drops = self._scale_drops + 1 if skipped else 0
+        self._check("amp_skips", self._scale_drops >= 3,
+                    "Three consecutive scale drops without an optimizer step.",
+                    "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+                    next_step=self._steps + 1)
 
     def _snapshot(self):
         values = []
