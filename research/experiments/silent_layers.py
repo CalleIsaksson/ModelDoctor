@@ -90,7 +90,7 @@ def trial(x, y, kind, seed, case, interval, steps, onset, log=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mnist")
-    parser.add_argument("--interval", type=int, default=50)
+    parser.add_argument("--interval", type=int, default=None, help="Override automatic monitoring with a block size")
     parser.add_argument("--steps", type=int, default=160)
     parser.add_argument("--onset", type=int, default=0, help="Healthy steps before injection")
     args = parser.parse_args()
@@ -111,7 +111,7 @@ def main():
                    first_correct_and_localized=len(delays), median_step=median(delays) if delays else None,
                    controls=len(controls), false_alerts=sum(bool(r["alerts"]) for r in controls),
                    misses_by_case=Counter(r["case"] for r in rows if not r["correct"]))
-    print(json.dumps(dict(torch=torch.__version__, interval=args.interval, steps=args.steps, onset=args.onset,
+    print(json.dumps(dict(torch=torch.__version__, interval=args.interval or "auto", steps=args.steps, onset=args.onset,
                           summary=summary, trials=rows), indent=2))
 
 

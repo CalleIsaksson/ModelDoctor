@@ -1,4 +1,12 @@
-# Layer monitor on CUDA (SDK 0.4)
+# Layer monitor on CUDA
+
+## Automatic sampling (SDK 0.5 development build b82d8c2)
+
+[Raw CNN measurements](auto_cnn.json) from eight rotated trials per mode on the RTX 4060 Ti using the same MNIST protocol below. Median times were 2.403 s plain, 2.435 s with layer checks (+1.3%), 2.564 s with immediate losses (+6.7%) and 2.552 s with buffered losses (+6.2%). Both loss modes exceeded the 5% goal in this run. Other development work ran concurrently.
+
+The monitor checked 43 of 1,407 steps, with zero alerts. No expected layers were declared. These timings exclude the additional gradient availability checks for declared layers. Only the CNN was remeasured. Use the command below with the current SDK for automatic sampling.
+
+## SDK 0.4 at 7781159
 
 Median elapsed time over eight rotated trials per configuration. Each row links to the raw runs. Percentages use plain training on the same architecture as the baseline.
 
