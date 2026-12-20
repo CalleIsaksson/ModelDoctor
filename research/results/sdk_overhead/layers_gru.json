@@ -1,0 +1,327 @@
+{
+  "model": "gru",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "pytorch": "2.13.0+cu130",
+  "samples": 60000,
+  "epochs": 3,
+  "trials": {
+    "plain": [
+      {
+        "seconds": 3.2429799000001367,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 3.339382300000125,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 3.2052914000000783,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 3.1956158000000414,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 3.2705301000000873,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 3.1436310999999932,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 3.0658988999998655,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 3.1767064999999093,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      }
+    ],
+    "watch": [
+      {
+        "seconds": 3.209902700000157,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 0,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.5289738999999827,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 0,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.1708028000000468,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 0,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.164719800000057,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 0,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.15147879999995,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 0,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.2743050999999923,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 0,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.2395206999999573,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 0,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.3073748000001615,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 0,
+          "alerts": {},
+          "last_alert": null
+        }
+      }
+    ],
+    "watch_loss": [
+      {
+        "seconds": 3.7499703000000864,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.8815346000001227,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.753990799999883,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.625063799999907,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.735790599999973,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.7332276999998157,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.6071077999999943,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.7311423000001014,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      }
+    ],
+    "buffered": [
+      {
+        "seconds": 3.6259024000000863,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.7355407000000014,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.3192004999998517,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.3036032999998497,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.231349399999999,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.2854671999998573,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.261983900000132,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      },
+      {
+        "seconds": 3.283632599999919,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "optimizer_steps": 1407,
+          "sampled_steps": 28,
+          "loss_observations": 1407,
+          "alerts": {},
+          "last_alert": null
+        }
+      }
+    ]
+  },
+  "medians": {
+    "plain": 3.20045360000006,
+    "watch": 3.224711700000057,
+    "watch_loss": 3.7345091499998944,
+    "buffered": 3.2945352499998535
+  }
+}
