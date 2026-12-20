@@ -119,6 +119,7 @@ class WatchTests(unittest.TestCase):
             self.step()
             self.assertFalse(torch.equal(before, self.model.weight))
             self.assertEqual(self.codes(), ["monitor_error"])
+            self.assertEqual(m.feedback()["optimizer_coverage"], "disabled")
 
     def test_invalid_setup(self):
         for interval in (0, True, 1.5):

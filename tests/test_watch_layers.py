@@ -184,3 +184,24 @@ class LayerTests(unittest.TestCase):
             self.assertEqual(m.summary()["last_sampled_step"], 33)
         event, = self.events
         self.assertEqual((event["step"], event["layer"], event["zero_learning_rate"]), (33, "encoder", True))
+
+    def test_feedback_excludes_layer_names_values_and_event_text(self):
+        with watch(self.model, self.opt, expected_layers="encoder", on_alert=self.events.append,
+                   loss_batch_size=16) as m:
+            m.observe(torch.tensor(12345.), epoch=98765)
+            self.assertEqual(m.feedback()["optimizer_coverage"], "no_steps")
+            self.assertEqual(m.feedback()["pending_losses"], 1)
+            self.steps(3, None)
+            self.assertEqual(m.feedback()["optimizer_coverage"], "every_step")
+            self.steps(27)
+            self.assertEqual(m.feedback()["max_unchecked_steps"], 14)
+            self.steps(22)
+        report = m.feedback()
+        self.assertEqual(report["optimizer_coverage"], "sampled")
+        self.assertEqual(report["max_unchecked_steps"], 34)
+        self.assertEqual(report["losses_checked"], 1)
+        self.assertEqual(report["pending_losses"], 0)
+        self.assertEqual(report["alerts"], {"missing_gradients": 1})
+        encoded = json.dumps(report, allow_nan=False)
+        for private in ("encoder", "head", "12345", "98765", "detach()"):
+            self.assertNotIn(private, encoded)

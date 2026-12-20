@@ -85,7 +85,9 @@ class TrainingMonitor:
             [self._params[i][0] for i in indices]
             for name, indices in self._layers.items() if name in self._expected
         ]
+        self._device_type = next(iter(devices)).type
         self._status = self._last_sample = None
+        self._max_gap = 0
         self._states = {name: LayerState() for name in self._layers}
         self._disabled = False
         self._torch = torch
@@ -334,6 +336,7 @@ class TrainingMonitor:
                 start = end
             for layer, indices in self._layers.items():
                 self._states[layer].inspect(self, layer, indices, counts)
+            self._max_gap = max(self._max_gap, self._steps - (self._last_sample or 0) - 1)
             self._last_sample = self._steps
             # Verify potential faults immediately, then return to the block schedule.
             if any(state.pending for state in self._states.values()):
@@ -348,6 +351,31 @@ class TrainingMonitor:
         self._disabled = True
         self._before = None
         self._expecting = False
+
+    def feedback(self):
+        """Return aggregate diagnostics for manual review. Never sends data."""
+        from . import __version__
+
+        gap = max(self._max_gap, self._steps - (self._last_sample or 0))
+        if self._disabled:
+            status = "disabled"
+            hint = "Optimizer checks stopped. Inspect the monitor_error warning."
+        elif self._last_sample is None:
+            status = "no_steps"
+            hint = "No completed optimizer checks. Verify step() runs on the watched optimizer."
+        elif gap:
+            status = "sampled"
+            hint = "Short faults can fall between checks. Replay with every_n_steps=1."
+        else:
+            status = "every_step"
+            hint = "Each step was checked on up to 32 entries per parameter tensor."
+        return dict(sdk=__version__, torch=str(self._torch.__version__).split("+")[0],
+                    device=self._device_type, interval="auto" if self._auto else self._interval,
+                    expected_layers=len(self._expected), optimizer_steps=self._steps,
+                    sampled_steps=self._samples, last_sampled_step=self._last_sample,
+                    max_unchecked_steps=gap, optimizer_coverage=status, guidance=hint,
+                    losses_checked=self._observations - len(self._pending),
+                    pending_losses=len(self._pending), alerts=dict(self._counts))
 
     def summary(self):
         """Return bounded, JSON-safe counters and the latest notification."""

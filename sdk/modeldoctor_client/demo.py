@@ -15,7 +15,7 @@ def main():
                                  {"params": model.head.parameters()}], lr=.05)
     x = torch.tensor([[1., 0.], [0., 1.]])
     y = torch.tensor([[1.], [-1.]])
-    with watch(model, optimizer, every_n_steps=1) as monitor:
+    with watch(model, optimizer) as monitor:
         print("Only the encoder stops updating at step 4. The head keeps training.", flush=True)
         for epoch in range(1, 8):
             if epoch == 4:
@@ -39,6 +39,9 @@ def main():
     expected = {"unchanged_weights": 1, "non_finite_loss": 1}
     if monitor.summary()["alerts"] != expected:
         raise RuntimeError(f"Unexpected alerts: {monitor.summary()}")
+    info = monitor.feedback()
+    print(f"Checked {info['sampled_steps']}/{info['optimizer_steps']} optimizer steps "
+          f"and {info['losses_checked']} losses.")
     print("Both checks passed. No data was uploaded.")
 
 
