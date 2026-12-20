@@ -1,5 +1,7 @@
 """Offline smoke test for the local PyTorch monitor."""
 
+from collections import OrderedDict
+
 import torch
 
 from . import watch
@@ -7,12 +9,14 @@ from . import watch
 
 def main():
     torch.manual_seed(7)
-    model = torch.nn.Linear(2, 1)
-    optimizer = torch.optim.SGD(model.parameters(), lr=.05)
+    model = torch.nn.Sequential(OrderedDict(
+        encoder=torch.nn.Linear(2, 4), activation=torch.nn.Tanh(), head=torch.nn.Linear(4, 1)))
+    optimizer = torch.optim.SGD([{"params": model.encoder.parameters()},
+                                 {"params": model.head.parameters()}], lr=.05)
     x = torch.tensor([[1., 0.], [0., 1.]])
     y = torch.tensor([[1.], [-1.]])
     with watch(model, optimizer, every_n_steps=1) as monitor:
-        print("Healthy steps, then a deliberate zero learning rate and a NaN.", flush=True)
+        print("Only the encoder stops updating at step 4. The head keeps training.", flush=True)
         for epoch in range(1, 8):
             if epoch == 4:
                 optimizer.param_groups[0]["lr"] = 0.
@@ -24,7 +28,14 @@ def main():
             if epoch == 7:
                 break  # The training loop decides whether to stop.
             loss.backward()
+            before = model.head.weight.detach().clone()
             optimizer.step()
+            if torch.equal(model.head.weight, before):
+                raise RuntimeError("The control layer stopped updating")
+            if epoch == 6:
+                alert = monitor.summary()["last_alert"]
+                if not alert or alert["layer"] != "encoder" or alert["last_update_step"] != 3:
+                    raise RuntimeError("Expected an isolated encoder stall")
     expected = {"unchanged_weights": 1, "non_finite_loss": 1}
     if monitor.summary()["alerts"] != expected:
         raise RuntimeError(f"Unexpected alerts: {monitor.summary()}")

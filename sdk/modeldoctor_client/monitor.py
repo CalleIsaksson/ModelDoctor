@@ -113,6 +113,9 @@ class TrainingMonitor:
         self._counts[code] += 1
         event = dict(code=code, epoch=self._epoch, step=None if loss_event else self._steps,
                      observation=self._observations, message=message, check=check, layer=layer, **details)
+        if "next_step" in event:
+            event["step"] = None
+            event["epoch"] = None
         if "recorded" in event:
             event["epoch"], event["observation"] = event.pop("recorded")
         self._last_alert = event
