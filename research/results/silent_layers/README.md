@@ -1,0 +1,33 @@
+# Silent layer checks
+
+We injected five faults into the encoder of an MLP, a CNN and a GRU on real MNIST images. The head remained trainable. Each model used four seeds. For each run we scored the first alert against the expected symptom and module. A zero-rate hit additionally required measured zero learning rate. Any alert on a control counted as a false alarm.
+
+| Test | Correct first alert and layer | Controls with alerts | Median alert step among hits |
+|---|---:|---:|---:|
+| [10 steps, original sampling](before_short.json) | 24/60 | 0/60 | 1 |
+| [10 steps, immediate follow-up](short.json) | 60/60 | 0/60 | 3 |
+| [160 steps, original sampling](before_long.json) | 60/60 | 0/60 | 131 |
+| [160 steps, immediate follow-up](long.json) | 60/60 | 0/60 | 3 |
+| [33 healthy steps then a fault, fresh seeds](delayed.json) | 48/48 | 0/60 | 53 |
+
+The improvement targets a failure seen in the original short test. We reused those cases for development. The last row uses four new seeds and four fault types. Optimizer membership is fixed at startup so omission was excluded from the delayed test. Step 53 is the twentieth affected step. The random sampling schedule has a fixed seed. A fault that starts and ends between checks can escape detection.
+
+The five faults are omitted optimizer parameters, zero learning rate, a detached encoder, a frozen encoder and zero gradients. Controls cover healthy training, two-step warmup at zero, intentional freezing, a second optimizer and two-batch accumulation. The caller declares which layers should train and which are managed elsewhere. Controls with intentional exclusions reflect correct configuration. This suite is 5 repeated fault mechanisms, not 60 unrelated bugs. It cannot establish field accuracy or time saved. The live checks use deterministic rules, separate from the paired ML benchmark.
+
+## What the log watcher saw
+
+We replayed one printed training loss per batch from the 10-step runs through the published [mldoct 1.0.0](https://pypi.org/project/mldoct/1.0.0/) watchdog. Its log checks raised zero alerts on 60 silent faults and zero on 60 controls. Both tools caught standalone NaN and infinity. Only mldoct warned on a standalone finite loss of 20,000. Whether a large finite loss is a problem depends on the objective.
+
+This compares available signals. ModelDoctor had access to parameters, gradients, optimizer groups and layer expectations. The watchdog saw plain training loss lines, without validation or layer telemetry. The harness substitutes recorded stdout for the subprocess, captures alert panels and disables VRAM polling. It does not evaluate static linting, corrective actions, overall tool quality or comparative runtime. [Per-case outputs and positive controls](watchdog.json)
+
+## Reproduce
+
+From the repository root, install the SDK in an environment with PyTorch and NumPy. Use the [MNIST archive](https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz) with x_train and y_train. The before rows use the monitor at f4e60fa with the current harness. The optional replay requires Rich and the matching wheel. Its SHA-256 is checked before import.
+
+~~~sh
+python -m research.experiments.silent_layers mnist.npz --steps 10
+python -m research.experiments.silent_layers mnist.npz
+python -m research.experiments.silent_layers mnist.npz --onset 33 --steps 110
+python -m pip download --only-binary=:all: --no-deps mldoct==1.0.0
+python -m research.experiments.compare_watchdog mnist.npz mldoct-1.0.0-py3-none-any.whl
+~~~

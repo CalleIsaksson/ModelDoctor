@@ -1,0 +1,1097 @@
+{
+  "torch": "2.13.0+cu130",
+  "interval": 50,
+  "steps": 110,
+  "onset": 33,
+  "summary": {
+    "faults": 48,
+    "detected": 48,
+    "first_correct_and_localized": 48,
+    "median_step": 53.0,
+    "controls": 60,
+    "false_alerts": 0,
+    "misses_by_case": {}
+  },
+  "trials": [
+    {
+      "model": "mlp",
+      "seed": 61,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 61,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 61,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 61,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 61,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 61,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 61,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 61,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 61,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 71,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 71,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 71,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 71,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 71,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 71,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 71,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 71,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 71,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 83,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 83,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 83,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 83,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 83,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 83,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 83,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 83,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 83,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 97,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 97,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 97,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 97,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "mlp",
+      "seed": 97,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 97,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 97,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 97,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "mlp",
+      "seed": 97,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 61,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 61,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 61,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 61,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 61,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 61,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 61,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 61,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 61,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 71,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 71,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 71,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 71,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 71,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 71,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 71,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 71,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 71,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 83,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 83,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 83,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 83,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 83,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 83,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 83,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 83,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 83,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 97,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 97,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 97,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 97,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "cnn",
+      "seed": 97,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 97,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 97,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 97,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "cnn",
+      "seed": 97,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 61,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 61,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 61,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 61,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 61,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 61,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 61,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 61,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 61,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 71,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 71,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 71,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 71,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 71,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 71,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 71,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 71,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 71,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 83,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 83,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 83,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 83,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 83,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 83,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 83,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 83,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 83,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 97,
+      "case": "zero_lr",
+      "first": "unchanged_weights",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 97,
+      "case": "detached",
+      "first": "missing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 97,
+      "case": "frozen",
+      "first": "frozen_layer",
+      "layer": "encoder",
+      "step": 51,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 97,
+      "case": "zero_gradient",
+      "first": "vanishing_gradients",
+      "layer": "encoder",
+      "step": 53,
+      "correct": true,
+      "alerts": 1
+    },
+    {
+      "model": "gru",
+      "seed": 97,
+      "case": "normal",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 97,
+      "case": "warmup",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 97,
+      "case": "intentional_freeze",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 97,
+      "case": "other_optimizer",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    },
+    {
+      "model": "gru",
+      "seed": 97,
+      "case": "accumulate",
+      "first": null,
+      "layer": null,
+      "step": null,
+      "correct": true,
+      "alerts": 0
+    }
+  ]
+}
