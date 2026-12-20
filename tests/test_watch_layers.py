@@ -108,6 +108,7 @@ class LayerTests(unittest.TestCase):
             self.model(torch.full((2, 2), float("inf")))
         self.assertEqual(self.events[0]["code"], "non_finite_activation")
         self.assertEqual(self.events[0]["next_step"], 1)
+        self.assertIsNone(self.events[0]["step"])
         self.assertFalse(self.model.encoder._forward_hooks)
 
     def test_inactive_relu(self):

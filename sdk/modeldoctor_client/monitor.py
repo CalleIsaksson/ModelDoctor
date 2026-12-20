@@ -15,7 +15,7 @@ def _terminal(event):
         where = f"before optimizer step {event['next_step']}"
     if event.get("layer"):
         where += f", layer {event['layer']}"
-    print(f"[ModelDoctor | {where}] {event['message']}\nCheck: {event['check']}",
+    print(f"[ModelDoctor | {where}] {event['message']}\nNext: {event['check']}",
           file=sys.stderr, flush=True)
 
 
@@ -32,7 +32,7 @@ def watch(model, optimizer, *, every_n_steps=50, on_alert=None, expected_layers=
 
 class TrainingMonitor:
     def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers,
-                           loss_batch_size, activation_layers):
+                 loss_batch_size, activation_layers):
         import torch
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
