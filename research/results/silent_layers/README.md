@@ -9,10 +9,14 @@ We injected five faults into the encoder of an MLP, a CNN and a GRU on real MNIS
 | [160 steps, original sampling](before_long.json) | 60/60 | 0/60 | 131 |
 | [160 steps, immediate follow-up](long.json) | 60/60 | 0/60 | 3 |
 | [33 healthy steps then a fault, fresh seeds](delayed.json) | 48/48 | 0/60 | 53 |
+| [10 steps, fault after 4 healthy steps, default sampling](gap_50.json) | 0/48 | 0/60 | — |
+| [Same late faults, checking every step](gap_1.json) | 48/48 | 0/60 | 7 |
 
-The improvement targets a failure seen in the original short test. We reused those cases for development. The last row uses four new seeds and four fault types. Optimizer membership is fixed at startup so omission was excluded from the delayed test. Step 53 is the twentieth affected step. The random sampling schedule has a fixed seed. A fault that starts and ends between checks can escape detection.
+The improvement targets a failure seen in the original short test. We reused those cases for development. The delayed and gap rows use four new seeds and four fault types. Optimizer membership is fixed at startup so omission was excluded from the delayed test. Step 53 is the twentieth affected step. The random sampling schedule has a fixed seed. A fault that starts and ends between checks can escape detection.
 
 The five faults are omitted optimizer parameters, zero learning rate, a detached encoder, a frozen encoder and zero gradients. Controls cover healthy training, two-step warmup at zero, intentional freezing, a second optimizer and two-batch accumulation. The caller declares which layers should train and which are managed elsewhere. Controls with intentional exclusions reflect correct configuration. This suite is 5 repeated fault mechanisms, not 60 unrelated bugs. It cannot establish field accuracy or time saved. The live checks use deterministic rules, separate from the paired ML benchmark.
+
+In the gap test the first sample was healthy and training ended before the next scheduled check. Follow-up sampling only begins after an observed anomaly. Use every step for debugging short runs. These results concern optimizer checks. Loss observations still cover every submitted value.
 
 ## What the log watcher saw
 
@@ -28,6 +32,8 @@ From the repository root, install the SDK in an environment with PyTorch and Num
 python -m research.experiments.silent_layers mnist.npz --steps 10
 python -m research.experiments.silent_layers mnist.npz
 python -m research.experiments.silent_layers mnist.npz --onset 33 --steps 110
+python -m research.experiments.silent_layers mnist.npz --onset 4 --steps 10
+python -m research.experiments.silent_layers mnist.npz --onset 4 --steps 10 --interval 1
 python -m pip download --only-binary=:all: --no-deps mldoct==1.0.0
 python -m research.experiments.compare_watchdog mnist.npz mldoct-1.0.0-py3-none-any.whl
 ~~~

@@ -9,7 +9,7 @@ python -m modeldoctor_client.demo
 
 The offline demo sets the encoder learning rate to zero. At step 6 you should see an encoder warning, even though the head keeps learning. At step 7 the demo deliberately introduces a NaN.
 
-On a controlled MNIST test the first warning identified the expected symptom and layer on 60/60 injected failures with 0/60 control alerts. These are five repeated fault types with declared layer expectations. Performance on unfamiliar projects remains unmeasured. [Reproduce the benchmark and log-watcher comparison](research/results/silent_layers/README.md)
+**For short runs use `every_n_steps=1`.** On MNIST, default sampling localized 60/60 injected faults present from the start with 0/60 control alerts. When faults began at step 5 of 10, it missed 48/48. Checking every step localized all 48. These are repeated controlled cases with declared layer expectations. Performance on unfamiliar projects remains unmeasured. [Reproduce the benchmark and log-watcher comparison](research/results/silent_layers/README.md)
 
 [Monitor your own loop](sdk/README.md) · [GPU timings and limitations](research/results/sdk_overhead/WATCH.md)
 

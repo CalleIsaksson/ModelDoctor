@@ -16,6 +16,13 @@ python -m modeldoctor_client.demo
 
 Expect two warnings. At epoch 4 the demo sets only the encoder learning rate to zero. At epoch 6 the monitor identifies the encoder and reports its last sampled change at step 3. The head keeps training. At epoch 7 the loss becomes NaN. The demo uses a tiny linear layer and needs no dataset, account, server or API key. The unrelated PyPI package named `modeldoctor` is a different project.
 
+## Pick a mode
+
+- **Debugging a problem or running a short job:** start with `every_n_steps=1`. Every optimizer call is checked. This can slow training substantially.
+- **Monitoring a long job:** use `md.watch(model, optimizer, loss_batch_size=16)`. The first step and a sample of later steps are checked. Loss is buffered. A quiet monitor does not prove that the run is healthy.
+
+In a ten-step test where faults began at step five, default sampling missed all 48 cases. Checking every step identified all 48 by step seven. [Timing and detection trade-offs](../research/results/silent_layers/README.md)
+
 ## Choose the layers you expect to train
 
 The default monitor checks for missing optimizer membership when a trainable parameter has a gradient. To catch a frozen encoder or a detached branch, declare what should be active. Select exact names of modules that directly own parameters. Use the names printed by the first line below. A root-only model uses `<root>`.
@@ -25,14 +32,14 @@ print([name or "<root>" for name, layer in model.named_modules()
        if list(layer.parameters(recurse=False))])
 ~~~
 
-For a model with two linear modules named encoder and head, replace the watch line below with `with md.watch(model, optimizer, expected_layers=["encoder", "head"]) as monitor:`. A declared layer should receive gradients on every sampled step. Omit optional branches from this list. Pass `ignore_layers=["encoder"]` instead when a second optimizer manages the encoder. Reattach after changing the parameter groups, replacing modules or unfreezing previously excluded layers.
+For a model with two linear modules named encoder and head, replace the watch line below with `with md.watch(model, optimizer, every_n_steps=1, expected_layers=["encoder", "head"]) as monitor:`. A declared layer should receive gradients on every sampled step. Omit optional branches from this list. Pass `ignore_layers=["encoder"]` instead when a second optimizer manages the encoder. Reattach after changing the parameter groups, replacing modules or unfreezing previously excluded layers.
 
 ## Use your own loop
 
 ~~~python
 import modeldoctor_client as md
 
-with md.watch(model, optimizer) as monitor:
+with md.watch(model, optimizer, every_n_steps=1) as monitor:
     for epoch in range(1, epochs + 1):
         for inputs, targets in loader:
             optimizer.zero_grad(set_to_none=True)
