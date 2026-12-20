@@ -82,3 +82,23 @@ class LayerTests(unittest.TestCase):
     def test_reject_typo(self):
         with self.assertRaises(ValueError):
             self.start(expected_layers="encoderr")
+
+    def test_batch_keeps_original_position_and_flushes_tail(self):
+        with self.start(loss_batch_size=3) as m:
+            for epoch, loss in enumerate((.5, float("nan"), .1, float("inf"))):
+                tensor = torch.tensor(loss)
+                m.observe(tensor, epoch=epoch)
+                tensor.zero_()
+            self.assertEqual(len(self.events), 1)
+            self.assertEqual((self.events[0]["epoch"], self.events[0]["observation"]), (1, 2))
+        self.assertEqual(self.events[-1]["epoch"], 3)
+        self.assertIn("0.1", self.events[-1]["message"])
+
+    def test_manual_flush(self):
+        with self.start(loss_batch_size=16) as m:
+            m.observe(torch.tensor(float("nan")))
+            self.assertFalse(self.events)
+            m.flush()
+            self.assertEqual(len(self.events), 1)
+        with self.assertRaises(ValueError):
+            self.start(loss_batch_size=0)

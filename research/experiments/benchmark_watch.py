@@ -22,12 +22,12 @@ def train(x, y, mode, epochs):
     objective = nn.CrossEntropyLoss()
     torch.cuda.synchronize()
     start = perf_counter()
-    with (nullcontext() if mode == "plain" else watch(model, optimizer)) as monitor:
+    with (nullcontext() if mode == "plain" else watch(model, optimizer, loss_batch_size=16 if mode == "buffered" else 1)) as monitor:
         for epoch in range(epochs):
             for batch in torch.randperm(len(y), device="cuda").split(128):
                 optimizer.zero_grad(set_to_none=True)
                 loss = objective(model(x[batch]), y[batch])
-                if mode == "watch_loss":
+                if mode in ("watch_loss", "buffered"):
                     monitor.observe(loss, epoch=epoch)
                 loss.backward()
                 optimizer.step()
@@ -44,13 +44,13 @@ def main():
     with np.load(args.mnist) as data:
         x = torch.as_tensor(data["x_train"], device="cuda").float().unsqueeze(1) / 255
         y = torch.as_tensor(data["y_train"], device="cuda", dtype=torch.long)
-    modes = ["plain", "watch", "watch_loss"]
+    modes = ["plain", "watch", "watch_loss", "buffered"]
     trials = {mode: [] for mode in modes}
     for mode in modes:
         train(x[:4096], y[:4096], mode, 1)
-    for i in range(6):
-        order = modes[i % 3:] + modes[:i % 3]
-        for mode in order if i < 3 else reversed(order):
+    for i in range(8):
+        order = modes[i % 4:] + modes[:i % 4]
+        for mode in order if i < 4 else reversed(order):
             trials[mode].append(train(x, y, mode, 3))
     print(json.dumps(dict(gpu=torch.cuda.get_device_name(), pytorch=torch.__version__,
                           samples=len(y), epochs=3, trials=trials,

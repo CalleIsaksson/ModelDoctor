@@ -17,19 +17,24 @@ def _terminal(event):
           file=sys.stderr, flush=True)
 
 
-def watch(model, optimizer, *, every_n_steps=50, on_alert=None, expected_layers=(), ignore_layers=()):
+def watch(model, optimizer, *, every_n_steps=50, on_alert=None, expected_layers=(), ignore_layers=(),
+          loss_batch_size=1):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     Call observe(loss, epoch=...) on every loss you want checked. Optimizer
     hooks alone cannot see a loss, a skipped step or an epoch boundary.
     """
-    return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers)
+    return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers, loss_batch_size)
 
 
 class TrainingMonitor:
-    def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers):
+    def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers, loss_batch_size):
         import torch
 
+        if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
+            raise ValueError("loss_batch_size must be an integer from 1 to 256")
+        self._batch_size = loss_batch_size
+        self._pending = []
         if type(interval) is not int or interval < 1:
             raise ValueError("every_n_steps must be a positive integer")
         if on_alert is not None and not callable(on_alert):
@@ -97,6 +102,8 @@ class TrainingMonitor:
         self._counts[code] += 1
         event = dict(code=code, epoch=self._epoch, step=None if loss_event else self._steps,
                      observation=self._observations, message=message, check=check, layer=layer, **details)
+        if "recorded" in event:
+            event["epoch"], event["observation"] = event.pop("recorded")
         self._last_alert = event
         try:
             self._notify(deepcopy(event))
@@ -117,25 +124,43 @@ class TrainingMonitor:
                     loss_event=True)
 
     def observe(self, loss, *, epoch=None, expect_step=False):
-        """Check a scalar immediately. expect_step opts into one update per observation."""
+        """Check a scalar, optionally batching tensor reads. expect_step opts into one update per observation."""
         if self._closed:
             raise RuntimeError("Monitor is closed")
         if epoch is not None and (type(epoch) is not int or epoch < 0):
             raise ValueError("epoch must be a nonnegative integer")
-        if self._torch.is_tensor(loss):
-            if loss.numel() != 1:
-                raise ValueError("Pass a scalar loss")
-            loss = loss.detach().item()
-        value = float(loss)
+        tensor = self._torch.is_tensor(loss)
+        if tensor and loss.numel() != 1:
+            raise ValueError("Pass a scalar loss")
         self._check_expected()
         self._epoch = epoch
         self._observations += 1
         self._expecting = expect_step and not self._disabled
+        if tensor and self._batch_size > 1:
+            if self._pending and loss.device != self._pending[0][0].device:
+                self.flush()
+            self._pending.append((loss.detach().reshape(()).clone(), epoch, self._observations))
+            if len(self._pending) >= self._batch_size:
+                self.flush()
+        else:
+            if self._pending:
+                self.flush()
+            self._loss(float(loss.detach().item() if tensor else loss), epoch, self._observations)
+
+    def flush(self):
+        """Check all pending losses, retaining original epoch and observation numbers."""
+        if self._pending:
+            batch, self._pending = self._pending, []
+            values = self._torch.stack([item[0] for item in batch]).tolist()
+            for value, (_, epoch, index) in zip(values, batch):
+                self._loss(value, epoch, index)
+
+    def _loss(self, value, epoch, index):
         previous = "" if self._last_loss is None else f" Last finite loss: {self._last_loss:.6g}."
         self._check("non_finite_loss", not math.isfinite(value),
                     f"Non-finite training loss: {value}.{previous}",
                     "Inspect inputs, learning rate and mixed precision. Replay the batch in FP32.",
-                    loss_event=True)
+                    loss_event=True, recorded=(epoch, index))
         if math.isfinite(value):
             self._last_loss = value
 
@@ -226,6 +251,7 @@ class TrainingMonitor:
             self._params.clear()
             self._groups.clear()
             self._before = None
+            self.flush()
             self._check_expected()
         return self.summary()
 
