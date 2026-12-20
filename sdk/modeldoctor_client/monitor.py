@@ -298,6 +298,9 @@ class TrainingMonitor:
                 start = end
             for layer, indices in self._layers.items():
                 self._states[layer].inspect(self, layer, indices, counts)
+            # Verify potential faults immediately, then return to the block schedule.
+            if any(state.pending for state in self._states.values()):
+                self._next = self._steps + 1
         except Exception as error:
             self._disable(error)
 
@@ -344,8 +347,10 @@ class LayerState:
         self.last_update = None
         self.peak = 0.
         self.streaks = Counter()
+        self.pending = False
 
     def inspect(self, monitor, layer, indices, counts):
+        self.pending = False
         step = monitor._steps
         required = layer in monitor._expected
         trainable = [i for i in indices if monitor._params[i][0].requires_grad]
@@ -362,6 +367,8 @@ class LayerState:
 
         def alert(code, condition, message, check, *, repeats=1, **extra):
             self.streaks[code] = self.streaks[code] + 1 if condition else 0
+            if 0 < self.streaks[code] < repeats:
+                self.pending = True
             monitor._check(code, self.streaks[code] >= repeats, message, check, layer=layer,
                            gradients_present=bool(active), grad_norm=norm if active and good else None,
                            sampled_values=size, update_fraction=changes / size,

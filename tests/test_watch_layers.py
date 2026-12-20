@@ -140,3 +140,10 @@ class LayerTests(unittest.TestCase):
                 scaler.update()
                 monitor.observe_amp(before, scaler.get_scale())
         self.assertEqual([e["code"] for e in self.events], ["amp_skips"])
+
+    def test_sparse_monitor_confirms_suspicions_immediately(self):
+        self.opt.param_groups[0]["lr"] = 0.
+        with watch(self.model, self.opt, on_alert=self.events.append) as m:
+            self.steps(10)
+        self.assertEqual(self.events[0]["step"], 3)
+        self.assertEqual(m.summary()["sampled_steps"], 3)
