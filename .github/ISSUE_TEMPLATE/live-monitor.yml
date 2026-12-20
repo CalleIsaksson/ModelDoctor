@@ -24,6 +24,12 @@ body:
       label: Setup
       description: Which Python, PyTorch and SDK versions, device and model family did you use? Where did you get stuck?
   - type: textarea
+    id: coverage
+    attributes:
+      label: Optional monitor coverage
+      description: Review monitor.feedback() after closing and paste only the aggregate fields you want public. Avoid raw logs or summary() output.
+      render: text
+  - type: textarea
     id: behavior
     attributes:
       label: Expected and observed behavior
@@ -34,4 +40,4 @@ body:
     id: impact
     attributes:
       label: Practical impact
-      description: How long did setup and diagnosis take? Did training slow down? Would you keep the monitor on for another run?
+      description: How long did setup and the first correct check take compared with your usual debugging process? Did training slow down? Would you keep the monitor on for another run?
