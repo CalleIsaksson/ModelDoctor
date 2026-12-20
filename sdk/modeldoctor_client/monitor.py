@@ -19,10 +19,13 @@ def _terminal(event):
           file=sys.stderr, flush=True)
 
 
-def watch(model, optimizer, *, every_n_steps=50, on_alert=None, expected_layers=(), ignore_layers=(),
+def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
           loss_batch_size=1, activation_layers=()):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
+    By default check the first 16 steps, then sample each 50-step block.
+    Changes in zero-rate or expected gradient status trigger extra checks.
+    Set every_n_steps explicitly to use fixed-size blocks from the start.
     Call observe(loss, epoch=...) on every loss you want checked. Optimizer
     hooks alone cannot see a loss, a skipped step or an epoch boundary.
     """
@@ -39,6 +42,9 @@ class TrainingMonitor:
             raise ValueError("loss_batch_size must be an integer from 1 to 256")
         self._batch_size = loss_batch_size
         self._pending = []
+        self._auto = interval is None
+        if self._auto:
+            interval = 50
         if type(interval) is not int or interval < 1:
             raise ValueError("every_n_steps must be a positive integer")
         if on_alert is not None and not callable(on_alert):
@@ -73,13 +79,20 @@ class TrainingMonitor:
             self._groups.append(groups.get(id(p)))
         if not self._params:
             raise ValueError("No parameters to monitor")
+        # Only read Python metadata here. Tensor rates require a device sync.
+        self._rate_groups = list({id(g): g for g in self._groups if g is not None}.values())
+        self._required_params = [
+            [self._params[i][0] for i in indices]
+            for name, indices in self._layers.items() if name in self._expected
+        ]
+        self._status = self._last_sample = None
         self._states = {name: LayerState() for name in self._layers}
         self._disabled = False
         self._torch = torch
         self._notify = _terminal if on_alert is None else on_alert
         self._interval = interval
         self._rng = Random(31)
-        self._next = 1
+        self._next = self._regular = 1
         self._before = None
         self._last_loss = self._last_norm = self._epoch = None
         self._expecting = False
@@ -249,15 +262,35 @@ class TrainingMonitor:
             values.append(sample.double() if p.dtype == self._torch.float64 else sample.float())
         return self._torch.cat(values)
 
+    def _status_changed(self):
+        rates = tuple(isinstance(g.get("lr"), (float, int)) and g["lr"] == 0
+                      for g in self._rate_groups)
+        # A detached layer still requires grad, a frozen one does not.
+        activity = tuple(2 if any(p.requires_grad and p.grad is not None for p in params)
+                         else int(any(p.requires_grad for p in params))
+                         for params in self._required_params)
+        previous, self._status = self._status, (rates, activity)
+        return previous != self._status
+
     def _pre(self, optimizer, args, kwargs):
         self._steps += 1
         self._expecting = False
         self._before = None
-        if self._disabled or self._steps < self._next:
+        if self._disabled:
             return
-        n = self._interval
-        self._next = self._steps + 1 if n == 1 else ((self._steps - 1) // n + 1) * n + 1 + self._rng.randrange(n)
         try:
+            changed = self._auto and self._status_changed()
+            if self._steps < self._next and not changed:
+                return
+            if self._steps >= self._regular:
+                n = self._interval
+                if n == 1 or (self._auto and self._steps < 16):
+                    self._regular = self._steps + 1
+                else:
+                    # Reserve the next regular sample even during follow-ups.
+                    block_end = ((self._steps - 1) // n + 1) * n
+                    self._regular = block_end + 1 + self._rng.randrange(n)
+            self._next = self._regular
             self._inspect_gradients()
         except Exception as error:
             self._disable(error)
@@ -301,6 +334,7 @@ class TrainingMonitor:
                 start = end
             for layer, indices in self._layers.items():
                 self._states[layer].inspect(self, layer, indices, counts)
+            self._last_sample = self._steps
             # Verify potential faults immediately, then return to the block schedule.
             if any(state.pending for state in self._states.values()):
                 self._next = self._steps + 1
@@ -318,6 +352,7 @@ class TrainingMonitor:
     def summary(self):
         """Return bounded, JSON-safe counters and the latest notification."""
         return {"optimizer_steps": self._steps, "sampled_steps": self._samples,
+                "last_sampled_step": self._last_sample,
                 "loss_observations": self._observations, "alerts": dict(self._counts),
                 "last_alert": deepcopy(self._last_alert)}
 
@@ -329,6 +364,8 @@ class TrainingMonitor:
             self._hooks.clear()
             self._params.clear()
             self._groups.clear()
+            self._rate_groups.clear()
+            self._required_params.clear()
             self._before = None
             self.flush()
             self._check_expected()

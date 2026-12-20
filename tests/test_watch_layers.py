@@ -144,7 +144,43 @@ class LayerTests(unittest.TestCase):
 
     def test_sparse_monitor_confirms_suspicions_immediately(self):
         self.opt.param_groups[0]["lr"] = 0.
-        with watch(self.model, self.opt, on_alert=self.events.append) as m:
+        with watch(self.model, self.opt, every_n_steps=50, on_alert=self.events.append) as m:
             self.steps(10)
         self.assertEqual(self.events[0]["step"], 3)
         self.assertEqual(m.summary()["sampled_steps"], 3)
+
+    def test_auto_checks_short_run_and_then_samples(self):
+        with watch(self.model, self.opt, expected_layers="encoder", on_alert=self.events.append) as m:
+            self.steps(4)
+            self.steps(6, 0.)
+            self.steps(15)
+            self.assertEqual(m.summary()["last_sampled_step"], 16)
+            self.assertEqual(m.summary()["sampled_steps"], 16)
+            self.steps(175)
+            self.assertEqual(m.summary()["sampled_steps"], 19)
+        self.assertEqual([(e["code"], e["step"]) for e in self.events], [("vanishing_gradients", 7)])
+
+    def test_auto_reacts_to_detach_recovery_and_freeze_between_samples(self):
+        with watch(self.model, self.opt, expected_layers="encoder", on_alert=self.events.append):
+            self.steps(24)
+            self.steps(4, None)
+            self.steps(1)
+            self.steps(3, None)
+            self.model.encoder.requires_grad_(False)
+            self.steps(1)
+        self.assertEqual([(e["code"], e["step"]) for e in self.events],
+                         [("missing_gradients", 27), ("missing_gradients", 32), ("frozen_layer", 33)])
+
+    def test_auto_zero_rate_between_samples_and_short_warmup(self):
+        with watch(self.model, self.opt, on_alert=self.events.append) as m:
+            self.steps(25)
+            group = self.opt.param_groups[0]
+            group["lr"] = 0.
+            self.steps(2)
+            group["lr"] = .01
+            self.steps(3)
+            group["lr"] = 0.
+            self.steps(10)
+            self.assertEqual(m.summary()["last_sampled_step"], 33)
+        event, = self.events
+        self.assertEqual((event["step"], event["layer"], event["zero_learning_rate"]), (33, "encoder", True))
