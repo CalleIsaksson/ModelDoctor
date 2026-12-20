@@ -1,0 +1,84 @@
+import json
+import unittest
+from collections import OrderedDict
+
+import torch
+from torch import nn
+from modeldoctor_client import watch
+
+
+class LayerTests(unittest.TestCase):
+    def setUp(self):
+        self.model = nn.Sequential(OrderedDict(encoder=nn.Linear(2, 2), head=nn.Linear(2, 1)))
+        self.events = []
+        self.opt = torch.optim.SGD([{"params": m.parameters()} for m in self.model], lr=.01)
+
+    def start(self, **kw):
+        monitor = watch(self.model, self.opt, every_n_steps=1, on_alert=self.events.append, **kw)
+        self.addCleanup(monitor.close)
+        return monitor
+
+    def steps(self, count, value=1.):
+        for _ in range(count):
+            for name, p in self.model.named_parameters():
+                if p.requires_grad:
+                    v = value if name.startswith("encoder") else 1.
+                    p.grad = None if v is None else torch.full_like(p, v)
+            self.opt.step()
+
+    def test_isolated_stall_with_recovery(self):
+        m = self.start()
+        self.steps(2)
+        self.opt.param_groups[0]["lr"] = 0.
+        self.steps(5)
+        event, = self.events
+        self.assertEqual((event["layer"], event["step"], event["last_update_step"]), ("encoder", 5, 2))
+        self.assertTrue(event["zero_learning_rate"])
+        self.assertEqual(event["update_fraction"], 0.)
+        self.opt.param_groups[0]["lr"] = .01
+        self.steps(1)
+        self.opt.param_groups[0]["lr"] = 0.
+        self.steps(3)
+        self.assertEqual(m.summary()["last_alert"]["last_update_step"], 8)
+
+    def test_partial_omission_in_moving_layer(self):
+        self.opt = torch.optim.SGD([self.model.encoder.weight, *self.model.head.parameters()], lr=.1)
+        self.start()
+        self.steps(3)
+        event, = self.events
+        self.assertEqual(event["parameters"], ["encoder.bias"])
+        self.assertEqual(event["code"], "missing_optimizer_params")
+        self.assertGreater(event["update_fraction"], 0)
+
+    def test_freezing_is_allowed_by_default(self):
+        self.model.encoder.requires_grad_(False)
+        with self.start():
+            self.steps(4)
+        self.assertEqual(self.events, [])
+        with self.start(expected_layers="encoder"):
+            self.steps(4)
+        self.assertEqual(self.events[0]["code"], "frozen_layer")
+
+    def test_expected_gradient_dropout_and_zero(self):
+        self.start(expected_layers=["encoder"])
+        self.steps(3, None)
+        self.steps(3, 0.)
+        self.assertEqual([e["code"] for e in self.events], ["missing_gradients", "vanishing_gradients"])
+
+    def test_ignore_and_inactive_branch(self):
+        self.opt = torch.optim.SGD(self.model.head.parameters(), lr=.1)
+        with self.start(ignore_layers="encoder"):
+            self.steps(4)
+        with self.start():
+            self.steps(4, None)
+        self.assertEqual(self.events, [])
+
+    def test_bad_gradient_is_localized_and_json_safe(self):
+        self.start()
+        self.steps(1, float("nan"))
+        self.assertEqual(self.events[0]["layer"], "encoder")
+        json.dumps(self.events, allow_nan=False)
+
+    def test_reject_typo(self):
+        with self.assertRaises(ValueError):
+            self.start(expected_layers="encoderr")

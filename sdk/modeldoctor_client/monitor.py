@@ -1,6 +1,7 @@
 """Local, opt-in PyTorch checks. No uploader, hooks on the optimizer only."""
 
 from collections import Counter
+from copy import deepcopy
 import math
 from random import Random
 import sys
@@ -10,21 +11,23 @@ def _terminal(event):
     where = f"step {event['step']}" if event["step"] is not None else f"loss observation {event['observation']}"
     if event["epoch"] is not None:
         where = f"epoch {event['epoch']}, {where}"
+    if event.get("layer"):
+        where += f", layer {event['layer']}"
     print(f"[ModelDoctor | {where}] {event['message']}\nCheck: {event['check']}",
           file=sys.stderr, flush=True)
 
 
-def watch(model, optimizer, *, every_n_steps=50, on_alert=None):
+def watch(model, optimizer, *, every_n_steps=50, on_alert=None, expected_layers=(), ignore_layers=()):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     Call observe(loss, epoch=...) on every loss you want checked. Optimizer
     hooks alone cannot see a loss, a skipped step or an epoch boundary.
     """
-    return TrainingMonitor(model, optimizer, every_n_steps, on_alert)
+    return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers)
 
 
 class TrainingMonitor:
-    def __init__(self, model, optimizer, interval, on_alert):
+    def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers):
         import torch
 
         if type(interval) is not int or interval < 1:
@@ -35,18 +38,33 @@ class TrainingMonitor:
             raise TypeError("watch requires a PyTorch model and optimizer")
         if isinstance(optimizer, torch.optim.LBFGS):
             raise ValueError("Closure-based optimizer steps are not supported")
-        owned = {id(p) for p in model.parameters()}
-        params = [p for group in optimizer.param_groups for p in group["params"] if p.requires_grad and p.numel()]
-        if not params or any(id(p) not in owned for p in params):
-            raise ValueError("The optimizer must update trainable parameters of this model")
-        if len({p.device for p in params}) != 1 or any(
-                p.layout != torch.strided or p.is_meta or not p.is_floating_point() for p in params):
-            raise ValueError("Use dense, floating-point parameters on a single device")
-        self._params = []
-        for p in params:
+        named = dict(model.named_parameters())
+        groups = {id(p): group for group in optimizer.param_groups for p in group["params"]}
+        if not groups or not set(groups).issubset({id(p) for p in named.values()}):
+            raise ValueError("The optimizer must update parameters of this model")
+        self._expected = {expected_layers} if isinstance(expected_layers, str) else set(expected_layers)
+        ignored = {ignore_layers} if isinstance(ignore_layers, str) else set(ignore_layers)
+        layers = {name.rpartition(".")[0] or "<root>" for name in named}
+        if (self._expected | ignored) - layers or self._expected & ignored:
+            raise ValueError("Use distinct names of modules with direct parameters")
+        self._params, self._names, self._groups, self._layers = [], [], [], {}
+        devices = set()
+        for name, p in named.items():
+            layer = name.rpartition(".")[0] or "<root>"
+            if layer in ignored or not p.numel() or (not p.requires_grad and layer not in self._expected):
+                continue
+            devices.add(p.device)
+            if len(devices) > 1 or p.layout != torch.strided or p.is_meta or not p.is_floating_point():
+                raise ValueError("Use dense, floating-point parameters on a single device")
             count = min(p.numel(), 32)
             offsets = torch.arange(count, device=p.device) * p.numel() // count
+            self._layers.setdefault(layer, []).append(len(self._params))
             self._params.append((p, offsets))
+            self._names.append(name)
+            self._groups.append(groups.get(id(p)))
+        if not self._params:
+            raise ValueError("No parameters to monitor")
+        self._states = {name: LayerState() for name in self._layers}
         self._disabled = False
         self._torch = torch
         self._notify = _terminal if on_alert is None else on_alert
@@ -56,7 +74,6 @@ class TrainingMonitor:
         self._before = None
         self._last_loss = self._last_norm = self._epoch = None
         self._expecting = False
-        self._stalled = self._missing = 0
         self._steps = self._observations = self._samples = 0
         self._active = set()
         self._counts = Counter()
@@ -69,19 +86,20 @@ class TrainingMonitor:
             self.close()
             raise
 
-    def _check(self, code, triggered, message, check, *, loss_event=False):
+    def _check(self, code, triggered, message, check, *, loss_event=False, layer=None, **details):
+        key = (code, layer)
         if not triggered:
-            self._active.discard(code)
+            self._active.discard(key)
             return
-        if code in self._active:
+        if key in self._active:
             return
-        self._active.add(code)
+        self._active.add(key)
         self._counts[code] += 1
         event = dict(code=code, epoch=self._epoch, step=None if loss_event else self._steps,
-                     observation=self._observations, message=message, check=check)
+                     observation=self._observations, message=message, check=check, layer=layer, **details)
         self._last_alert = event
         try:
-            self._notify(event.copy())
+            self._notify(deepcopy(event))
         except Exception:
             # Even a failing callback must not interrupt training.
             self._counts["notification_error"] += 1
@@ -145,32 +163,25 @@ class TrainingMonitor:
 
     def _inspect_gradients(self):
         torch = self._torch
-        gradients = [p.grad.detach() for p, _ in self._params if p.grad is not None]
         self._samples += 1
-        self._missing = 0 if gradients else self._missing + 1
-        self._check("missing_gradients", self._missing >= 3,
-                    "No gradients at three sampled optimizer steps.",
-                    "Inspect backward(), detached tensors and zero_grad() ordering.")
-        if not gradients:
-            self._stalled = 0
-            return
-        if any(g.layout != torch.strided for g in gradients):
+        self._norms = [None] * len(self._params)
+        gradients = [(i, p.grad.detach()) for i, (p, _) in enumerate(self._params)
+                     if p.requires_grad and p.grad is not None]
+        if any(g.layout != torch.strided for _, g in gradients):
             raise ValueError("Sparse gradients are unsupported")
-        norms = [torch.linalg.vector_norm(g, dtype=torch.float64 if g.dtype == torch.float64
-                                          else torch.float32) for g in gradients]
-        norm = torch.linalg.vector_norm(torch.stack(norms)).item()
-        self._check("non_finite_grad_norm", not math.isfinite(norm),
-                    f"Non-finite gradient norm: {norm}.",
-                    "Replay in FP32 and inspect gradients before and after unscaling.")
-        if not math.isfinite(norm) or norm == 0:
-            self._stalled = 0
-            return
-        previous = self._last_norm
-        if previous is not None:
-            self._check("gradient_spike", norm >= 100 * previous and norm >= 10,
-                        f"Sampled gradient norm jumped from {previous:.5g} to {norm:.5g}.",
-                        "Inspect the batch, learning rate and gradient clipping.")
-        self._last_norm = norm
+        self._no_gradients = not gradients
+        if gradients:
+            norms = torch.stack([torch.linalg.vector_norm(g, dtype=torch.float64 if g.dtype == torch.float64
+                                                         else torch.float32) for _, g in gradients]).tolist()
+            for (index, _), norm in zip(gradients, norms):
+                self._norms[index] = norm
+            total = math.hypot(*norms)
+            if math.isfinite(total) and total > 0:
+                if self._last_norm is not None:
+                    self._check("gradient_spike", total >= 100 * self._last_norm and total >= 10,
+                                f"Sampled gradient norm jumped from {self._last_norm:.5g} to {total:.5g}.",
+                                "Inspect the batch, learning rate and gradient clipping.")
+                self._last_norm = total
         self._before = self._snapshot()
 
     def _post(self, optimizer, args, kwargs):
@@ -179,13 +190,16 @@ class TrainingMonitor:
             return
         try:
             after = self._snapshot()
-            finite, changed = self._torch.stack([after.isfinite().all(), (after != before).any()]).tolist()
-            self._check("non_finite_weights", not finite, "Non-finite sampled weights after step.",
-                        "Inspect the update magnitude, optimizer state and learning rate.")
-            self._stalled = self._stalled + 1 if finite and not changed else 0
-            self._check("unchanged_weights", self._stalled >= 3,
-                        "Nonzero gradients but sampled weights stayed unchanged for three sampled steps.",
-                        "Inspect the learning rate, parameter groups and update precision.")
+            # One batched transfer for every tensor, including the finite flags.
+            finite, changed = self._torch.stack([after.isfinite(), after != before]).tolist()
+            counts = []
+            start = 0
+            for _, offsets in self._params:
+                end = start + offsets.numel()
+                counts.append((all(finite[start:end]), sum(changed[start:end]), end - start))
+                start = end
+            for layer, indices in self._layers.items():
+                self._states[layer].inspect(self, layer, indices, counts)
         except Exception as error:
             self._disable(error)
 
@@ -201,7 +215,7 @@ class TrainingMonitor:
         """Return bounded, JSON-safe counters and the latest notification."""
         return {"optimizer_steps": self._steps, "sampled_steps": self._samples,
                 "loss_observations": self._observations, "alerts": dict(self._counts),
-                "last_alert": self._last_alert.copy() if self._last_alert else None}
+                "last_alert": deepcopy(self._last_alert)}
 
     def close(self):
         if not self._closed:
@@ -210,6 +224,7 @@ class TrainingMonitor:
                 handle.remove()
             self._hooks.clear()
             self._params.clear()
+            self._groups.clear()
             self._before = None
             self._check_expected()
         return self.summary()
@@ -221,3 +236,68 @@ class TrainingMonitor:
         if kind is not None:
             self._expecting = False
         self.close()
+
+
+class LayerState:
+    """Track one module across sampled updates, independently of other branches."""
+
+    def __init__(self):
+        self.last_update = None
+        self.peak = 0.
+        self.streaks = Counter()
+
+    def inspect(self, monitor, layer, indices, counts):
+        step = monitor._steps
+        required = layer in monitor._expected
+        trainable = [i for i in indices if monitor._params[i][0].requires_grad]
+        active = [i for i in trainable if monitor._norms[i] is not None]
+        missing = [i for i in trainable if monitor._groups[i] is None and (required or i in active)]
+        norm = math.hypot(*(monitor._norms[i] for i in active))
+        good = math.isfinite(norm)
+        finite = all(counts[i][0] for i in indices)
+        changes = sum(counts[i][1] for i in indices)
+        size = sum(counts[i][2] for i in indices)
+        previous = self.last_update
+        if changes and finite:
+            self.last_update = step
+
+        def alert(code, condition, message, check, *, repeats=1, **extra):
+            self.streaks[code] = self.streaks[code] + 1 if condition else 0
+            monitor._check(code, self.streaks[code] >= repeats, message, check, layer=layer,
+                           gradients_present=bool(active), grad_norm=norm if active and good else None,
+                           sampled_values=size, update_fraction=changes / size,
+                           last_update_step=previous, **extra)
+
+        alert("non_finite_grad_norm", not good, "Non-finite gradient norm.",
+              "Inspect the backward pass, loss scaling and this layer's inputs.")
+        alert("non_finite_weights", good and not finite, "Non-finite sampled weights.",
+              "Check initialization, update size and optimizer state.")
+        ok = good and finite
+        alert("frozen_layer", ok and required and not trainable, "Expected layer is frozen.",
+              "Verify requires_grad before constructing the optimizer.")
+        names = [monitor._names[i] for i in missing]
+        alert("missing_optimizer_params", ok and missing,
+              "Parameters outside this optimizer: " + ", ".join(names),
+              "Check parameter groups or exclude layers trained by a different optimizer.",
+              parameters=names)
+        eligible = ok and bool(trainable) and not missing
+        alert("missing_gradients", eligible and not active and (required or monitor._no_gradients),
+              "No gradients at three sampled steps.",
+              "Check detach(), backward() and zero_grad() ordering.", repeats=3)
+        alert("vanishing_gradients", eligible and required and active and
+              (norm == 0 or self.peak > 0 and norm < self.peak * 1e-6),
+              "Gradients were zero or very small relative to this layer's peak at three sampled steps.",
+              "Inspect activation saturation, masking and loss scaling.", repeats=3)
+        if ok:
+            self.peak = max(self.peak, norm)
+        stalled = eligible and norm > 0 and not changes
+        zero = stalled and all(float(monitor._groups[i]["lr"]) == 0 for i in active)
+        self.streaks["zero_lr"] = self.streaks["zero_lr"] + 1 if zero else 0
+        zero_lr = self.streaks["zero_lr"] >= 3
+        last = f"Last observed change at step {previous}." if previous else "No earlier change observed."
+        alert("unchanged_weights", stalled,
+              "Nonzero gradients but 0% of sampled weights changed for three sampled steps. " + last +
+              (" Learning rate was zero at all three." if zero_lr else ""),
+              "Check the scheduler and this group's learning rate." if zero_lr else
+              "Inspect learning rate, parameter groups and update precision.",
+              repeats=3, zero_learning_rate=zero_lr)

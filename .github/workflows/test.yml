@@ -35,7 +35,7 @@ jobs:
       - name: Verify the SDK and paired API
         run: |
           python -m modeldoctor_client.demo
-          python -m unittest discover -s tests -p test_watch.py
+          python -m unittest discover -s tests -p 'test_watch*.py'
           python -m unittest discover -s tests -p test_sdk_roundtrip.py
           python -m unittest discover -s tests -p test_web_service.py
           python -m unittest discover -s tests -p test_hosted_hybrid.py
