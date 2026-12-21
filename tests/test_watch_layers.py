@@ -205,3 +205,31 @@ class LayerTests(unittest.TestCase):
         encoded = json.dumps(report, allow_nan=False)
         for private in ("encoder", "head", "12345", "98765", "detach()"):
             self.assertNotIn(private, encoded)
+
+    def test_auto_gradient_checks_between_samples_and_after_recovery(self):
+        with watch(self.model, self.opt, expected_layers="encoder", on_alert=self.events.append) as m:
+            self.steps(20)
+            self.steps(2, 0.)
+            self.steps(1)
+            self.steps(6, 0.)
+            self.steps(1)
+            self.steps(3, 1.e-9)
+        self.assertEqual([(e["code"], e["step"]) for e in self.events],
+                         [("vanishing_gradients", 26), ("vanishing_gradients", 33)])
+        self.assertEqual(m.feedback()["expected_gradient_checks"], 33)
+        self.assertLess(m.feedback()["sampled_steps"], 33)
+
+    def test_explicit_sampling_skips_between_step_reductions(self):
+        with watch(self.model, self.opt, every_n_steps=50, expected_layers="encoder",
+                   on_alert=self.events.append) as m:
+            self.steps(20)
+            self.steps(5, 0.)
+        self.assertEqual(m.feedback()["expected_gradient_checks"], 1)
+        self.assertEqual(self.events, [])
+
+    def test_nonfinite_expected_gradient_between_samples(self):
+        with watch(self.model, self.opt, expected_layers="encoder", on_alert=self.events.append):
+            self.steps(20)
+            self.steps(1, float("nan"))
+        self.assertEqual(self.events[0]["code"], "non_finite_grad_norm")
+        self.assertEqual(self.events[0]["step"], 21)

@@ -16,12 +16,10 @@ class MonitorTrainingTests(unittest.TestCase):
             rng = torch.Generator().manual_seed(7)
             x = torch.rand(256, 28, 28, generator=rng)
             y = torch.randint(0, 10, (256,), generator=rng)
-            for onset, interval in ((4, None), (24, None), (24, 1)):
+            for onset, interval in ((4, None), (24, None), (24, 1), (74, None)):
                 for case in (*FAULTS, *CONTROLS):
                     if case == "omitted":
                         continue  # Optimizer membership is fixed before the first step.
-                    if case == "zero_gradient" and onset == 24 and interval is None:
-                        continue  # A zero tensor between samples need not trigger a check.
                     with self.subTest(case=case, onset=onset, interval=interval):
                         row = trial(x, y, "mlp", 31, case, interval, onset + 6, onset)
                         self.assertTrue(row["correct"], row)
