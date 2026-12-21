@@ -1,5 +1,6 @@
 """Offline smoke test for the local PyTorch monitor."""
 
+import argparse
 from collections import OrderedDict
 
 import torch
@@ -7,7 +8,46 @@ import torch
 from . import watch
 
 
+def reference_demo():
+    """Compare two independent runs with the same intended trainable layers."""
+    expected = ()
+    for baseline in (True, False):
+        torch.manual_seed(7 if baseline else 8)
+        model = torch.nn.Sequential(OrderedDict(
+            encoder=torch.nn.Linear(2, 4), head=torch.nn.Linear(4, 1)))
+        optimizer = torch.optim.SGD(model.parameters(), lr=.01)
+        with watch(model, optimizer, learn_steps=16 if baseline else 0,
+                   expected_layers=expected) as monitor:
+            for _ in range(16 if baseline else 4):
+                optimizer.zero_grad(set_to_none=True)
+                encoded = model.encoder(torch.randn(4, 2))
+                # Simulate an accidental detach in run B, from its first step.
+                output = model.head(encoded if baseline else encoded.detach())
+                loss = output.square().mean()
+                monitor.observe(loss)
+                loss.backward()
+                head_before = model.head.weight.detach().clone()
+                optimizer.step()
+                if torch.equal(head_before, model.head.weight):
+                    raise RuntimeError("The head should still train")
+        if baseline:
+            expected = monitor.learned_layers
+            if monitor.summary()["alerts"] or expected != ("encoder", "head"):
+                raise RuntimeError("Unexpected baseline")
+            print("Run A learned active layers:", ", ".join(expected), flush=True)
+            print("Run B disconnects the encoder. The head keeps training.", flush=True)
+        else:
+            alert = monitor.summary()["last_alert"]
+            if not alert or (alert["code"], alert["layer"], alert["step"]) != ("missing_gradients", "encoder", 3):
+                raise RuntimeError("Missed the disconnected encoder")
+    print("Reference check passed. Only layer names were reused.")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reference", action="store_true", help="Detect a disconnected layer using a healthy run")
+    if parser.parse_args().reference:
+        return reference_demo()
     torch.manual_seed(7)
     model = torch.nn.Sequential(OrderedDict(
         encoder=torch.nn.Linear(2, 4), activation=torch.nn.Tanh(), head=torch.nn.Linear(4, 1)))
