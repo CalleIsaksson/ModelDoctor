@@ -1,0 +1,567 @@
+{
+  "model": "cnn",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "pytorch": "2.13.0+cu130",
+  "samples": 60000,
+  "epochs": 3,
+  "trials": {
+    "plain": [
+      {
+        "seconds": 2.3441232999998647,
+        "final_batch_loss": 0.03741077706217766,
+        "summary": null
+      },
+      {
+        "seconds": 2.373616899999888,
+        "final_batch_loss": 0.038322046399116516,
+        "summary": null
+      },
+      {
+        "seconds": 2.2663775000000896,
+        "final_batch_loss": 0.038057874888181686,
+        "summary": null
+      },
+      {
+        "seconds": 2.2722847,
+        "final_batch_loss": 0.03765468671917915,
+        "summary": null
+      },
+      {
+        "seconds": 2.2817379999996774,
+        "final_batch_loss": 0.03631497919559479,
+        "summary": null
+      },
+      {
+        "seconds": 2.368510100000094,
+        "final_batch_loss": 0.036080047488212585,
+        "summary": null
+      },
+      {
+        "seconds": 2.301561600000241,
+        "final_batch_loss": 0.03564750775694847,
+        "summary": null
+      },
+      {
+        "seconds": 2.2578480000001946,
+        "final_batch_loss": 0.03564641997218132,
+        "summary": null
+      }
+    ],
+    "buffered": [
+      {
+        "seconds": 2.5327462000000196,
+        "final_batch_loss": 0.036711327731609344,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 0,
+          "expected_gradient_checks": 0,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.440375700000004,
+        "final_batch_loss": 0.0385952927172184,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 0,
+          "expected_gradient_checks": 0,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.4195488999998815,
+        "final_batch_loss": 0.03924132511019707,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 0,
+          "expected_gradient_checks": 0,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.5140086999999767,
+        "final_batch_loss": 0.037938881665468216,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 0,
+          "expected_gradient_checks": 0,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.4264651999997113,
+        "final_batch_loss": 0.03642566502094269,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 0,
+          "expected_gradient_checks": 0,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.435404599999856,
+        "final_batch_loss": 0.03688763827085495,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 0,
+          "expected_gradient_checks": 0,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.374130100000002,
+        "final_batch_loss": 0.03787023946642876,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 0,
+          "expected_gradient_checks": 0,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.403947799999969,
+        "final_batch_loss": 0.03728172555565834,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 0,
+          "expected_gradient_checks": 0,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      }
+    ],
+    "declared": [
+      {
+        "seconds": 2.817166499999985,
+        "final_batch_loss": 0.036959026008844376,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.8653236999998626,
+        "final_batch_loss": 0.035376742482185364,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.954647699999896,
+        "final_batch_loss": 0.03895372524857521,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 3.001632299999983,
+        "final_batch_loss": 0.0391845665872097,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.88130080000019,
+        "final_batch_loss": 0.036042600870132446,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.9130958000000646,
+        "final_batch_loss": 0.03831132501363754,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.885439199999837,
+        "final_batch_loss": 0.035823922604322433,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.7934825000002093,
+        "final_batch_loss": 0.03680877014994621,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      }
+    ],
+    "debug": [
+      {
+        "seconds": 3.7971772000000783,
+        "final_batch_loss": 0.035740505903959274,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": 1,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 1407,
+          "last_sampled_step": 1407,
+          "max_unchecked_steps": 0,
+          "optimizer_coverage": "every_step",
+          "guidance": "Each step was checked on up to 32 entries per parameter tensor.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 3.88135740000007,
+        "final_batch_loss": 0.036534350365400314,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": 1,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 1407,
+          "last_sampled_step": 1407,
+          "max_unchecked_steps": 0,
+          "optimizer_coverage": "every_step",
+          "guidance": "Each step was checked on up to 32 entries per parameter tensor.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 4.035999700000048,
+        "final_batch_loss": 0.035434190183877945,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": 1,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 1407,
+          "last_sampled_step": 1407,
+          "max_unchecked_steps": 0,
+          "optimizer_coverage": "every_step",
+          "guidance": "Each step was checked on up to 32 entries per parameter tensor.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 4.1023785000002135,
+        "final_batch_loss": 0.03715835139155388,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": 1,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 1407,
+          "last_sampled_step": 1407,
+          "max_unchecked_steps": 0,
+          "optimizer_coverage": "every_step",
+          "guidance": "Each step was checked on up to 32 entries per parameter tensor.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 3.9313735000000634,
+        "final_batch_loss": 0.03699173033237457,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": 1,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 1407,
+          "last_sampled_step": 1407,
+          "max_unchecked_steps": 0,
+          "optimizer_coverage": "every_step",
+          "guidance": "Each step was checked on up to 32 entries per parameter tensor.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 3.773081899999852,
+        "final_batch_loss": 0.03610911965370178,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": 1,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 1407,
+          "last_sampled_step": 1407,
+          "max_unchecked_steps": 0,
+          "optimizer_coverage": "every_step",
+          "guidance": "Each step was checked on up to 32 entries per parameter tensor.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 3.7727422999996634,
+        "final_batch_loss": 0.03730595484375954,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": 1,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 1407,
+          "last_sampled_step": 1407,
+          "max_unchecked_steps": 0,
+          "optimizer_coverage": "every_step",
+          "guidance": "Each step was checked on up to 32 entries per parameter tensor.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 3.7862264999998843,
+        "final_batch_loss": 0.03683989867568016,
+        "summary": {
+          "sdk": "0.6.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": 1,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 1407,
+          "last_sampled_step": 1407,
+          "max_unchecked_steps": 0,
+          "optimizer_coverage": "every_step",
+          "guidance": "Each step was checked on up to 32 entries per parameter tensor.",
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      }
+    ]
+  },
+  "medians": {
+    "plain": 2.291649799999959,
+    "buffered": 2.4309348999997837,
+    "declared": 2.8833700000000135,
+    "debug": 3.839267300000074
+  }
+}

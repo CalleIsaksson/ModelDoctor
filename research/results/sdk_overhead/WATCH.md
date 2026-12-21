@@ -1,5 +1,22 @@
 # Layer monitor on CUDA
 
+## SDK 0.6.0 · cost of checking three CNN layers
+
+[Eight rotated trials per mode](declared_cnn.json) on an RTX 4060 Ti, PyTorch 2.13.0+cu130, AdamW, three epochs, all 60,000 MNIST training images. All monitor modes used a 16-loss buffer. No alerts were recorded. Background development tasks continued during the test.
+
+| Mode | Median elapsed | Overhead | Weight checks / 1,407 steps |
+|---|---:|---:|---:|
+| Plain training | 2.292 s | — | — |
+| No layer expectations | 2.431 s | +6.1% | 43 |
+| All three layers declared | 2.883 s | +25.8% | 43 |
+| All three declared, every step | 3.839 s | +67.5% | 1,407 |
+
+Declaring layers adds a gradient norm reduction and a device read between weight checks. The extra cost exceeds the 5% target. Try a short replay first. These numbers cover one small CNN and exclude learning the layer list. Other architectures and fewer declared layers need separate measurements.
+
+~~~sh
+python -m research.experiments.benchmark_watch path/to/mnist.npz --model cnn --compare-layers
+~~~
+
 ## Automatic sampling (SDK 0.5 development build b82d8c2)
 
 [Raw CNN measurements](auto_cnn.json) from eight rotated trials per mode on the RTX 4060 Ti using the same MNIST protocol below. Median times were 2.403 s plain, 2.435 s with layer checks (+1.3%), 2.564 s with immediate losses (+6.7%) and 2.552 s with buffered losses (+6.2%). Both loss modes exceeded the 5% goal in this run. Other development work ran concurrently.

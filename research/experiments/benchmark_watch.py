@@ -34,32 +34,39 @@ def train(x, y, mode, epochs, kind):
                           nn.Flatten(), nn.Linear(32 * 7 * 7, 10)).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=.002)
     objective = nn.CrossEntropyLoss()
+    layers = [name for name, layer in model.named_modules() if list(layer.parameters(recurse=False))]
+    options = dict(expected_layers=layers if mode in ("declared", "debug") else (),
+                   every_n_steps=1 if mode == "debug" else None,
+                   loss_batch_size=16 if mode in ("buffered", "declared", "debug") else 1)
     torch.cuda.synchronize()
     start = perf_counter()
-    with (nullcontext() if mode == "plain" else watch(model, optimizer, loss_batch_size=16 if mode == "buffered" else 1)) as monitor:
+    with (nullcontext() if mode == "plain" else watch(model, optimizer, **options)) as monitor:
         for epoch in range(epochs):
             for batch in torch.randperm(len(y), device="cuda").split(128):
                 optimizer.zero_grad(set_to_none=True)
                 loss = objective(model(x[batch]), y[batch])
-                if mode in ("watch_loss", "buffered"):
+                if mode in ("watch_loss", "buffered", "declared", "debug"):
                     monitor.observe(loss, epoch=epoch)
                 loss.backward()
                 optimizer.step()
     torch.cuda.synchronize()
     return dict(seconds=perf_counter() - start, final_batch_loss=loss.item(),
-                summary=monitor.summary() if monitor else None)
+                summary=monitor.feedback() if monitor else None)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mnist")
     parser.add_argument("--model", choices=("cnn", "mlp", "gru"), default="cnn")
+    parser.add_argument("--compare-layers", action="store_true", help="Compare buffered modes with all layers declared")
     args = parser.parse_args()
     torch.set_num_threads(1)
     with np.load(args.mnist) as data:
         x = torch.as_tensor(data["x_train"], device="cuda").float().unsqueeze(1) / 255
         y = torch.as_tensor(data["y_train"], device="cuda", dtype=torch.long)
     modes = ["plain", "watch", "watch_loss", "buffered"]
+    if args.compare_layers:
+        modes = ["plain", "buffered", "declared", "debug"]
     trials = {mode: [] for mode in modes}
     for mode in modes:
         train(x[:4096], y[:4096], mode, 1, args.model)
