@@ -2,7 +2,37 @@
 
 We injected five faults into the encoder of an MLP, a CNN and a GRU on real MNIST images. The head remained trainable. Each model used four seeds. For each run we scored the first alert against the expected symptom and module. A zero-rate hit additionally required measured zero learning rate. Any alert on a control counted as a false alarm.
 
-## SDK 0.5 automatic checks
+## SDK 0.6.1 · effect of layer expectations
+
+The first alert must identify the right layer and symptom **after** the fault starts. These controlled comparisons reuse fault types and architectures. The CPU test starting at step 25 was used for development. The CUDA run uses four different seeds and a later onset. No developer productivity or field accuracy was measured.
+
+| How layers were selected | First faulty step / total | Correct first alert | Control runs with alerts | Median step among hits |
+|---|---:|---:|---:|---:|
+| [No layer expectations](undeclared_24.json) | 25 / 30 | 12/48 | 0/60 | 27 |
+| [Explicit names](declared_24.json) | 25 / 30 | 48/48 | 0/60 | 27 |
+| [Learn from first 16 steps](learned_24.json) | 25 / 30 | 48/48 | 0/60 | 27 |
+| [Learn from first 16 steps, CUDA](learned_cuda_61.json) | 62 / 67 | 48/48 | 0/60 | 64 |
+| [Learn when the fault already exists](learned_0.json) | 1 / 30 | 24/60 | 0/60 | 2 |
+| [Reuse a healthy run's layer names](reference_0.json) | 1 / 30 | 60/60 | 0/60 | 3 |
+
+Without expectations only the zero learning rate was localized in the delayed test. Automatic sampling now reads gradient norms for expected layers at every step. This recovers the 12 zero-gradient cases missed in SDK 0.5 and adds [CUDA overhead](../sdk_overhead/WATCH.md). Other layers still use sampled checks.
+
+The startup test includes a fifth fault, omission from the optimizer. Learning on a faulty run missed the detached, frozen and zero-gradient cases. We repeated that test with a separate healthy reference (seed 191, 16 steps) for each architecture and planned training policy. Intentional freezing and training with a second optimizer have their own matching references. Only layer names are reused. The test assumes you know which modules are intentionally excluded. Changing the training policy mid-run can trigger false alarms.
+
+### Reproduce the comparisons
+
+Use the MNIST archive and setup below. Add `--output report.json` to save a report. The first two runs used 57ab810 with the new harness. The remaining runs use the same gradient logic with learning enabled.
+
+~~~sh
+python -m research.experiments.silent_layers mnist.npz --onset 24 --steps 30 --no-expectations
+python -m research.experiments.silent_layers mnist.npz --onset 24 --steps 30
+python -m research.experiments.silent_layers mnist.npz --onset 24 --steps 30 --learn-steps 16
+python -m research.experiments.silent_layers mnist.npz --onset 61 --steps 67 --learn-steps 16 --device cuda --seeds 103 127 149 163
+python -m research.experiments.silent_layers mnist.npz --steps 30 --learn-steps 16
+python -m research.experiments.silent_layers mnist.npz --steps 30 --reference-steps 16
+~~~
+
+## Historical SDK 0.5 automatic checks
 
 | Fault starts / run length | Correct first alert and layer | Controls with alerts | Median alert step among hits |
 |---|---:|---:|---:|
