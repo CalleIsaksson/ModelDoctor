@@ -3,7 +3,7 @@
 Use an environment with PyTorch already installed. This beta targets standard eager PyTorch training on one CPU or CUDA device. Install this tested revision directly from GitHub and run the offline demo. The archive is about 21 MB. Only the SDK is installed.
 
 ~~~sh
-python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/e6d1d8466e4ec3e57c71ec49e833e2dccc7a9d94.zip#subdirectory=sdk"
+python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/9e14c5cd80330c7123be33b695db9e886e0eb983.zip#subdirectory=sdk"
 python -m modeldoctor_client.demo
 ~~~
 
@@ -21,7 +21,35 @@ Expect two warnings. At epoch 4 the demo sets only the encoder learning rate to 
 - **Debugging a problem or running a short job:** start with `every_n_steps=1`. Every optimizer call is checked. This can slow training substantially.
 - **Monitoring a long job:** use `md.watch(model, optimizer, loss_batch_size=16)`. The first 16 steps and a sample of later steps are checked. Loss is buffered. A quiet monitor does not prove that the run is healthy.
 
-SDK 0.5 localized 48/48 injected faults beginning at step 5 of 10. For faults beginning at step 25 of 30, it localized 36/48. The other 12 had zero-valued gradient tensors between samples. Checking every step recovered all 12. [Timing and detection trade-offs](../research/results/silent_layers/README.md)
+- **Watching a specific layer:** pass `expected_layers=["encoder"]` if that layer should always be active. Automatic mode checks its gradient norm at each optimizer step and samples weight changes. On a small CNN, monitoring all three layers with buffered loss added 25.8% to elapsed time. The same setup without layer expectations added 6.1%. [GPU measurements](../research/results/sdk_overhead/WATCH.md)
+
+## Learn which layers to monitor
+
+Run the two-run demo with `python -m modeldoctor_client.demo --reference`. Run A identifies active layers. In run B the encoder output is detached from the computation graph. At step 3 the monitor points to the encoder and suggests checking `detach()`, backward and gradient reset order.
+
+With your own code, pass `learn_steps=16` to watch a known-good start. The monitor observes the first 16 optimizer steps and then tracks layers with finite, nonzero gradient norms throughout that window. It only considers monitored parameters managed by this optimizer. This is a local rule. No model is fitted or uploaded.
+
+~~~python
+import modeldoctor_client as md
+
+# Use your own training function for each run.
+with md.watch(model_a, optimizer_a, learn_steps=16) as reference:
+    train(model_a, optimizer_a)
+
+layers = reference.learned_layers
+print(layers)  # Review locally. Remove optional or intentionally frozen branches.
+if not layers:
+    raise RuntimeError("No consistent active layers. Check the run length and gradients.")
+
+with md.watch(model_b, optimizer_b, expected_layers=layers) as monitor:
+    train(model_b, optimizer_b)
+
+print(monitor.feedback())
+~~~
+
+Use matching module names and the same intended training policy. A layer that is active during warmup but later becomes optional can cause false alarms. Learning on a faulty run can silently exclude a broken layer. Use explicit expectations for faults suspected from step one. In the controlled startup test, same-run learning localized 24/60 cases and a separate healthy reference localized 60/60. [All comparisons](../research/results/silent_layers/README.md)
+
+Use `learn_steps` with automatic sampling and without `expected_layers`. The minimum is three optimizer steps. The list is empty until that window finishes. `feedback()` includes the count. Only `learned_layers` contains the names.
 
 ## Choose the layers you expect to train
 
@@ -32,7 +60,7 @@ print([name or "<root>" for name, layer in model.named_modules()
        if list(layer.parameters(recurse=False))])
 ~~~
 
-For a model with two linear modules named encoder and head, replace the watch line below with `with md.watch(model, optimizer, every_n_steps=1, expected_layers=["encoder", "head"]) as monitor:`. A declared layer should receive gradients on every sampled step. Omit optional branches from this list. Pass `ignore_layers=["encoder"]` instead when a second optimizer manages the encoder. Reattach after changing the parameter groups, replacing modules or unfreezing previously excluded layers.
+For a model with two linear modules named encoder and head, replace the watch line below with `with md.watch(model, optimizer, every_n_steps=1, expected_layers=["encoder", "head"]) as monitor:`. A declared layer should receive gradients on every step. Omit optional branches from this list. Pass `ignore_layers=["encoder"]` instead when a second optimizer manages the encoder. Reattach after changing the parameter groups, replacing modules or unfreezing previously excluded layers.
 
 ## Use your own loop
 
@@ -55,7 +83,7 @@ For an existing loop, assign `monitor = md.watch(model, optimizer)` before train
 
 - **Loss.** By default each call to `observe` checks one scalar immediately. For lower CUDA overhead, pass `loss_batch_size=16` to watch. Tensor losses are checked together with up to 15 subsequent observations of delay. They retain their original positions. Use `monitor.flush()` at epoch boundaries. Closing also flushes the tail. Passing a CUDA tensor synchronizes with the device. If you already log a scalar, pass that value. Without this line the monitor only checks optimizer steps and cannot determine the epoch.
 - **Missing calls.** If every observed loss should lead to one optimizer step, set `expect_step=True` in `observe`. The next observation or close checks that a step occurred. Leave this off for gradient accumulation and intentional skips. AMP may legitimately skip an update.
-- **Sampling.** Automatic mode checks steps 1–16 and one position per subsequent block of 50 (51–100, 101–150, etc.). A change to or from zero in a Python numeric learning rate triggers an extra optimizer check. Tensor rates are inspected only during a sampled stall. Changes in whether a declared layer is trainable or receives gradients can also trigger a check. These triggers occur at optimizer time and cannot recover earlier forwards. An explicit integer interval replaces automatic mode with step 1 and one sample per subsequent block of that size. If a sampled layer shows signs of a stall, missing gradients or vanishing gradients, the monitor samples the next steps immediately to confirm. Use `every_n_steps=1` for short runs or debugging. The monitor inspects up to 32 entries per monitored tensor. A reported 0% refers to the current sample. The last update is the last observed change. Brief or localized problems may be missed.
+- **Sampling.** Automatic mode checks steps 1–16 and one position per subsequent block of 50 (51–100, 101–150, etc.). Declared and learned layers receive a separate gradient check even between weight checks. A change to or from zero in a Python numeric learning rate triggers an extra optimizer check. Tensor rates are inspected only during a sampled stall. Changes in whether a declared layer is trainable or receives gradients can also trigger a check. These triggers occur at optimizer time and cannot recover earlier forwards. An explicit integer interval disables these extra triggers and replaces automatic mode with step 1 and one sample per subsequent block of that size. If a sampled layer shows signs of a stall, missing gradients or vanishing gradients, the monitor samples the next steps immediately to confirm. Use `every_n_steps=1` for short runs or debugging. The monitor inspects up to 32 entries per monitored tensor. A reported 0% refers to the current sample. The last update is the last observed change. Brief or localized problems may be missed.
 - **Alerts.** Expected layers additionally flag three consecutive samples with zero gradient norm or a norm below one millionth of the previous peak. A frozen expected layer can be reported immediately. The monitor warns on a non-finite loss, non-finite gradient norm or sampled weight, three sampled steps with missing gradients or three with nonzero gradients but unchanged sampled weights. A gradient spike means at least 100 times the previous positive sampled norm and a norm of at least 10. These are inspection prompts. Learning rate schedules and clipping affect the observations.
 - **Privacy.** The monitor prints to stderr, keeps counters and the latest alert in memory, and never starts the SDK uploader. Pass `on_alert=events.append` for a local list of event dictionaries. A custom callback runs synchronously and controls its own data handling. Repeated alerts for an ongoing condition are suppressed. The training code decides whether to stop.
 - **Scope.** Fixed optimizer parameter groups, dense floating-point gradients, eager execution. Closure-based optimizers, distributed training, compiled graphs and CUDA graph capture are outside this pilot. The live checks use measured values and thresholds. The separate [paired diagnosis](../web/README.md) can investigate runs after training.

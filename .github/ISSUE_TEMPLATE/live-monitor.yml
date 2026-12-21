@@ -23,6 +23,16 @@ body:
     attributes:
       label: Setup
       description: Which Python, PyTorch and SDK versions, device and model family did you use? Where did you get stuck?
+  - type: dropdown
+    id: expectations
+    attributes:
+      label: How did you choose the layers?
+      options:
+        - No layer expectations
+        - Named layers explicitly
+        - Learned on the same run
+        - Reused names from a healthy reference
+        - Setup blocked or unknown
   - type: textarea
     id: coverage
     attributes:

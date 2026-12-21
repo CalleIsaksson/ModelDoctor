@@ -9,7 +9,9 @@ python -m modeldoctor_client.demo
 
 The offline demo sets the encoder learning rate to zero. At step 6 you should see an encoder warning, even though the head keeps learning. At step 7 the demo deliberately introduces a NaN.
 
-**Use `every_n_steps=1` for debugging.** In controlled MNIST runs, SDK 0.5 automatically localized 48/48 faults starting at step 5 of 10 and 36/48 starting at step 25 of 30. It missed zero gradients between checks. Checking every step recovered all 12 misses. No alerts fired in the 60 controls for either scenario. These are repeated injections with declared layer expectations. Performance on unfamiliar projects remains unmeasured. [Reproduce the benchmark](research/results/silent_layers/README.md)
+**Try two runs.** Run `python -m modeldoctor_client.demo --reference` to see a disconnected encoder flagged at step 3 using only the active layer names from a healthy run.
+
+**What the checks cover.** In controlled MNIST tests, the monitor localized 48/48 late faults with layer expectations and 12/48 without them. For faults present from the start, learning on the faulty run found 24/60. Reusing the layer names from a separate healthy run found 60/60. Each scenario had 0/60 control alerts. These are repeated injections on three architectures. Performance on unfamiliar projects remains unmeasured. Checking every layer added 25.8% to training time on one small CNN. [Results and limitations](research/results/silent_layers/README.md) · [Beta checklist](docs/MONITOR_BETA.md)
 
 [Monitor your own loop](sdk/README.md) · [Report a missed issue or false alarm](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml) · [GPU timings and limitations](research/results/sdk_overhead/WATCH.md)
 
