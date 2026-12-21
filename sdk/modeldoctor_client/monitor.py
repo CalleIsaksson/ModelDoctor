@@ -20,7 +20,7 @@ def _terminal(event):
 
 
 def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
-          loss_batch_size=1, activation_layers=()):
+          loss_batch_size=1, activation_layers=(), learn_steps=0):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     By default check the first 16 steps, then sample each 50-step block.
@@ -28,16 +28,17 @@ def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layer
     This can synchronize CUDA. Changes in gradient or zero-rate status
     trigger extra weight checks.
     Set every_n_steps explicitly to use fixed-size blocks from the start.
+    Use learn_steps to infer active layers from a known-good start.
     Call observe(loss, epoch=...) on every loss you want checked. Optimizer
     hooks alone cannot see a loss, a skipped step or an epoch boundary.
     """
     return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers,
-                           loss_batch_size, activation_layers)
+                           loss_batch_size, activation_layers, learn_steps)
 
 
 class TrainingMonitor:
     def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers,
-                 loss_batch_size, activation_layers):
+                 loss_batch_size, activation_layers, learn_steps):
         import torch
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
@@ -60,6 +61,12 @@ class TrainingMonitor:
         if not groups or not set(groups).issubset({id(p) for p in named.values()}):
             raise ValueError("The optimizer must update parameters of this model")
         self._expected = {expected_layers} if isinstance(expected_layers, str) else set(expected_layers)
+        if type(learn_steps) is not int or (learn_steps != 0 and learn_steps < 3):
+            raise ValueError("learn_steps must be zero or an integer of at least 3")
+        if learn_steps and (self._expected or not self._auto):
+            raise ValueError("Use learn_steps with automatic sampling and no explicit expected_layers")
+        self._learn_steps = learn_steps
+        self._learned_layers = ()
         ignored = {ignore_layers} if isinstance(ignore_layers, str) else set(ignore_layers)
         layers = {name.rpartition(".")[0] or "<root>" for name in named}
         if (self._expected | ignored) - layers or self._expected & ignored:
@@ -88,6 +95,9 @@ class TrainingMonitor:
             for name, indices in self._layers.items() if name in self._expected
         }
         self._gradient_steps = 0
+        # Learn only fully managed layers, never a branch owned by another optimizer.
+        self._candidates = {name for name, indices in self._layers.items()
+                            if all(self._groups[i] is not None for i in indices)} if learn_steps else set()
         self._device_type = next(iter(devices)).type
         self._status = self._last_sample = None
         self._max_gap = 0
@@ -267,6 +277,24 @@ class TrainingMonitor:
             values.append(sample.double() if p.dtype == self._torch.float64 else sample.float())
         return self._torch.cat(values)
 
+    @property
+    def learned_layers(self):
+        """Local module names inferred from the completed observation window."""
+        return self._learned_layers
+
+    def _learn(self):
+        for name in tuple(self._candidates):
+            norm = math.hypot(*(self._norms[i] or 0. for i in self._layers[name]))
+            if not math.isfinite(norm) or norm == 0:
+                self._candidates.remove(name)
+        if self._steps == self._learn_steps:
+            self._learned_layers = tuple(sorted(self._candidates))
+            self._expected.update(self._learned_layers)
+            for name in self._learned_layers:
+                self._required_params[name] = [self._params[i][0] for i in self._layers[name]]
+            self._candidates.clear()
+            self._status = None
+
     def _status_changed(self):
         rates = tuple(isinstance(g.get("lr"), (float, int)) and g["lr"] == 0
                       for g in self._rate_groups)
@@ -313,7 +341,7 @@ class TrainingMonitor:
             return
         try:
             changed = self._auto and self._status_changed()
-            if self._steps < self._next and not changed:
+            if self._steps > self._learn_steps and self._steps < self._next and not changed:
                 if not self._auto or not self._required_params:
                     return
                 if not self._gradient_changed():
@@ -369,6 +397,8 @@ class TrainingMonitor:
                 start = end
             for layer, indices in self._layers.items():
                 self._states[layer].inspect(self, layer, indices, counts)
+            if self._steps <= self._learn_steps:
+                self._learn()
             self._max_gap = max(self._max_gap, self._steps - (self._last_sample or 0) - 1)
             self._last_sample = self._steps
             # Verify potential faults immediately, then return to the block schedule.
@@ -402,8 +432,15 @@ class TrainingMonitor:
         else:
             status = "every_step"
             hint = "Each step was checked on up to 32 entries per parameter tensor."
+        if self._learn_steps and self._steps < self._learn_steps:
+            hint += " Learning window incomplete."
+        elif self._learn_steps:
+            hint += " Verify learned_layers against a healthy run. Inactive layers at startup can be missed."
+        elif not self._expected:
+            hint += " Use expected_layers to check for frozen or disconnected layers."
         return dict(sdk=__version__, torch=str(self._torch.__version__).split("+")[0],
                     device=self._device_type, interval="auto" if self._auto else self._interval,
+                    learn_steps=self._learn_steps, learned_layers=len(self._learned_layers),
                     expected_layers=len(self._expected), expected_gradient_checks=self._gradient_steps,
                     optimizer_steps=self._steps,
                     sampled_steps=self._samples, last_sampled_step=self._last_sample,

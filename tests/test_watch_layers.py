@@ -233,3 +233,33 @@ class LayerTests(unittest.TestCase):
             self.steps(1, float("nan"))
         self.assertEqual(self.events[0]["code"], "non_finite_grad_norm")
         self.assertEqual(self.events[0]["step"], 21)
+
+    def test_learn_only_consistently_active_layers_and_keep_names_local(self):
+        with watch(self.model, self.opt, learn_steps=19, on_alert=self.events.append) as m:
+            self.steps(16)
+            self.steps(1, None)
+            self.steps(2)
+            self.assertEqual(m.learned_layers, ("head",))
+            self.steps(5, 0.)
+        self.assertEqual(self.events, [])
+        self.assertEqual(m.feedback()["learned_layers"], 1)
+        self.assertNotIn("head", json.dumps(m.feedback()))
+
+    def test_learn_then_detect_silent_fault(self):
+        with watch(self.model, self.opt, learn_steps=8, on_alert=self.events.append) as m:
+            self.steps(24)
+            self.steps(5, 0.)
+        self.assertEqual(m.learned_layers, ("encoder", "head"))
+        self.assertEqual([(e["code"], e["step"]) for e in self.events], [("vanishing_gradients", 27)])
+
+    def test_fault_present_during_learning_excluded(self):
+        with watch(self.model, self.opt, learn_steps=5, on_alert=self.events.append) as m:
+            self.steps(12, 0.)
+        self.assertEqual(m.learned_layers, ("head",))
+        self.assertEqual(self.events, [])
+
+    def test_invalid_learning_settings(self):
+        for kwargs in (dict(learn_steps=2), dict(learn_steps=True), dict(learn_steps=5, every_n_steps=50),
+                       dict(learn_steps=4, expected_layers="encoder")):
+            with self.assertRaises(ValueError):
+                watch(self.model, self.opt, **kwargs)
