@@ -43,10 +43,44 @@ def reference_demo():
     print("Reference check passed. Only layer names were reused.")
 
 
+def split_demo():
+    """Reproduce and verify a single stalled weight while its bias still moves."""
+    torch.manual_seed(7)
+    model = torch.nn.Sequential(OrderedDict(encoder=torch.nn.Linear(2, 1)))
+    layer = model.encoder
+    optimizer = torch.optim.SGD([{"params": [layer.weight], "lr": 0.},
+                                 {"params": [layer.bias]}], lr=.01)
+    print("The encoder bias updates, but its weight group has lr=0.", flush=True)
+    with watch(model, optimizer) as monitor:
+        for index in range(6):
+            if index == 3:
+                alert = monitor.summary()["last_alert"]
+                if not alert or alert["code"] != "partial_zero_lr" or alert["parameters"] != ["encoder.weight"]:
+                    raise RuntimeError("The zero-rate weight was not localized")
+                print("Restoring the weight group's learning rate to 0.01.", flush=True)
+                optimizer.param_groups[0]["lr"] = .01
+            optimizer.zero_grad(set_to_none=True)
+            loss = (model(torch.ones(4, 2)) - 2.).square().mean()
+            monitor.observe(loss)
+            loss.backward()
+            weight, bias = layer.weight.detach().clone(), layer.bias.detach().clone()
+            optimizer.step()
+            if torch.equal(layer.bias, bias) or torch.equal(layer.weight, weight) != (index < 3):
+                raise RuntimeError("Unexpected parameter movement")
+    if monitor.summary()["alerts"] != {"partial_zero_lr": 1}:
+        raise RuntimeError("Unexpected alerts")
+    print("Verified that both weight and bias changed on the next three steps.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reference", action="store_true", help="Detect a disconnected layer using a healthy run")
-    if parser.parse_args().reference:
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--reference", action="store_true", help="Detect a disconnected layer using a healthy run")
+    modes.add_argument("--split", action="store_true", help="Find and verify a zero-rate weight group")
+    args = parser.parse_args()
+    if args.split:
+        return split_demo()
+    if args.reference:
         return reference_demo()
     torch.manual_seed(7)
     model = torch.nn.Sequential(OrderedDict(

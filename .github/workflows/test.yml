@@ -36,6 +36,7 @@ jobs:
         run: |
           python -I -m modeldoctor_client.demo
           python -I -m modeldoctor_client.demo --reference
+          python -I -m modeldoctor_client.demo --split
           python -m unittest discover -s tests -p 'test_watch*.py'
           python -m unittest discover -s tests -p test_sdk_roundtrip.py
           python -m unittest discover -s tests -p test_web_service.py
