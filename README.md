@@ -9,6 +9,8 @@ python -m modeldoctor_client.demo
 
 The offline demo sets the encoder learning rate to zero. At step 6 you should see an encoder warning, even though the head keeps learning. At step 7 the demo deliberately introduces a NaN.
 
+**Try a hidden failure.** Run `python -m modeldoctor_client.demo --split`. The bias still moves while the weight stops. The demo identifies the affected parameter, restores its learning rate and verifies the next three updates.
+
 **Try two runs.** Run `python -m modeldoctor_client.demo --reference` to see a disconnected encoder flagged at step 3 using only the active layer names from a healthy run.
 
 **What the checks cover.** In controlled MNIST tests, the monitor localized 48/48 late faults with layer expectations and 12/48 without them. For faults present from the start, learning on the faulty run found 24/60. Reusing the layer names from a separate healthy run found 60/60. Each scenario had 0/60 control alerts. These are repeated injections on three architectures. Performance on unfamiliar projects remains unmeasured. Checking every layer added 25.8% to training time on one small CNN. [Results and limitations](research/results/silent_layers/README.md) · [Beta checklist](docs/MONITOR_BETA.md)

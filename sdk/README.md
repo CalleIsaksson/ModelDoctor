@@ -3,7 +3,7 @@
 Use an environment with PyTorch already installed. This beta targets standard eager PyTorch training on one CPU or CUDA device. Install this tested revision directly from GitHub and run the offline demo. The archive is about 21 MB. Only the SDK is installed.
 
 ~~~sh
-python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/9e14c5cd80330c7123be33b695db9e886e0eb983.zip#subdirectory=sdk"
+python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/5c2635f93cd65dca93655b316a253700bc315e8e.zip#subdirectory=sdk"
 python -m modeldoctor_client.demo
 ~~~
 
@@ -15,6 +15,8 @@ python -m modeldoctor_client.demo
 ~~~
 
 Expect two warnings. At epoch 4 the demo sets only the encoder learning rate to zero. At epoch 6 the monitor identifies the encoder and reports its last sampled change at step 3. The head keeps training. At epoch 7 the loss becomes NaN. The demo uses a tiny linear layer and needs no dataset, account, server or API key. The unrelated PyPI package named `modeldoctor` is a different project.
+
+Run `python -m modeldoctor_client.demo --split` to see a single zero-rate weight group hidden by a moving bias. The demo identifies `encoder.weight` on step 3 and verifies movement after the demo changes the rate. The monitor itself never changes optimizer settings.
 
 ## Pick a mode
 
@@ -99,9 +101,41 @@ For an existing loop, assign `monitor = md.watch(model, optimizer)` before train
 
 These options add work and may synchronize CUDA. Start with one suspect module.
 
-- Pass `activation_layers=["encoder.relu"]` to watch a named module with one tensor output. It checks sampled training forwards for non-finite values and three all-zero ReLU outputs. This does not establish that a neuron is permanently dead. Shared modules can run multiple times per update.
-- Call `monitor.begin_window(epoch=epoch)` after the intended gradient reset, before the first backward of each update window. Three sampled windows with residual gradients trigger a warning. Do not call it between microbatches in one window.
-- With a single AMP scaler and optimizer, save `before = scaler.get_scale()` before stepping. Call `monitor.observe_amp(before, scaler.get_scale())` after every scaler update. Three successive scale decreases without optimizer calls trigger a warning. Do not also require a step on every loss. Initial overflow can be temporary.
+### Parameter groups
+
+Automatic mode checks for newly active parameters outside the optimizer between samples. If a module still updates but a parameter with nonzero gradients has zero learning rate and no sampled change for three checks, `partial_zero_lr` lists the affected parameters. Check group membership, intentional freezes and scheduler settings. A deliberate zero rate can trigger this warning.
+
+### Forward outputs and ReLU
+
+- Pass `activation_layers=["encoder.block"]` to check a named module's training outputs for NaN and infinity. Tensors inside tuples, lists and dictionaries are checked. The alert includes their paths. Automatic mode checks every training forward of selected modules. Explicit sampling follows the optimizer schedule.
+- Three consecutive all-zero ReLU outputs trigger `inactive_relu`. For per-channel checks, set `relu_channel_dims={"encoder.relu": 1}` for NCHW tensors or use `-1` for features on the last axis. This option also enables the forward check. If at least half the channels stay zero for eight forwards, the alert gives a count and up to eight example indices. Check masking, input distribution and bias before treating this as a fault. Shared modules can run multiple times per update.
+
+### Gradient accumulation and AMP
+
+Call `begin_window` once immediately after the intended reset. It samples gradients at every declared boundary and names layers with residual values at three consecutive boundaries. For an optional count check, supply the intended microbatch count and call `observe` once per microbatch. The next boundary or a normal close checks the count and position of the update. This counts observed losses and optimizer calls, and cannot prove that backward ran or that scaling was correct.
+
+For an existing loop with one optimizer and one GradScaler, each `window` below is a nonempty list of microbatches. A short last window uses its actual length.
+
+~~~python
+with md.watch(model, optimizer) as monitor:
+    for window in windows:
+        optimizer.zero_grad(set_to_none=True)
+        monitor.begin_window(expected_batches=len(window))
+        for inputs, targets in window:
+            loss = criterion(model(inputs), targets) / len(window)
+            monitor.observe(loss)
+            scaler.scale(loss).backward()
+        with monitor.amp_update(scaler):
+            scaler.step(optimizer)
+            scaler.update()
+~~~
+
+Without AMP, use `loss.backward()` and `optimizer.step()`. The wrapper observes the scaler before and after the block. The manual alternative is `monitor.observe_amp(before_scale, after_scale)` once per update. Use one method. A scale drop without an optimizer call counts as a skipped attempt. Three in a row trigger a warning. Startup overflow can be temporary. Internal skips inside fused optimizer calls may be invisible.
+
+### GPU allocation budget
+
+Set `cuda_memory_limit_mib=4096` on a CUDA model to warn when PyTorch allocations on its device reach 4 GiB. Sampling occurs just before optimizer calls. The warning rearms below the budget. `monitor.summary()["peak_observed_cuda_mib"]` is the maximum observed at those times. It excludes other processes and cached unused blocks. Peaks between calls and out-of-memory failures before the first step may be missed. This check never changes batch size.
+
 - Use `on_alert=print` to inspect event dictionaries, including layer, sampled update fraction, gradient norm and last observed update when available. Pre-step events carry the upcoming step number.
 
 [Controlled layer evaluation](../research/results/silent_layers/README.md) · [GPU measurements](../research/results/sdk_overhead/WATCH.md) · [Report a redacted issue](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml)

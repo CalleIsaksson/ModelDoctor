@@ -1,10 +1,21 @@
-# Live monitoring beta · SDK 0.6.1
+# Live monitoring beta · SDK 0.7.0
 
 The goal is to help a PyTorch developer identify the first correct check faster on their own training loop. The live monitor uses local measurements and rules. Paired CSV analysis is a separate workflow.
 
+## Live checks
+
+- [x] Localize stalled layers, missing optimizer members and zero-rate parameters hidden by other updates.
+- [x] Check gradient collapse in expected layers and non-finite values in selected forward outputs.
+- [x] Check residual gradients and microbatch counts at declared accumulation boundaries.
+- [x] Track scale drops without optimizer calls on CPU and CUDA with a single AMP scaler.
+- [x] Flag fully silent ReLU outputs and sustained inactivity of a group of channels.
+- [x] Warn when observed CUDA allocations reach a user-specified budget.
+
+See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) and [regression cases](../tests/test_watch_live.py). Automatic code edits and batch resizing remain deferred. Users control all training changes.
+
 ## Engineering
 
-- [x] Verify a pinned GitHub install and [both offline demos](../sdk/README.md) outside the source directory.
+- [x] Verify a pinned GitHub install and [all three offline demos](../sdk/README.md) outside the source directory.
 - [x] Test startup, late faults and healthy controls on an MLP, CNN and GRU. [Results](../research/results/silent_layers/README.md)
 - [x] Detect collapsed gradients between weight checks for declared layers.
 - [x] Compare no expectations, explicit layers, same-run learning and a separate healthy reference.
