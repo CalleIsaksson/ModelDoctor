@@ -94,3 +94,27 @@ class LiveTests(unittest.TestCase):
             monitor.begin_window()
             self.opt.step()
         self.assertEqual(self.events[0]["layers"], ["<root>"])
+
+    def test_scaler_skip_and_recovery(self):
+        for device in (["cpu", "cuda"] if torch.cuda.is_available() else ["cpu"]):
+            with self.subTest(device=device):
+                model = nn.Linear(2, 1).to(device)
+                opt = torch.optim.SGD(model.parameters(), lr=.01)
+                scaler = torch.amp.GradScaler(device)
+                alerts = []
+                with watch(model, opt, on_alert=alerts.append) as monitor:
+                    for overflow in (True, True, True, False, True, True, True):
+                        opt.zero_grad()
+                        monitor.begin_window(expected_batches=1)
+                        loss = model(torch.ones(1, 2, device=device)).sum()
+                        monitor.observe(loss, expect_step=True)
+                        scaler.scale(loss).backward()
+                        if overflow:
+                            model.weight.grad.fill_(float("inf"))
+                        with monitor.amp_update(scaler):
+                            scaler.step(opt)
+                            scaler.update()
+                self.assertEqual([e["code"] for e in alerts], ["amp_skips", "amp_skips"])
+                self.assertEqual(monitor.feedback()["amp_skips"], 6)
+                self.assertEqual(monitor.feedback()["amp_checks"], 7)
+                self.assertEqual(monitor.summary()["optimizer_steps"], 1)

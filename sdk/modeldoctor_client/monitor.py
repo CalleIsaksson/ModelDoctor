@@ -1,6 +1,7 @@
 """Local, opt-in PyTorch checks. No uploader, optional forward hooks."""
 
 from collections import Counter
+from contextlib import contextmanager
 from copy import deepcopy
 import math
 from random import Random
@@ -119,7 +120,7 @@ class TrainingMonitor:
         self._closed = False
         self._window = None
         self._dirty_windows = Counter()
-        self._scale_drops = self._last_amp_step = 0
+        self._scale_drops = self._last_amp_step = self._amp_checks = self._amp_skips = 0
         self._hooks = [optimizer.register_step_pre_hook(self._pre)]
         try:
             self._hooks.append(optimizer.register_step_post_hook(self._post))
@@ -306,12 +307,26 @@ class TrainingMonitor:
                     "Check zero_grad() before the first backward in each accumulation window.",
                     layers=layers, next_step=self._steps + 1)
 
+    @contextmanager
+    def amp_update(self, scaler):
+        """Wrap one scaler.step(optimizer) and scaler.update() pair. Never perform the update."""
+        if self._closed:
+            raise RuntimeError("Monitor is closed")
+        self._last_amp_step = self._steps
+        before = scaler.get_scale()
+        yield
+        self.observe_amp(before, scaler.get_scale())
+
     def observe_amp(self, before_scale, after_scale):
         """Report scaler changes after each GradScaler update for a single optimizer."""
         if self._closed:
             raise RuntimeError("Monitor is closed")
         skipped = before_scale > after_scale and self._steps == self._last_amp_step
         self._last_amp_step = self._steps
+        self._amp_checks += 1
+        if skipped:
+            self._amp_skips += 1
+            self._expecting = False
         if skipped and self._window is not None:
             self._window["skips"] += 1
             self._window["at_update"] = self._observations - self._window["start"]
@@ -319,7 +334,8 @@ class TrainingMonitor:
         self._check("amp_skips", self._scale_drops >= 3,
                     "Three consecutive scale drops without an optimizer step.",
                     "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
-                    next_step=self._steps + 1)
+                    next_step=self._steps + 1, consecutive_skips=self._scale_drops,
+                    before_scale=float(before_scale), after_scale=float(after_scale))
 
     def _snapshot(self):
         values = []
@@ -501,6 +517,7 @@ class TrainingMonitor:
                     optimizer_steps=self._steps,
                     sampled_steps=self._samples, last_sampled_step=self._last_sample,
                     max_unchecked_steps=gap, optimizer_coverage=status, guidance=hint,
+                    amp_checks=self._amp_checks, amp_skips=self._amp_skips,
                     losses_checked=self._observations - len(self._pending),
                     pending_losses=len(self._pending), alerts=dict(self._counts))
 
