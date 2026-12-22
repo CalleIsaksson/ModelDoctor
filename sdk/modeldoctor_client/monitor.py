@@ -89,6 +89,7 @@ class TrainingMonitor:
         if not self._params:
             raise ValueError("No parameters to monitor")
         # Only read Python metadata here. Tensor rates require a device sync.
+        self._unmanaged = [i for i, g in enumerate(self._groups) if g is None]
         self._rate_groups = list({id(g): g for g in self._groups if g is not None}.values())
         self._required_params = {
             name: [self._params[i][0] for i in indices]
@@ -302,7 +303,8 @@ class TrainingMonitor:
         activity = tuple(2 if any(p.requires_grad and p.grad is not None for p in params)
                          else int(any(p.requires_grad for p in params))
                          for params in self._required_params.values())
-        previous, self._status = self._status, (rates, activity)
+        unmanaged = tuple(self._params[i][0].grad is not None for i in self._unmanaged)
+        previous, self._status = self._status, (rates, activity, unmanaged)
         return previous != self._status
 
     def _gradient_norms(self, gradients):
@@ -487,6 +489,7 @@ class LayerState:
         self.peak = 0.
         self.streaks = Counter()
         self.pending = False
+        self.partial_zero = Counter()
 
     def tiny(self, norm):
         return norm == 0 or norm < self.peak * 1e-6
@@ -540,6 +543,17 @@ class LayerState:
             self.peak = max(self.peak, norm)
         stalled = eligible and norm > 0 and not changes
         zero = stalled and all(float(monitor._groups[i]["lr"]) == 0 for i in active)
+        # A moving bias can hide a zero-rate weight in the same module.
+        blocked = {i for i in active if eligible and changes and monitor._norms[i] > 0
+                   and not counts[i][1] and float(monitor._groups[i]["lr"]) == 0}
+        self.partial_zero = Counter({i: self.partial_zero[i] + 1 for i in blocked})
+        self.pending |= any(n < 3 for n in self.partial_zero.values())
+        affected = [monitor._names[i] for i in indices if self.partial_zero[i] >= 3]
+        alert("partial_zero_lr", bool(affected),
+              "Learning rate zero with nonzero gradients and no sampled change for three checks: "
+              + ", ".join(affected),
+              "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+              parameters=affected, zero_learning_rate=True)
         self.streaks["zero_lr"] = self.streaks["zero_lr"] + 1 if zero else 0
         zero_lr = self.streaks["zero_lr"] >= 3
         last = f"Last observed change at step {previous}." if previous else "No earlier change observed."
