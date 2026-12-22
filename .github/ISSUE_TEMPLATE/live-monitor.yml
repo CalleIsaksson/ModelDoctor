@@ -46,6 +46,11 @@ body:
       description: Describe the symptom, sampling interval, approximate step count, expected layers, first warning and what you checked. Did a rerun confirm the cause?
     validations:
       required: true
+  - type: input
+    id: setup_time
+    attributes:
+      label: Minutes from install to first warning in your own loop
+      description: Include troubleshooting time. If blocked, say where you stopped.
   - type: textarea
     id: impact
     attributes:

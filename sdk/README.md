@@ -1,29 +1,42 @@
 # Monitor a PyTorch run locally
 
-Use an environment with PyTorch already installed. This beta targets standard eager PyTorch training on one CPU or CUDA device. Install this tested revision directly from GitHub and run the offline demo. The archive is about 21 MB. Only the SDK is installed.
+## First diagnosis
+
+Use an existing Python 3.10+ environment with PyTorch installed. This beta targets standard eager training on one CPU or CUDA device. From any directory, install the pinned SDK from GitHub and run two tiny offline training loops.
 
 ~~~sh
-python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/5c2635f93cd65dca93655b316a253700bc315e8e.zip#subdirectory=sdk"
-python -m modeldoctor_client.demo
+python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/b3a14fd542b25000a4111744671f62d9b453f8a4.zip#subdirectory=sdk"
+python -m modeldoctor_client.demo --reference
 ~~~
 
-If you already cloned the repository, you can instead install from the repository root.
+Look for **step 3, layer encoder** and **Reference check passed**. Run A identifies active layers. In run B the encoder is accidentally disconnected, but the head keeps training. Inspect `detach()` first. The demo needs no downloads after installation, server, account or API key. The archive is about 21 MB. The unrelated PyPI package named `modeldoctor` is a different project.
 
-~~~sh
-python -m pip install ./sdk
-python -m modeldoctor_client.demo
+## Monitor an existing run
+
+Choose one starting point. Put your normal training call inside the context. If your model uses conditional branches, exclude them from your expectations.
+
+~~~python
+import modeldoctor_client as md
+
+# When the first 16 optimizer steps are known to work:
+with md.watch(model, optimizer, learn_steps=16) as monitor:
+    train(model, optimizer)  # replace with your training call
+
+print(monitor.learned_layers)  # local names only
+print(monitor.feedback())     # counts and coverage
 ~~~
 
-Expect two warnings. At epoch 4 the demo sets only the encoder learning rate to zero. At epoch 6 the monitor identifies the encoder and reports its last sampled change at step 3. The head keeps training. At epoch 7 the loss becomes NaN. The demo uses a tiny linear layer and needs no dataset, account, server or API key. The unrelated PyPI package named `modeldoctor` is a different project.
+**Suspect a fault from the start?** Instead use `md.watch(model, optimizer, expected_layers=["encoder"])` with a layer you know should train, or [reuse a healthy run](#learn-which-layers-to-monitor). Plain `watch(model, optimizer)` does not know which layers must train. In a controlled late-fault test it found 12/48 faults, compared with 48/48 using expectations. [Full loop with loss monitoring](#use-your-own-loop)
 
-Run `python -m modeldoctor_client.demo --split` to see a single zero-rate weight group hidden by a moving bias. The demo identifies `encoder.weight` on step 3 and verifies movement after the demo changes the rate. The monitor itself never changes optimizer settings.
+## Choose timing
 
-## Pick a mode
+- **Immediate checks** are the default for expected gradients. Weight changes are sampled. Use `every_n_steps=1` for debugging every optimizer call.
+- **For longer CUDA jobs** try `md.watch(model, optimizer, expected_layers=["encoder"], gradient_batch_size=8, loss_batch_size=16)`. Automatic sampling still computes expected gradient norms on every step. Between weight checks the monitor reads norms in groups, which can delay gradient alerts by up to seven further steps. It cannot retroactively inspect weight changes. Use `monitor.flush()` at epoch boundaries. Closing drains the tail.
+- Gradient buffers accept 1–64 steps. They apply to automatic sampling with declared or learned layers. A deferred alert preserves its measured `step` and reports `delivered_step`. Gradient-only checks report no update fraction. Simultaneous problems may be reported in a different order. Loss buffering is separate and requires `monitor.observe(loss)`.
 
-- **Debugging a problem or running a short job:** start with `every_n_steps=1`. Every optimizer call is checked. This can slow training substantially.
-- **Monitoring a long job:** use `md.watch(model, optimizer, loss_batch_size=16)`. The first 16 steps and a sample of later steps are checked. Loss is buffered. A quiet monitor does not prove that the run is healthy.
+[Timings and alert delay](../research/results/sdk_overhead/WATCH.md) · [Send optional feedback](#try-the-beta-on-your-own-code)
 
-- **Watching a specific layer:** pass `expected_layers=["encoder"]` if that layer should always be active. Automatic mode checks its gradient norm at each optimizer step and samples weight changes. On a small CNN, monitoring all three layers with buffered loss added 25.8% to elapsed time. The same setup without layer expectations added 6.1%. [GPU measurements](../research/results/sdk_overhead/WATCH.md)
+If you already cloned the repository, install with `python -m pip install ./sdk`. Try `python -m modeldoctor_client.demo` for a stalled encoder and NaN loss or `python -m modeldoctor_client.demo --split` for one stalled weight with a moving bias.
 
 ## Learn which layers to monitor
 
@@ -62,14 +75,16 @@ print([name or "<root>" for name, layer in model.named_modules()
        if list(layer.parameters(recurse=False))])
 ~~~
 
-For a model with two linear modules named encoder and head, replace the watch line below with `with md.watch(model, optimizer, every_n_steps=1, expected_layers=["encoder", "head"]) as monitor:`. A declared layer should receive gradients on every step. Omit optional branches from this list. Pass `ignore_layers=["encoder"]` instead when a second optimizer manages the encoder. Reattach after changing the parameter groups, replacing modules or unfreezing previously excluded layers.
+For two always-active linear modules named encoder and head, you can debug every step with `with md.watch(model, optimizer, every_n_steps=1, expected_layers=["encoder", "head"]) as monitor:`. A declared layer should receive gradients on every step. Omit optional branches from this list. Pass `ignore_layers=["encoder"]` instead when a second optimizer manages the encoder. Reattach after changing the parameter groups, replacing modules or unfreezing previously excluded layers.
 
 ## Use your own loop
+
+Replace `encoder` with a module name from your network before running this example.
 
 ~~~python
 import modeldoctor_client as md
 
-with md.watch(model, optimizer, every_n_steps=1) as monitor:
+with md.watch(model, optimizer, expected_layers=["encoder"]) as monitor:
     for epoch in range(1, epochs + 1):
         for inputs, targets in loader:
             optimizer.zero_grad(set_to_none=True)
