@@ -130,6 +130,7 @@ class TrainingMonitor:
         self._closed = False
         self._window = None
         self._dirty_windows = Counter()
+        self._reset_failed = False
         self._scale_drops = self._last_amp_step = self._amp_checks = self._amp_skips = 0
         self._hooks = [optimizer.register_step_pre_hook(self._pre)]
         try:
@@ -226,6 +227,7 @@ class TrainingMonitor:
     def _activation_hook(self, name, channel_dim):
         inactive = 0
         streak = None
+        failed = False
 
         def channels(values, valid):
             nonlocal streak
@@ -262,8 +264,8 @@ class TrainingMonitor:
                     yield from tensors(child, f"{path}[{key!r}]")
 
         def inspect(module, inputs, output):
-            nonlocal inactive
-            if self._closed or self._disabled or not module.training:
+            nonlocal inactive, failed
+            if failed or self._closed or self._disabled or not module.training:
                 return
             if not self._auto and self._steps + 1 < self._next:
                 return
@@ -291,7 +293,10 @@ class TrainingMonitor:
                                 "Check input scale, masks and bias before assuming a dead ReLU.",
                                 layer=name, next_step=self._steps + 1)
             except Exception as error:
-                self._disable(error)
+                failed = True
+                self._check("activation_error", True, f"Activation check stopped ({type(error).__name__}).",
+                            "Check this module's output format. Other layers remain monitored.",
+                            layer=name, next_step=self._steps + 1)
         return inspect
 
     def _finish_window(self):
@@ -325,10 +330,13 @@ class TrainingMonitor:
                                 expected=expected_batches, skips=0, at_update=None)
         if self._disabled:
             return
-        try:
-            self._check_reset()
-        except Exception as error:
-            self._disable(error)
+        if not self._reset_failed:
+            try:
+                self._check_reset()
+            except Exception as error:
+                self._reset_failed = True
+                self._check("reset_check_error", True, f"Gradient reset checks stopped ({type(error).__name__}).",
+                            "Check gradient layout. Other checks remain enabled.", next_step=self._steps + 1)
 
     def _check_reset(self):
         flags, owners = [], []

@@ -167,3 +167,17 @@ class LiveTests(unittest.TestCase):
         self.assertEqual([e["code"] for e in self.events], ["cuda_memory_limit"] * 2)
         self.assertGreater(monitor.summary()["peak_observed_cuda_mib"], threshold)
         self.assertNotIn("peak_observed_cuda_mib", monitor.feedback())
+
+    def test_bad_optional_probe_does_not_disable_optimizer_checks(self):
+        from unittest.mock import patch
+        self.model.add_module("probe", nn.Identity())
+        monitor = self.start(activation_layers="probe")
+        with patch.object(monitor, "_check_reset", side_effect=ValueError("test")):
+            monitor.begin_window()
+        with patch.object(torch.Tensor, "isfinite", side_effect=ValueError("test")):
+            self.model.probe(torch.ones(1))
+        self.opt.param_groups[0]["lr"] = 0.
+        self.steps(3)
+        self.assertEqual([e["code"] for e in self.events],
+                         ["reset_check_error", "activation_error", "partial_zero_lr"])
+        self.assertEqual(monitor.feedback()["optimizer_coverage"], "every_step")
