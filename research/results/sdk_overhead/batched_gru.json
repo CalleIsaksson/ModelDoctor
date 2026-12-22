@@ -1,0 +1,225 @@
+{
+  "sdk": "0.8.0",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "torch": "2.13.0+cu130",
+  "model": "gru",
+  "epochs": 3,
+  "images": 60000,
+  "medians": {
+    "plain": 2.945432250000522,
+    "batched": 3.4769431999993685
+  },
+  "overhead_pct": 18.05,
+  "trials": {
+    "plain": [
+      {
+        "seconds": 2.699359200001709,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 3.191505299999335,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 3.3822540000001027,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      },
+      {
+        "seconds": 2.6642408999996405,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": null
+      }
+    ],
+    "batched": [
+      {
+        "seconds": 3.6538162999986525,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "sdk": "0.8.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 2,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 3.3038091999987955,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "sdk": "0.8.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 2,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 3.6500771999999415,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "sdk": "0.8.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 2,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 3.196575699999812,
+        "final_batch_loss": 0.06517999619245529,
+        "summary": {
+          "sdk": "0.8.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 2,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      }
+    ]
+  },
+  "profile_64_steps": {
+    "plain": {
+      "aten::detach": {
+        "count": 390,
+        "cpu_self_us": 485
+      },
+      "aten::to": {
+        "count": 140,
+        "cpu_self_us": 92
+      },
+      "aten::_to_copy": {
+        "count": 6,
+        "cpu_self_us": 46
+      },
+      "aten::copy_": {
+        "count": 330,
+        "cpu_self_us": 3131
+      },
+      "cudaMemcpyAsync": {
+        "count": 75,
+        "cpu_self_us": 1536
+      },
+      "cudaStreamSynchronize": {
+        "count": 7,
+        "cpu_self_us": 5138
+      },
+      "cudaLaunchKernel": {
+        "count": 2455,
+        "cpu_self_us": 31725
+      },
+      "aten::clone": {
+        "count": 256,
+        "cpu_self_us": 801
+      }
+    },
+    "batched": {
+      "aten::detach": {
+        "count": 760,
+        "cpu_self_us": 1185
+      },
+      "aten::to": {
+        "count": 390,
+        "cpu_self_us": 287
+      },
+      "aten::_to_copy": {
+        "count": 52,
+        "cpu_self_us": 301
+      },
+      "aten::copy_": {
+        "count": 440,
+        "cpu_self_us": 4159
+      },
+      "cudaMemcpyAsync": {
+        "count": 185,
+        "cpu_self_us": 10344
+      },
+      "cudaStreamSynchronize": {
+        "count": 53,
+        "cpu_self_us": 696
+      },
+      "cudaLaunchKernel": {
+        "count": 3034,
+        "cpu_self_us": 37589
+      },
+      "aten::clone": {
+        "count": 320,
+        "cpu_self_us": 1220
+      },
+      "aten::_foreach_norm": {
+        "count": 64,
+        "cpu_self_us": 2596
+      },
+      "aten::stack": {
+        "count": 46,
+        "cpu_self_us": 756
+      }
+    }
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "sdk": "0.7.0",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "torch": "2.13.0+cu130",
+  "model": "cnn",
+  "epochs": 3,
+  "images": 60000,
+  "medians": {
+    "plain": 2.4879406500003824,
+    "batched": 2.857609250000678
+  },
+  "overhead_pct": 14.86,
+  "trials": {
+    "plain": [
+      {
+        "seconds": 2.4946386000010534,
+        "final_batch_loss": 0.03622141107916832,
+        "summary": null
+      },
+      {
+        "seconds": 2.4812426999997115,
+        "final_batch_loss": 0.036052998155355453,
+        "summary": null
+      },
+      {
+        "seconds": 2.7619966000002023,
+        "final_batch_loss": 0.03446264564990997,
+        "summary": null
+      },
+      {
+        "seconds": 2.534133600000132,
+        "final_batch_loss": 0.0394829623401165,
+        "summary": null
+      },
+      {
+        "seconds": 2.4104968999999983,
+        "final_batch_loss": 0.03685697168111801,
+        "summary": null
+      },
+      {
+        "seconds": 2.5300876000001153,
+        "final_batch_loss": 0.036839138716459274,
+        "summary": null
+      },
+      {
+        "seconds": 2.2905415999994148,
+        "final_batch_loss": 0.038065068423748016,
+        "summary": null
+      },
+      {
+        "seconds": 2.4587379999993573,
+        "final_batch_loss": 0.03847937285900116,
+        "summary": null
+      }
+    ],
+    "batched": [
+      {
+        "seconds": 2.7440083999990748,
+        "final_batch_loss": 0.03609602153301239,
+        "summary": {
+          "sdk": "0.7.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.8241018999997323,
+        "final_batch_loss": 0.037572260946035385,
+        "summary": {
+          "sdk": "0.7.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.8865414000010787,
+        "final_batch_loss": 0.03535399213433266,
+        "summary": {
+          "sdk": "0.7.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.9411172999989503,
+        "final_batch_loss": 0.03764311969280243,
+        "summary": {
+          "sdk": "0.7.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.930846699999165,
+        "final_batch_loss": 0.038426101207733154,
+        "summary": {
+          "sdk": "0.7.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.9913442000015493,
+        "final_batch_loss": 0.035727184265851974,
+        "summary": {
+          "sdk": "0.7.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.8286771000002773,
+        "final_batch_loss": 0.03756377100944519,
+        "summary": {
+          "sdk": "0.7.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      },
+      {
+        "seconds": 2.660811100000501,
+        "final_batch_loss": 0.03888843581080437,
+        "summary": {
+          "sdk": "0.7.0",
+          "torch": "2.13.0",
+          "device": "cuda",
+          "interval": "auto",
+          "gradient_batch_size": 8,
+          "pending_gradient_steps": 0,
+          "learn_steps": 0,
+          "learned_layers": 0,
+          "expected_layers": 3,
+          "expected_gradient_checks": 1407,
+          "optimizer_steps": 1407,
+          "sampled_steps": 43,
+          "last_sampled_step": 1377,
+          "max_unchecked_steps": 90,
+          "optimizer_coverage": "sampled",
+          "guidance": "Short faults can fall between checks. Replay with every_n_steps=1.",
+          "amp_checks": 0,
+          "amp_skips": 0,
+          "losses_checked": 1407,
+          "pending_losses": 0,
+          "alerts": {}
+        }
+      }
+    ]
+  },
+  "profile_64_steps": {
+    "plain": {
+      "aten::detach": {
+        "count": 390,
+        "cpu_self_us": 725
+      },
+      "aten::to": {
+        "count": 268,
+        "cpu_self_us": 220
+      },
+      "aten::_to_copy": {
+        "count": 6,
+        "cpu_self_us": 31
+      },
+      "aten::copy_": {
+        "count": 6,
+        "cpu_self_us": 45
+      },
+      "cudaMemcpyAsync": {
+        "count": 7,
+        "cpu_self_us": 136
+      },
+      "cudaStreamSynchronize": {
+        "count": 7,
+        "cpu_self_us": 82
+      },
+      "cudaLaunchKernel": {
+        "count": 2710,
+        "cpu_self_us": 38264
+      }
+    },
+    "batched": {
+      "aten::detach": {
+        "count": 760,
+        "cpu_self_us": 1394
+      },
+      "aten::to": {
+        "count": 518,
+        "cpu_self_us": 433
+      },
+      "aten::_to_copy": {
+        "count": 52,
+        "cpu_self_us": 341
+      },
+      "aten::copy_": {
+        "count": 116,
+        "cpu_self_us": 1165
+      },
+      "cudaMemcpyAsync": {
+        "count": 117,
+        "cpu_self_us": 4442
+      },
+      "cudaStreamSynchronize": {
+        "count": 53,
+        "cpu_self_us": 327
+      },
+      "cudaLaunchKernel": {
+        "count": 3289,
+        "cpu_self_us": 50060
+      },
+      "aten::clone": {
+        "count": 64,
+        "cpu_self_us": 377
+      },
+      "aten::_foreach_norm": {
+        "count": 64,
+        "cpu_self_us": 3116
+      },
+      "aten::stack": {
+        "count": 46,
+        "cpu_self_us": 888
+      }
+    }
+  }
+}

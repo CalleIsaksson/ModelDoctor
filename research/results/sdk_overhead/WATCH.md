@@ -1,5 +1,38 @@
 # Layer monitor on CUDA
 
+## SDK 0.8 · gradient buffering and alert delivery
+
+On an RTX 4060 Ti, PyTorch 2.13.0+cu130, we measured paired plain and monitored runs with alternating order after warmup. Each used all 60,000 MNIST training images for three epochs, AdamW and batches of 128. Each monitored run declared all parameterized layers, checked gradient norms on 1,407 steps, sampled weights on 43 steps and buffered losses in groups of 16. No alerts fired. Each row uses its own plain median. Background development work continued during measurements.
+
+| Mode and raw trials | Pairs | Plain median | Monitored median | Overhead |
+|---|---:|---:|---:|---:|
+| [CNN, SDK 0.7 immediate gradients](v07_cnn.json) | 8 | 2.448 s | 3.091 s | +26.26% |
+| [CNN, buffered gradients](batched_cnn.json) | 8 | 2.488 s | 2.858 s | +14.86% |
+| [MLP, buffered gradients](batched_mlp.json) | 4 | 1.748 s | 2.014 s | +15.24% |
+| [GRU, buffered gradients](batched_gru.json) | 4 | 2.945 s | 3.477 s | +18.05% |
+
+**The 5% goal remains open.** Only the CNN has a matched SDK 0.7 comparison. The buffered CNN used the development build before the version bump, so its metadata still says 0.7.0. Its `batched` mode uses eight-step buffering and grouped reductions. The two optimizations were measured together.
+
+Separate PyTorch Profiler traces cover the first 64 steps, including warmup checks. For the CNN, `cudaStreamSynchronize` counts fell from 92 to 53 (7 plain), and CUDA kernel launches from 3,520 to 3,289 (2,710 plain). The trace shows 64 grouped norm calls in place of 384 individual reductions. These are counts, not a time breakdown. Gradient scalars stay on the device until read together. Threshold and streak logic still runs on the CPU.
+
+### When do users actually see a warning?
+
+[Delivery results](latency.json) compare SDK 0.8 immediate and buffered gradients on the [six controlled scenarios](../silent_layers/README.md), using immediate losses to isolate gradient delivery. All 672 paired replays agreed on the first alert code, layer and measured step, including silent cases. There were 60 controls per scenario with zero alerts. These repeat a small set of injected bugs. They do not measure performance on new projects.
+
+In each of the declared, learned and CUDA late-fault scenarios, all 48 faults were localized. The median first warning arrived on the third affected step in both modes. For the 12 zero-gradient cases per scenario it arrived on the sixth affected step with buffering, three steps later. Short runs flushed the tail on close. A buffer of eight can delay a gradient warning by up to seven further steps. No layer expectations still yielded 12/48. Learning on a faulty start yielded 24/60, versus 60/60 with a healthy reference. Buffered checks cannot reconstruct weight changes retroactively or guarantee alert order across simultaneous faults.
+
+### Reproduce
+
+From the repository root with the SDK installed, CUDA PyTorch, NumPy and the MNIST archive linked below, use these commands. For the first row install the SDK at 272d654 and keep the current benchmark harness.
+
+~~~sh
+python -m research.experiments.profile_watch mnist.npz baseline.json --mode declared
+python -m research.experiments.profile_watch mnist.npz cnn.json --mode batched
+python -m research.experiments.profile_watch mnist.npz mlp.json --mode batched --model mlp --rounds 4
+python -m research.experiments.profile_watch mnist.npz gru.json --mode batched --model gru --rounds 4
+python -m research.experiments.compare_delivery mnist.npz latency.json
+~~~
+
 ## SDK 0.6.0 · cost of checking three CNN layers
 
 [Eight rotated trials per mode](declared_cnn.json) on an RTX 4060 Ti, PyTorch 2.13.0+cu130, AdamW, three epochs, all 60,000 MNIST training images. All monitor modes used a 16-loss buffer. No alerts were recorded. Background development tasks continued during the test.

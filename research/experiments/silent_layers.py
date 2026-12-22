@@ -114,7 +114,7 @@ def healthy_reference(x, y, steps):
     return layers
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mnist")
     parser.add_argument("--interval", type=int, default=None, help="Override automatic monitoring with a block size")
@@ -128,7 +128,7 @@ def main():
     modes.add_argument("--no-expectations", action="store_true", help="Omit expected_layers from the monitor")
     parser.add_argument("--seeds", type=int, nargs="+")
     parser.add_argument("--output", type=Path, help="Save the full report and print the summary")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not 0 <= args.onset < args.steps:
         parser.error("Choose an onset before the last step")
     torch.set_num_threads(1)
@@ -162,6 +162,7 @@ def main():
         print(json.dumps(summary))
     else:
         print(json.dumps(result, indent=2))
+    return result
 
 
 if __name__ == "__main__":

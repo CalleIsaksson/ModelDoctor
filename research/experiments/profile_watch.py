@@ -30,7 +30,7 @@ def main():
     parser.add_argument("mnist")
     parser.add_argument("output", type=Path)
     parser.add_argument("--model", default="cnn", choices=("cnn", "mlp", "gru"))
-    parser.add_argument("--mode", default="declared")
+    parser.add_argument("--mode", choices=("declared", "batched"), default="declared")
     parser.add_argument("--rounds", default=8, type=int)
     args = parser.parse_args()
     torch.set_num_threads(1)

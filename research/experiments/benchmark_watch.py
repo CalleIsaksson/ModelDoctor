@@ -35,9 +35,11 @@ def train(x, y, mode, epochs, kind):
     optimizer = torch.optim.AdamW(model.parameters(), lr=.002)
     objective = nn.CrossEntropyLoss()
     layers = [name for name, layer in model.named_modules() if list(layer.parameters(recurse=False))]
-    options = dict(expected_layers=layers if mode in ("declared", "debug") else (),
+    options = dict(expected_layers=layers if mode in ("declared", "debug", "batched") else (),
                    every_n_steps=1 if mode == "debug" else None,
-                   loss_batch_size=16 if mode in ("buffered", "declared", "debug") else 1)
+                   loss_batch_size=16 if mode in ("buffered", "declared", "debug", "batched") else 1)
+    if mode == "batched":
+        options["gradient_batch_size"] = 8
     torch.cuda.synchronize()
     start = perf_counter()
     with (nullcontext() if mode == "plain" else watch(model, optimizer, **options)) as monitor:
@@ -45,7 +47,7 @@ def train(x, y, mode, epochs, kind):
             for batch in torch.randperm(len(y), device="cuda").split(128):
                 optimizer.zero_grad(set_to_none=True)
                 loss = objective(model(x[batch]), y[batch])
-                if mode in ("watch_loss", "buffered", "declared", "debug"):
+                if mode in ("watch_loss", "buffered", "declared", "debug", "batched"):
                     monitor.observe(loss, epoch=epoch)
                 loss.backward()
                 optimizer.step()
