@@ -21,7 +21,7 @@ def _terminal(event):
 
 
 def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
-          loss_batch_size=1, activation_layers=(), learn_steps=0):
+          loss_batch_size=1, activation_layers=(), learn_steps=0, relu_channel_dims=None):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     By default check the first 16 steps, then sample each 50-step block.
@@ -34,12 +34,12 @@ def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layer
     hooks alone cannot see a loss, a skipped step or an epoch boundary.
     """
     return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers,
-                           loss_batch_size, activation_layers, learn_steps)
+                           loss_batch_size, activation_layers, learn_steps, relu_channel_dims)
 
 
 class TrainingMonitor:
     def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers,
-                 loss_batch_size, activation_layers, learn_steps):
+                 loss_batch_size, activation_layers, learn_steps, relu_channel_dims):
         import torch
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
@@ -126,10 +126,13 @@ class TrainingMonitor:
             self._hooks.append(optimizer.register_step_post_hook(self._post))
             names = [activation_layers] if isinstance(activation_layers, str) else activation_layers
             modules = dict(model.named_modules())
-            for name in set(names):
+            dims = {} if relu_channel_dims is None else dict(relu_channel_dims)
+            for name in set(names) | set(dims):
                 if not name or name not in modules:
                     raise ValueError(f"Unknown activation layer: {name}")
-                self._hooks.append(modules[name].register_forward_hook(self._activation_hook(name)))
+                if name in dims and (type(dims[name]) is not int or not isinstance(modules[name], torch.nn.ReLU)):
+                    raise ValueError("Use integer channel dimensions on named ReLU modules")
+                self._hooks.append(modules[name].register_forward_hook(self._activation_hook(name, dims.get(name))))
         except Exception:
             self.close()
             raise
@@ -210,8 +213,34 @@ class TrainingMonitor:
         if math.isfinite(value):
             self._last_loss = value
 
-    def _activation_hook(self, name):
+    def _activation_hook(self, name, channel_dim):
         inactive = 0
+        streak = None
+
+        def channels(values, valid):
+            nonlocal streak
+            if valid and not -values.ndim <= channel_dim < values.ndim:
+                self._check("invalid_channel_dim", True, "ReLU channel axis outside tensor rank.",
+                            "Use 1 for NCHW or -1 for features on the last axis.",
+                            layer=name, next_step=self._steps + 1)
+                valid = False
+            if not valid:
+                streak = None
+                self._active.discard(("inactive_relu_channels", name))
+                return
+            rows = values.movedim(channel_dim, 0).reshape(values.size(channel_dim), -1)
+            live = rows.ne(0).any(dim=1)
+            if streak is None or streak.shape != live.shape or streak.device != live.device:
+                streak = self._torch.zeros_like(live, dtype=self._torch.int32)
+            streak = (streak + 1).masked_fill_(live, 0)
+            quiet = (streak >= 8).nonzero().flatten()
+            count, total = quiet.numel(), rows.size(0)
+            self._check("inactive_relu_channels", count * 2 >= total,
+                        f"{count}/{total} ReLU channels silent for at least eight checked forwards.",
+                        "Inspect pre-activations, bias and masking. Confirm on representative batches.",
+                        layer=name, next_step=self._steps + 1, inactive_channels=count, channels=total,
+                        example_indices=quiet[:8].tolist())
+
 
         def tensors(value, path="output"):
             if self._torch.is_tensor(value):
@@ -235,6 +264,8 @@ class TrainingMonitor:
                             layer=name, next_step=self._steps + 1)
                 if not leaves:
                     inactive = 0
+                    if channel_dim is not None:
+                        channels(None, False)
                     return
                 bad = [path for path, values in leaves if not values.isfinite().all().item()]
                 self._check("non_finite_activation", bool(bad),
@@ -244,6 +275,8 @@ class TrainingMonitor:
                 if isinstance(module, self._torch.nn.ReLU):
                     values = leaves[0][1]
                     inactive = inactive + 1 if not bad and not values.ne(0).any().item() else 0
+                    if channel_dim is not None:
+                        channels(values, not bad and not inactive)
                     self._check("inactive_relu", inactive >= 3, "All outputs zero on three checked forwards.",
                                 "Check input scale, masks and bias before assuming a dead ReLU.",
                                 layer=name, next_step=self._steps + 1)

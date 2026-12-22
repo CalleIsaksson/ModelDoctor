@@ -118,3 +118,25 @@ class LiveTests(unittest.TestCase):
                 self.assertEqual(monitor.feedback()["amp_skips"], 6)
                 self.assertEqual(monitor.feedback()["amp_checks"], 7)
                 self.assertEqual(monitor.summary()["optimizer_steps"], 1)
+
+    def test_partial_relu_channels_with_recovery_and_moving_sparsity(self):
+        self.model.add_module("relu", nn.ReLU())
+        self.start(relu_channel_dims={"relu": 1})
+        values = torch.tensor([1., -1., 1., -1.]).reshape(1, 4, 1, 1)
+        for i in range(10):
+            self.model.relu(values.roll(i, 1))
+        self.assertFalse(self.events)
+        for _ in range(2):
+            self.model.relu(torch.ones_like(values))
+            for _ in range(10):
+                self.model.relu(values)
+        self.assertEqual([e["code"] for e in self.events], ["inactive_relu_channels"] * 2)
+        self.assertEqual(self.events[0]["example_indices"], [1, 3])
+
+    def test_whole_relu_and_invalid_axis(self):
+        self.model.add_module("relu", nn.ReLU())
+        self.start(relu_channel_dims={"relu": -1})
+        for _ in range(10):
+            self.model.relu(torch.zeros(3, 5))
+        self.model.relu(torch.ones(()))
+        self.assertEqual([e["code"] for e in self.events], ["inactive_relu", "invalid_channel_dim"])
