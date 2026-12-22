@@ -66,3 +66,31 @@ class LiveTests(unittest.TestCase):
         self.assertEqual([e["code"] for e in self.events], ["non_finite_activation"] * 2)
         self.assertEqual(self.events[0]["output_paths"], ["output['state'][0]", "output['state'][1][0]"])
         self.assertEqual(self.events[0]["next_step"], 23)
+
+    def test_accumulation_detects_early_missing_extra_and_short_tail(self):
+        with self.start() as monitor:
+            for epoch, (count, updates) in enumerate([(2, (1,)), (2, (2,)), (2, ()), (1, (1,)), (2, (1, 2))]):
+                self.opt.zero_grad()
+                monitor.begin_window(epoch=epoch, expected_batches=count)
+                for i in range(1, count + 1):
+                    loss = self.model(torch.ones(1, 2)).sum() / count
+                    monitor.observe(loss, epoch=epoch)
+                    loss.backward()
+                    if i in updates:
+                        self.opt.step()
+        self.assertEqual([(e["epoch"], e["optimizer_calls"], e["batches_at_update"]) for e in self.events],
+                         [(0, 1, 1), (2, 0, None), (4, 2, 2)])
+
+    def test_no_window_alert_on_training_exception(self):
+        with self.assertRaises(RuntimeError), self.start() as monitor:
+            monitor.begin_window(expected_batches=2)
+            raise RuntimeError("interrupted")
+        self.assertFalse(self.events)
+
+    def test_residual_gradients_even_after_warmup(self):
+        monitor = self.start()
+        self.steps(22)
+        for _ in range(3):
+            monitor.begin_window()
+            self.opt.step()
+        self.assertEqual(self.events[0]["layers"], ["<root>"])

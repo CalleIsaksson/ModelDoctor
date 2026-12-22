@@ -117,7 +117,9 @@ class TrainingMonitor:
         self._counts = Counter()
         self._last_alert = None
         self._closed = False
-        self._dirty_windows = self._scale_drops = self._last_amp_step = 0
+        self._window = None
+        self._dirty_windows = Counter()
+        self._scale_drops = self._last_amp_step = 0
         self._hooks = [optimizer.register_step_pre_hook(self._pre)]
         try:
             self._hooks.append(optimizer.register_step_post_hook(self._post))
@@ -248,27 +250,61 @@ class TrainingMonitor:
                 self._disable(error)
         return inspect
 
-    def begin_window(self, *, epoch=None):
-        """Call after the expected reset, once per intended accumulation window."""
+    def _finish_window(self):
+        window, self._window = self._window, None
+        if window is None or self._disabled:
+            return
+        batches = self._observations - window["start"]
+        updates = self._steps - window["step"]
+        expected = window["expected"]
+        attempts = updates + window["skips"]
+        wrong = batches != expected or attempts != 1 or window["at_update"] != expected
+        self._check("accumulation_mismatch", wrong,
+                    f"Expected {expected} microbatches then one update. Observed {batches} losses, "
+                    f"{updates} optimizer calls and {window['skips']} AMP skips.",
+                    "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+                    recorded=(window["epoch"], self._observations), expected_batches=expected,
+                    observed_batches=batches, optimizer_calls=updates, batches_at_update=window["at_update"])
+
+    def begin_window(self, *, epoch=None, expected_batches=None):
+        """Call after each intended reset. With a target, observe one loss per microbatch."""
         if self._closed:
             raise RuntimeError("Monitor is closed")
+        if expected_batches is not None and (type(expected_batches) is not int or expected_batches < 1):
+            raise ValueError("expected_batches must be a positive integer")
+        if epoch is not None and (type(epoch) is not int or epoch < 0):
+            raise ValueError("epoch must be a nonnegative integer")
+        self._finish_window()
         self._epoch = epoch
-        if self._disabled or self._steps + 1 < self._next:
+        if expected_batches is not None:
+            self._window = dict(start=self._observations, step=self._steps, epoch=epoch,
+                                expected=expected_batches, skips=0, at_update=None)
+        if self._disabled:
             return
-        flags = []
-        for (p, offsets), group in zip(self._params, self._groups):
+        try:
+            self._check_reset()
+        except Exception as error:
+            self._disable(error)
+
+    def _check_reset(self):
+        flags, owners = [], []
+        for i, ((p, offsets), group) in enumerate(zip(self._params, self._groups)):
             if group is None or p.grad is None or p.grad.layout != self._torch.strided:
                 continue
             grad = p.grad.detach()
             sample = (grad.view(-1).index_select(0, offsets) if grad.is_contiguous()
                       else grad[self._torch.unravel_index(offsets, grad.shape)])
             flags.append(sample.ne(0).any())
-        dirty = bool(flags) and self._torch.stack(flags).any().item()
-        self._dirty_windows = self._dirty_windows + 1 if dirty else 0
-        self._check("gradient_carryover", self._dirty_windows >= 3,
-                    "Nonzero gradients at the start of three sampled update windows.",
+            owners.append(self._names[i].rpartition(".")[0] or "<root>")
+        dirty = set()
+        if flags:
+            dirty.update(layer for layer, flag in zip(owners, self._torch.stack(flags).tolist()) if flag)
+        self._dirty_windows = Counter({layer: self._dirty_windows[layer] + 1 for layer in dirty})
+        layers = sorted(layer for layer, count in self._dirty_windows.items() if count >= 3)
+        self._check("gradient_carryover", bool(layers),
+                    "Nonzero gradients at three successive window starts in " + ", ".join(layers) + ".",
                     "Check zero_grad() before the first backward in each accumulation window.",
-                    next_step=self._steps + 1)
+                    layers=layers, next_step=self._steps + 1)
 
     def observe_amp(self, before_scale, after_scale):
         """Report scaler changes after each GradScaler update for a single optimizer."""
@@ -276,6 +312,9 @@ class TrainingMonitor:
             raise RuntimeError("Monitor is closed")
         skipped = before_scale > after_scale and self._steps == self._last_amp_step
         self._last_amp_step = self._steps
+        if skipped and self._window is not None:
+            self._window["skips"] += 1
+            self._window["at_update"] = self._observations - self._window["start"]
         self._scale_drops = self._scale_drops + 1 if skipped else 0
         self._check("amp_skips", self._scale_drops >= 3,
                     "Three consecutive scale drops without an optimizer step.",
@@ -350,6 +389,8 @@ class TrainingMonitor:
 
     def _pre(self, optimizer, args, kwargs):
         self._steps += 1
+        if self._window is not None:
+            self._window["at_update"] = self._observations - self._window["start"]
         self._expecting = False
         self._before = None
         if self._disabled:
@@ -482,6 +523,7 @@ class TrainingMonitor:
             self._required_params.clear()
             self._before = None
             self.flush()
+            self._finish_window()
             self._check_expected()
         return self.summary()
 
@@ -490,6 +532,7 @@ class TrainingMonitor:
 
     def __exit__(self, kind, value, traceback):
         if kind is not None:
+            self._window = None
             self._expecting = False
         self.close()
 
