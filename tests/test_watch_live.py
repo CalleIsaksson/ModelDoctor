@@ -48,3 +48,21 @@ class LiveTests(unittest.TestCase):
         event, = self.events
         self.assertEqual((event["code"], event["step"], event["parameters"]),
                          ("missing_optimizer_params", 21, ["weight"]))
+
+    def test_nested_nonfinite_activation_between_weight_checks(self):
+        class Outputs(nn.Module):
+            def forward(self, x):
+                return {"state": (x, [x + 1]), "flag": True}
+
+        self.model.add_module("outputs", Outputs())
+        self.start(activation_layers="outputs")
+        self.steps(22)
+        layer = self.model.outputs
+        layer.eval()
+        layer(torch.tensor(float("nan")))
+        layer.train()
+        for value in (1., float("inf"), float("nan"), 1., float("nan")):
+            layer(torch.tensor(value))
+        self.assertEqual([e["code"] for e in self.events], ["non_finite_activation"] * 2)
+        self.assertEqual(self.events[0]["output_paths"], ["output['state'][0]", "output['state'][1][0]"])
+        self.assertEqual(self.events[0]["next_step"], 23)

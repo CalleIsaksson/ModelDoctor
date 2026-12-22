@@ -210,25 +210,38 @@ class TrainingMonitor:
     def _activation_hook(self, name):
         inactive = 0
 
+        def tensors(value, path="output"):
+            if self._torch.is_tensor(value):
+                if value.numel():
+                    yield path, value.detach()
+            elif isinstance(value, (tuple, list, dict)):
+                entries = value.items() if isinstance(value, dict) else enumerate(value)
+                for key, child in entries:
+                    yield from tensors(child, f"{path}[{key!r}]")
+
         def inspect(module, inputs, output):
             nonlocal inactive
-            if self._closed or self._disabled or not module.training or self._steps + 1 < self._next:
+            if self._closed or self._disabled or not module.training:
+                return
+            if not self._auto and self._steps + 1 < self._next:
                 return
             try:
-                if not self._torch.is_tensor(output):
-                    self._check("unsupported_output", True, "Activation check requires one tensor.",
-                                "Select a module with a single tensor output.", layer=name)
+                leaves = list(tensors(output))
+                self._check("unsupported_output", not leaves, "No nonempty activation tensor.",
+                            "Select a module returning tensors or nested tuples, lists or dictionaries.",
+                            layer=name, next_step=self._steps + 1)
+                if not leaves:
+                    inactive = 0
                     return
-                values = output.detach()
-                if not values.numel():
-                    return
-                finite, any_nonzero = self._torch.stack([values.isfinite().all(), values.ne(0).any()]).tolist()
-                self._check("non_finite_activation", not finite, "Non-finite forward output.",
+                bad = [path for path, values in leaves if not values.isfinite().all().item()]
+                self._check("non_finite_activation", bool(bad),
+                            "Non-finite forward output in " + ", ".join(bad) + ".",
                             "Inspect this module's inputs and replay in FP32.", layer=name,
-                            next_step=self._steps + 1)
+                            output_paths=bad, next_step=self._steps + 1)
                 if isinstance(module, self._torch.nn.ReLU):
-                    inactive = inactive + 1 if finite and not any_nonzero else 0
-                    self._check("inactive_relu", inactive >= 3, "All outputs zero on three sampled forwards.",
+                    values = leaves[0][1]
+                    inactive = inactive + 1 if not bad and not values.ne(0).any().item() else 0
+                    self._check("inactive_relu", inactive >= 3, "All outputs zero on three checked forwards.",
                                 "Check input scale, masks and bias before assuming a dead ReLU.",
                                 layer=name, next_step=self._steps + 1)
             except Exception as error:
