@@ -21,7 +21,8 @@ def _terminal(event):
 
 
 def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
-          loss_batch_size=1, activation_layers=(), learn_steps=0, relu_channel_dims=None):
+          loss_batch_size=1, activation_layers=(), learn_steps=0, relu_channel_dims=None,
+          cuda_memory_limit_mib=None):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     By default check the first 16 steps, then sample each 50-step block.
@@ -34,12 +35,13 @@ def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layer
     hooks alone cannot see a loss, a skipped step or an epoch boundary.
     """
     return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers,
-                           loss_batch_size, activation_layers, learn_steps, relu_channel_dims)
+                           loss_batch_size, activation_layers, learn_steps, relu_channel_dims,
+                           cuda_memory_limit_mib)
 
 
 class TrainingMonitor:
     def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers,
-                 loss_batch_size, activation_layers, learn_steps, relu_channel_dims):
+                 loss_batch_size, activation_layers, learn_steps, relu_channel_dims, cuda_memory_limit_mib):
         import torch
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
@@ -100,7 +102,15 @@ class TrainingMonitor:
         # Learn only fully managed layers, never a branch owned by another optimizer.
         self._candidates = {name for name, indices in self._layers.items()
                             if all(self._groups[i] is not None for i in indices)} if learn_steps else set()
-        self._device_type = next(iter(devices)).type
+        self._device = next(iter(devices))
+        self._device_type = self._device.type
+        if cuda_memory_limit_mib is not None:
+            if self._device_type != "cuda":
+                raise ValueError("cuda_memory_limit_mib requires a CUDA model")
+            if type(cuda_memory_limit_mib) not in (int, float) or not math.isfinite(cuda_memory_limit_mib) or cuda_memory_limit_mib <= 0:
+                raise ValueError("Use a positive finite CUDA allocation limit in MiB")
+        self._memory_limit = cuda_memory_limit_mib
+        self._memory_peak = None
         self._status = self._last_sample = None
         self._max_gap = 0
         self._states = {name: LayerState() for name in self._layers}
@@ -436,8 +446,24 @@ class TrainingMonitor:
             state.peak = max(state.peak, norm)
         return False
 
+    def _check_memory(self):
+        try:
+            allocated = self._torch.cuda.memory_allocated(self._device) / (1024 ** 2)
+            self._memory_peak = max(allocated, self._memory_peak or 0.)
+            limit = self._memory_limit
+            self._check("cuda_memory_limit", allocated >= limit,
+                        f"PyTorch allocations reached {allocated:.1f} MiB (budget {limit:g} MiB).",
+                        "Check retained tensors and batch size. Compare memory across equivalent batches.",
+                        allocated_mib=allocated, limit_mib=limit)
+        except Exception as error:
+            self._memory_limit = None
+            self._check("cuda_memory_error", True, f"Memory checks stopped ({type(error).__name__}).",
+                        "Verify CUDA allocator support. Other checks remain enabled.")
+
     def _pre(self, optimizer, args, kwargs):
         self._steps += 1
+        if self._memory_limit is not None:
+            self._check_memory()
         if self._window is not None:
             self._window["at_update"] = self._observations - self._window["start"]
         self._expecting = False
@@ -556,7 +582,8 @@ class TrainingMonitor:
 
     def summary(self):
         """Return bounded, JSON-safe counters and the latest notification."""
-        return {"optimizer_steps": self._steps, "sampled_steps": self._samples,
+        return {"peak_observed_cuda_mib": self._memory_peak,
+                "optimizer_steps": self._steps, "sampled_steps": self._samples,
                 "last_sampled_step": self._last_sample,
                 "loss_observations": self._observations, "alerts": dict(self._counts),
                 "last_alert": deepcopy(self._last_alert)}

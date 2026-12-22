@@ -140,3 +140,30 @@ class LiveTests(unittest.TestCase):
             self.model.relu(torch.zeros(3, 5))
         self.model.relu(torch.ones(()))
         self.assertEqual([e["code"] for e in self.events], ["inactive_relu", "invalid_channel_dim"])
+
+    def test_cuda_memory_rejects_cpu_before_hooks(self):
+        with self.assertRaisesRegex(ValueError, "CUDA model"):
+            self.start(cuda_memory_limit_mib=100)
+        self.assertFalse(self.opt._optimizer_step_pre_hooks)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA hardware required")
+    def test_cuda_memory_budget_rearms_on_device(self):
+        self.model = self.model.cuda()
+        self.opt = torch.optim.SGD(self.model.parameters(), lr=.01)
+        device = self.model.weight.device
+        # Initialize cuBLAS workspaces before measuring the steady-state budget.
+        self.model(torch.ones(1, 2, device=device)).sum().backward()
+        self.opt.step()
+        threshold = torch.cuda.memory_allocated(device) / 2**20 + 4
+        with self.start(cuda_memory_limit_mib=threshold) as monitor:
+            for _ in range(2):
+                block = torch.empty(3 * 2**20, device=device, dtype=torch.float32)
+                for _ in range(2):
+                    self.opt.zero_grad()
+                    self.model(torch.ones(1, 2, device=device)).sum().backward()
+                    self.opt.step()
+                del block
+                self.opt.step()
+        self.assertEqual([e["code"] for e in self.events], ["cuda_memory_limit"] * 2)
+        self.assertGreater(monitor.summary()["peak_observed_cuda_mib"], threshold)
+        self.assertNotIn("peak_observed_cuda_mib", monitor.feedback())
