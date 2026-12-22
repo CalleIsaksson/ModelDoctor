@@ -44,7 +44,7 @@ class Network(nn.Module):
         return self.head(h.tanh())
 
 
-def trial(x, y, kind, seed, case, interval, steps, onset, log=None, *, declare=True, learn_steps=0, reference=None):
+def trial(x, y, kind, seed, case, interval, steps, onset, log=None, *, declare=True, learn_steps=0, reference=None, gradient_batch_size=1):
     torch.manual_seed(seed)
     net = Network(kind).to(x.device)
     if case == 'intentional_freeze':
@@ -55,6 +55,12 @@ def trial(x, y, kind, seed, case, interval, steps, onset, log=None, *, declare=T
     opt = torch.optim.SGD(groups, lr=.02)
     other = torch.optim.SGD(net.encoder.parameters(), lr=.02) if case == "other_optimizer" else None
     events = []
+    position = 0
+
+    def record(event):
+        events.append(dict(event, received=position))
+
+    options = {} if gradient_batch_size == 1 else {"gradient_batch_size": gradient_batch_size}
     # In all ordinary runs both layers are expected to train, including healthy controls.
     ignored = ["encoder"] if other else []
     expected = ["head"] if case in ("intentional_freeze", "other_optimizer") else ["head", "encoder"]
@@ -66,8 +72,9 @@ def trial(x, y, kind, seed, case, interval, steps, onset, log=None, *, declare=T
         expected = reference[kind, policy]
     with watch(net, opt, every_n_steps=interval, expected_layers=expected,
                learn_steps=learn_steps,
-               ignore_layers=ignored, on_alert=events.append) as monitor:
+               ignore_layers=ignored, on_alert=record, **options) as monitor:
         for index in range(steps):
+            position = index + 1
             active_case = case if index >= onset else "normal"
             if active_case == "frozen":
                 net.encoder.requires_grad_(False)
@@ -91,7 +98,8 @@ def trial(x, y, kind, seed, case, interval, steps, onset, log=None, *, declare=T
     correct = ((first.get("step") or 0) > onset and first.get("code") == FAULTS.get(case) and first.get("layer") == "encoder"
                and (case != "zero_lr" or first.get("zero_learning_rate") is True))
     return dict(model=kind, seed=seed, case=case, first=first.get("code"), layer=first.get("layer"),
-                step=first.get("step"), correct=correct if case in FAULTS else not events,
+                step=first.get("step"), received=first.get("received"),
+                correct=correct if case in FAULTS else not events,
                 alerts=len(events), learned=monitor.learned_layers)
 
 
@@ -110,6 +118,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mnist")
     parser.add_argument("--interval", type=int, default=None, help="Override automatic monitoring with a block size")
+    parser.add_argument("--gradient-batch-size", type=int, default=1)
     parser.add_argument("--steps", type=int, default=160)
     parser.add_argument("--onset", type=int, default=0, help="Healthy steps before injection")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
@@ -130,18 +139,20 @@ def main():
     seeds = args.seeds or ((61, 71, 83, 97) if args.onset else (11, 23, 37, 53))
     reference = healthy_reference(x, y, args.reference_steps) if args.reference_steps else None
     rows = [trial(x, y, kind, seed, case, args.interval, args.steps, args.onset, declare=not args.no_expectations,
-                  learn_steps=args.learn_steps, reference=reference)
+                  learn_steps=args.learn_steps, reference=reference, gradient_batch_size=args.gradient_batch_size)
             for kind in ("mlp", "cnn", "gru") for seed in seeds
             for case in (*FAULTS, *CONTROLS)
             if not args.onset or case != "omitted"]
     faults = [row for row in rows if row["case"] in FAULTS]
     controls = [row for row in rows if row["case"] in CONTROLS]
     delays = [row["step"] for row in faults if row["correct"]]
-    summary = dict(faults=len(faults), detected=sum(bool(r["alerts"]) for r in faults),
+    latency = [row["received"] - args.onset for row in faults if row["correct"]]
+    summary = dict(median_affected_steps=median(latency) if latency else None,
+                   max_affected_steps=max(latency, default=None), faults=len(faults), detected=sum(bool(r["alerts"]) for r in faults),
                    first_correct_and_localized=len(delays), median_step=median(delays) if delays else None,
                    controls=len(controls), false_alerts=sum(bool(r["alerts"]) for r in controls),
                    misses_by_case=Counter(r["case"] for r in rows if not r["correct"]))
-    result = dict(torch=torch.__version__, device=args.device, declared=not (args.no_expectations or args.learn_steps or reference),
+    result = dict(torch=torch.__version__, gradient_batch_size=args.gradient_batch_size, device=args.device, declared=not (args.no_expectations or args.learn_steps or reference),
                   reference_steps=args.reference_steps,
                   reference={f"{k}/{p}": v for (k, p), v in (reference or {}).items()},
                   learn_steps=args.learn_steps,
