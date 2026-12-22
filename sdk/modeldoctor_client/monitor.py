@@ -14,6 +14,8 @@ def _terminal(event):
         where = f"epoch {event['epoch']}, {where}"
     if "next_step" in event:
         where = f"before optimizer step {event['next_step']}"
+    if event.get("delivered_step", event["step"]) != event["step"]:
+        where += f", delivered at step {event['delivered_step']}"
     if event.get("layer"):
         where += f", layer {event['layer']}"
     print(f"[ModelDoctor | {where}] {event['message']}\nNext: {event['check']}",
@@ -22,13 +24,14 @@ def _terminal(event):
 
 def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
           loss_batch_size=1, activation_layers=(), learn_steps=0, relu_channel_dims=None,
-          cuda_memory_limit_mib=None):
+          cuda_memory_limit_mib=None, gradient_batch_size=1):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     By default check the first 16 steps, then sample each 50-step block.
     Declared layers get a gradient norm check at every step in auto mode.
-    This can synchronize CUDA. Changes in gradient or zero-rate status
-    trigger extra weight checks.
+    With gradient_batch_size > 1, check intermediate norms in groups.
+    This can delay their warnings by up to gradient_batch_size - 1 steps.
+    It does not retroactively sample weights when a norm changes.
     Set every_n_steps explicitly to use fixed-size blocks from the start.
     Use learn_steps to infer active layers from a known-good start.
     Call observe(loss, epoch=...) on every loss you want checked. Optimizer
@@ -36,16 +39,21 @@ def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layer
     """
     return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers,
                            loss_batch_size, activation_layers, learn_steps, relu_channel_dims,
-                           cuda_memory_limit_mib)
+                           cuda_memory_limit_mib, gradient_batch_size)
 
 
 class TrainingMonitor:
     def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers,
-                 loss_batch_size, activation_layers, learn_steps, relu_channel_dims, cuda_memory_limit_mib):
+                 loss_batch_size, activation_layers, learn_steps, relu_channel_dims, cuda_memory_limit_mib,
+                 gradient_batch_size):
         import torch
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
             raise ValueError("loss_batch_size must be an integer from 1 to 256")
+        if type(gradient_batch_size) is not int or not 1 <= gradient_batch_size <= 64:
+            raise ValueError("gradient_batch_size must be an integer from 1 to 64")
+        self._gradient_batch_size = gradient_batch_size
+        self._deferred = []
         self._batch_size = loss_batch_size
         self._pending = []
         self._auto = interval is None
@@ -162,6 +170,9 @@ class TrainingMonitor:
         if "next_step" in event:
             event["step"] = None
             event["epoch"] = None
+        if "measured_step" in event:
+            event["delivered_step"] = self._steps
+            event["step"] = event.pop("measured_step")
         if "recorded" in event:
             event["epoch"], event["observation"] = event.pop("recorded")
         self._last_alert = event
@@ -208,7 +219,12 @@ class TrainingMonitor:
             self._loss(float(loss.detach().item() if tensor else loss), epoch, self._observations)
 
     def flush(self):
-        """Check all pending losses, retaining original epoch and observation numbers."""
+        """Check pending gradient and loss measurements at their original positions."""
+        if self._deferred:
+            try:
+                self._drain_gradients()
+            except Exception as error:
+                self._disable(error)
         if self._pending:
             batch, self._pending = self._pending, []
             values = self._torch.stack([item[0] for item in batch]).tolist()
@@ -426,14 +442,52 @@ class TrainingMonitor:
         previous, self._status = self._status, (rates, activity, unmanaged)
         return previous != self._status
 
-    def _gradient_norms(self, gradients):
+    def _device_norms(self, gradients):
+        # Keep scalar reductions on device. Never keep .grad storage across steps.
         torch = self._torch
         if any(g.layout != torch.strided for g in gradients):
             raise ValueError("Sparse gradients are unsupported")
-        return torch.stack([
-            torch.linalg.vector_norm(g, dtype=torch.float64 if g.dtype == torch.float64 else torch.float32)
-            for g in gradients
-        ]).tolist()
+        if (self._device_type == "cuda" and hasattr(torch, "_foreach_norm")
+                and all(g.dtype == torch.float32 and g.is_contiguous() for g in gradients)):
+            try:
+                return torch._foreach_norm(gradients)
+            except (TypeError, NotImplementedError):
+                pass  # Some builds expose the helper without this kernel.
+        return [torch.linalg.vector_norm(g, dtype=torch.float64 if g.dtype == torch.float64 else torch.float32)
+                for g in gradients]
+
+    def _gradient_norms(self, gradients):
+        return self._torch.stack(self._device_norms(gradients)).tolist()
+
+    def _defer_gradients(self):
+        gradients, spans = [], []
+        for name, params in self._required_params.items():
+            start = len(gradients)
+            for p in params:
+                g = p.grad
+                if p.requires_grad and g is not None:
+                    gradients.append(g.detach() if g.requires_grad else g)
+            if len(gradients) > start:
+                spans.append((name, start, len(gradients)))
+        if gradients:
+            self._deferred.append((self._steps, self._epoch, self._observations,
+                                   spans, self._device_norms(gradients)))
+        self._gradient_steps += 1
+        if len(self._deferred) >= self._gradient_batch_size:
+            self._drain_gradients()
+
+    def _drain_gradients(self):
+        if not self._deferred:
+            return
+        batch, self._deferred = self._deferred, []
+        values = self._torch.stack([v for *_, row in batch for v in row]).tolist()
+        offset = 0
+        for step, epoch, obs, spans, row in batch:
+            for name, start, stop in spans:
+                norm = math.hypot(*values[offset + start:offset + stop])
+                state = self._states[name]
+                state.inspect_norm(self, name, norm, step, epoch, obs)
+            offset += len(row)
 
     def _gradient_changed(self):
         # A tensor can still be present after its values have collapsed.
@@ -483,9 +537,15 @@ class TrainingMonitor:
             if self._steps > self._learn_steps and self._steps < self._next and not changed:
                 if not self._auto or not self._required_params:
                     return
+                if self._gradient_batch_size > 1:
+                    self._defer_gradients()
+                    return
                 if not self._gradient_changed():
                     self._gradient_steps += 1
                     return
+            # Process buffered steps in order before a synchronous weight check.
+            if self._deferred:
+                self._drain_gradients()
             if self._steps >= self._regular:
                 n = self._interval
                 if n == 1 or (self._auto and self._steps < 16):
@@ -551,6 +611,7 @@ class TrainingMonitor:
                     "Use a standard eager optimizer with dense gradients and fixed parameter groups.")
         # PyTorch is iterating the hooks. Only remove them during close().
         self._disabled = True
+        self._deferred.clear()
         self._before = None
         self._expecting = False
 
@@ -579,6 +640,7 @@ class TrainingMonitor:
             hint += " Use expected_layers to check for frozen or disconnected layers."
         return dict(sdk=__version__, torch=str(self._torch.__version__).split("+")[0],
                     device=self._device_type, interval="auto" if self._auto else self._interval,
+                    gradient_batch_size=self._gradient_batch_size, pending_gradient_steps=len(self._deferred),
                     learn_steps=self._learn_steps, learned_layers=len(self._learned_layers),
                     expected_layers=len(self._expected), expected_gradient_checks=self._gradient_steps,
                     optimizer_steps=self._steps,
@@ -634,6 +696,26 @@ class LayerState:
 
     def tiny(self, norm):
         return norm == 0 or norm < self.peak * 1e-6
+
+    def inspect_norm(self, monitor, layer, norm, step, epoch, observation):
+        """Replay a gradient-only check without inventing a weight measurement."""
+        good = math.isfinite(norm)
+        tiny = good and self.tiny(norm)
+        key = "vanishing_gradients"
+        self.streaks[key] = self.streaks[key] + 1 if tiny else 0
+        if good:
+            self.peak = max(self.peak, norm)
+        if (good and not tiny and (key, layer) not in monitor._active
+                and ("non_finite_grad_norm", layer) not in monitor._active):
+            return
+        details = dict(layer=layer, measured_step=step, recorded=(epoch, observation),
+                       gradients_present=True, grad_norm=norm if good else None,
+                       last_update_step=self.last_update, sampled_values=0, update_fraction=None)
+        monitor._check("non_finite_grad_norm", not good, "Non-finite gradient norm.",
+                       "Inspect the backward pass, loss scaling and this layer's inputs.", **details)
+        monitor._check(key, self.streaks[key] >= 3,
+                       "Gradients were zero or very small relative to this layer's peak at three steps.",
+                       "Inspect activation saturation, masking and loss scaling.", **details)
 
     def inspect(self, monitor, layer, indices, counts):
         self.pending = False

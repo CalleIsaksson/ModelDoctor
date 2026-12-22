@@ -16,7 +16,7 @@ from .gradient_reset_probe import RESET_COLUMNS
 from .step_probe import PROBE_COLUMNS
 from .monitor import watch
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 CURVES = ("train_loss", "val_loss", "train_acc", "val_acc")
 SIGNALS = ("large_weight_count", "acc_gap_too_big", "loss_oscillation", "dying_relu",
     "gradient_vanish", "gradient_explode", "decrease_acc_count", "increase_loss_count",

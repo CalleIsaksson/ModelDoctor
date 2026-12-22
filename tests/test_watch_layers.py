@@ -263,3 +263,64 @@ class LayerTests(unittest.TestCase):
                        dict(learn_steps=4, expected_layers="encoder")):
             with self.assertRaises(ValueError):
                 watch(self.model, self.opt, **kwargs)
+
+    def test_batch_keeps_gradient_step_and_reports_delivery(self):
+        for device in (["cpu", "cuda"] if torch.cuda.is_available() else ["cpu"]):
+            with self.subTest(device=device):
+                model = nn.Linear(2, 1, bias=False).to(device)
+                opt = torch.optim.SGD(model.parameters(), lr=.01)
+                events = []
+                with watch(model, opt, expected_layers="<root>", gradient_batch_size=8,
+                           on_alert=events.append) as m:
+                    model.weight.grad = torch.ones_like(model.weight)
+                    for i in range(1, 25):
+                        m.observe(1., epoch=i)
+                        model.weight.grad.fill_(0. if 17 <= i <= 19 else 1.)
+                        opt.step()
+                        if i < 24:
+                            self.assertFalse(events)
+                event, = events
+                self.assertEqual((event["step"], event["delivered_step"]), (19, 24))
+                self.assertEqual((event["observation"], event["epoch"]), (19, 19))
+                self.assertEqual(event["code"], "vanishing_gradients")
+                self.assertIsNone(event["update_fraction"])
+                self.assertEqual(m.feedback()["expected_gradient_checks"], 24)
+
+    def test_gradient_tail_flush_recovery_and_close(self):
+        with watch(self.model, self.opt, expected_layers="encoder", gradient_batch_size=16,
+                   on_alert=self.events.append) as m:
+            self.steps(16)
+            self.steps(3, 0.)
+            self.assertEqual(m.feedback()["pending_gradient_steps"], 3)
+            m.flush()
+            self.assertEqual(len(self.events), 1)
+            self.steps(1)
+            self.steps(3, 0.)
+        self.assertEqual([event["step"] for event in self.events], [19, 23])
+        self.assertEqual(m.feedback()["pending_gradient_steps"], 0)
+
+    def test_gradient_batch_preserves_order_at_weight_check(self):
+        with watch(self.model, self.opt, expected_layers="encoder", gradient_batch_size=16,
+                   on_alert=self.events.append):
+            self.steps(16)
+            self.steps(2, 0.)
+            self.opt.param_groups[1]["lr"] = 0.
+            self.steps(1, 0.)
+        self.assertEqual(self.events[0]["step"], 19)
+        self.assertEqual(self.events[0]["code"], "vanishing_gradients")
+
+    def test_invalid_gradient_buffer(self):
+        for size in (0, 65, True, 1.5):
+            with self.assertRaises(ValueError):
+                watch(self.model, self.opt, gradient_batch_size=size)
+
+    def test_buffered_nonfinite_gradient_cannot_be_hidden_by_recovery(self):
+        with watch(self.model, self.opt, expected_layers="encoder", gradient_batch_size=8,
+                   on_alert=self.events.append):
+            self.steps(16)
+            self.steps(1, float("inf"))
+            self.steps(2)
+        event, = self.events
+        self.assertEqual((event["code"], event["step"], event["delivered_step"]),
+                         ("non_finite_grad_norm", 17, 19))
+        json.dumps(event, allow_nan=False)
