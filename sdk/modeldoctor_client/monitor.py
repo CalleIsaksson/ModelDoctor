@@ -817,7 +817,7 @@ class TrainingMonitor:
             hint = "Short faults can fall between checks. Replay with every_n_steps=1."
         else:
             status = "every_step"
-            hint = "Each step was checked on up to 32 entries per parameter tensor."
+            hint = "Each step had a weight check. Samples can expand to a full parameter comparison."
         if self._learn_steps and self._steps < self._learn_steps:
             hint += " Learning window incomplete."
         elif self._learn_steps:

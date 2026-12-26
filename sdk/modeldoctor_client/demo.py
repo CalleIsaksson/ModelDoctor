@@ -2,6 +2,8 @@
 
 import argparse
 from collections import OrderedDict
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import torch
 
@@ -9,38 +11,41 @@ from . import watch
 
 
 def reference_demo():
-    """Compare two independent runs with the same intended trainable layers."""
-    expected = ()
-    for baseline in (True, False):
-        torch.manual_seed(7 if baseline else 8)
-        model = torch.nn.Sequential(OrderedDict(
-            encoder=torch.nn.Linear(2, 4), head=torch.nn.Linear(4, 1)))
-        optimizer = torch.optim.SGD(model.parameters(), lr=.01)
-        with watch(model, optimizer, learn_steps=16 if baseline else 0,
-                   expected_layers=expected) as monitor:
-            for _ in range(16 if baseline else 4):
-                optimizer.zero_grad(set_to_none=True)
-                encoded = model.encoder(torch.randn(4, 2))
-                # Simulate an accidental detach in run B, from its first step.
-                output = model.head(encoded if baseline else encoded.detach())
-                loss = output.square().mean()
-                monitor.observe(loss)
-                loss.backward()
-                head_before = model.head.weight.detach().clone()
-                optimizer.step()
-                if torch.equal(head_before, model.head.weight):
-                    raise RuntimeError("The head should still train")
-        if baseline:
-            expected = monitor.learned_layers
-            if monitor.summary()["alerts"] or expected != ("encoder", "head"):
-                raise RuntimeError("Unexpected baseline")
-            print("Run A learned active layers:", ", ".join(expected), flush=True)
-            print("Run B disconnects the encoder. The head keeps training.", flush=True)
-        else:
-            alert = monitor.summary()["last_alert"]
-            if not alert or (alert["code"], alert["layer"], alert["step"]) != ("missing_gradients", "encoder", 3):
-                raise RuntimeError("Missed the disconnected encoder")
-    print("Reference check passed. Only layer names were reused.")
+    """Detect a disconnected weight by reusing a saved healthy reference."""
+    with TemporaryDirectory() as work:
+        path = Path(work, "healthy.json")
+        for baseline in (True, False):
+            torch.manual_seed(7 if baseline else 8)
+            model = torch.nn.Sequential(OrderedDict(
+                encoder=torch.nn.Linear(2, 4), head=torch.nn.Linear(4, 1)))
+            optimizer = torch.optim.SGD(model.parameters(), lr=.01)
+            options = {"mode": "auto"} if baseline else {"reference": path}
+            with watch(model, optimizer, **options) as monitor:
+                for _ in range(16 if baseline else 4):
+                    optimizer.zero_grad(set_to_none=True)
+                    x = torch.randn(4, 2)
+                    weight = model.encoder.weight
+                    bias = model.encoder.bias
+                    encoded = torch.nn.functional.linear(x, weight if baseline else weight.detach(), bias)
+                    loss = model.head(encoded).square().mean()
+                    monitor.observe(loss)
+                    loss.backward()
+                    head_before = model.head.weight.detach().clone()
+                    bias_before = bias.detach().clone()
+                    optimizer.step()
+                    if torch.equal(head_before, model.head.weight) or torch.equal(bias_before, bias):
+                        raise RuntimeError("The head and bias should still train")
+            if baseline:
+                monitor.save_reference(path)
+                print("Run A saved the active parameters in a healthy reference.", flush=True)
+                print("Run B disconnects encoder.weight. The encoder bias and head keep training.", flush=True)
+            else:
+                alert = monitor.summary()["last_alert"]
+                if not alert or (alert["code"], alert.get("parameter"), alert["step"]) != (
+                    "partial_missing_gradients", "encoder.weight", 3
+                ):
+                    raise RuntimeError("Missed the disconnected encoder weight")
+    print("Reference check passed. Only parameter names and shapes were reused.")
 
 
 def split_demo():
