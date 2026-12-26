@@ -113,6 +113,9 @@ class TrainingMonitor:
         self._parameter_peaks = {}
         self._partial_gradient_streaks = {}
         self._gradient_steps = 0
+        self._verify_weights = set()
+        self._step_offsets = []
+        self._expanded_checks = self._unverified_checks = 0
         # Learn only fully managed layers, never a branch owned by another optimizer.
         self._candidates = {name for name, indices in self._layers.items()
                             if all(self._groups[i] is not None for i in indices)} if learn_steps else set()
@@ -413,10 +416,13 @@ class TrainingMonitor:
 
     def _snapshot(self):
         values = []
-        for p, offsets in self._params:
+        for (p, _), offsets in zip(self._params, self._step_offsets):
             tensor = p.detach()
-            sample = (tensor.view(-1).index_select(0, offsets) if tensor.is_contiguous()
-                      else tensor[self._torch.unravel_index(offsets, tensor.shape)])
+            if offsets is None:
+                sample = tensor.reshape(-1)
+            else:
+                sample = (tensor.view(-1).index_select(0, offsets) if tensor.is_contiguous()
+                          else tensor[self._torch.unravel_index(offsets, tensor.shape)])
             values.append(sample.double() if p.dtype == self._torch.float64 else sample.float())
         return self._torch.cat(values)
 
@@ -458,8 +464,9 @@ class TrainingMonitor:
     def _device_norms(self, gradients):
         # Keep scalar reductions on device. Never keep .grad storage across steps.
         torch = self._torch
+        gradients = [g.coalesce().values() if g.layout == torch.sparse_coo else g for g in gradients]
         if any(g.layout != torch.strided for g in gradients):
-            raise ValueError("Sparse gradients are unsupported")
+            raise ValueError("Unsupported gradient layout")
         if (self._device_type == "cuda" and hasattr(torch, "_foreach_norm")
                 and all(g.dtype == torch.float32 and g.is_contiguous() for g in gradients)):
             try:
@@ -632,6 +639,20 @@ class TrainingMonitor:
                 self._last_norm = total
         if self._required_params:
             self._gradient_steps += 1
+        # Spend a bounded budget on exhaustive comparison after a missed sample.
+        budget = 1_048_576
+        self._step_offsets = []
+        for i, (p, offsets) in enumerate(self._params):
+            size = p.numel()
+            if i in self._verify_weights and offsets.numel() < size <= budget:
+                self._step_offsets.append(None)
+                budget -= size
+                self._expanded_checks += 1
+            elif size == offsets.numel():
+                self._step_offsets.append(offsets)
+            else:
+                shift = ((self._steps - 1) * 7919) % size
+                self._step_offsets.append((offsets + shift).remainder(size) if shift else offsets)
         self._before = self._snapshot()
 
     def _post(self, optimizer, args, kwargs):
@@ -640,14 +661,36 @@ class TrainingMonitor:
             return
         try:
             after = self._snapshot()
-            # One batched transfer for every tensor, including the finite flags.
-            finite, changed = self._torch.stack([after.isfinite(), after != before]).tolist()
-            counts = []
-            start = 0
-            for _, offsets in self._params:
-                end = start + offsets.numel()
-                counts.append((all(finite[start:end]), sum(changed[start:end]), end - start))
-                start = end
+            sizes = [p.numel() if offsets is None else offsets.numel()
+                     for (p, _), offsets in zip(self._params, self._step_offsets)]
+            finite, changed = after.isfinite(), after != before
+            if any(offsets is None for offsets in self._step_offsets):
+                # Reduce large verification samples on-device before transferring counts.
+                pairs = zip(finite.split(sizes), changed.split(sizes))
+                stats = [value for ok, diff in pairs for value in (ok.all().long(), diff.sum())]
+                values = self._torch.stack(stats).tolist()
+                counts = [(bool(values[2 * i]), values[2 * i + 1], size) for i, size in enumerate(sizes)]
+            else:
+                finite, changed = self._torch.stack([finite, changed]).tolist()
+                counts = []
+                start = 0
+                for size in sizes:
+                    end = start + size
+                    counts.append((all(finite[start:end]), sum(changed[start:end]), size))
+                    start = end
+            previous_verify = self._verify_weights
+            self._verify_weights = {
+                i for i, (ok, updates, _) in enumerate(counts)
+                if self._groups[i] is not None and ok and not updates
+                and self._norms[i] is not None and 0 < self._norms[i] < math.inf
+                and 32 < self._params[i][0].numel() <= 1_048_576
+                and float(self._groups[i]["lr"]) != 0
+            }
+            self._unverified_checks += sum(
+                1 for i, (ok, updates, size) in enumerate(counts)
+                if ok and not updates and size < self._params[i][0].numel()
+                and self._norms[i] is not None and 0 < self._norms[i] < math.inf
+            )
             for layer, indices in self._layers.items():
                 self._states[layer].inspect(self, layer, indices, counts)
                 if layer in self._expected_indices:
@@ -658,7 +701,7 @@ class TrainingMonitor:
             self._max_gap = max(self._max_gap, self._steps - (self._last_sample or 0) - 1)
             self._last_sample = self._steps
             # Verify potential faults immediately, then return to the block schedule.
-            if any(state.pending for state in self._states.values()):
+            if self._verify_weights - previous_verify or any(state.pending for state in self._states.values()):
                 self._next = self._steps + 1
         except Exception as error:
             self._disable(error)
@@ -699,6 +742,7 @@ class TrainingMonitor:
                     device=self._device_type, interval="auto" if self._auto else self._interval,
                     gradient_batch_size=self._gradient_batch_size, pending_gradient_steps=len(self._deferred),
                     learn_steps=self._learn_steps, learned_layers=len(self._learned_layers),
+                    expanded_weight_checks=self._expanded_checks, unverified_weight_checks=self._unverified_checks,
                     expected_layers=len(self._expected), expected_gradient_checks=self._gradient_steps,
                     optimizer_steps=self._steps,
                     sampled_steps=self._samples, last_sampled_step=self._last_sample,
@@ -750,6 +794,7 @@ class LayerState:
         self.streaks = Counter()
         self.pending = False
         self.partial_zero = Counter()
+        self.partial_unchanged = Counter()
 
     def tiny(self, norm):
         return norm == 0 or norm < self.peak * 1e-6
@@ -834,14 +879,27 @@ class LayerState:
               + ", ".join(affected),
               "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
               parameters=affected, zero_learning_rate=True)
+        complete = {i for i in active if counts[i][2] == monitor._params[i][0].numel()}
+        unchanged = {i for i in complete if eligible and changes and not counts[i][1]
+                     and monitor._norms[i] >= max(1e-12, monitor._parameter_peaks.get(i, 0.) * 1e-6)
+                     and float(monitor._groups[i]["lr"]) != 0}
+        self.partial_unchanged = Counter({i: self.partial_unchanged[i] + 1 for i in unchanged})
+        self.pending |= any(n < 3 for n in self.partial_unchanged.values())
+        affected = [monitor._names[i] for i in indices if self.partial_unchanged[i] >= 3]
+        alert("partial_unchanged_weights", bool(affected),
+              "No weight change in three exhaustive checks: " + ", ".join(affected),
+              "Check optimizer updates, intentional masking and update precision.",
+              parameters=affected, weight_evidence="complete")
         self.streaks["zero_lr"] = self.streaks["zero_lr"] + 1 if zero else 0
         zero_lr = self.streaks["zero_lr"] >= 3
         last = f"Last observed change at step {previous}." if previous else "No earlier change observed."
         # A tiny gradient can round an update to zero. Prefer that finding
         # unless a measured zero learning rate gives an independent clue.
-        alert("unchanged_weights", stalled and (not tiny or zero),
+        confirmed = bool(active) and len(complete) == len(active)
+        alert("unchanged_weights", stalled and (zero or (confirmed and not tiny)),
               "Nonzero gradients but 0% of sampled weights changed for three sampled steps. " + last +
               (" Learning rate was zero at all three." if zero_lr else ""),
               "Check the scheduler and this group's learning rate." if zero_lr else
               "Inspect learning rate, parameter groups and update precision.",
-              repeats=3, zero_learning_rate=zero_lr)
+              repeats=3, zero_learning_rate=zero_lr,
+              weight_evidence="complete" if confirmed else "sample_and_rate")

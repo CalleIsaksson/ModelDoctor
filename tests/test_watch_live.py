@@ -219,3 +219,38 @@ class LiveTests(unittest.TestCase):
                 self.model.bias.sum().backward()
                 self.opt.step()
         self.assertFalse(self.events)
+
+    def test_expanded_sampling_does_not_misdiagnose_local_embedding_updates(self):
+        for sparse, rows in ((False, 1024), (True, 32768)):
+            with self.subTest(sparse=sparse):
+                model = nn.Embedding(rows, 64, sparse=sparse)
+                opt = torch.optim.SGD(model.parameters(), lr=.1)
+                events = []
+                with watch(model, opt, expected_layers="<root>", on_alert=events.append) as m:
+                    before = model.weight[3].detach().clone()
+                    for _ in range(10):
+                        opt.zero_grad(set_to_none=True)
+                        model(torch.tensor([3])).sum().backward()
+                        opt.step()
+                self.assertFalse(events)
+                self.assertFalse(torch.equal(before, model.weight[3]))
+                self.assertGreater(m.feedback()["unverified_weight_checks"], 0)
+                self.assertEqual(m.feedback()["expanded_weight_checks"] > 0, not sparse)
+
+    def test_confirms_partial_stall_after_expanding_sample(self):
+        class BiasOnly(torch.optim.SGD):
+            @torch.no_grad()
+            def step(self, closure=None):
+                self.param_groups[1]["params"][0].add_(-.1)
+
+        self.model = nn.Linear(100, 4)
+        self.opt = BiasOnly([{"params": [self.model.weight]}, {"params": [self.model.bias]}], lr=.01)
+        with self.start(expected_layers="<root>") as monitor:
+            for _ in range(6):
+                self.opt.zero_grad()
+                self.model(torch.ones(1, 100)).sum().backward()
+                self.opt.step()
+        event, = self.events
+        self.assertEqual((event["code"], event["parameters"]), ("partial_unchanged_weights", ["weight"]))
+        self.assertEqual(event["weight_evidence"], "complete")
+        self.assertGreaterEqual(monitor.feedback()["expanded_weight_checks"], 3)
