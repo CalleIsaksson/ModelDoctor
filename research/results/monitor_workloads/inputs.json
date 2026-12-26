@@ -1,0 +1,38 @@
+{
+  "cifar10.parquet": {
+    "url": "https://huggingface.co/datasets/uoft-cs/cifar10/resolve/main/plain_text/train-00000-of-00001.parquet",
+    "sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883"
+  },
+  "cifar100.parquet": {
+    "url": "https://huggingface.co/datasets/uoft-cs/cifar100/resolve/main/cifar100/train-00000-of-00001.parquet",
+    "sha256": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23"
+  },
+  "fashion.gz": {
+    "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz",
+    "sha256": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84"
+  },
+  "jena.zip": {
+    "url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip",
+    "sha256": "63d757501e92284a7de7cdbef0337f03b24e13ead7ac2b5b8c86a18d8e38ba5b"
+  },
+  "wikitext.parquet": {
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/main/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+  },
+  "imdb.parquet": {
+    "url": "https://huggingface.co/datasets/stanfordnlp/imdb/resolve/main/plain_text/train-00000-of-00001.parquet",
+    "sha256": "db47d16b5c297cc0dd625e519c81319c24c9149e70e8496de5475f6fa928342c"
+  },
+  "bert/config.json": {
+    "url": "https://huggingface.co/google/bert_uncased_L-2_H-128_A-2/resolve/main/config.json",
+    "sha256": "508e1f01aae55d73355cbdd82609be2f43ba5a0d3428837adbe56cf8391f8b39"
+  },
+  "bert/vocab.txt": {
+    "url": "https://huggingface.co/google/bert_uncased_L-2_H-128_A-2/resolve/main/vocab.txt",
+    "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "bert/pytorch_model.bin": {
+    "url": "https://huggingface.co/google/bert_uncased_L-2_H-128_A-2/resolve/main/pytorch_model.bin",
+    "sha256": "dd152f8450c0579bd271ac0ccb4a88fa4f6a67d8035b7799dbf3a0fb7156d9d0"
+  }
+}

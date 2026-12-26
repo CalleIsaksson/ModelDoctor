@@ -25,6 +25,8 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 - [x] Compare no expectations, explicit layers, same-run learning and a separate healthy reference.
 - [x] Run a later fault test on CUDA with different seeds and record false alarms.
 - [x] Record [runtime cost](../research/results/sdk_overhead/WATCH.md) and include a feedback report without names or measured values.
+- [x] Measure first alerts, false alarms, delivery time, overhead and extra GPU memory on seven [workloads beyond MNIST](../research/results/monitor_workloads/README.md).
+- [x] Replay the measured training losses through a pinned log watcher.
 - [ ] Reduce overhead toward 5% with expected layers enabled. Repeat timings on multiple architectures and rerun the same fault and control cases after each change.
 - [ ] Publish a verified PyPI distribution using [the SDK release workflow](SDK_RELEASE.md). The distribution name is modeldoctor-client.
 

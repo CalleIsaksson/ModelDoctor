@@ -1,0 +1,210 @@
+[
+  {
+    "test": "declared",
+    "gradient_batch_size": 1,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 3,
+      "faults": 48,
+      "detected": 48,
+      "first_correct_and_localized": 48,
+      "median_step": 27.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {}
+    },
+    "max_delay": 0
+  },
+  {
+    "test": "declared",
+    "gradient_batch_size": 8,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 6,
+      "faults": 48,
+      "detected": 48,
+      "first_correct_and_localized": 48,
+      "median_step": 27.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {}
+    },
+    "max_delay": 3
+  },
+  {
+    "test": "undeclared",
+    "gradient_batch_size": 1,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 3,
+      "faults": 48,
+      "detected": 12,
+      "first_correct_and_localized": 12,
+      "median_step": 27.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {
+        "detached": 12,
+        "frozen": 12,
+        "zero_gradient": 12
+      }
+    },
+    "max_delay": 0
+  },
+  {
+    "test": "undeclared",
+    "gradient_batch_size": 8,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 3,
+      "faults": 48,
+      "detected": 12,
+      "first_correct_and_localized": 12,
+      "median_step": 27.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {
+        "detached": 12,
+        "frozen": 12,
+        "zero_gradient": 12
+      }
+    },
+    "max_delay": 0
+  },
+  {
+    "test": "learned",
+    "gradient_batch_size": 1,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 3,
+      "faults": 48,
+      "detected": 48,
+      "first_correct_and_localized": 48,
+      "median_step": 27.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {}
+    },
+    "max_delay": 0
+  },
+  {
+    "test": "learned",
+    "gradient_batch_size": 8,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 6,
+      "faults": 48,
+      "detected": 48,
+      "first_correct_and_localized": 48,
+      "median_step": 27.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {}
+    },
+    "max_delay": 3
+  },
+  {
+    "test": "startup",
+    "gradient_batch_size": 1,
+    "summary": {
+      "median_affected_steps": 2.0,
+      "max_affected_steps": 3,
+      "faults": 60,
+      "detected": 24,
+      "first_correct_and_localized": 24,
+      "median_step": 2.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {
+        "detached": 12,
+        "frozen": 12,
+        "zero_gradient": 12
+      }
+    },
+    "max_delay": 0
+  },
+  {
+    "test": "startup",
+    "gradient_batch_size": 8,
+    "summary": {
+      "median_affected_steps": 2.0,
+      "max_affected_steps": 3,
+      "faults": 60,
+      "detected": 24,
+      "first_correct_and_localized": 24,
+      "median_step": 2.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {
+        "detached": 12,
+        "frozen": 12,
+        "zero_gradient": 12
+      }
+    },
+    "max_delay": 0
+  },
+  {
+    "test": "reference",
+    "gradient_batch_size": 1,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 3,
+      "faults": 60,
+      "detected": 60,
+      "first_correct_and_localized": 60,
+      "median_step": 3.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {}
+    },
+    "max_delay": 0
+  },
+  {
+    "test": "reference",
+    "gradient_batch_size": 8,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 3,
+      "faults": 60,
+      "detected": 60,
+      "first_correct_and_localized": 60,
+      "median_step": 3.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {}
+    },
+    "max_delay": 0
+  },
+  {
+    "test": "gpu",
+    "gradient_batch_size": 1,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 3,
+      "faults": 48,
+      "detected": 48,
+      "first_correct_and_localized": 48,
+      "median_step": 64.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {}
+    },
+    "max_delay": 0
+  },
+  {
+    "test": "gpu",
+    "gradient_batch_size": 8,
+    "summary": {
+      "median_affected_steps": 3.0,
+      "max_affected_steps": 6,
+      "faults": 48,
+      "detected": 48,
+      "first_correct_and_localized": 48,
+      "median_step": 64.0,
+      "controls": 60,
+      "false_alerts": 0,
+      "misses_by_case": {}
+    },
+    "max_delay": 3
+  }
+]
