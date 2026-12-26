@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafbf6">
-  <meta name="description" content="Förstå vad som händer när din AI-modell tränar. Prova ModelDoctor med en interaktiv demo och få en begriplig bedömning och nästa steg.">
-  <title>ModelDoctor — från träningskurva till nästa steg</title>
+  <meta name="description" content="Hitta tysta träningsfel i PyTorch med lokal övervakning. Analysera även träningsloggar direkt i webbläsaren.">
+  <title>ModelDoctor — lokal PyTorch-övervakning</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pilot.css">
   <script src="config.js" defer></script><script type="module" src="app.js"></script>
 </head>
@@ -34,20 +34,39 @@
   <main id="main">
     <div id="home-view">
       <section class="hero" aria-labelledby="home-title">
-        <div class="hero-copy"><span class="pill pill-mint"><span class="status-dot"></span>För dig som tränar AI-modeller</span><h1 id="home-title">Din modell tränar.<br><span>Men lär den sig rätt?</span></h1><p>ModelDoctor hjälper dig förstå resultaten från träningen. Se när utvecklingen går åt fel håll, få en begriplig bedömning och veta vad du ska kontrollera härnäst.</p><div class="hero-actions"><button id="start-demo" class="button button-primary"><svg><use href="#i-play"/></svg>Prova en demo</button><button id="start-own" class="button button-quiet">Jämför två loggar<svg><use href="#i-arrow"/></svg></button></div><div class="hero-note"><button type="button" class="text-button" id="try-nan">Se ett NaN-fel i en enda logg</button></div></div>
-        <div class="hero-visual" aria-label="Illustration: träningen förbättras medan resultatet på separat data försämras">
-          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>
-          <div class="hero-chart-card"><div class="mini-card-header"><span class="mini-icon"><svg><use href="#i-chart"/></svg></span><div><strong>Mer träning. Bättre resultat?</strong><span>Så här kan kurvorna se ut.</span></div><span class="pill pill-small">EXEMPEL</span></div>
-            <svg class="hero-chart" viewBox="0 0 390 210" role="img" aria-label="Träningsfelet sjunker och valideringsfelet ökar efter en första förbättring"><path d="M30 35H360M30 90H360M30 145H360" stroke="#e5ede5" stroke-dasharray="3 5"/><path d="M30 40C90 73 110 128 174 144S283 170 360 176" stroke="#087f70" stroke-width="3"/><path d="M30 31C84 75 127 132 171 112S276 51 360 35" stroke="#b66c25" stroke-width="3" stroke-dasharray="6 3"/><circle cx="171" cy="112" r="6" fill="white" stroke="#b66c25" stroke-width="2"/><text x="30" y="204" fill="#60716a" font-size="11">Träningen börjar</text><text x="360" y="204" text-anchor="end" fill="#60716a" font-size="11">Fler träningsrundor</text></svg>
-            <div class="mini-legend"><span><i class="legend-dot teal"></i>Träningsdata</span><span><i class="legend-dot peach"></i>Separat data</span></div>
+        <div class="hero-copy">
+          <h1 id="home-title">Din loss sjunker.<br><span>Tränas hela modellen?</span></h1>
+          <p>ModelDoctor övervakar PyTorch på din dator. Få en varning med lagrets namn och en konkret kontroll när en del av nätverket slutar uppdateras.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/CalleIsaksson/ModelDoctor/blob/main/sdk/README.md#first-diagnosis">Installera och prova PyTorch-demon</a>
+            <button id="start-demo" class="button button-quiet">Prova CSV-demon</button>
+            <button id="start-own" class="button button-quiet">Jämför två loggar</button>
           </div>
-          <div class="hero-diagnosis-bubble"><span class="bubble-icon"><svg><use href="#i-info"/></svg></span><div><strong>Kurvorna går åt olika håll.</strong><p>Jämför den bästa modellversionen med den sista.</p></div></div>
-          <span class="visual-caption">En förståelig bedömning. Ett konkret nästa steg.</span>
+          <div class="hero-note"><button type="button" class="text-button" id="try-nan">Se ett NaN-fel i en enda logg</button></div>
+        </div>
+        <div class="hero-visual">
+          <figure class="hero-chart-card">
+            <figcaption class="mini-card-header"><div><strong>En vikt stannar. Bias fortsätter tränas.</strong><span>Terminalutdata från den lokala demon</span></div></figcaption>
+            <pre style="white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem 0; font-size: .9rem"><code>[ModelDoctor | step 3, layer encoder]
+Learning rate zero with nonzero gradients
+and no sampled change for three checks:
+encoder.weight
+
+Next: Check the optimizer group and scheduler.</code></pre>
+          </figure>
         </div>
       </section>
-      <section class="how-section" id="how-section" aria-labelledby="how-title"><div class="section-heading"><span class="eyebrow">VAD ÄR MODELDOCTOR?</span><h2 id="how-title">En hjälpare mellan två träningskörningar.</h2><p>Du tränar modellen. ModelDoctor hjälper dig läsa vad som hände och planera nästa test.</p></div><div class="how-grid"><article><span class="step-bubble mint">01</span><h3>Samla resultaten</h3><p>Använd loggen från din träning eller låt Python-klienten skicka uppdateringar automatiskt.</p></article><article><span class="step-bubble peach">02</span><h3>Förstå mönstret</h3><p>Se hur träning och validering utvecklas. Begreppen förklaras där du använder dem.</p></article><article><span class="step-bubble lavender">03</span><h3>Välj nästa kontroll</h3><p>Få steg att undersöka, spara körningen och jämför resultatet efter din ändring.</p></article></div></section>
+      <section class="how-section" id="how-section" aria-labelledby="how-title">
+        <div class="section-heading"><h2 id="how-title">Övervaka din egen träning</h2>
+          <p>Installera Python-paketet i din PyTorch-miljö. Övervakningen körs lokalt och kräver ingen server.</p></div>
+        <div class="how-grid">
+          <article><h3>Prova på en frisk start</h3><p>Monitorn lär sig vilka parametrar som får gradienter under de första 16 stegen.</p></article>
+          <article><h3>Spara en referens</h3><p>Återanvänd en frisk körning när du misstänker att felet finns redan från första steget.</p></article>
+          <article><h3>Verifiera varningen</h3><p>Kontrollera parametern eller inställningen som pekas ut och kör träningen igen.</p></article>
+        </div>
+      </section>
       <section class="demo-teaser" aria-labelledby="teaser-title"><div><span class="eyebrow">PROVA UTAN ATT KOPPLA IN NÅGOT</span><h2 id="teaser-title">Tre kurvor. Tre olika berättelser.</h2><p>Välj ett exempel. Spela upp träningen och se vad bedömningen bygger på.</p></div><div id="home-demo-options" class="teaser-options"></div><p class="small-note">Illustrerade scenarier för att förstå verktyget. De är inte modellprediktioner eller träningsfacit.</p></section>
-      <section class="start-section" aria-labelledby="start-title"><div class="section-heading"><span class="eyebrow">NÄR DU VILL ANVÄNDA EGNA RESULTAT</span><h2 id="start-title">Börja enkelt. Automatisera när du vill.</h2></div><div class="start-grid"><article class="start-card"><span class="round-icon"><svg><use href="#i-upload"/></svg></span><h3>Prova med en träningslogg</h3><p>En CSV är en vanlig tabellfil. Det räcker att logga träningsrunda och träningsfel; lägg till valideringsfel för en mer användbar bedömning.</p><button id="home-upload" class="button button-quiet">Visa hur jag gör<svg><use href="#i-arrow"/></svg></button></article><article class="start-card mint-card"><span class="pill pill-small">FÖR ÅTERKOMMANDE TRÄNING</span><h3>Få resultaten automatiskt</h3><p>Lägg klienten i ditt Python-skript. Då kommer uppdateringarna till din lokala arbetsyta efter varje träningsrunda.</p><button id="home-connect" class="button button-dark">Visa Python-integrationen<svg><use href="#i-arrow"/></svg></button></article></div></section>
+      <section class="start-section" aria-labelledby="start-title"><div class="section-heading"><span class="eyebrow">NÄR DU VILL ANVÄNDA EGNA RESULTAT</span><h2 id="start-title">Analysera tidigare körningar</h2></div><div class="start-grid"><article class="start-card"><span class="round-icon"><svg><use href="#i-upload"/></svg></span><h3>Prova med en träningslogg</h3><p>En CSV är en vanlig tabellfil. Det räcker att logga träningsrunda och träningsfel; lägg till valideringsfel för en mer användbar bedömning.</p><button id="home-upload" class="button button-quiet">Visa hur jag gör<svg><use href="#i-arrow"/></svg></button></article><article class="start-card mint-card"><span class="pill pill-small">FÖR ÅTERKOMMANDE TRÄNING</span><h3>Få resultaten automatiskt</h3><p>Lägg klienten i ditt Python-skript. Då kommer uppdateringarna till din lokala arbetsyta efter varje träningsrunda.</p><button id="home-connect" class="button button-dark">Visa Python-integrationen<svg><use href="#i-arrow"/></svg></button></article></div></section>
       <section class="faq-section" aria-label="Vanliga frågor"><h2>Bra att veta innan du börjar.</h2><details><summary>Vad betyder träning, validering och loss?</summary><p>Träning är datan modellen lär sig från. Validering är separat data som används för att följa hur modellen fungerar utanför träningsdatan. Loss är ett mått på fel enligt den lossfunktion du valt; ett lägre värde är bättre inom samma jämförbara mätning.</p></details><details><summary>Är bedömningen gjord av AI-modellen?</summary><p>Kurvornas bedömning bygger på mätkontroller. CPU-modellen jämför två körningar med en känd referens och interna träningssignaler. Den ger ett förslag när mätningarna räcker. Du kontrollerar sedan förslaget i träningskoden.</p></details><details><summary>Kan min träning anslutas till den här hemsidan?</summary><p>Du kan jämföra två CSV-loggar i webbläsaren. Använd den lokala Python-integrationen för automatisk insamling från pågående träning och för att mäta optimerarstegen.</p></details></section>
     </div>
     <div id="workspace-view" hidden>
