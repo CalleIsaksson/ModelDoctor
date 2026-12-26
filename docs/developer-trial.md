@@ -1,15 +1,12 @@
-# Try ModelDoctor on a PyTorch problem
+# Try ModelDoctor on your own PyTorch loop
 
-We are looking for developers with a training loop that stopped improving unexpectedly. Try the tool on your own machine. Keep code, data and logs private. An unsuccessful attempt is useful too.
+We are looking for three developers who train PyTorch models locally. Try a healthy run and a reproducible incident if you have one. A blocked installation, missed issue or false alarm is useful feedback.
 
-1. Start a timer before following the [CPU setup](../README.md#run-the-cpu-demo). Record the first blocker, help needed and seconds until the example works. Stop here and report the blocker if setup fails.
-2. Pick two unfamiliar problems of similar difficulty if available. Flip a coin for which method goes first. Use your normal tools on one and ModelDoctor on the other. With only one problem, report a single case. Never reuse a solved problem as a timed comparison.
-3. Start each timer when you see the symptom. Include instrumentation and training time. For ModelDoctor, [wrap expected updates](../web/README.md#measure-optimizer-steps-in-pytorch) in a known working run and the suspect run. Match the data split, logged epochs and learning-rate schedule. Compare A and B on the local server.
-4. Write down each code check and elapsed seconds as you go. Verify a fix by repeating the run with only that change. Report time to the first check the rerun confirmed, or mark the problem unresolved after 30 minutes. Include incorrect suggestions and abstentions.
-5. Compare two known healthy runs. Record any alert. After a week, record whether you used the tool again on another problem and why.
+1. Start a timer before following the [two-run demo](../sdk/README.md#first-diagnosis). Record time to the first warning and any setup blockers.
+2. Run `watch(model, optimizer, mode="auto", report=True)` around a healthy training call with at least 16 optimizer steps. Count unexpected warnings. Save a healthy reference if the monitor found active parameters.
+3. For an incident that might exist from the start, use that reference with the same intended training policy. Record the time from noticing the symptom to the first correct check. Include instrumentation and rerunning time. Verify the cause with one change and a rerun. Record missed issues and unresolved cases.
+4. If you have two unfamiliar, similar incidents, alternate which tool you use first. Use your normal approach on one and ModelDoctor on the other. Keep single-incident findings separate from comparisons. Check back after a week to record whether you used it again.
 
-[Report a redacted result on GitHub](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=optimizer-pilot.yml). Issues are public. Omit employer details, file paths and proprietary measurements.
+[Share optional feedback on GitHub](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml). Review `monitor.feedback()` before sharing. Keep the reference file, reports, project names, logs and code private.
 
-## How results will be read
-
-Report individual cases, method order, setup failures, unresolved cases and false alerts per healthy pair. Compare times only for matched unfamiliar cases solved by both methods. Track attempted and completed repeat use separately. Keep automated tests separate. Three participants can reveal usability problems but cannot establish a typical time saving.
+Aggregate results should include participants, setup blocks, unresolved cases, false alarms, method order, measured time and repeat use. Three volunteers can reveal friction. Timing comparisons need comparable incidents and enough completed observations.

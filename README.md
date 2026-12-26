@@ -9,11 +9,11 @@ python -m modeldoctor_client.demo --reference
 
 Run A learns which layers train. Run B disconnects the encoder while the head keeps learning. Look for **step 3, layer encoder**. Check the encoder output for an accidental `detach()`.
 
-**On your own code**, use `md.watch(model, optimizer, learn_steps=16)` when the start is healthy. If you suspect a problem from the first step, [reuse a healthy reference or specify layers](sdk/README.md#monitor-an-existing-run).
+**On your own code**, wrap training in `md.watch(model, optimizer, report=True)`. The monitor learns which parameters get gradients during a healthy start. For faults that may exist from step one, save and reuse a healthy reference.
 
 **Try a hidden failure.** Run `python -m modeldoctor_client.demo --split`. The bias still moves while the weight stops. The demo identifies the affected parameter, restores its learning rate and verifies the next three updates.
 
-**What the checks cover.** In controlled MNIST tests, the monitor localized 48/48 late faults with layer expectations and 12/48 without them. For faults present from the start, learning on the faulty run found 24/60. Reusing the layer names from a separate healthy run found 60/60. Each scenario had 0/60 control alerts. These are repeated injections on three architectures. Performance on unfamiliar projects remains unmeasured. On one small CNN with all three layers declared, buffered gradient checks added 14.9% to training time and could delay alerts by up to seven steps. [Results and limitations](research/results/silent_layers/README.md) · [Beta checklist](docs/MONITOR_BETA.md)
+**What the checks cover.** ModelDoctor can point to a disconnected or stalled parameter even when its layer still updates other parameters. See the [fault tests and GPU measurements](research/results/monitor_workloads/README.md), [beta checklist](docs/MONITOR_BETA.md), and [developer pilot](docs/developer-trial.md).
 
 [Monitor your own loop](sdk/README.md) · [Report a missed issue or false alarm](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml) · [GPU timings and limitations](research/results/sdk_overhead/WATCH.md)
 

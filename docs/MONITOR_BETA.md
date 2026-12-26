@@ -1,4 +1,4 @@
-# Live monitoring beta · SDK 0.8.0
+# Live monitoring beta · SDK 0.9.0
 
 The goal is to help a PyTorch developer identify the first correct check faster on their own training loop. The live monitor uses local measurements and rules. Paired CSV analysis is a separate workflow.
 
@@ -13,6 +13,10 @@ The goal is to help a PyTorch developer identify the first correct check faster 
 
 See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) and [regression cases](../tests/test_watch_live.py). Automatic code edits and batch resizing remain deferred. Users control all training changes.
 
+- [x] Detect a stopped parameter within an otherwise active layer and verify weight-sampling misses.
+- [x] Save and reload a healthy parameter reference and show a terminal report.
+- [x] Exercise optional Trainer and Lightning callbacks on real optimizer steps.
+
 ## Engineering
 
 - [x] Verify a pinned GitHub install and [all three offline demos](../sdk/README.md) outside the source directory.
@@ -22,7 +26,7 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 - [x] Run a later fault test on CUDA with different seeds and record false alarms.
 - [x] Record [runtime cost](../research/results/sdk_overhead/WATCH.md) and include a feedback report without names or measured values.
 - [ ] Reduce overhead toward 5% with expected layers enabled. Repeat timings on multiple architectures and rerun the same fault and control cases after each change.
-- [ ] Publish a verified PyPI distribution after selecting a package name. Use the pinned GitHub installation until then.
+- [ ] Publish a verified PyPI distribution using [the SDK release workflow](SDK_RELEASE.md). The distribution name is modeldoctor-client.
 
 ## Field validation
 
@@ -31,6 +35,8 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 > Do you train PyTorch models on one CPU or GPU? I'm looking for three developers to test ModelDoctor on their own training code. It runs locally and can flag a layer that stops learning while the rest of the model keeps training.
 >
 > Start with the [two-run demo](../sdk/README.md#first-diagnosis). Then try a known-good run and, if available, a bug you can reproduce. Please time setup and the first useful check. I'd especially like to hear about missed issues, confusing steps and false alarms. No source code or training logs needed. [Feedback form](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml)
+
+[Pilot protocol](developer-trial.md)
 
 ### Evidence still needed
 
