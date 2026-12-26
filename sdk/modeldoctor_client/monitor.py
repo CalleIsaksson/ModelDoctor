@@ -44,7 +44,7 @@ def _read_reference(path, named):
 
 def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
           loss_batch_size=1, activation_layers=(), learn_steps=None, relu_channel_dims=None,
-          cuda_memory_limit_mib=None, gradient_batch_size=1, mode=None, reference=None):
+          cuda_memory_limit_mib=None, gradient_batch_size=1, mode=None, reference=None, report=False):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     By default check the first 16 steps, then sample each 50-step block.
@@ -73,13 +73,13 @@ def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layer
         learn_steps = 16 if reference is None and not expected_layers and every_n_steps is None else 0
     return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers,
                            loss_batch_size, activation_layers, learn_steps, relu_channel_dims,
-                           cuda_memory_limit_mib, gradient_batch_size, reference)
+                           cuda_memory_limit_mib, gradient_batch_size, reference, report)
 
 
 class TrainingMonitor:
     def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers,
                  loss_batch_size, activation_layers, learn_steps, relu_channel_dims, cuda_memory_limit_mib,
-                 gradient_batch_size, reference):
+                 gradient_batch_size, reference, report):
         import torch
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
@@ -186,6 +186,10 @@ class TrainingMonitor:
         self._counts = Counter()
         self._last_alert = None
         self._closed = False
+        self._print_report = report
+        self._forward_checks = 0
+        self._reset_checks = 0
+        self._memory_checks = 0
         self._window = None
         self._dirty_windows = Counter()
         self._reset_failed = False
@@ -345,6 +349,7 @@ class TrainingMonitor:
                     if channel_dim is not None:
                         channels(None, False)
                     return
+                self._forward_checks += 1
                 bad = [path for path, values in leaves if not values.isfinite().all().item()]
                 self._check("non_finite_activation", bool(bad),
                             "Non-finite forward output in " + ", ".join(bad) + ".",
@@ -399,6 +404,7 @@ class TrainingMonitor:
         if not self._reset_failed:
             try:
                 self._check_reset()
+                self._reset_checks += 1
             except Exception as error:
                 self._reset_failed = True
                 self._check("reset_check_error", True, f"Gradient reset checks stopped ({type(error).__name__}).",
@@ -630,6 +636,7 @@ class TrainingMonitor:
     def _check_memory(self):
         try:
             allocated = self._torch.cuda.memory_allocated(self._device) / (1024 ** 2)
+            self._memory_checks += 1
             self._memory_peak = max(allocated, self._memory_peak or 0.)
             limit = self._memory_limit
             self._check("cuda_memory_limit", allocated >= limit,
@@ -806,8 +813,36 @@ class TrainingMonitor:
                     sampled_steps=self._samples, last_sampled_step=self._last_sample,
                     max_unchecked_steps=gap, optimizer_coverage=status, guidance=hint,
                     amp_checks=self._amp_checks, amp_skips=self._amp_skips,
+                    forward_checks=self._forward_checks, reset_checks=self._reset_checks,
+                    memory_checks=self._memory_checks,
                     losses_checked=self._observations - len(self._pending),
                     pending_losses=len(self._pending), alerts=dict(self._counts))
+
+    def report(self):
+        """Format a local report. Latest alert details can contain private layer names."""
+        info = self.feedback()
+        lines = ["ModelDoctor training report",
+                 f"Optimizer calls: {info['optimizer_steps']} | Weight checks: {info['sampled_steps']}",
+                 f"Expected layers: {info['expected_layers']} | Gradient checks: {info['expected_gradient_checks']}",
+                 f"Loss checks: {info['losses_checked']} | Forward checks: {info['forward_checks']}",
+                 f"Reset checks: {info['reset_checks']} | AMP checks: {info['amp_checks']} | "
+                 f"CUDA allocation checks: {info['memory_checks']}"]
+        if info["pending_losses"] or info["pending_gradient_steps"]:
+            lines.append("Some measurements are buffered. Use flush() or close() to process them.")
+        if info["unverified_weight_checks"]:
+            lines.append(f"Weight samples without conclusive movement evidence: {info['unverified_weight_checks']}")
+        if self._last_alert is None:
+            lines.append("No warnings in the checks performed.")
+        else:
+            alert = self._last_alert
+            where = alert.get("parameter") or alert["layer"]
+            step = alert.get("step") or alert.get("next_step")
+            position = f" at step {step}" if step is not None else f" at loss observation {alert['observation']}"
+            lines.append("Warnings: " + ", ".join(f"{key} ({n})" for key, n in sorted(info["alerts"].items())))
+            lines.append(f"Latest{position}" + (f" in {where}." if where else ".") + f" {alert['message']}")
+            lines.append(f"Suggested check: {alert['check']}")
+        lines.append(info["guidance"])
+        return "\n".join(lines)
 
     def summary(self):
         """Return bounded, JSON-safe counters and the latest notification."""
@@ -831,6 +866,11 @@ class TrainingMonitor:
             self._before = None
             self._finish_window()
             self._check_expected()
+            if self._print_report:
+                try:
+                    print(self.report(), file=sys.stderr)
+                except (OSError, ValueError):
+                    pass
         return self.summary()
 
     def __enter__(self):

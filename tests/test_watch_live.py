@@ -285,3 +285,19 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(monitor.summary()["sampled_steps"], 20)
         with self.assertRaises(ValueError):
             self.start(mode="reference")
+
+    def test_terminal_report_shows_coverage_and_next_action(self):
+        import contextlib
+        import io
+
+        output = io.StringIO()
+        with contextlib.redirect_stderr(output):
+            with self.start(report=True, expected_layers="<root>") as monitor:
+                self.steps(3)
+                monitor.observe(float("nan"))
+            monitor.close()
+        report = output.getvalue()
+        self.assertEqual(report.count("ModelDoctor training report"), 1)
+        self.assertIn("Optimizer calls: 3 | Weight checks: 3", report)
+        self.assertIn("CUDA allocation checks: 0", report)
+        self.assertIn("Suggested check:", report)
