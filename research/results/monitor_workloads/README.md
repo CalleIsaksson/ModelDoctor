@@ -32,6 +32,18 @@ These 256-step runs quantify overhead after the dense startup checks. See [all m
 
 The 5% goal was met on the 56-step ResNet-50 and 256-step ResNet-18 workloads. Several other models still exceeded it. Only one GPU was used. The additional MNIST replay matched the first finding in all 672 cases between immediate and buffered delivery. [Delivery results](mnist_gradient_delivery.json)
 
+## Checking a known suspect layer
+
+In two more 256-step repetitions per workload, we limited gradient expectations to the task head. Weight checks still sampled other layers. In that scope, we localized 18 of 18 injected head faults, with zero alerts in six healthy runs. This targeted test gives no assurance for faults in other layers.
+
+| Workload | Overhead | Extra peak VRAM | Correct first warning |
+|---|---:|---:|---:|
+| ResNet-18 · CIFAR-10 | +1.7% | +0.283 MiB | 6/6 |
+| BERT fine-tuning · IMDb | +5.9% | +0.098 MiB | 6/6 |
+| Autoencoder · Fashion-MNIST | +14.1% | +0.045 MiB | 6/6 |
+
+For a similar investigation, set `expected_layers` to the suspect module. The [raw records](focused_runs.json) use a healthy parameter reference limited to the specified head. Full training overhead and broad coverage remain separate decisions.
+
 ## Log watcher comparison
 
 We also replayed the same printed losses from 21 fault runs and seven healthy runs through the published mldoct 1.0.0 watchdog. Its log check produced no warnings in either group. ModelDoctor had direct access to optimizer groups and gradients, and localized all 21 cases in those replays. The watchdog saw one scalar loss per batch. This measures the difference in available signals under this setup. Static checks, memory features and end-to-end watchdog overhead were outside the comparison. The [earlier replay](../silent_layers/README.md#what-the-log-watcher-saw) verifies positive controls for visible scalar failures.
@@ -43,4 +55,5 @@ Install the SDK and matching CUDA PyTorch, torchvision, transformers, Pillow, Nu
 ~~~sh
 python -m research.experiments.monitor_workloads data/monitor_workloads faults.json --steps 56 --rounds 3 --watchdog-wheel mldoct-1.0.0-py3-none-any.whl
 python -m research.experiments.monitor_workloads data/monitor_workloads extended.json --models autoencoder bert resnet18 --steps 256 --rounds 3 --skip-faults
+python -m research.experiments.monitor_workloads data/monitor_workloads focused.json --models autoencoder bert resnet18 --steps 256 --rounds 2 --focus-head
 ~~~
