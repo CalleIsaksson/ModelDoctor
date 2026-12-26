@@ -1,0 +1,76 @@
+name: SDK distribution
+
+on:
+  push:
+    branches: [main]
+    paths: ['sdk/**', '.github/workflows/sdk-release.yml']
+  pull_request:
+    paths: ['sdk/**', '.github/workflows/sdk-release.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload the tested distribution from main to PyPI
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine
+      - run: python -m build --outdir ../sdk-dist
+        working-directory: sdk
+      - run: python -m twine check --strict sdk-dist/*
+      - uses: actions/upload-artifact@v6
+        with:
+          name: sdk-dist
+          path: sdk-dist/
+          if-no-files-found: error
+
+  clean-install:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.14']
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: sdk-dist
+          path: sdk-dist
+      - name: Install wheel with no source checkout
+        run: |
+          python -m venv verify
+          verify/bin/python -m pip install --no-index --no-deps sdk-dist/*.whl
+          verify/bin/python -I -c "from importlib.metadata import version; import modeldoctor_client as md; assert callable(md.watch) and version('modeldoctor-client') == md.__version__"
+      - name: Verify the offline demo in a clean PyTorch environment
+        if: matrix.python == '3.12'
+        run: |
+          verify/bin/python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
+          verify/bin/python -I -m modeldoctor_client.demo --reference
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: clean-install
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: sdk-dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
