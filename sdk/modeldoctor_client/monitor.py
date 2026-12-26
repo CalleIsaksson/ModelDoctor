@@ -3,9 +3,12 @@
 from collections import Counter
 from contextlib import contextmanager
 from copy import deepcopy
+import json
 import math
+from pathlib import Path
 from random import Random
 import sys
+from tempfile import NamedTemporaryFile
 
 
 def _terminal(event):
@@ -22,9 +25,26 @@ def _terminal(event):
           file=sys.stderr, flush=True)
 
 
+def _read_reference(path, named):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise ValueError("Could not read the healthy reference") from error
+    if not isinstance(data, dict) or type(data.get("format")) is not int or data["format"] != 1:
+        raise ValueError("Unsupported healthy reference format")
+    params = data.get("parameters")
+    if not isinstance(params, dict) or not params:
+        raise ValueError("The reference must contain active parameters")
+    for name, shape in params.items():
+        if (name not in named or not isinstance(shape, list) or any(type(n) is not int for n in shape)
+                or list(named[name].shape) != shape):
+            raise ValueError(f"Reference parameter does not match this model: {name}")
+    return set(params)
+
+
 def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
-          loss_batch_size=1, activation_layers=(), learn_steps=0, relu_channel_dims=None,
-          cuda_memory_limit_mib=None, gradient_batch_size=1):
+          loss_batch_size=1, activation_layers=(), learn_steps=None, relu_channel_dims=None,
+          cuda_memory_limit_mib=None, gradient_batch_size=1, mode=None, reference=None):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     By default check the first 16 steps, then sample each 50-step block.
@@ -37,15 +57,29 @@ def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layer
     Call observe(loss, epoch=...) on every loss you want checked. Optimizer
     hooks alone cannot see a loss, a skipped step or an epoch boundary.
     """
+    if mode not in (None, "auto", "debug", "reference"):
+        raise ValueError("mode must be auto, debug or reference")
+    if mode == "reference" and reference is None:
+        raise ValueError("Reference mode requires a healthy reference file")
+    if reference is not None and (mode not in (None, "reference") or expected_layers or learn_steps):
+        raise ValueError("Supply the reference instead of expected_layers or learn_steps")
+    if mode == "debug":
+        if every_n_steps not in (None, 1) or learn_steps:
+            raise ValueError("Debug mode checks every step without a learning window")
+        every_n_steps = 1
+    elif mode in ("auto", "reference") and every_n_steps is not None:
+        raise ValueError("Set every_n_steps without a named mode to override sampling")
+    if learn_steps is None:
+        learn_steps = 16 if reference is None and not expected_layers and every_n_steps is None else 0
     return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers,
                            loss_batch_size, activation_layers, learn_steps, relu_channel_dims,
-                           cuda_memory_limit_mib, gradient_batch_size)
+                           cuda_memory_limit_mib, gradient_batch_size, reference)
 
 
 class TrainingMonitor:
     def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers,
                  loss_batch_size, activation_layers, learn_steps, relu_channel_dims, cuda_memory_limit_mib,
-                 gradient_batch_size):
+                 gradient_batch_size, reference):
         import torch
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
@@ -71,13 +105,17 @@ class TrainingMonitor:
         groups = {id(p): group for group in optimizer.param_groups for p in group["params"]}
         if not groups or not set(groups).issubset({id(p) for p in named.values()}):
             raise ValueError("The optimizer must update parameters of this model")
+        reference_parameters = _read_reference(reference, named) if reference is not None else set()
+        self._reference_mode = reference is not None
         self._expected = {expected_layers} if isinstance(expected_layers, str) else set(expected_layers)
+        self._expected.update(name.rpartition(".")[0] or "<root>" for name in reference_parameters)
         if type(learn_steps) is not int or (learn_steps != 0 and learn_steps < 3):
             raise ValueError("learn_steps must be zero or an integer of at least 3")
         if learn_steps and (self._expected or not self._auto):
             raise ValueError("Use learn_steps with automatic sampling and no explicit expected_layers")
         self._learn_steps = learn_steps
         self._learned_layers = ()
+        self._learned_parameters = {}
         ignored = {ignore_layers} if isinstance(ignore_layers, str) else set(ignore_layers)
         layers = {name.rpartition(".")[0] or "<root>" for name in named}
         if (self._expected | ignored) - layers or self._expected & ignored:
@@ -107,7 +145,9 @@ class TrainingMonitor:
             for name, indices in self._layers.items() if name in self._expected
         }
         self._expected_indices = {
-            name: tuple(i for i in self._layers[name] if self._params[i][0].requires_grad)
+            name: tuple(i for i in self._layers[name]
+                        if (self._names[i] in reference_parameters if self._reference_mode
+                            else self._params[i][0].requires_grad))
             for name in self._required_params
         }
         self._parameter_peaks = {}
@@ -431,6 +471,22 @@ class TrainingMonitor:
         """Local module names inferred from the completed observation window."""
         return self._learned_layers
 
+    def save_reference(self, path):
+        """Write active parameter names and shapes from a completed healthy learning window."""
+        if not self._learned_parameters or any(self._counts.values()):
+            raise ValueError("A completed learning window with active parameters and no warnings is required")
+        destination = Path(path)
+        temp = None
+        try:
+            with NamedTemporaryFile("w", dir=destination.parent, encoding="utf-8", delete=False) as file:
+                temp = Path(file.name)
+                json.dump({"format": 1, "parameters": self._learned_parameters}, file, indent=2, sort_keys=True)
+                file.write("\n")
+            temp.replace(destination)
+        finally:
+            if temp is not None:
+                temp.unlink(missing_ok=True)
+
     def _learn(self):
         for name in tuple(self._candidates):
             norm = math.hypot(*(self._norms[i] or 0. for i in self._layers[name]))
@@ -446,6 +502,8 @@ class TrainingMonitor:
             for name in self._learned_layers:
                 self._required_params[name] = [self._params[i][0] for i in self._layers[name]]
                 self._expected_indices[name] = tuple(i for i in self._layers[name] if i in self._parameter_candidates)
+            self._learned_parameters = {self._names[i]: list(self._params[i][0].shape)
+                                        for indices in self._expected_indices.values() for i in indices}
             self._parameter_candidates.clear()
             self._candidates.clear()
             self._status = None
@@ -739,7 +797,7 @@ class TrainingMonitor:
         elif not self._expected:
             hint += " Use expected_layers to check for frozen or disconnected layers."
         return dict(sdk=__version__, torch=str(self._torch.__version__).split("+")[0],
-                    device=self._device_type, interval="auto" if self._auto else self._interval,
+                    device=self._device_type, reference=self._reference_mode, interval="auto" if self._auto else self._interval,
                     gradient_batch_size=self._gradient_batch_size, pending_gradient_steps=len(self._deferred),
                     learn_steps=self._learn_steps, learned_layers=len(self._learned_layers),
                     expanded_weight_checks=self._expanded_checks, unverified_weight_checks=self._unverified_checks,
@@ -825,7 +883,7 @@ class LayerState:
         required = layer in monitor._expected
         trainable = [i for i in indices if monitor._params[i][0].requires_grad]
         active = [i for i in trainable if monitor._norms[i] is not None]
-        missing = [i for i in trainable if monitor._groups[i] is None and (required or i in active)]
+        missing = [i for i in trainable if monitor._groups[i] is None and (i in monitor._expected_indices.get(layer, ()) or i in active)]
         norm = math.hypot(*(monitor._norms[i] for i in active))
         good = math.isfinite(norm)
         finite = all(counts[i][0] for i in indices)

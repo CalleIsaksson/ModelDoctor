@@ -254,3 +254,34 @@ class LiveTests(unittest.TestCase):
         self.assertEqual((event["code"], event["parameters"]), ("partial_unchanged_weights", ["weight"]))
         self.assertEqual(event["weight_evidence"], "complete")
         self.assertGreaterEqual(monitor.feedback()["expanded_weight_checks"], 3)
+
+    def test_reference_roundtrip_on_new_model_and_optimizer(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as work:
+            path = Path(work, "healthy.json")
+            with self.start(mode="auto") as monitor:
+                with self.assertRaises(ValueError):
+                    monitor.save_reference(path)
+                self.steps(16)
+            monitor.save_reference(path)
+            self.model = nn.Linear(2, 1)
+            self.opt = torch.optim.SGD(self.model.parameters(), lr=.01)
+            with self.start(mode="reference", reference=path):
+                for _ in range(3):
+                    self.opt.zero_grad(set_to_none=True)
+                    self.model.bias.sum().backward()
+                    self.opt.step()
+            event, = self.events
+            self.assertEqual((event["code"], event["parameter"]), ("partial_missing_gradients", "weight"))
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                model = nn.Linear(3, 1)
+                watch(model, torch.optim.SGD(model.parameters(), lr=.01), reference=path)
+
+    def test_modes(self):
+        with self.start(mode="debug") as monitor:
+            self.steps(20)
+        self.assertEqual(monitor.summary()["sampled_steps"], 20)
+        with self.assertRaises(ValueError):
+            self.start(mode="reference")
