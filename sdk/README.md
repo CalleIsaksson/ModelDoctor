@@ -5,11 +5,11 @@
 Use an existing Python 3.10+ environment with PyTorch installed. This beta targets standard eager training on one CPU or CUDA device. From any directory, install the pinned SDK from GitHub and run two tiny offline training loops.
 
 ~~~sh
-python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/d256c0c4f5e1ef70d80efaedd54645e910618867.zip#subdirectory=sdk"
+python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/8d341c4ede22c9674aad2bad0b0323c13857aa58.zip#subdirectory=sdk"
 python -m modeldoctor_client.demo --reference
 ~~~
 
-Look for **step 3, layer encoder** and **Reference check passed**. Run A identifies active layers. In run B the encoder is accidentally disconnected, but the head keeps training. Inspect `detach()` first. The demo needs no downloads after installation, server, account or API key. The archive is about 21 MB. The unrelated PyPI package named `modeldoctor` is a different project.
+Look for **step 3, layer encoder** and **Reference check passed**. Run A saves its active parameters in a temporary JSON file. In run B the encoder weight is disconnected while its bias and the head keep training. Inspect `detach()` first. The demo needs no downloads after installation, server, account or API key. The archive is about 21 MB. The unrelated PyPI package named `modeldoctor` is a different project.
 
 ## Monitor an existing run
 

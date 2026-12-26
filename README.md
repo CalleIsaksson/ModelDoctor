@@ -7,7 +7,7 @@ python -m pip install ./sdk
 python -m modeldoctor_client.demo --reference
 ~~~
 
-Run A learns which layers train. Run B disconnects the encoder while the head keeps learning. Look for **step 3, layer encoder**. Check the encoder output for an accidental `detach()`.
+Run A saves a healthy parameter reference. Run B disconnects the encoder weight while the bias and head keep learning. Look for **step 3, layer encoder**. Check the encoder output for an accidental `detach()`.
 
 **On your own code**, wrap training in `md.watch(model, optimizer, report=True)`. The monitor learns which parameters get gradients during a healthy start. For faults that may exist from step one, save and reuse a healthy reference.
 
