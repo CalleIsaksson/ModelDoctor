@@ -44,12 +44,13 @@ def _read_reference(path, named):
 
 def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
           loss_batch_size=1, activation_layers=(), learn_steps=None, relu_channel_dims=None,
-          cuda_memory_limit_mib=None, gradient_batch_size=1, mode=None, reference=None, report=False):
+          cuda_memory_limit_mib=None, gradient_batch_size=None, mode=None, reference=None, report=False):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     By default check the first 16 steps, then sample each 50-step block.
     Declared layers get a gradient norm check at every step in auto mode.
-    With gradient_batch_size > 1, check intermediate norms in groups.
+    CUDA automatic mode buffers eight steps by default. Set
+    gradient_batch_size=1 for immediate updates.
     This can delay their warnings by up to gradient_batch_size - 1 steps.
     It does not retroactively sample weights when a norm changes.
     Set every_n_steps explicitly to use fixed-size blocks from the start.
@@ -84,7 +85,8 @@ class TrainingMonitor:
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
             raise ValueError("loss_batch_size must be an integer from 1 to 256")
-        if type(gradient_batch_size) is not int or not 1 <= gradient_batch_size <= 64:
+        if gradient_batch_size is not None and (type(gradient_batch_size) is not int
+                                                 or not 1 <= gradient_batch_size <= 64):
             raise ValueError("gradient_batch_size must be an integer from 1 to 64")
         self._gradient_batch_size = gradient_batch_size
         self._deferred = []
@@ -154,6 +156,16 @@ class TrainingMonitor:
         self._partial_gradient_streaks = {}
         self._gradient_steps = 0
         self._verify_weights = set()
+        self._offset_banks = []
+        for p, offsets in self._params:
+            size = p.numel()
+            if size > offsets.numel():
+                # Precompute phases in one transfer. Use the same view before and after the step.
+                base = torch.arange(offsets.numel()) * size // offsets.numel()
+                shifts = torch.arange(16) * 7919 % size
+                self._offset_banks.append((base + shifts[:, None]).remainder(size).to(p.device))
+            else:
+                self._offset_banks.append(None)
         self._step_offsets = []
         self._expanded_checks = self._unverified_checks = 0
         # Learn only fully managed layers, never a branch owned by another optimizer.
@@ -162,6 +174,8 @@ class TrainingMonitor:
         self._parameter_candidates = {i for name in self._candidates for i in self._layers[name]}
         self._device = next(iter(devices))
         self._device_type = self._device.type
+        if self._gradient_batch_size is None:
+            self._gradient_batch_size = 8 if self._device_type == "cuda" and self._auto else 1
         if cuda_memory_limit_mib is not None:
             if self._device_type != "cuda":
                 raise ValueError("cuda_memory_limit_mib requires a CUDA model")
@@ -561,36 +575,43 @@ class TrainingMonitor:
         required = self._expected_indices.get(layer, ())
         if not required:
             return
-        healthy = any(math.isfinite(value) and value > 0 and value >= self._parameter_peaks.get(i, 0.) * 1e-6
-                      for i, value in norms.items())
+        peaks = self._parameter_peaks
+        weak = []
+        found_peer = False
         for i in required:
-            group = self._groups[i]
             norm = norms.get(i)
-            peak = self._parameter_peaks.get(i, 0.)
-            finite = norm is not None and math.isfinite(norm)
-            if finite and norm > peak:
-                self._parameter_peaks[i] = norm
-            if len(self._layers[layer]) < 2:
-                continue
-            for code, suspect, symptom in (
-                ("partial_missing_gradients", norm is None, "No gradient"),
-                ("partial_vanishing_gradients", finite and (norm == 0 or norm < peak * 1e-6),
-                 "Zero or very small gradient"),
-            ):
-                if healthy and group is not None and suspect:
-                    key = (i, code)
-                    count = self._partial_gradient_streaks.get(key, 0) + 1
-                    self._partial_gradient_streaks[key] = count
-                    if count >= 3:
-                        name = self._names[i]
-                        self._check(code, True, f"{symptom} for {name} at three checks while a peer has gradients.",
-                                    "Check detach(), requires_grad and whether this parameter is meant to train.",
-                                    layer=layer, parameter=name, grad_norm=norm,
-                                    measured_step=step, recorded=(epoch, observation), dedupe=name)
+            peak = peaks.get(i, 0.)
+            if norm is None:
+                weak.append((i, "partial_missing_gradients", "No gradient", None))
+            elif math.isfinite(norm):
+                if norm > peak:
+                    peaks[i] = norm
+                if norm == 0 or norm < peak * 1e-6:
+                    weak.append((i, "partial_vanishing_gradients", "Zero or very small gradient", norm))
                 else:
-                    self._partial_gradient_streaks.pop((i, code), None)
-                    if self._active:
-                        self._active.discard((code, layer, self._names[i]))
+                    found_peer = True
+        if not weak and not self._partial_gradient_streaks:
+            return
+        current = {}
+        if found_peer or any(i not in required and math.isfinite(n) and n > 0 for i, n in norms.items()):
+            for i, code, symptom, norm in weak:
+                if self._groups[i] is None:
+                    continue
+                key = (i, code)
+                count = self._partial_gradient_streaks.get(key, 0) + 1
+                current[key] = count
+                if count == 3:
+                    name = self._names[i]
+                    self._check(code, True, f"{symptom} for {name} at three checks while a peer has gradients.",
+                                "Check detach(), requires_grad and whether this parameter is meant to train.",
+                                layer=layer, parameter=name, grad_norm=norm,
+                                measured_step=step, recorded=(epoch, observation), dedupe=name)
+        for i in required:
+            for code in ("partial_missing_gradients", "partial_vanishing_gradients"):
+                key = (i, code)
+                if key not in current and self._partial_gradient_streaks.pop(key, None) is not None:
+                    self._active.discard((code, layer, self._names[i]))
+        self._partial_gradient_streaks.update(current)
 
     def _defer_gradients(self):
         gradients, spans = self._expected_gradients()
@@ -716,8 +737,8 @@ class TrainingMonitor:
             elif size == offsets.numel():
                 self._step_offsets.append(offsets)
             else:
-                shift = ((self._steps - 1) * 7919) % size
-                self._step_offsets.append((offsets + shift).remainder(size) if shift else offsets)
+                bank = self._offset_banks[i]
+                self._step_offsets.append(bank[(self._samples - 1) % bank.size(0)])
         self._before = self._snapshot()
 
     def _post(self, optimizer, args, kwargs):
@@ -860,6 +881,8 @@ class TrainingMonitor:
             self._hooks.clear()
             self.flush()
             self._params.clear()
+            self._offset_banks.clear()
+            self._step_offsets.clear()
             self._groups.clear()
             self._rate_groups.clear()
             self._required_params.clear()

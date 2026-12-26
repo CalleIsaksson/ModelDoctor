@@ -1,6 +1,7 @@
 """Controlled silent faults and matched exceptions on real MNIST inputs."""
 import argparse
 from collections import Counter
+from inspect import signature
 import json
 from pathlib import Path
 from statistics import median
@@ -60,7 +61,7 @@ def trial(x, y, kind, seed, case, interval, steps, onset, log=None, *, declare=T
     def record(event):
         events.append(dict(event, received=position))
 
-    options = {} if gradient_batch_size == 1 else {"gradient_batch_size": gradient_batch_size}
+    options = {"gradient_batch_size": gradient_batch_size} if "gradient_batch_size" in signature(watch).parameters else {}
     # In all ordinary runs both layers are expected to train, including healthy controls.
     ignored = ["encoder"] if other else []
     expected = ["head"] if case in ("intentional_freeze", "other_optimizer") else ["head", "encoder"]

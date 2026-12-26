@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import nullcontext
+from inspect import signature
 import json
 from statistics import median
 from time import perf_counter
@@ -38,8 +39,8 @@ def train(x, y, mode, epochs, kind):
     options = dict(expected_layers=layers if mode in ("declared", "debug", "batched") else (),
                    every_n_steps=1 if mode == "debug" else None,
                    loss_batch_size=16 if mode in ("buffered", "declared", "debug", "batched") else 1)
-    if mode == "batched":
-        options["gradient_batch_size"] = 8
+    if "gradient_batch_size" in signature(watch).parameters:
+        options["gradient_batch_size"] = 8 if mode == "batched" else 1
     torch.cuda.synchronize()
     start = perf_counter()
     with (nullcontext() if mode == "plain" else watch(model, optimizer, **options)) as monitor:
