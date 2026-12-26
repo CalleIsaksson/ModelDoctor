@@ -181,3 +181,41 @@ class LiveTests(unittest.TestCase):
         self.assertEqual([e["code"] for e in self.events],
                          ["reset_check_error", "activation_error", "partial_zero_lr"])
         self.assertEqual(monitor.feedback()["optimizer_coverage"], "every_step")
+
+    def test_partial_gradient_regressions_with_moving_bias(self):
+        from torch.nn import functional as F
+
+        for batch in (1, 8):
+            with self.subTest(batch=batch):
+                self.events.clear()
+                with self.start(expected_layers="<root>", gradient_batch_size=batch) as monitor:
+                    self.steps(20)
+                    for zero in (False, True):
+                        before = self.model.weight.detach().clone()
+                        old_bias = self.model.bias.detach().clone()
+                        for _ in range(3):
+                            self.opt.zero_grad(set_to_none=True)
+                            weight = self.model.weight.detach()
+                            if zero:
+                                weight = weight + 0 * self.model.weight
+                            F.linear(torch.ones(1, 2), weight, self.model.bias).sum().backward()
+                            self.opt.step()
+                        self.assertTrue(torch.equal(before, self.model.weight))
+                        self.assertFalse(torch.equal(old_bias, self.model.bias))
+                        monitor.flush()
+                        self.steps(1)
+                self.assertEqual([(e["code"], e["parameter"], e["step"]) for e in self.events],
+                                 [("partial_missing_gradients", "weight", 23),
+                                  ("partial_vanishing_gradients", "weight", 27)])
+
+    def test_learning_excludes_intentionally_disconnected_parameter(self):
+        with self.start(learn_steps=16) as monitor:
+            self.steps(20)
+        self.assertEqual(monitor.learned_layers, ("<root>",))
+        self.events.clear()
+        with self.start(learn_steps=16):
+            for _ in range(24):
+                self.opt.zero_grad(set_to_none=True)
+                self.model.bias.sum().backward()
+                self.opt.step()
+        self.assertFalse(self.events)

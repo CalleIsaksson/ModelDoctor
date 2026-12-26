@@ -106,10 +106,17 @@ class TrainingMonitor:
             name: [self._params[i][0] for i in indices]
             for name, indices in self._layers.items() if name in self._expected
         }
+        self._expected_indices = {
+            name: tuple(i for i in self._layers[name] if self._params[i][0].requires_grad)
+            for name in self._required_params
+        }
+        self._parameter_peaks = {}
+        self._partial_gradient_streaks = {}
         self._gradient_steps = 0
         # Learn only fully managed layers, never a branch owned by another optimizer.
         self._candidates = {name for name, indices in self._layers.items()
                             if all(self._groups[i] is not None for i in indices)} if learn_steps else set()
+        self._parameter_candidates = {i for name in self._candidates for i in self._layers[name]}
         self._device = next(iter(devices))
         self._device_type = self._device.type
         if cuda_memory_limit_mib is not None:
@@ -156,8 +163,8 @@ class TrainingMonitor:
             self.close()
             raise
 
-    def _check(self, code, triggered, message, check, *, loss_event=False, layer=None, **details):
-        key = (code, layer)
+    def _check(self, code, triggered, message, check, *, loss_event=False, layer=None, dedupe=None, **details):
+        key = (code, layer) if dedupe is None else (code, layer, dedupe)
         if not triggered:
             self._active.discard(key)
             return
@@ -423,11 +430,17 @@ class TrainingMonitor:
             norm = math.hypot(*(self._norms[i] or 0. for i in self._layers[name]))
             if not math.isfinite(norm) or norm == 0:
                 self._candidates.remove(name)
+        self._parameter_candidates = {
+            i for i in self._parameter_candidates if self._norms[i]
+            and math.isfinite(self._norms[i])
+        }
         if self._steps == self._learn_steps:
             self._learned_layers = tuple(sorted(self._candidates))
             self._expected.update(self._learned_layers)
             for name in self._learned_layers:
                 self._required_params[name] = [self._params[i][0] for i in self._layers[name]]
+                self._expected_indices[name] = tuple(i for i in self._layers[name] if i in self._parameter_candidates)
+            self._parameter_candidates.clear()
             self._candidates.clear()
             self._status = None
 
@@ -459,16 +472,57 @@ class TrainingMonitor:
     def _gradient_norms(self, gradients):
         return self._torch.stack(self._device_norms(gradients)).tolist()
 
-    def _defer_gradients(self):
+    def _expected_gradients(self):
         gradients, spans = [], []
-        for name, params in self._required_params.items():
+        for name in self._required_params:
             start = len(gradients)
-            for p in params:
+            active = []
+            for i in self._layers[name]:
+                p = self._params[i][0]
                 g = p.grad
                 if p.requires_grad and g is not None:
                     gradients.append(g.detach() if g.requires_grad else g)
-            if len(gradients) > start:
-                spans.append((name, start, len(gradients)))
+                    active.append(i)
+            spans.append((name, start, tuple(active)))
+        return gradients, spans
+
+    def _inspect_partial_gradients(self, layer, norms, step, epoch, observation):
+        required = self._expected_indices.get(layer, ())
+        if not required:
+            return
+        healthy = any(math.isfinite(value) and value > 0 and value >= self._parameter_peaks.get(i, 0.) * 1e-6
+                      for i, value in norms.items())
+        for i in required:
+            group = self._groups[i]
+            norm = norms.get(i)
+            peak = self._parameter_peaks.get(i, 0.)
+            finite = norm is not None and math.isfinite(norm)
+            if finite and norm > peak:
+                self._parameter_peaks[i] = norm
+            if len(self._layers[layer]) < 2:
+                continue
+            for code, suspect, symptom in (
+                ("partial_missing_gradients", norm is None, "No gradient"),
+                ("partial_vanishing_gradients", finite and (norm == 0 or norm < peak * 1e-6),
+                 "Zero or very small gradient"),
+            ):
+                if healthy and group is not None and suspect:
+                    key = (i, code)
+                    count = self._partial_gradient_streaks.get(key, 0) + 1
+                    self._partial_gradient_streaks[key] = count
+                    if count >= 3:
+                        name = self._names[i]
+                        self._check(code, True, f"{symptom} for {name} at three checks while a peer has gradients.",
+                                    "Check detach(), requires_grad and whether this parameter is meant to train.",
+                                    layer=layer, parameter=name, grad_norm=norm,
+                                    measured_step=step, recorded=(epoch, observation), dedupe=name)
+                else:
+                    self._partial_gradient_streaks.pop((i, code), None)
+                    if self._active:
+                        self._active.discard((code, layer, self._names[i]))
+
+    def _defer_gradients(self):
+        gradients, spans = self._expected_gradients()
         if gradients:
             self._deferred.append((self._steps, self._epoch, self._observations,
                                    spans, self._device_norms(gradients)))
@@ -480,32 +534,32 @@ class TrainingMonitor:
         if not self._deferred:
             return
         batch, self._deferred = self._deferred, []
-        values = self._torch.stack([v for *_, row in batch for v in row]).tolist()
+        values = self._torch.stack([v for _, _, _, _, row in batch for v in row]).tolist()
         offset = 0
         for step, epoch, obs, spans, row in batch:
-            for name, start, stop in spans:
-                norm = math.hypot(*values[offset + start:offset + stop])
-                state = self._states[name]
-                state.inspect_norm(self, name, norm, step, epoch, obs)
+            for name, start, active in spans:
+                norms = values[offset + start:offset + start + len(active)]
+                if norms:
+                    self._states[name].inspect_norm(self, name, math.hypot(*norms), step, epoch, obs)
+                self._inspect_partial_gradients(name, dict(zip(active, norms)), step, epoch, obs)
             offset += len(row)
 
     def _gradient_changed(self):
-        # A tensor can still be present after its values have collapsed.
-        # Only reduce explicitly declared layers and use one device read.
-        gradients, spans = [], []
-        for name, params in self._required_params.items():
-            start = len(gradients)
-            gradients.extend(p.grad.detach() for p in params if p.requires_grad and p.grad is not None)
-            if len(gradients) > start:
-                spans.append((self._states[name], start, len(gradients)))
+        gradients, spans = self._expected_gradients()
         if not gradients:
             return False
         norms = self._gradient_norms(gradients)
-        for state, start, end in spans:
-            norm = math.hypot(*norms[start:end])
+        for name, start, active in spans:
+            if not active:
+                continue
+            norm = math.hypot(*norms[start:start + len(active)])
+            state = self._states[name]
             if not math.isfinite(norm) or state.tiny(norm) != bool(state.streaks["vanishing_gradients"]):
                 return True
             state.peak = max(state.peak, norm)
+        for name, start, active in spans:
+            self._inspect_partial_gradients(name, dict(zip(active, norms[start:start + len(active)])),
+                                            self._steps, self._epoch, self._observations)
         return False
 
     def _check_memory(self):
@@ -596,6 +650,9 @@ class TrainingMonitor:
                 start = end
             for layer, indices in self._layers.items():
                 self._states[layer].inspect(self, layer, indices, counts)
+                if layer in self._expected_indices:
+                    norms = {i: self._norms[i] for i in indices if self._norms[i] is not None}
+                    self._inspect_partial_gradients(layer, norms, self._steps, self._epoch, self._observations)
             if self._steps <= self._learn_steps:
                 self._learn()
             self._max_gap = max(self._max_gap, self._steps - (self._last_sample or 0) - 1)
@@ -664,12 +721,12 @@ class TrainingMonitor:
             for handle in self._hooks:
                 handle.remove()
             self._hooks.clear()
+            self.flush()
             self._params.clear()
             self._groups.clear()
             self._rate_groups.clear()
             self._required_params.clear()
             self._before = None
-            self.flush()
             self._finish_window()
             self._check_expected()
         return self.summary()
