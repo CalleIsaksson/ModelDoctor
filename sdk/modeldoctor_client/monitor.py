@@ -11,6 +11,10 @@ import sys
 from tempfile import NamedTemporaryFile
 
 
+_WEIGHT_VERIFY_BUDGET = 1_048_576
+_WEIGHT_BLOCK = 65_536
+
+
 def _terminal(event):
     where = f"step {event['step']}" if event["step"] is not None else f"loss observation {event['observation']}"
     if event["epoch"] is not None:
@@ -156,6 +160,9 @@ class TrainingMonitor:
         self._partial_gradient_streaks = {}
         self._gradient_steps = 0
         self._verify_weights = set()
+        self._block_checks = {}
+        self._current_blocks = set()
+        self._weight_block_checks = 0
         self._offset_banks = []
         for p, offsets in self._params:
             size = p.numel()
@@ -739,6 +746,28 @@ class TrainingMonitor:
         except Exception as error:
             self._disable(error)
 
+    def _block_offsets(self, index):
+        """Rotate blocks on suspect tensors; include likely active gradient coordinates."""
+        torch = self._torch
+        parameter, _ = self._params[index]
+        grad = parameter.grad.detach()
+        steps = self._block_checks.get(index, 0)
+        size = parameter.numel()
+        start = (steps % ((size + _WEIGHT_BLOCK - 1) // _WEIGHT_BLOCK)) * _WEIGHT_BLOCK
+        block = torch.arange(start, min(size, start + _WEIGHT_BLOCK), device=parameter.device)
+        if grad.layout == torch.sparse_coo and grad.ndim == 2 and grad.sparse_dim() == 1:
+            grad = grad.coalesce()
+            values = grad.values().reshape(-1)
+            if values.numel():
+                anchors = torch.stack((values.argmax(), values.argmin()))
+                width = grad.size(1)
+                anchors = grad.indices()[0].index_select(0, anchors // width) * width + anchors % width
+                block = torch.cat((block, anchors))
+        elif grad.layout == torch.strided and grad.is_contiguous():
+            flat = grad.view(-1)
+            block = torch.cat((block, torch.stack((flat.argmax(), flat.argmin()))))
+        return block
+
     def _inspect_gradients(self):
         self._samples += 1
         self._norms = [None] * len(self._params)
@@ -759,11 +788,21 @@ class TrainingMonitor:
         if self._required_params:
             self._gradient_steps += 1
         # Spend a bounded budget on exhaustive comparison after a missed sample.
-        budget = 1_048_576
+        budget = _WEIGHT_VERIFY_BUDGET
         self._step_offsets = []
+        self._current_blocks.clear()
+        large = sorted(i for i in self._verify_weights if self._params[i][0].numel() > budget)
+        large_index = large[(self._samples - 1) % len(large)] if large else None
+        if large_index is not None:
+            # Reserve at most one block per step, then spend the rest on exact comparisons.
+            budget -= _WEIGHT_BLOCK + 2
         for i, (p, offsets) in enumerate(self._params):
             size = p.numel()
-            if i in self._verify_weights and offsets.numel() < size <= budget:
+            if i == large_index and self._norms[i] is not None and 0 < self._norms[i] < math.inf:
+                self._step_offsets.append(self._block_offsets(i))
+                self._current_blocks.add(i)
+                self._weight_block_checks += 1
+            elif i in self._verify_weights and offsets.numel() < size <= budget:
                 self._step_offsets.append(None)
                 budget -= size
                 self._expanded_checks += 1
@@ -784,7 +823,7 @@ class TrainingMonitor:
             sizes = [p.numel() if offsets is None else offsets.numel()
                      for (p, _), offsets in zip(self._params, self._step_offsets)]
             finite, changed = after.isfinite(), after != before
-            if any(offsets is None for offsets in self._step_offsets):
+            if self._current_blocks or any(offsets is None for offsets in self._step_offsets):
                 # Reduce large verification samples on-device before transferring counts.
                 pairs = zip(finite.split(sizes), changed.split(sizes))
                 stats = [value for ok, diff in pairs for value in (ok.all().long(), diff.sum())]
@@ -803,9 +842,10 @@ class TrainingMonitor:
                 i for i, (ok, updates, _) in enumerate(counts)
                 if self._groups[i] is not None and ok and not updates
                 and self._norms[i] is not None and 0 < self._norms[i] < math.inf
-                and 32 < self._params[i][0].numel() <= 1_048_576
+                and self._params[i][0].numel() > 32
                 and float(self._groups[i]["lr"]) != 0
             }
+            pending_block = self._check_large_samples(previous_verify)
             self._unverified_checks += sum(
                 1 for i, (ok, updates, size) in enumerate(counts)
                 if ok and not updates and size < self._params[i][0].numel()
@@ -821,12 +861,38 @@ class TrainingMonitor:
             self._max_gap = max(self._max_gap, self._steps - (self._last_sample or 0) - 1)
             self._last_sample = self._steps
             # Verify potential faults immediately, then return to the block schedule.
-            if self._verify_weights - previous_verify or any(state.pending for state in self._states.values()):
+            if pending_block or self._verify_weights - previous_verify or any(state.pending for state in self._states.values()):
                 self._next = self._steps + 1
         except Exception as error:
             self._disable(error)
         finally:
             self._step_running = False
+
+    def _check_large_samples(self, previous_verify):
+        for i in previous_verify - self._verify_weights:
+            if self._block_checks.pop(i, None) is not None:
+                name = self._names[i]
+                layer = name.rpartition(".")[0] or "<root>"
+                self._check("suspected_weight_stall", False, "", "", layer=layer, dedupe=name)
+
+        pending = False
+        for i in self._current_blocks & self._verify_weights:
+            checks = self._block_checks.get(i, 0) + 1
+            self._block_checks[i] = checks
+            if checks < 3:
+                pending = True
+                continue
+            name = self._names[i]
+            layer = name.rpartition(".")[0] or "<root>"
+            total = self._params[i][0].numel()
+            covered = min(checks * _WEIGHT_BLOCK, total)
+            self._check("suspected_weight_stall", True,
+                        f"No sampled weight change for {name} across {checks} block checks "
+                        f"({covered / total:.1%} of positions covered across steps).",
+                        "Check whether updates are localized. Compare this parameter on the same step before and after the optimizer.",
+                        layer=layer, parameter=name, dedupe=name, weight_evidence="blocks_across_steps",
+                        checked_values=covered, parameter_values=total)
+        return pending
 
     def _disable(self, error):
         self._check("monitor_error", True, f"Optimizer checks disabled ({type(error).__name__}).",
@@ -864,6 +930,7 @@ class TrainingMonitor:
                     device=self._device_type, reference=self._reference_mode, interval="auto" if self._auto else self._interval,
                     gradient_batch_size=self._gradient_batch_size, pending_gradient_steps=len(self._deferred),
                     learn_steps=self._learn_steps, learned_layers=len(self._learned_layers),
+                    block_weight_checks=self._weight_block_checks,
                     expanded_weight_checks=self._expanded_checks, unverified_weight_checks=self._unverified_checks,
                     expected_layers=len(self._expected), expected_gradient_checks=self._gradient_steps,
                     optimizer_steps=self._steps,

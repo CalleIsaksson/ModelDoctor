@@ -221,7 +221,7 @@ class LiveTests(unittest.TestCase):
         self.assertFalse(self.events)
 
     def test_expanded_sampling_does_not_misdiagnose_local_embedding_updates(self):
-        for sparse, rows in ((False, 1024), (True, 32768)):
+        for sparse, rows in ((False, 1024), (False, 32768), (True, 32768)):
             with self.subTest(sparse=sparse):
                 model = nn.Embedding(rows, 64, sparse=sparse)
                 opt = torch.optim.SGD(model.parameters(), lr=.1)
@@ -235,7 +235,8 @@ class LiveTests(unittest.TestCase):
                 self.assertFalse(events)
                 self.assertFalse(torch.equal(before, model.weight[3]))
                 self.assertGreater(m.feedback()["unverified_weight_checks"], 0)
-                self.assertEqual(m.feedback()["expanded_weight_checks"] > 0, not sparse)
+                self.assertEqual(m.feedback()["expanded_weight_checks"] > 0, rows == 1024)
+                self.assertEqual(m.feedback()["block_weight_checks"] > 0, rows == 32768)
 
     def test_confirms_partial_stall_after_expanding_sample(self):
         class BiasOnly(torch.optim.SGD):
@@ -345,3 +346,23 @@ class LiveTests(unittest.TestCase):
             monitor.observe(1., expect_step=True)
             with self.assertRaisesRegex(ValueError, "pending training checks"):
                 monitor.save_reference(Path(work, "healthy.json"))
+
+    def test_large_stall_warns_with_bounded_block_coverage(self):
+        class NoUpdate(torch.optim.SGD):
+            def step(self, closure=None):
+                pass
+
+        model = nn.Embedding(32768, 64)
+        opt = NoUpdate(model.parameters(), lr=.01)
+        events = []
+        with watch(model, opt, expected_layers="<root>", on_alert=events.append) as monitor:
+            for _ in range(10):
+                opt.zero_grad(set_to_none=True)
+                model(torch.tensor([31999])).sum().backward()
+                opt.step()
+        event, = events
+        self.assertEqual(event["code"], "suspected_weight_stall")
+        self.assertEqual(event["step"], 4)
+        self.assertEqual(event["checked_values"], 3 * 65536)
+        self.assertEqual(event["parameter_values"], model.weight.numel())
+        self.assertEqual(monitor.feedback()["expanded_weight_checks"], 0)
