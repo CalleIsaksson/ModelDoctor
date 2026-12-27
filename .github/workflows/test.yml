@@ -42,5 +42,9 @@ jobs:
           python -m unittest discover -s tests -p test_web_service.py
           python -m unittest discover -s tests -p test_hosted_hybrid.py
           python -m unittest discover -s tests -p test_hybrid_inference.py
+      - name: Verify Lightning optimizer timing
+        run: |
+          python -m pip install lightning==2.6.6
+          OMP_NUM_THREADS=1 python -m unittest discover -s tests -p test_watch_frameworks.py
       - name: Verify browser diagnosis and loss comparison
         run: node --test web/tests/*.test.mjs
