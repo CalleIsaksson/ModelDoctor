@@ -398,3 +398,42 @@ class LiveTests(unittest.TestCase):
         self.assertTrue(event["peer_gradient_present"])
         self.assertIn("detached", event["ranked_checks"][0])
         self.assertIn("Checks in order of relevance", monitor.report())
+
+    def test_multiple_stalled_weights_at_and_above_verification_budget(self):
+        class Pair(nn.Module):
+            def __init__(self, size):
+                super().__init__()
+                self.w1 = nn.Parameter(torch.ones(size))
+                self.w2 = nn.Parameter(torch.ones(size))
+
+        class NoUpdate(torch.optim.SGD):
+            def step(self, closure=None):
+                pass
+
+        previous_threads = torch.get_num_threads()
+        self.addCleanup(torch.set_num_threads, previous_threads)
+        torch.set_num_threads(1)
+        for size in (524_287, 524_288, 524_289, 600_000):
+            with self.subTest(size=size):
+                model = Pair(size)
+                opt = NoUpdate(model.parameters(), lr=.01)
+                events = []
+                for p in model.parameters():
+                    p.grad = torch.ones_like(p)
+                with watch(model, opt, expected_layers="<root>", on_alert=events.append) as monitor:
+                    for _ in range(10):
+                        opt.step()
+                event, = events
+                self.assertEqual(event["code"], "unchanged_weights")
+                self.assertEqual(set(event["evidence_steps"]), {"w1", "w2"})
+                exact = tuple(event["evidence_steps"].values())
+                self.assertTrue(all(len(steps) == 3 for steps in exact))
+                if size <= 524_288:
+                    self.assertEqual(event["step"], 4)
+                    self.assertEqual(event["weight_evidence"], "complete")
+                    self.assertEqual(exact[0], exact[1])
+                else:
+                    self.assertEqual(event["step"], 7)
+                    self.assertEqual(event["weight_evidence"], "complete_on_separate_steps")
+                    self.assertFalse(set(exact[0]) & set(exact[1]))
+                    self.assertGreater(monitor.feedback()["block_weight_checks"], 0)

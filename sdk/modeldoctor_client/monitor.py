@@ -1,5 +1,6 @@
 """Local, opt-in PyTorch checks. No uploader, optional forward hooks."""
 
+from bisect import bisect_left
 from collections import Counter
 from contextlib import contextmanager
 from copy import deepcopy
@@ -206,6 +207,7 @@ class TrainingMonitor:
         self._partial_gradient_streaks = {}
         self._gradient_steps = 0
         self._verify_weights = set()
+        self._verification_cursor = 0
         self._block_checks = {}
         self._current_blocks = set()
         self._weight_block_checks = 0
@@ -838,6 +840,28 @@ class TrainingMonitor:
             block = torch.cat((block, torch.stack((flat.argmax(), flat.argmin()))))
         return block
 
+    def _verification_plan(self):
+        """Share the expanded budget across suspects without favoring parameter order."""
+        candidates = sorted(i for i in self._verify_weights
+                            if self._norms[i] is not None and 0 < self._norms[i] < math.inf)
+        if not candidates:
+            return set(), None
+        start = bisect_left(candidates, self._verification_cursor) % len(candidates)
+        order = candidates[start:] + candidates[:start]
+        self._verification_cursor = order[0] + 1
+        exact = set()
+        block = None
+        budget = _WEIGHT_VERIFY_BUDGET
+        for i in order:
+            size = self._params[i][0].numel()
+            if size <= budget:
+                exact.add(i)
+                budget -= size
+            elif block is None and budget >= _WEIGHT_BLOCK + 2:
+                block = i
+                budget -= _WEIGHT_BLOCK + 2
+        return exact, block
+
     def _inspect_gradients(self):
         self._samples += 1
         self._norms = [None] * len(self._params)
@@ -857,26 +881,18 @@ class TrainingMonitor:
                 self._last_norm = total
         if self._required_params:
             self._gradient_steps += 1
-        # Spend a bounded budget on exhaustive comparison after a missed sample.
-        budget = _WEIGHT_VERIFY_BUDGET
+        exact, block = self._verification_plan()
         self._step_offsets = []
         self._current_blocks.clear()
-        large = sorted(i for i in self._verify_weights if self._params[i][0].numel() > budget)
-        large_index = large[(self._samples - 1) % len(large)] if large else None
-        if large_index is not None:
-            # Reserve at most one block per step, then spend the rest on exact comparisons.
-            budget -= _WEIGHT_BLOCK + 2
         for i, (p, offsets) in enumerate(self._params):
-            size = p.numel()
-            if i == large_index and self._norms[i] is not None and 0 < self._norms[i] < math.inf:
+            if i == block:
                 self._step_offsets.append(self._block_offsets(i))
                 self._current_blocks.add(i)
                 self._weight_block_checks += 1
-            elif i in self._verify_weights and offsets.numel() < size <= budget:
+            elif i in exact:
                 self._step_offsets.append(None)
-                budget -= size
                 self._expanded_checks += 1
-            elif size == offsets.numel():
+            elif p.numel() == offsets.numel():
                 self._step_offsets.append(offsets)
             else:
                 bank = self._offset_banks[i]
@@ -915,7 +931,6 @@ class TrainingMonitor:
                 and self._params[i][0].numel() > 32
                 and float(self._groups[i]["lr"]) != 0
             }
-            pending_block = self._check_large_samples(previous_verify)
             self._unverified_checks += sum(
                 1 for i, (ok, updates, size) in enumerate(counts)
                 if ok and not updates and size < self._params[i][0].numel()
@@ -926,6 +941,7 @@ class TrainingMonitor:
                 if layer in self._expected_indices:
                     norms = {i: self._norms[i] for i in indices if self._norms[i] is not None}
                     self._inspect_partial_gradients(layer, norms, self._steps, self._epoch, self._observations)
+            pending_block = self._check_large_samples(previous_verify)
             if self._steps <= self._learn_steps:
                 self._learn()
             self._schedule_gradient_check()
@@ -955,6 +971,9 @@ class TrainingMonitor:
                 continue
             name = self._names[i]
             layer = name.rpartition(".")[0] or "<root>"
+            if i in self._states[layer].exact_checks:
+                # The full comparisons give this parameter stronger evidence.
+                continue
             total = self._params[i][0].numel()
             covered = min(checks * _WEIGHT_BLOCK, total)
             self._check("suspected_weight_stall", True,
@@ -1096,7 +1115,7 @@ class LayerState:
         self.streaks = Counter()
         self.pending = False
         self.partial_zero = Counter()
-        self.partial_unchanged = Counter()
+        self.exact_checks = {}
 
     def tiny(self, norm):
         return norm == 0 or norm < self.peak * 1e-6
@@ -1181,27 +1200,50 @@ class LayerState:
               + ", ".join(affected),
               "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
               parameters=affected, zero_learning_rate=True)
-        complete = {i for i in active if counts[i][2] == monitor._params[i][0].numel()}
-        unchanged = {i for i in complete if eligible and changes and not counts[i][1]
-                     and monitor._norms[i] >= max(1e-12, monitor._parameter_peaks.get(i, 0.) * 1e-6)
-                     and float(monitor._groups[i]["lr"]) != 0}
-        self.partial_unchanged = Counter({i: self.partial_unchanged[i] + 1 for i in unchanged})
-        self.pending |= any(n < 3 for n in self.partial_unchanged.values())
-        affected = [monitor._names[i] for i in indices if self.partial_unchanged[i] >= 3]
-        alert("partial_unchanged_weights", bool(affected),
-              "No weight change in three exhaustive checks: " + ", ".join(affected),
+        # Retain exact observations even when a different parameter is verified
+        # on the following step. Observed movement or ineligible gradients reset them.
+        candidates = {
+            i for i in active if eligible and not counts[i][1]
+            and monitor._norms[i] >= max(1e-12, monitor._parameter_peaks.get(i, 0.) * 1e-6)
+            and float(monitor._groups[i]["lr"]) > 0
+        }
+        history = {}
+        for i in sorted(candidates):
+            checks = self.exact_checks.get(i, ())
+            if counts[i][2] == monitor._params[i][0].numel():
+                checks = (*checks[-2:], step)
+            if checks:
+                history[i] = checks
+        self.exact_checks = history
+        exact = {i: steps for i, steps in history.items() if len(steps) == 3}
+        evidence = {monitor._names[i]: list(steps) for i, steps in exact.items()}
+        waiting = any(i not in exact and monitor._params[i][0].numel() <= _WEIGHT_VERIFY_BUDGET
+                      for i in candidates)
+        self.pending |= waiting
+        full_stall = not tiny and bool(active) and len(active) == len(exact)
+        partial = bool(exact) and not full_stall and (changes or not waiting)
+        alert("partial_unchanged_weights", partial,
+              "No weight change in three exhaustive checks: " + ", ".join(evidence),
               "Check optimizer updates, intentional masking and update precision.",
-              parameters=affected, weight_evidence="complete")
+              parameters=list(evidence), evidence_steps=evidence, weight_evidence="complete")
         self.streaks["zero_lr"] = self.streaks["zero_lr"] + 1 if zero else 0
         zero_lr = self.streaks["zero_lr"] >= 3
         last = f"Last observed change at step {previous}." if previous else "No earlier change observed."
         # A tiny gradient can round an update to zero. Prefer that finding
         # unless a measured zero learning rate gives an independent clue.
-        confirmed = bool(active) and len(complete) == len(active)
-        alert("unchanged_weights", stalled and (zero or (confirmed and not tiny)),
-              "Nonzero gradients but 0% of sampled weights changed for three sampled steps. " + last +
-              (" Learning rate was zero at all three." if zero_lr else ""),
+        simultaneous = len(set(exact.values())) == 1
+        if zero_lr:
+            sampled_all = all(counts[i][2] == monitor._params[i][0].numel() for i in active)
+            weight_evidence = "complete" if sampled_all else "sample_and_rate"
+            description = "Nonzero gradients and no sampled weight change at three checks with zero learning rate. "
+        else:
+            weight_evidence = "complete" if simultaneous else "complete_on_separate_steps"
+            description = "No weight change in three exhaustive checks of each active parameter. "
+            if not simultaneous:
+                description += "Parameters were checked on different steps. "
+        alert("unchanged_weights", full_stall or zero_lr,
+              description + last,
               "Check the scheduler and this group's learning rate." if zero_lr else
               "Inspect learning rate, parameter groups and update precision.",
-              repeats=3, zero_learning_rate=zero_lr,
-              weight_evidence="complete" if confirmed else "sample_and_rate")
+              zero_learning_rate=zero_lr, weight_evidence=weight_evidence, evidence_steps=evidence)
+        self.pending |= 0 < self.streaks["zero_lr"] < 3
