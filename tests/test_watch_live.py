@@ -437,3 +437,30 @@ class LiveTests(unittest.TestCase):
                     self.assertEqual(event["weight_evidence"], "complete_on_separate_steps")
                     self.assertFalse(set(exact[0]) & set(exact[1]))
                     self.assertGreater(monitor.feedback()["block_weight_checks"], 0)
+
+    def test_scattered_peer_update_cancels_layer_stall_evidence(self):
+        class MovingPeer(torch.optim.SGD):
+            @torch.no_grad()
+            def step(self, closure=None):
+                if self.calls >= 3:
+                    self.param_groups[0]["params"][1][-1].sub_(.1)
+                self.calls += 1
+
+        model = nn.Module()
+        model.w1 = nn.Parameter(torch.ones(600_000))
+        model.w2 = nn.Parameter(torch.ones(600_000))
+        opt = MovingPeer(model.parameters(), lr=.01)
+        opt.calls = 0
+        events = []
+        previous_threads = torch.get_num_threads()
+        self.addCleanup(torch.set_num_threads, previous_threads)
+        torch.set_num_threads(1)
+        for p in model.parameters():
+            p.grad = torch.ones_like(p)
+        with watch(model, opt, expected_layers="<root>", on_alert=events.append):
+            for _ in range(12):
+                opt.step()
+        event, = events
+        self.assertEqual(event["code"], "partial_unchanged_weights")
+        self.assertEqual(event["parameters"], ["w1"])
+        self.assertEqual(list(event["evidence_steps"]), ["w1"])

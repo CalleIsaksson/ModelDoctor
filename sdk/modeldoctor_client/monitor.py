@@ -1221,7 +1221,10 @@ class LayerState:
                       for i in candidates)
         self.pending |= waiting
         full_stall = not tiny and bool(active) and len(active) == len(exact)
-        partial = bool(exact) and not full_stall and (changes or not waiting)
+        # A peer's next verification can still be pending. Preserve an
+        # active finding while the confirmed parameter remains unchanged.
+        already_partial = ("partial_unchanged_weights", layer) in monitor._active
+        partial = bool(exact) and not full_stall and (changes or not waiting or already_partial)
         alert("partial_unchanged_weights", partial,
               "No weight change in three exhaustive checks: " + ", ".join(evidence),
               "Check optimizer updates, intentional masking and update precision.",
