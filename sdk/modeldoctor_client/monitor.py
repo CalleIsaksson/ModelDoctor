@@ -14,6 +14,12 @@ from tempfile import NamedTemporaryFile
 
 _WEIGHT_VERIFY_BUDGET = 1_048_576
 _WEIGHT_BLOCK = 65_536
+_GRADIENT_PEAK_HALFLIFE = 32
+
+
+def _recent_peak(value, previous_window, window):
+    """Discount old gradient peaks so healthy convergence can lower the reference scale."""
+    return math.ldexp(value, previous_window - window) if window > previous_window else value
 
 # Order checks by how directly the observed symptom supports them.
 _INCIDENT_CHECKS = {
@@ -651,16 +657,18 @@ class TrainingMonitor:
         if not required:
             return
         peaks = self._parameter_peaks
+        window = step // _GRADIENT_PEAK_HALFLIFE
         weak = []
         found_peer = False
         for i in required:
             norm = norms.get(i)
-            peak = peaks.get(i, 0.)
+            previous, previous_window = peaks.get(i, (0., window))
+            peak = _recent_peak(previous, previous_window, window)
             if norm is None:
                 weak.append((i, "partial_missing_gradients", "No gradient", None))
             elif math.isfinite(norm):
-                if norm > peak:
-                    peaks[i] = norm
+                if norm > peak or previous_window != window:
+                    peaks[i] = (max(peak, norm), window)
                 if norm == 0 or norm < peak * 1e-6:
                     weak.append((i, "partial_vanishing_gradients", "Zero or very small gradient", norm))
                 else:
@@ -722,9 +730,9 @@ class TrainingMonitor:
                 continue
             norm = math.hypot(*norms[start:start + len(active)])
             state = self._states[name]
-            if not math.isfinite(norm) or state.tiny(norm) != bool(state.streaks["vanishing_gradients"]):
+            if not math.isfinite(norm) or state.tiny(norm, self._steps) != bool(state.streaks["vanishing_gradients"]):
                 return True
-            state.peak = max(state.peak, norm)
+            state.observe_peak(norm, self._steps)
         for name, start, active in spans:
             self._inspect_partial_gradients(name, dict(zip(active, norms[start:start + len(active)])),
                                             self._steps, self._epoch, self._observations)
@@ -1112,22 +1120,30 @@ class LayerState:
     def __init__(self):
         self.last_update = None
         self.peak = 0.
+        self.peak_window = 0
         self.streaks = Counter()
         self.pending = False
         self.partial_zero = Counter()
         self.exact_checks = {}
 
-    def tiny(self, norm):
-        return norm == 0 or norm < self.peak * 1e-6
+    def peak_at(self, step):
+        return _recent_peak(self.peak, self.peak_window, step // _GRADIENT_PEAK_HALFLIFE)
+
+    def tiny(self, norm, step):
+        return norm == 0 or norm < self.peak_at(step) * 1e-6
+
+    def observe_peak(self, norm, step):
+        self.peak = max(self.peak_at(step), norm)
+        self.peak_window = step // _GRADIENT_PEAK_HALFLIFE
 
     def inspect_norm(self, monitor, layer, norm, step, epoch, observation):
         """Replay a gradient-only check without inventing a weight measurement."""
         good = math.isfinite(norm)
-        tiny = good and self.tiny(norm)
+        tiny = good and self.tiny(norm, step)
         key = "vanishing_gradients"
         self.streaks[key] = self.streaks[key] + 1 if tiny else 0
         if good:
-            self.peak = max(self.peak, norm)
+            self.observe_peak(norm, step)
         if (good and not tiny and (key, layer) not in monitor._active
                 and ("non_finite_grad_norm", layer) not in monitor._active):
             return
@@ -1137,7 +1153,7 @@ class LayerState:
         monitor._check("non_finite_grad_norm", not good, "Non-finite gradient norm.",
                        "Inspect the backward pass, loss scaling and this layer's inputs.", **details)
         monitor._check(key, self.streaks[key] >= 3,
-                       "Gradients were zero or very small relative to this layer's peak at three steps.",
+                       "Gradients were zero or very small relative to this layer's recent peak at three steps.",
                        "Inspect activation saturation, masking and loss scaling.", **details)
 
     def inspect(self, monitor, layer, indices, counts):
@@ -1181,12 +1197,12 @@ class LayerState:
         alert("missing_gradients", eligible and not active and (required or monitor._no_gradients),
               "No gradients at three sampled steps.",
               "Check detach(), backward() and zero_grad() ordering.", repeats=3)
-        tiny = eligible and required and bool(active) and self.tiny(norm)
+        tiny = eligible and required and bool(active) and self.tiny(norm, step)
         alert("vanishing_gradients", tiny,
-              "Gradients were zero or very small relative to this layer's peak at three sampled steps.",
+              "Gradients were zero or very small relative to this layer's recent peak at three sampled steps.",
               "Inspect activation saturation, masking and loss scaling.", repeats=3)
         if ok:
-            self.peak = max(self.peak, norm)
+            self.observe_peak(norm, step)
         stalled = eligible and norm > 0 and not changes
         zero = stalled and all(float(monitor._groups[i]["lr"]) == 0 for i in active)
         # A moving bias can hide a zero-rate weight in the same module.
@@ -1202,11 +1218,14 @@ class LayerState:
               parameters=affected, zero_learning_rate=True)
         # Retain exact observations even when a different parameter is verified
         # on the following step. Observed movement or ineligible gradients reset them.
-        candidates = {
-            i for i in active if eligible and not counts[i][1]
-            and monitor._norms[i] >= max(1e-12, monitor._parameter_peaks.get(i, 0.) * 1e-6)
-            and float(monitor._groups[i]["lr"]) > 0
-        }
+        candidates = set()
+        window = step // _GRADIENT_PEAK_HALFLIFE
+        for i in active:
+            if eligible and not counts[i][1]:
+                peak, previous_window = monitor._parameter_peaks.get(i, (0., window))
+                recent = _recent_peak(peak, previous_window, window)
+                if monitor._norms[i] >= max(1e-12, recent * 1e-6) and float(monitor._groups[i]["lr"]) > 0:
+                    candidates.add(i)
         history = {}
         for i in sorted(candidates):
             checks = self.exact_checks.get(i, ())

@@ -324,3 +324,12 @@ class LayerTests(unittest.TestCase):
         self.assertEqual((event["code"], event["step"], event["delivered_step"]),
                          ("non_finite_grad_norm", 17, 19))
         json.dumps(event, allow_nan=False)
+
+    def test_old_gradient_peak_does_not_misdiagnose_convergence(self):
+        self.model.double()
+        with watch(self.model, self.opt, expected_layers="encoder", gradient_batch_size=8,
+                   on_alert=self.events.append):
+            self.steps(1, 100.)
+            self.steps(200)
+            self.steps(4, 1.e-5)
+        self.assertEqual(self.events, [])
