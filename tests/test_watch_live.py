@@ -301,3 +301,47 @@ class LiveTests(unittest.TestCase):
         self.assertIn("Optimizer calls: 3 | Weight checks: 3", report)
         self.assertIn("CUDA allocation checks: 0", report)
         self.assertIn("Suggested check:", report)
+
+    def test_reference_flush_rejects_pending_nan_and_preserves_existing_file(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as work, self.start(loss_batch_size=16) as monitor:
+            path = Path(work, "healthy.json")
+            self.steps(16)
+            monitor.save_reference(path)
+            before = path.read_bytes()
+            monitor.observe(torch.tensor(float("nan")))
+            self.assertEqual(self.events, [])
+            with self.assertRaisesRegex(ValueError, "no warnings"):
+                monitor.save_reference(path)
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual([e["code"] for e in self.events], ["non_finite_loss"])
+
+    def test_reference_flush_rejects_pending_gradient_warning(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as work, self.start(gradient_batch_size=8) as monitor:
+            path = Path(work, "healthy.json")
+            self.steps(18)
+            for _ in range(3):
+                self.opt.zero_grad(set_to_none=True)
+                self.model.bias.sum().backward()
+                self.opt.step()
+            self.assertFalse(self.events)
+            with self.assertRaisesRegex(ValueError, "no warnings"):
+                monitor.save_reference(path)
+            self.assertFalse(path.exists())
+            event, = self.events
+            self.assertEqual((event["code"], event["step"]), ("partial_missing_gradients", 21))
+
+    def test_reference_requires_complete_step_and_window(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as work, self.start() as monitor:
+            self.steps(16)
+            monitor.observe(1., expect_step=True)
+            with self.assertRaisesRegex(ValueError, "pending training checks"):
+                monitor.save_reference(Path(work, "healthy.json"))

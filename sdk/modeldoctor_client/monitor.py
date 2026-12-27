@@ -200,6 +200,8 @@ class TrainingMonitor:
         self._counts = Counter()
         self._last_alert = None
         self._closed = False
+        self._step_running = False
+        self._interrupted = False
         self._print_report = report
         self._forward_checks = 0
         self._reset_checks = 0
@@ -493,7 +495,12 @@ class TrainingMonitor:
 
     def save_reference(self, path):
         """Write active parameter names and shapes from a completed healthy learning window."""
-        if not self._learned_parameters or any(self._counts.values()):
+        if self._step_running:
+            raise ValueError("Finish the current optimizer step before saving a reference")
+        self.flush()
+        if self._expecting or self._window is not None or self._pending or self._deferred:
+            raise ValueError("Finish pending training checks before saving a reference")
+        if self._disabled or self._interrupted or not self._learned_parameters or any(self._counts.values()):
             raise ValueError("A completed learning window with active parameters and no warnings is required")
         destination = Path(path)
         temp = None
@@ -670,6 +677,7 @@ class TrainingMonitor:
                         "Verify CUDA allocator support. Other checks remain enabled.")
 
     def _pre(self, optimizer, args, kwargs):
+        self._step_running = True
         self._steps += 1
         if self._memory_limit is not None:
             self._check_memory()
@@ -744,6 +752,7 @@ class TrainingMonitor:
     def _post(self, optimizer, args, kwargs):
         before, self._before = self._before, None
         if before is None:
+            self._step_running = False
             return
         try:
             after = self._snapshot()
@@ -791,6 +800,8 @@ class TrainingMonitor:
                 self._next = self._steps + 1
         except Exception as error:
             self._disable(error)
+        finally:
+            self._step_running = False
 
     def _disable(self, error):
         self._check("monitor_error", True, f"Optimizer checks disabled ({type(error).__name__}).",
@@ -901,6 +912,7 @@ class TrainingMonitor:
 
     def __exit__(self, kind, value, traceback):
         if kind is not None:
+            self._interrupted = True
             self._window = None
             self._expecting = False
         self.close()
