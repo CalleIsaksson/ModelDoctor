@@ -1,0 +1,113 @@
+[
+  {
+    "tool": "modeldoctor",
+    "case": "healthy",
+    "first": null
+  },
+  {
+    "tool": "manual",
+    "case": "healthy",
+    "first": null
+  },
+  {
+    "tool": "anomaly",
+    "case": "healthy",
+    "first": null
+  },
+  {
+    "tool": "modeldoctor",
+    "case": "detach",
+    "first": {
+      "step": 12,
+      "code": "partial_missing_gradients",
+      "layer": "blocks.2"
+    }
+  },
+  {
+    "tool": "manual",
+    "case": "detach",
+    "first": {
+      "step": 12,
+      "code": "partial_missing_gradients",
+      "layer": "blocks.2"
+    }
+  },
+  {
+    "tool": "anomaly",
+    "case": "detach",
+    "first": null
+  },
+  {
+    "tool": "modeldoctor",
+    "case": "zero_gradient",
+    "first": {
+      "step": 12,
+      "code": "partial_vanishing_gradients",
+      "layer": "blocks.2"
+    }
+  },
+  {
+    "tool": "manual",
+    "case": "zero_gradient",
+    "first": {
+      "step": 12,
+      "code": "partial_vanishing_gradients",
+      "layer": "blocks.2"
+    }
+  },
+  {
+    "tool": "anomaly",
+    "case": "zero_gradient",
+    "first": null
+  },
+  {
+    "tool": "modeldoctor",
+    "case": "zero_rate",
+    "first": {
+      "step": 12,
+      "code": "partial_zero_lr",
+      "layer": "blocks.2"
+    }
+  },
+  {
+    "tool": "manual",
+    "case": "zero_rate",
+    "first": {
+      "step": 12,
+      "code": "partial_zero_lr",
+      "layer": "blocks.2"
+    }
+  },
+  {
+    "tool": "anomaly",
+    "case": "zero_rate",
+    "first": null
+  },
+  {
+    "tool": "modeldoctor",
+    "case": "nan_backward",
+    "first": {
+      "step": 10,
+      "code": "non_finite_grad_norm",
+      "layer": "stem"
+    }
+  },
+  {
+    "tool": "manual",
+    "case": "nan_backward",
+    "first": {
+      "step": 10,
+      "code": "non_finite_grad_norm",
+      "layer": "blocks.2"
+    }
+  },
+  {
+    "tool": "anomaly",
+    "case": "nan_backward",
+    "first": {
+      "step": 10,
+      "code": "anomaly_nan",
+      "layer": null
+    }
+  }
+]

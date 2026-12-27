@@ -217,7 +217,7 @@ def compare_watchdog(name, directory, steps, batch_size, options, faults, base, 
     return rows
 
 
-def measure(name, directory, rounds, steps, batch_size, buffer, faults, watchdog=None, focus_head=False):
+def measure(name, directory, rounds, steps, batch_size, buffer, faults, watchdog=None, focus_head=False, profile="balanced"):
     with TemporaryDirectory() as work:
         path = Path(work, "healthy.json")
         base = train_adapter_base(directory, batch_size) if name == "lora" else None
@@ -229,7 +229,7 @@ def measure(name, directory, rounds, steps, batch_size, buffer, faults, watchdog
             reference["parameters"] = {key: value for key, value in reference["parameters"].items()
                                        if key.rpartition(".")[0] == parent}
             path.write_text(json.dumps(reference), encoding="utf-8")
-        options = dict(reference=path, loss_batch_size=16, gradient_batch_size=buffer)
+        options = dict(reference=path, loss_batch_size=16, gradient_batch_size=buffer, profile=profile)
         run(name, directory, 13, 8, batch_size, options, base_weights=base)
         trial = {"plain": [], "monitor": []}
         for seed in range(101, 101 + rounds):
@@ -242,7 +242,7 @@ def measure(name, directory, rounds, steps, batch_size, buffer, faults, watchdog
     plain, monitored = [median(row["seconds"] for row in trial[key]) for key in ("plain", "monitor")]
     return dict(workload=name, steps=steps, rounds=rounds, batch_size=batch_size, gradient_batch_size=buffer,
                 plain_median=plain, monitor_median=monitored, overhead_pct=100 * (monitored / plain - 1),
-                focus_head=focus_head, peak_delta_mib=median(row["peak_extra_mib"] for row in trial["monitor"]) -
+                focus_head=focus_head, profile=profile, peak_delta_mib=median(row["peak_extra_mib"] for row in trial["monitor"]) -
                 median(row["peak_extra_mib"] for row in trial["plain"]),
                 controls_with_alerts=sum(bool(row["warnings"]) for row in trial["monitor"]),
                 faults=sum(map(len, issues.values())),
@@ -260,10 +260,13 @@ def main():
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--gradient-batch-size", type=int, default=8)
+    parser.add_argument("--profile", choices=("light", "balanced", "deep"), default="balanced")
     parser.add_argument("--focus-head", action="store_true", help="Limit expectations to the injection target's layer")
     parser.add_argument("--skip-faults", action="store_true")
     parser.add_argument("--watchdog-wheel", type=Path)
     args = parser.parse_args()
+    if args.profile == "light":
+        args.gradient_batch_size = 1
     if args.rounds < 1 or args.steps < 30 or not 1 <= args.batch_size <= 64:
         parser.error("Use positive rounds, at least 30 steps and a batch size of 1–64")
     watchdog = None
@@ -280,7 +283,7 @@ def main():
     report = dict(gpu=torch.cuda.get_device_name(), torch=torch.__version__, sdk=md.__version__, workloads=[])
     for name in args.models:
         row = measure(name, args.data, args.rounds, args.steps, args.batch_size, args.gradient_batch_size,
-                      () if args.skip_faults else ("missing", "zero", "zero_lr"), watchdog=watchdog, focus_head=args.focus_head)
+                      () if args.skip_faults else ("missing", "zero", "zero_lr"), watchdog=watchdog, focus_head=args.focus_head, profile=args.profile)
         report["workloads"].append(row)
         args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print({k: v for k, v in row.items() if k not in ("healthy", "injected")}, flush=True)

@@ -1,0 +1,3685 @@
+{
+  "torch": "2.13.0+cu130",
+  "summary": {
+    "light": {
+      "correct": 33,
+      "expected": 36,
+      "healthy_alerts": 0,
+      "misses": {
+        "detach": 0,
+        "brief_detach": 0,
+        "brief_zero": 3,
+        "gradual": 0,
+        "simultaneous": 0,
+        "early_update": 0,
+        "scheduler": 0,
+        "forward_nan": 0,
+        "resume": 0,
+        "clipping": 0,
+        "amp": 0,
+        "intentional_freeze": 0,
+        "conditional": 0,
+        "healthy": 0
+      },
+      "unexpected": 0
+    },
+    "balanced": {
+      "correct": 36,
+      "expected": 36,
+      "healthy_alerts": 0,
+      "misses": {
+        "detach": 0,
+        "brief_detach": 0,
+        "brief_zero": 0,
+        "gradual": 0,
+        "simultaneous": 0,
+        "early_update": 0,
+        "scheduler": 0,
+        "forward_nan": 0,
+        "resume": 0,
+        "clipping": 0,
+        "amp": 0,
+        "intentional_freeze": 0,
+        "conditional": 0,
+        "healthy": 0
+      },
+      "unexpected": 0
+    },
+    "deep": {
+      "correct": 36,
+      "expected": 36,
+      "healthy_alerts": 0,
+      "misses": {
+        "detach": 0,
+        "brief_detach": 0,
+        "brief_zero": 0,
+        "gradual": 0,
+        "simultaneous": 0,
+        "early_update": 0,
+        "scheduler": 0,
+        "forward_nan": 0,
+        "resume": 0,
+        "clipping": 0,
+        "amp": 0,
+        "intentional_freeze": 0,
+        "conditional": 0,
+        "healthy": 0
+      },
+      "unexpected": 0
+    }
+  },
+  "trials": [
+    {
+      "case": "detach",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "brief_detach",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "brief_zero",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "gradual",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 10,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 42,
+          "observation": 42,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 4.328796869568219e-12,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 42,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 42
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 2,
+      "matched": 2,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.0.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.0",
+          "gradients_present": true,
+          "grad_norm": 0.12206780467093124,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 34,
+          "parameters": [
+            "blocks.0.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 35
+        },
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "early_update",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 2,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "accumulation_mismatch",
+          "epoch": null,
+          "step": 33,
+          "observation": 66,
+          "message": "Expected 2 microbatches then one update. Observed 2 losses, 1 optimizer calls and 0 AMP skips.",
+          "check": "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+          "layer": null,
+          "expected_batches": 2,
+          "observed_batches": 2,
+          "optimizer_calls": 1,
+          "batches_at_update": 1,
+          "ranked_checks": [
+            "Check optimizer.step() placement relative to microbatch backward calls.",
+            "Confirm the declared length of the final accumulation window."
+          ],
+          "received": 34
+        }
+      ]
+    },
+    {
+      "case": "scheduler",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.0.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.0",
+          "gradients_present": true,
+          "grad_norm": 0.12206952648523847,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 34,
+          "parameters": [
+            "blocks.0.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "forward_nan",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 1,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "non_finite_activation",
+          "epoch": null,
+          "step": null,
+          "observation": 32,
+          "message": "Non-finite forward output in output.",
+          "check": "Inspect this module's inputs and replay in FP32.",
+          "layer": "blocks.2",
+          "output_paths": [
+            "output"
+          ],
+          "next_step": 33,
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "resume",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "clipping",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 10,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 42,
+          "observation": 42,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 42,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 42
+        }
+      ]
+    },
+    {
+      "case": "amp",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "amp_skips",
+          "epoch": null,
+          "step": null,
+          "observation": 35,
+          "message": "Three consecutive scale drops without an optimizer step.",
+          "check": "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+          "layer": null,
+          "next_step": 33,
+          "consecutive_skips": 3,
+          "before_scale": 4.0,
+          "after_scale": 2.0,
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "intentional_freeze",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "conditional",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "healthy",
+      "seed": 109,
+      "profile": "light",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "detach",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "brief_detach",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "brief_zero",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "gradual",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 12,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 42,
+          "observation": 42,
+          "message": "Zero or very small gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": 1.0151670899304771e-13,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 42,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 42
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 2,
+      "matched": 2,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.2.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.2",
+          "gradients_present": true,
+          "grad_norm": 0.7344757838348016,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 32,
+          "parameters": [
+            "blocks.2.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 33
+        },
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "early_update",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 2,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "accumulation_mismatch",
+          "epoch": null,
+          "step": 31,
+          "observation": 62,
+          "message": "Expected 2 microbatches then one update. Observed 2 losses, 1 optimizer calls and 0 AMP skips.",
+          "check": "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+          "layer": null,
+          "expected_batches": 2,
+          "observed_batches": 2,
+          "optimizer_calls": 1,
+          "batches_at_update": 1,
+          "ranked_checks": [
+            "Check optimizer.step() placement relative to microbatch backward calls.",
+            "Confirm the declared length of the final accumulation window."
+          ],
+          "received": 32
+        }
+      ]
+    },
+    {
+      "case": "scheduler",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.2.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.2",
+          "gradients_present": true,
+          "grad_norm": 0.7344005313969032,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 32,
+          "parameters": [
+            "blocks.2.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "forward_nan",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 1,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "non_finite_activation",
+          "epoch": null,
+          "step": null,
+          "observation": 30,
+          "message": "Non-finite forward output in output.",
+          "check": "Inspect this module's inputs and replay in FP32.",
+          "layer": "blocks.3",
+          "output_paths": [
+            "output"
+          ],
+          "next_step": 31,
+          "received": 31
+        }
+      ]
+    },
+    {
+      "case": "resume",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "clipping",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 4,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 34,
+          "observation": 34,
+          "message": "Zero or very small gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 34,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 34
+        }
+      ]
+    },
+    {
+      "case": "amp",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "amp_skips",
+          "epoch": null,
+          "step": null,
+          "observation": 33,
+          "message": "Three consecutive scale drops without an optimizer step.",
+          "check": "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+          "layer": null,
+          "next_step": 31,
+          "consecutive_skips": 3,
+          "before_scale": 4.0,
+          "after_scale": 2.0,
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "intentional_freeze",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "conditional",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "healthy",
+      "seed": 251,
+      "profile": "light",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "detach",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "brief_detach",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "brief_zero",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "gradual",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 9,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 42,
+          "observation": 42,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 7.207685837062883e-11,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 42,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 42
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 2,
+      "matched": 2,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.1.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.1",
+          "gradients_present": true,
+          "grad_norm": 0.10976558186157788,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 35,
+          "parameters": [
+            "blocks.1.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 36
+        },
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "early_update",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 2,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "accumulation_mismatch",
+          "epoch": null,
+          "step": 34,
+          "observation": 68,
+          "message": "Expected 2 microbatches then one update. Observed 2 losses, 1 optimizer calls and 0 AMP skips.",
+          "check": "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+          "layer": null,
+          "expected_batches": 2,
+          "observed_batches": 2,
+          "optimizer_calls": 1,
+          "batches_at_update": 1,
+          "ranked_checks": [
+            "Check optimizer.step() placement relative to microbatch backward calls.",
+            "Confirm the declared length of the final accumulation window."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "scheduler",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.1.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.1",
+          "gradients_present": true,
+          "grad_norm": 0.10970052473412775,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 35,
+          "parameters": [
+            "blocks.1.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "forward_nan",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 1,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "non_finite_activation",
+          "epoch": null,
+          "step": null,
+          "observation": 33,
+          "message": "Non-finite forward output in output.",
+          "check": "Inspect this module's inputs and replay in FP32.",
+          "layer": "blocks.2",
+          "output_paths": [
+            "output"
+          ],
+          "next_step": 34,
+          "received": 34
+        }
+      ]
+    },
+    {
+      "case": "resume",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "clipping",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 9,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 42,
+          "observation": 42,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 42,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 42
+        }
+      ]
+    },
+    {
+      "case": "amp",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "amp_skips",
+          "epoch": null,
+          "step": null,
+          "observation": 36,
+          "message": "Three consecutive scale drops without an optimizer step.",
+          "check": "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+          "layer": null,
+          "next_step": 34,
+          "consecutive_skips": 3,
+          "before_scale": 4.0,
+          "after_scale": 2.0,
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "intentional_freeze",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "conditional",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "healthy",
+      "seed": 421,
+      "profile": "light",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "detach",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "brief_detach",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "brief_zero",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "gradual",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 8,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 40,
+          "observation": 40,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 1.288670392618485e-09,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 40,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 40
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 2,
+      "matched": 2,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.0.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.0",
+          "gradients_present": true,
+          "grad_norm": 0.12206780467093124,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 34,
+          "parameters": [
+            "blocks.0.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 35
+        },
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "early_update",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 2,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "accumulation_mismatch",
+          "epoch": null,
+          "step": 33,
+          "observation": 66,
+          "message": "Expected 2 microbatches then one update. Observed 2 losses, 1 optimizer calls and 0 AMP skips.",
+          "check": "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+          "layer": null,
+          "expected_batches": 2,
+          "observed_batches": 2,
+          "optimizer_calls": 1,
+          "batches_at_update": 1,
+          "ranked_checks": [
+            "Check optimizer.step() placement relative to microbatch backward calls.",
+            "Confirm the declared length of the final accumulation window."
+          ],
+          "received": 34
+        }
+      ]
+    },
+    {
+      "case": "scheduler",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.0.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.0",
+          "gradients_present": true,
+          "grad_norm": 0.12206952648523847,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 34,
+          "parameters": [
+            "blocks.0.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "forward_nan",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 1,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "non_finite_activation",
+          "epoch": null,
+          "step": null,
+          "observation": 32,
+          "message": "Non-finite forward output in output.",
+          "check": "Inspect this module's inputs and replay in FP32.",
+          "layer": "blocks.2",
+          "output_paths": [
+            "output"
+          ],
+          "next_step": 33,
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "resume",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "clipping",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "amp",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "amp_skips",
+          "epoch": null,
+          "step": null,
+          "observation": 35,
+          "message": "Three consecutive scale drops without an optimizer step.",
+          "check": "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+          "layer": null,
+          "next_step": 33,
+          "consecutive_skips": 3,
+          "before_scale": 4.0,
+          "after_scale": 2.0,
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "intentional_freeze",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "conditional",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "healthy",
+      "seed": 109,
+      "profile": "balanced",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "detach",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "brief_detach",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "brief_zero",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Zero or very small gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "gradual",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 8,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 38,
+          "observation": 38,
+          "message": "Zero or very small gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": 6.358035209430568e-10,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 38,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 38
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 2,
+      "matched": 2,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.2.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.2",
+          "gradients_present": true,
+          "grad_norm": 0.7344757838348016,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 32,
+          "parameters": [
+            "blocks.2.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 33
+        },
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "early_update",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 2,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "accumulation_mismatch",
+          "epoch": null,
+          "step": 31,
+          "observation": 62,
+          "message": "Expected 2 microbatches then one update. Observed 2 losses, 1 optimizer calls and 0 AMP skips.",
+          "check": "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+          "layer": null,
+          "expected_batches": 2,
+          "observed_batches": 2,
+          "optimizer_calls": 1,
+          "batches_at_update": 1,
+          "ranked_checks": [
+            "Check optimizer.step() placement relative to microbatch backward calls.",
+            "Confirm the declared length of the final accumulation window."
+          ],
+          "received": 32
+        }
+      ]
+    },
+    {
+      "case": "scheduler",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.2.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.2",
+          "gradients_present": true,
+          "grad_norm": 0.7344005313969032,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 32,
+          "parameters": [
+            "blocks.2.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "forward_nan",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 1,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "non_finite_activation",
+          "epoch": null,
+          "step": null,
+          "observation": 30,
+          "message": "Non-finite forward output in output.",
+          "check": "Inspect this module's inputs and replay in FP32.",
+          "layer": "blocks.3",
+          "output_paths": [
+            "output"
+          ],
+          "next_step": 31,
+          "received": 31
+        }
+      ]
+    },
+    {
+      "case": "resume",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "clipping",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Zero or very small gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "amp",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "amp_skips",
+          "epoch": null,
+          "step": null,
+          "observation": 33,
+          "message": "Three consecutive scale drops without an optimizer step.",
+          "check": "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+          "layer": null,
+          "next_step": 31,
+          "consecutive_skips": 3,
+          "before_scale": 4.0,
+          "after_scale": 2.0,
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "intentional_freeze",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "conditional",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "healthy",
+      "seed": 251,
+      "profile": "balanced",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "detach",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "brief_detach",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "brief_zero",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "gradual",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 8,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 41,
+          "observation": 41,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 7.418997083341594e-10,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 41,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 41
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 2,
+      "matched": 2,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.1.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.1",
+          "gradients_present": true,
+          "grad_norm": 0.10976558186157788,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 35,
+          "parameters": [
+            "blocks.1.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 36
+        },
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "early_update",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 2,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "accumulation_mismatch",
+          "epoch": null,
+          "step": 34,
+          "observation": 68,
+          "message": "Expected 2 microbatches then one update. Observed 2 losses, 1 optimizer calls and 0 AMP skips.",
+          "check": "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+          "layer": null,
+          "expected_batches": 2,
+          "observed_batches": 2,
+          "optimizer_calls": 1,
+          "batches_at_update": 1,
+          "ranked_checks": [
+            "Check optimizer.step() placement relative to microbatch backward calls.",
+            "Confirm the declared length of the final accumulation window."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "scheduler",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.1.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.1",
+          "gradients_present": true,
+          "grad_norm": 0.10970052473412775,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 35,
+          "parameters": [
+            "blocks.1.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "forward_nan",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 1,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "non_finite_activation",
+          "epoch": null,
+          "step": null,
+          "observation": 33,
+          "message": "Non-finite forward output in output.",
+          "check": "Inspect this module's inputs and replay in FP32.",
+          "layer": "blocks.2",
+          "output_paths": [
+            "output"
+          ],
+          "next_step": 34,
+          "received": 34
+        }
+      ]
+    },
+    {
+      "case": "resume",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "clipping",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "amp",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "amp_skips",
+          "epoch": null,
+          "step": null,
+          "observation": 36,
+          "message": "Three consecutive scale drops without an optimizer step.",
+          "check": "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+          "layer": null,
+          "next_step": 34,
+          "consecutive_skips": 3,
+          "before_scale": 4.0,
+          "after_scale": 2.0,
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "intentional_freeze",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "conditional",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "healthy",
+      "seed": 421,
+      "profile": "balanced",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "detach",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "brief_detach",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "brief_zero",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "gradual",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 8,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 40,
+          "observation": 40,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 1.288670392618485e-09,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 40,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 40
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 2,
+      "matched": 2,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.0.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.0",
+          "gradients_present": true,
+          "grad_norm": 0.12206780467093124,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 34,
+          "parameters": [
+            "blocks.0.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 35
+        },
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "early_update",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 2,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "accumulation_mismatch",
+          "epoch": null,
+          "step": 33,
+          "observation": 66,
+          "message": "Expected 2 microbatches then one update. Observed 2 losses, 1 optimizer calls and 0 AMP skips.",
+          "check": "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+          "layer": null,
+          "expected_batches": 2,
+          "observed_batches": 2,
+          "optimizer_calls": 1,
+          "batches_at_update": 1,
+          "ranked_checks": [
+            "Check optimizer.step() placement relative to microbatch backward calls.",
+            "Confirm the declared length of the final accumulation window."
+          ],
+          "received": 34
+        }
+      ]
+    },
+    {
+      "case": "scheduler",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.0.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.0",
+          "gradients_present": true,
+          "grad_norm": 0.12206952648523847,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 34,
+          "parameters": [
+            "blocks.0.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "forward_nan",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 1,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "non_finite_activation",
+          "epoch": null,
+          "step": null,
+          "observation": 32,
+          "message": "Non-finite forward output in output.",
+          "check": "Inspect this module's inputs and replay in FP32.",
+          "layer": "blocks.2",
+          "output_paths": [
+            "output"
+          ],
+          "next_step": 33,
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "resume",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "clipping",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 35,
+          "observation": 35,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 35,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "amp",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "amp_skips",
+          "epoch": null,
+          "step": null,
+          "observation": 35,
+          "message": "Three consecutive scale drops without an optimizer step.",
+          "check": "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+          "layer": null,
+          "next_step": 33,
+          "consecutive_skips": 3,
+          "before_scale": 4.0,
+          "after_scale": 2.0,
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "intentional_freeze",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "conditional",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "healthy",
+      "seed": 109,
+      "profile": "deep",
+      "onset": 33,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "detach",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "brief_detach",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "brief_zero",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Zero or very small gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "gradual",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 8,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 38,
+          "observation": 38,
+          "message": "Zero or very small gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": 6.358035209430568e-10,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 38,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 38
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 2,
+      "matched": 2,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.2.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.2",
+          "gradients_present": true,
+          "grad_norm": 0.7344757838348016,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 32,
+          "parameters": [
+            "blocks.2.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 33
+        },
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "early_update",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 2,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "accumulation_mismatch",
+          "epoch": null,
+          "step": 31,
+          "observation": 62,
+          "message": "Expected 2 microbatches then one update. Observed 2 losses, 1 optimizer calls and 0 AMP skips.",
+          "check": "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+          "layer": null,
+          "expected_batches": 2,
+          "observed_batches": 2,
+          "optimizer_calls": 1,
+          "batches_at_update": 1,
+          "ranked_checks": [
+            "Check optimizer.step() placement relative to microbatch backward calls.",
+            "Confirm the declared length of the final accumulation window."
+          ],
+          "received": 32
+        }
+      ]
+    },
+    {
+      "case": "scheduler",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.2.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.2",
+          "gradients_present": true,
+          "grad_norm": 0.7344005313969032,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 32,
+          "parameters": [
+            "blocks.2.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "forward_nan",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 1,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "non_finite_activation",
+          "epoch": null,
+          "step": null,
+          "observation": 30,
+          "message": "Non-finite forward output in output.",
+          "check": "Inspect this module's inputs and replay in FP32.",
+          "layer": "blocks.3",
+          "output_paths": [
+            "output"
+          ],
+          "next_step": 31,
+          "received": 31
+        }
+      ]
+    },
+    {
+      "case": "resume",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "No gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "clipping",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 33,
+          "observation": 33,
+          "message": "Zero or very small gradient for blocks.3.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.3",
+          "parameter": "blocks.3.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 33,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "amp",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "amp_skips",
+          "epoch": null,
+          "step": null,
+          "observation": 33,
+          "message": "Three consecutive scale drops without an optimizer step.",
+          "check": "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+          "layer": null,
+          "next_step": 31,
+          "consecutive_skips": 3,
+          "before_scale": 4.0,
+          "after_scale": 2.0,
+          "received": 33
+        }
+      ]
+    },
+    {
+      "case": "intentional_freeze",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "conditional",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "healthy",
+      "seed": 251,
+      "profile": "deep",
+      "onset": 31,
+      "parameter": "blocks.3.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "detach",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "brief_detach",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "brief_zero",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "gradual",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 8,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 41,
+          "observation": 41,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 7.418997083341594e-10,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 41,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 41
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 2,
+      "matched": 2,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.1.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.1",
+          "gradients_present": true,
+          "grad_norm": 0.10976558186157788,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 35,
+          "parameters": [
+            "blocks.1.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 36
+        },
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "early_update",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 2,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "accumulation_mismatch",
+          "epoch": null,
+          "step": 34,
+          "observation": 68,
+          "message": "Expected 2 microbatches then one update. Observed 2 losses, 1 optimizer calls and 0 AMP skips.",
+          "check": "Check loss observation count and optimizer.step() placement. Adjust the final short window.",
+          "layer": null,
+          "expected_batches": 2,
+          "observed_batches": 2,
+          "optimizer_calls": 1,
+          "batches_at_update": 1,
+          "ranked_checks": [
+            "Check optimizer.step() placement relative to microbatch backward calls.",
+            "Confirm the declared length of the final accumulation window."
+          ],
+          "received": 35
+        }
+      ]
+    },
+    {
+      "case": "scheduler",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_zero_lr",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Learning rate zero with nonzero gradients and no sampled change for three checks: blocks.1.weight",
+          "check": "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",
+          "layer": "blocks.1",
+          "gradients_present": true,
+          "grad_norm": 0.10970052473412775,
+          "sampled_values": 40,
+          "update_fraction": 0.2,
+          "last_update_step": 35,
+          "parameters": [
+            "blocks.1.weight"
+          ],
+          "zero_learning_rate": true,
+          "ranked_checks": [
+            "Check the affected optimizer group's scheduler, warmup and configured rate.",
+            "Confirm whether the zero rate is intentional."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "forward_nan",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 1,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "non_finite_activation",
+          "epoch": null,
+          "step": null,
+          "observation": 33,
+          "message": "Non-finite forward output in output.",
+          "check": "Inspect this module's inputs and replay in FP32.",
+          "layer": "blocks.2",
+          "output_paths": [
+            "output"
+          ],
+          "next_step": 34,
+          "received": 34
+        }
+      ]
+    },
+    {
+      "case": "resume",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_missing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "No gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": null,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check whether this parameter is detached or disabled with requires_grad.",
+            "Check whether this branch runs under no_grad.",
+            "Check whether the layer output contributes to the training loss."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "clipping",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "partial_vanishing_gradients",
+          "epoch": null,
+          "step": 36,
+          "observation": 36,
+          "message": "Zero or very small gradient for blocks.2.weight at three checks while a peer has gradients.",
+          "check": "Check detach(), requires_grad and whether this parameter is meant to train.",
+          "layer": "blocks.2",
+          "parameter": "blocks.2.weight",
+          "grad_norm": 0.0,
+          "optimizer_member": true,
+          "peer_gradient_present": true,
+          "delivered_step": 36,
+          "ranked_checks": [
+            "Check for gradient masks, saturation or an inactive path.",
+            "Compare the gradient before and after clipping or unscaling."
+          ],
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "amp",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 1,
+      "matched": 1,
+      "last_correct_after": 3,
+      "unexpected": 0,
+      "events": [
+        {
+          "code": "amp_skips",
+          "epoch": null,
+          "step": null,
+          "observation": 36,
+          "message": "Three consecutive scale drops without an optimizer step.",
+          "check": "Check overflow, initial scale and unscaled gradients. Replay in FP32.",
+          "layer": null,
+          "next_step": 34,
+          "consecutive_skips": 3,
+          "before_scale": 4.0,
+          "after_scale": 2.0,
+          "received": 36
+        }
+      ]
+    },
+    {
+      "case": "intentional_freeze",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "conditional",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    },
+    {
+      "case": "healthy",
+      "seed": 421,
+      "profile": "deep",
+      "onset": 34,
+      "parameter": "blocks.2.weight",
+      "expected": 0,
+      "matched": 0,
+      "last_correct_after": null,
+      "unexpected": 0,
+      "events": []
+    }
+  ]
+}
