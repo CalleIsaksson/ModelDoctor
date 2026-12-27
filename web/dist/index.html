@@ -42,17 +42,17 @@
             <button id="start-demo" class="button button-quiet">Prova CSV-demon</button>
             <button id="start-own" class="button button-quiet">Jämför två loggar</button>
           </div>
+          <p><a href="https://github.com/CalleIsaksson/ModelDoctor/blob/main/docs/developer-trial.md">Delta i PyTorch-piloten på din egen träningskod</a></p>
           <div class="hero-note"><button type="button" class="text-button" id="try-nan">Se ett NaN-fel i en enda logg</button></div>
         </div>
         <div class="hero-visual">
           <figure class="hero-chart-card">
-            <figcaption class="mini-card-header"><div><strong>En vikt stannar. Bias fortsätter tränas.</strong><span>Terminalutdata från den lokala demon</span></div></figcaption>
+            <figcaption class="mini-card-header"><div><strong>En vikt tappar sin gradient. Bias fortsätter tränas.</strong><span>Terminalutdata från den lokala demon</span></div></figcaption>
             <pre style="white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem 0; font-size: .9rem"><code>[ModelDoctor | step 3, layer encoder]
-Learning rate zero with nonzero gradients
-and no sampled change for three checks:
-encoder.weight
+No gradient for encoder.weight at three
+checks while a peer has gradients.
 
-Next: Check the optimizer group and scheduler.</code></pre>
+Next: Check detach() or requires_grad.</code></pre>
           </figure>
         </div>
       </section>
