@@ -36,9 +36,9 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 
 ## Field validation
 
-### Draft invitation for the three-person pilot
+### Draft invitation for the five-person pilot
 
-> Do you train PyTorch models on one CPU or GPU? I'm looking for three developers to test ModelDoctor on their own training code. It runs locally and can flag a layer that stops learning while the rest of the model keeps training.
+> Do you train PyTorch models on one CPU or GPU? I'm looking for five developers to test ModelDoctor on their own training code. It runs locally and can flag a layer that stops learning while the rest of the model keeps training.
 >
 > Start with the [two-run demo](../sdk/README.md#first-diagnosis). Then try a known-good run and, if available, a bug you can reproduce. Please time setup and the first useful check. I'd especially like to hear about missed issues, confusing steps and false alarms. No source code or training logs needed. [Feedback form](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml)
 
@@ -46,9 +46,10 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 
 ### Evidence still needed
 
-- [ ] Three independent developers install without coaching and test their own code. Record installation failures and setup time.
+- [ ] Five independent developers install without coaching and test their own code. Record installation failures and setup time.
 - [ ] Collect a known-good run and a reproducible incident per developer. Verify each suspected cause by correcting it and replaying the run.
 - [ ] Compare time to the first correct check against usual debugging on comparable incidents. Alternate which method goes first. Record missed issues and false alarms even if the developer stops early.
+- [ ] Check whether developers choose to use ModelDoctor again within a week.
 - [ ] Publish aggregate findings with participant count, denominators, limitations and consent.
 
 [Beta instructions](../sdk/README.md#try-the-beta-on-your-own-code) · [Optional public feedback](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml)

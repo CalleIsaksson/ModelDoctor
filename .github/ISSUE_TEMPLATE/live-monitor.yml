@@ -49,10 +49,15 @@ body:
   - type: input
     id: setup_time
     attributes:
-      label: Minutes from install to first warning in your own loop
-      description: Include troubleshooting time. If blocked, say where you stopped.
+      label: Minutes from starting installation to the demo warning
+      description: Say whether you needed help. If blocked, note the step and elapsed time.
   - type: textarea
     id: impact
     attributes:
       label: Practical impact
-      description: How long did setup and the first correct check take compared with your usual debugging process? Did training slow down? Would you keep the monitor on for another run?
+      description: Report minutes to the first check confirmed by a rerun. Record the usual method's time only if you tested a comparable case, and say which method went first. Report unresolved cases too.
+  - type: textarea
+    id: repeat_use
+    attributes:
+      label: Follow-up after a week
+      description: Did you use the monitor again voluntarily? If so, what prompted you to use it?
