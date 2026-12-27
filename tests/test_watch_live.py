@@ -366,3 +366,23 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(event["checked_values"], 3 * 65536)
         self.assertEqual(event["parameter_values"], model.weight.numel())
         self.assertEqual(monitor.feedback()["expanded_weight_checks"], 0)
+
+    def test_light_escalates_on_partial_missing_and_reduces_coverage_after_recovery(self):
+        with self.start(profile="light", expected_layers="<root>") as monitor:
+            self.steps(30)
+            before = monitor.feedback()["expected_gradient_checks"]
+            for _ in range(3):
+                self.opt.zero_grad(set_to_none=True)
+                self.model.bias.sum().backward()
+                self.opt.step()
+            self.steps(10)
+        event, = self.events
+        self.assertEqual((event["code"], event["step"]), ("partial_missing_gradients", 33))
+        self.assertEqual(before, 17)
+        self.assertEqual(monitor.feedback()["expected_gradient_checks"], 22)
+
+    def test_deep_uses_every_update_without_disabling_learning(self):
+        with self.start(profile="deep", mode="auto") as monitor:
+            self.steps(25)
+        self.assertEqual(monitor.summary()["sampled_steps"], 25)
+        self.assertEqual(monitor.learned_layers, ("<root>",))

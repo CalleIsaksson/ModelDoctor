@@ -48,7 +48,8 @@ def _read_reference(path, named):
 
 def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
           loss_batch_size=1, activation_layers=(), learn_steps=None, relu_channel_dims=None,
-          cuda_memory_limit_mib=None, gradient_batch_size=None, mode=None, reference=None, report=False):
+          cuda_memory_limit_mib=None, gradient_batch_size=None, mode=None, reference=None, report=False,
+          profile="balanced"):
     """Monitor one dense, single-device PyTorch optimizer. Close to detach.
 
     By default check the first 16 steps, then sample each 50-step block.
@@ -62,6 +63,12 @@ def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layer
     Call observe(loss, epoch=...) on every loss you want checked. Optimizer
     hooks alone cannot see a loss, a skipped step or an epoch boundary.
     """
+    if profile not in ("light", "balanced", "deep"):
+        raise ValueError("profile must be light, balanced or deep")
+    if profile == "light" and (mode == "debug" or every_n_steps is not None or gradient_batch_size not in (None, 1)):
+        raise ValueError("The light profile uses automatic sampling and immediate gradient reads")
+    if profile == "deep" and every_n_steps not in (None, 1):
+        raise ValueError("The deep profile checks every step")
     if mode not in (None, "auto", "debug", "reference"):
         raise ValueError("mode must be auto, debug or reference")
     if mode == "reference" and reference is None:
@@ -78,13 +85,13 @@ def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layer
         learn_steps = 16 if reference is None and not expected_layers and every_n_steps is None else 0
     return TrainingMonitor(model, optimizer, every_n_steps, on_alert, expected_layers, ignore_layers,
                            loss_batch_size, activation_layers, learn_steps, relu_channel_dims,
-                           cuda_memory_limit_mib, gradient_batch_size, reference, report)
+                           cuda_memory_limit_mib, gradient_batch_size, reference, report, profile)
 
 
 class TrainingMonitor:
     def __init__(self, model, optimizer, interval, on_alert, expected_layers, ignore_layers,
                  loss_batch_size, activation_layers, learn_steps, relu_channel_dims, cuda_memory_limit_mib,
-                 gradient_batch_size, reference, report):
+                 gradient_batch_size, reference, report, profile):
         import torch
 
         if type(loss_batch_size) is not int or not 1 <= loss_batch_size <= 256:
@@ -92,7 +99,9 @@ class TrainingMonitor:
         if gradient_batch_size is not None and (type(gradient_batch_size) is not int
                                                  or not 1 <= gradient_batch_size <= 64):
             raise ValueError("gradient_batch_size must be an integer from 1 to 64")
+        self._profile = profile
         self._gradient_batch_size = gradient_batch_size
+        self._next_gradient = 1
         self._deferred = []
         self._batch_size = loss_batch_size
         self._pending = []
@@ -182,7 +191,8 @@ class TrainingMonitor:
         self._device = next(iter(devices))
         self._device_type = self._device.type
         if self._gradient_batch_size is None:
-            self._gradient_batch_size = 8 if self._device_type == "cuda" and self._auto else 1
+            buffered = self._device_type == "cuda" and self._auto and self._profile == "balanced"
+            self._gradient_batch_size = 8 if buffered else 1
         if cuda_memory_limit_mib is not None:
             if self._device_type != "cuda":
                 raise ValueError("cuda_memory_limit_mib requires a CUDA model")
@@ -550,7 +560,11 @@ class TrainingMonitor:
                          else int(any(p.requires_grad for p in params))
                          for params in self._required_params.values())
         unmanaged = tuple(self._params[i][0].grad is not None for i in self._unmanaged)
-        previous, self._status = self._status, (rates, activity, unmanaged)
+        presence = ()
+        if self._profile == "light":
+            presence = tuple(self._params[i][0].requires_grad and self._params[i][0].grad is not None
+                             for indices in self._expected_indices.values() for i in indices)
+        previous, self._status = self._status, (rates, activity, unmanaged, presence)
         return previous != self._status
 
     def _device_norms(self, gradients):
@@ -721,21 +735,24 @@ class TrainingMonitor:
             return
         try:
             changed = self._auto and self._status_changed()
-            if self._steps > self._learn_steps and self._steps < self._next and not changed:
+            if self._profile != "deep" and self._steps > self._learn_steps and self._steps < self._next and not changed:
                 if not self._auto or not self._required_params:
+                    return
+                if self._profile == "light" and self._steps < self._next_gradient:
                     return
                 if self._gradient_batch_size > 1:
                     self._defer_gradients()
                     return
                 if not self._gradient_changed():
                     self._gradient_steps += 1
+                    self._schedule_gradient_check()
                     return
             # Process buffered steps in order before a synchronous weight check.
             if self._deferred:
                 self._drain_gradients()
             if self._steps >= self._regular:
                 n = self._interval
-                if n == 1 or (self._auto and self._steps < 16):
+                if n == 1 or self._profile == "deep" or (self._auto and self._steps < 16):
                     self._regular = self._steps + 1
                 else:
                     # Reserve the next regular sample even during follow-ups.
@@ -745,6 +762,13 @@ class TrainingMonitor:
             self._inspect_gradients()
         except Exception as error:
             self._disable(error)
+
+    def _schedule_gradient_check(self):
+        if self._profile == "light":
+            suspect = bool(self._partial_gradient_streaks) or any(
+                state.streaks["vanishing_gradients"] for state in self._states.values()
+            )
+            self._next_gradient = self._steps + (1 if suspect else 8)
 
     def _block_offsets(self, index):
         """Rotate blocks on suspect tensors; include likely active gradient coordinates."""
@@ -858,6 +882,7 @@ class TrainingMonitor:
                     self._inspect_partial_gradients(layer, norms, self._steps, self._epoch, self._observations)
             if self._steps <= self._learn_steps:
                 self._learn()
+            self._schedule_gradient_check()
             self._max_gap = max(self._max_gap, self._steps - (self._last_sample or 0) - 1)
             self._last_sample = self._steps
             # Verify potential faults immediately, then return to the block schedule.
@@ -926,8 +951,10 @@ class TrainingMonitor:
             hint += " Verify learned_layers against a healthy run. Inactive layers at startup can be missed."
         elif not self._expected:
             hint += " Use expected_layers to check for frozen or disconnected layers."
+        if self._profile == "light":
+            hint += " Stable stretches use gradient samples. Brief numerical changes can be missed."
         return dict(sdk=__version__, torch=str(self._torch.__version__).split("+")[0],
-                    device=self._device_type, reference=self._reference_mode, interval="auto" if self._auto else self._interval,
+                    device=self._device_type, profile=self._profile, reference=self._reference_mode, interval="auto" if self._auto else self._interval,
                     gradient_batch_size=self._gradient_batch_size, pending_gradient_steps=len(self._deferred),
                     learn_steps=self._learn_steps, learned_layers=len(self._learned_layers),
                     block_weight_checks=self._weight_block_checks,
@@ -947,7 +974,8 @@ class TrainingMonitor:
         info = self.feedback()
         lines = ["ModelDoctor training report",
                  f"Optimizer calls: {info['optimizer_steps']} | Weight checks: {info['sampled_steps']}",
-                 f"Expected layers: {info['expected_layers']} | Gradient checks: {info['expected_gradient_checks']}",
+                 f"Profile: {info['profile']} | Expected layers: {info['expected_layers']} | "
+                 f"Gradient checks: {info['expected_gradient_checks']}",
                  f"Loss checks: {info['losses_checked']} | Forward checks: {info['forward_checks']}",
                  f"Reset checks: {info['reset_checks']} | AMP checks: {info['amp_checks']} | "
                  f"CUDA allocation checks: {info['memory_checks']}"]
