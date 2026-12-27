@@ -678,6 +678,31 @@ class TrainingMonitor:
 
     def _pre(self, optimizer, args, kwargs):
         self._step_running = True
+        positional = "closure" not in kwargs and len(args) > 1
+        closure = args[1] if positional else kwargs.get("closure")
+        if not callable(closure) or self._disabled:
+            self._prepare_step()
+            return None
+
+        # Eager optimizers such as SGD and AdamW may execute backward inside
+        # the closure. Read gradients after it returns, before weights move.
+        prepared = False
+
+        def prepare_after_closure(*closure_args, **closure_kwargs):
+            nonlocal prepared
+            result = closure(*closure_args, **closure_kwargs)
+            if prepared:
+                self._disable(ValueError("Optimizer evaluated the step closure more than once"))
+            else:
+                self._prepare_step()
+                prepared = True
+            return result
+
+        if positional:
+            return (args[0], prepare_after_closure, *args[2:]), kwargs
+        return args, {**kwargs, "closure": prepare_after_closure}
+
+    def _prepare_step(self):
         self._steps += 1
         if self._memory_limit is not None:
             self._check_memory()
