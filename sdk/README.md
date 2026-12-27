@@ -5,7 +5,7 @@
 Use an existing Python 3.10+ environment with PyTorch installed. This beta targets standard eager training on one CPU or CUDA device. From any directory, install the pinned SDK from GitHub and run two tiny offline training loops.
 
 ~~~sh
-python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/8d341c4ede22c9674aad2bad0b0323c13857aa58.zip#subdirectory=sdk"
+python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/39d1d055e661230d174ad3be5a803bfbe15cf0e7.zip#subdirectory=sdk"
 python -m modeldoctor_client.demo --reference
 ~~~
 
@@ -30,11 +30,15 @@ with md.watch(model, optimizer, mode="auto", report=True):
 
 Conditional branches and intentional freezes can affect expectations. Compare runs with the same intended trainable parameters. Reports explain which checks ran, show the latest warning and give a suggested action. `monitor.feedback()` returns aggregate counters for sharing. Keep the report and reference private if names are sensitive.
 
-## Choose timing
+## Choose monitoring cost
 
-- Automatic mode on CUDA reads intermediate norms in groups of eight. Each expected parameter still gets a norm check at every step. A buffered warning can arrive up to seven optimizer steps after the measured step. CPU defaults to immediate delivery.
-- Set `gradient_batch_size=1` for immediate gradient warnings. `mode="debug"` also checks weights at every optimizer step. For long CUDA runs pass `loss_batch_size=16` if you send losses via `monitor.observe(loss)`.
-- Call `monitor.flush()` at epoch boundaries, or use the context manager to drain pending measurements on exit. Buffered alerts include `delivered_step` and the measured `step`. Weight samples describe the positions checked. [GPU measurements](../research/results/sdk_overhead/WATCH.md)
+| Profile | Coverage |
+|---|---|
+| `profile="balanced"` | Default. Check expected gradients at each step and sample weights. CUDA buffers intermediate gradients in groups of eight. |
+| `profile="light"` | Check expected gradient values approximately every eight steps when stable. Check sooner when expected gradients disappear, a rate changes to zero or a sampled check finds trouble. Brief numerical changes can be missed. |
+| `profile="deep"` | Check expected gradients and take weight samples at every optimizer call. Use for short reproductions where overhead is acceptable. |
+
+Set `gradient_batch_size=1` in balanced mode for immediate gradient warnings. CUDA buffering can delay a warning by up to seven optimizer steps. Call `monitor.flush()` at epoch boundaries or use the context manager to drain pending measurements. `loss_batch_size=16` is separate and applies to losses you pass via `monitor.observe(loss)`. [Measured overhead and missed alerts](../research/results/monitor_profiles/README.md)
 
 After cloning, install with `python -m pip install ./sdk`. Try `python -m modeldoctor_client.demo --split` to verify a learning-rate fix.
 
@@ -51,7 +55,7 @@ with md.watch(model_b, optimizer_b, reference="healthy.json", report=True):
     train(model_b, optimizer_b)
 ~~~
 
-The JSON contains parameter names and shapes. ModelDoctor verifies both at load time. Use a known-good reference with the same training policy. A learning run that already contains the fault can omit a broken parameter. Saving requires a completed observation window with active parameters and no warnings.
+The JSON contains parameter names and shapes. ModelDoctor verifies both at load time. Use a known-good reference with the same training policy. A learning run that already contains the fault can omit a broken parameter. Saving flushes pending gradients and losses. It requires a completed learning window, an active monitor and no warnings or unfinished step checks. Saving after the context exits also checks the final accumulation window.
 
 ## Choose the layers you expect to train
 
@@ -87,7 +91,7 @@ For an existing loop, assign `monitor = md.watch(model, optimizer)` before train
 
 - **Loss.** By default each call to `observe` checks one scalar immediately. For lower CUDA overhead, pass `loss_batch_size=16` to watch. Tensor losses are checked together with up to 15 subsequent observations of delay. They retain their original positions. Use `monitor.flush()` at epoch boundaries. Closing also flushes the tail. Passing a CUDA tensor synchronizes with the device. If you already log a scalar, pass that value. Without this line the monitor only checks optimizer steps and cannot determine the epoch.
 - **Missing calls.** If every observed loss should lead to one optimizer step, set `expect_step=True` in `observe`. The next observation or close checks that a step occurred. Leave this off for gradient accumulation and intentional skips. AMP may legitimately skip an update.
-- **Sampling.** Automatic mode checks steps 1–16 and one position per subsequent block of 50 (51–100, 101–150, etc.). Declared and learned layers receive a separate gradient check even between weight checks. A change to or from zero in a Python numeric learning rate triggers an extra optimizer check. Tensor rates are inspected only during a sampled stall. Changes in whether a declared layer is trainable or receives gradients can also trigger a check. These triggers occur at optimizer time and cannot recover earlier forwards. An explicit integer interval disables these extra triggers and replaces automatic mode with step 1 and one sample per subsequent block of that size. If a sampled layer shows signs of a stall, missing gradients or vanishing gradients, the monitor samples the next steps immediately to confirm. Use `every_n_steps=1` for short runs or debugging. The monitor inspects up to 32 rotating entries per monitored tensor and can expand to a full comparison within a fixed budget. The same indices are used before and after each update. An inconclusive sample counts toward `unverified_weight_checks`. A stalled-weight warning requires full coverage or measured zero learning rate. The last update is the last observed change. Brief or localized problems may be missed.
+- **Sampling.** Automatic mode checks steps 1–16 and one position per subsequent block of 50 (51–100, 101–150, etc.). Declared and learned layers receive a separate gradient check even between weight checks. A change to or from zero in a Python numeric learning rate triggers an extra optimizer check. Tensor rates are inspected only during a sampled stall. For oversized tensors, additional block and gradient-coordinate samples can support a **suspected weight stall**. The report shows positions seen across different updates. Verify the whole tensor within one update before confirming the stall. Changes in whether a declared layer is trainable or receives gradients can also trigger a check. These triggers occur at optimizer time and cannot recover earlier forwards. An explicit integer interval disables these extra triggers and replaces automatic mode with step 1 and one sample per subsequent block of that size. If a sampled layer shows signs of a stall, missing gradients or vanishing gradients, the monitor samples the next steps immediately to confirm. Use `every_n_steps=1` for short runs or debugging. The monitor inspects up to 32 rotating entries per monitored tensor and can expand to a full comparison within a fixed budget. The same indices are used before and after each update. An inconclusive sample counts toward `unverified_weight_checks`. A stalled-weight warning requires full coverage or measured zero learning rate. The last update is the last observed change. Brief or localized problems may be missed.
 - **Alerts.** Expected layers additionally flag three consecutive samples with zero gradient norm or a norm below one millionth of the previous peak. A frozen expected layer can be reported immediately. The monitor warns on a non-finite loss, non-finite gradient norm or sampled weight, three sampled steps with missing gradients or three with nonzero gradients but unchanged sampled weights. A gradient spike means at least 100 times the previous positive sampled norm and a norm of at least 10. These are inspection prompts. Learning rate schedules and clipping affect the observations.
 - **Privacy.** The monitor prints to stderr, keeps counters and the latest alert in memory, and never starts the SDK uploader. Pass `on_alert=events.append` for a local list of event dictionaries. A custom callback runs synchronously and controls its own data handling. Repeated alerts for an ongoing condition are suppressed. The training code decides whether to stop.
 - **Scope.** Fixed optimizer parameter groups, floating-point parameters in eager execution. The gradient norm supports dense and sparse COO gradients. Reset checks sample dense gradients. Closure-based optimizers, distributed training, compiled graphs and CUDA graph capture are outside this pilot. The live checks use measured values and thresholds. The separate [paired diagnosis](../web/README.md) can investigate runs after training.
@@ -101,7 +105,7 @@ For an existing loop, assign `monitor = md.watch(model, optimizer)` before train
 
 ## Use Trainer or Lightning
 
-The callbacks attach to one optimizer in an eager, single-process setup. They inspect optimizer steps. Add `monitor.observe(loss)` to a custom loop when you need per-batch loss coverage. The dependencies are optional.
+The callbacks attach to one optimizer in an eager, single-process setup. For an optimizer that runs backward in a closure, the monitor checks after that closure and before parameters move. The Lightning timing tests cover CPU, accumulation and mixed precision. They inspect optimizer steps. Add `monitor.observe(loss)` to a custom loop when you need per-batch loss coverage. The dependencies are optional.
 
 For [Hugging Face Trainer](https://huggingface.co/docs/transformers/trainer_callbacks), use the callback context so hooks are removed on exceptions.
 

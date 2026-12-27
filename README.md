@@ -13,7 +13,7 @@ Run A saves a healthy parameter reference. Run B disconnects the encoder weight 
 
 **Try a hidden failure.** Run `python -m modeldoctor_client.demo --split`. The bias still moves while the weight stops. The demo identifies the affected parameter, restores its learning rate and verifies the next three updates.
 
-**What the checks cover.** ModelDoctor can point to a disconnected or stalled parameter even when its layer still updates other parameters. See the [fault tests and GPU measurements](research/results/monitor_workloads/README.md), [beta checklist](docs/MONITOR_BETA.md), and [developer pilot](docs/developer-trial.md).
+**What the checks cover.** ModelDoctor can point to a disconnected or stalled parameter even when its layer still updates other parameters. See the [fault tests and GPU measurements](research/results/monitor_workloads/README.md), [monitoring profiles](research/results/monitor_profiles/README.md), [beta checklist](docs/MONITOR_BETA.md), and [developer pilot](docs/developer-trial.md).
 
 [Monitor your own loop](sdk/README.md) · [Report a missed issue or false alarm](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml) · [GPU timings and limitations](research/results/sdk_overhead/WATCH.md)
 

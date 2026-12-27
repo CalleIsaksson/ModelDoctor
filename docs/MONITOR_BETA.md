@@ -1,4 +1,4 @@
-# Live monitoring beta · SDK 0.9.0
+# Live monitoring beta · SDK 0.10.0
 
 The goal is to help a PyTorch developer identify the first correct check faster on their own training loop. The live monitor uses local measurements and rules. Paired CSV analysis is a separate workflow.
 
@@ -15,7 +15,10 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 
 - [x] Detect a stopped parameter within an otherwise active layer and verify weight-sampling misses.
 - [x] Save and reload a healthy parameter reference and show a terminal report.
-- [x] Exercise optional Trainer and Lightning callbacks on real optimizer steps.
+- [x] Exercise optional Trainer and Lightning callbacks on real optimizer steps, with timing parity against eager PyTorch.
+- [x] Reject saving a reference when a buffered loss or gradient warning is pending.
+- [x] Probe large weights with rotating blocks and report provisional evidence.
+- [x] Rank suggested checks using optimizer and gradient evidence.
 
 ## Engineering
 
@@ -27,6 +30,7 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 - [x] Record [runtime cost](../research/results/sdk_overhead/WATCH.md) and include a feedback report without names or measured values.
 - [x] Measure first alerts, false alarms, delivery time, overhead and extra GPU memory on seven [workloads beyond MNIST](../research/results/monitor_workloads/README.md).
 - [x] Replay the measured training losses through a pinned log watcher.
+- [x] Compare monitoring profiles, randomized internal incidents and native/manual baselines. [Results](../research/results/monitor_profiles/README.md)
 - [ ] Reduce overhead toward 5% with expected layers enabled. Repeat timings on multiple architectures and rerun the same fault and control cases after each change.
 - [ ] Publish a verified PyPI distribution using [the SDK release workflow](SDK_RELEASE.md). The distribution name is modeldoctor-client.
 
