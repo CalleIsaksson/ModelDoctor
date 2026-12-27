@@ -1,0 +1,40 @@
+# 100,000-update endurance check
+
+We ran a small deterministic SGD training loop on an RTX 4060 Ti with PyTorch 2.13.0+cu130. The network has two linear layers and a tanh. It trains on a fixed sequence of synthetic batches. Separate processes ran a plain control, a healthy run with the balanced profile, and a run with a late fault. The monitored runs used SDK 0.10.1, automatic layer learning, CUDA gradient buffering and a 16-loss buffer. [Per-run measurements](cuda_100k.json)
+
+The two healthy runs finished with **identical final loss and parameter bytes**. The monitor recorded **zero warnings over 100,000 healthy optimizer calls**. In the fault run, we removed the gradient from `0.weight` on steps 99,904–99,909 while the bias continued training. The monitor located the weight after the third affected step (99,906) and delivered the warning at step 99,911.
+
+| Steps | Plain elapsed | Monitored elapsed | Overhead | Plain RAM (RSS) | Monitored RAM (RSS) | Monitored CUDA allocations |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1,000 | 0.85 s | 1.39 s | +64.0% | 978.4 MiB | 1168.0 MiB | 64.053 MiB |
+| 10,000 | 8.46 s | 11.55 s | +36.5% | 978.4 MiB | 1168.0 MiB | 64.038 MiB |
+| 50,000 | 38.86 s | 54.47 s | +40.2% | 978.4 MiB | 1168.0 MiB | 64.038 MiB |
+| 100,000 | 80.82 s | 107.78 s | +33.4% | 978.4 MiB | 1041.8 MiB | 64.038 MiB |
+
+At the checkpoints, the monitored process had one pre-hook and one post-hook. Both were removed on close. No monitored state grew progressively at the measured checkpoints. Healthy peak CUDA allocations were about **64.060 MiB** with monitoring and **64.026 MiB** without. The monitored process used substantially more resident host memory after startup. RSS covers the whole Windows process and fell in the final checkpoint of one monitored run. These figures bound this experiment's observations. Larger models, different allocators and other GPUs need separate runs.
+
+Full elapsed time including close was **80.82 s** plain and **107.78 s** with monitoring (+33.4%). This deliberately small loop makes per-step host work visible. The 5% goal remains open. There is one matched pair at the final SDK revision. The raw record also includes the earlier healthy run made with the development build.
+
+The final SDK 0.10.2 ran an additional 100,000 healthy calls with zero warnings, identical final loss and parameter bytes, and both hooks removed. It took 110.64 s (+36.9% relative to the plain control). Its checkpoints are in the same raw record.
+
+## 1,024-step BERT check and calibration
+
+The first longer BERT run triggered small-gradient warnings in two of three unmodified runs. Final losses were identical to the paired controls. The unexpected alerts were driven by very small finite gradients during convergence, while the monitor still compared their scale to old peaks. We discounted each gradient peak by half every 32 optimizer steps. Exact zero detection remains in place.
+
+| Run | Control seeds | Healthy runs with warnings | Median elapsed overhead |
+|---|---|---:|---:|
+| Initial SDK 0.10.1 | 101–103 | 2/3 | +14.4% |
+| Same tasks after calibration | 101–103 | 0/3 | +8.5% |
+| New seeds after calibration | 181–183 | 0/3 | +17.2% |
+
+The second and third rows use the calibration from SDK 0.10.2. The raw files identify the development build as 0.10.1 because they were collected before the version bump. These are small groups and the measured overhead varied across the groups. We replayed the same [randomized internal faults](../monitor_profiles/README.md) after the change. Balanced and Deep each still matched 36/36 expected findings. Light still matched 33/36. [BERT runs and replay summary](bert_1024.json)
+
+## Reproduce
+
+Install PyTorch, the SDK and `psutil`, then run:
+
+~~~sh
+python -m research.experiments.monitor_endurance report.json --device cuda --steps 100000
+python -m research.experiments.monitor_workloads data/monitor_workloads bert.json --models bert --steps 1024 --rounds 3 --profile balanced --skip-faults
+python -m research.experiments.monitor_workloads data/monitor_workloads bert-new.json --models bert --steps 1024 --rounds 3 --profile balanced --skip-faults --seed-start 181
+~~~

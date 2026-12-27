@@ -1,4 +1,4 @@
-# Live monitoring beta · SDK 0.10.0
+# Live monitoring beta · SDK 0.10.2
 
 The goal is to help a PyTorch developer identify the first correct check faster on their own training loop. The live monitor uses local measurements and rules. Paired CSV analysis is a separate workflow.
 
@@ -18,6 +18,8 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 - [x] Exercise optional Trainer and Lightning callbacks on real optimizer steps, with timing parity against eager PyTorch.
 - [x] Reject saving a reference when a buffered loss or gradient warning is pending.
 - [x] Probe large weights with rotating blocks and report provisional evidence.
+- [x] Share exact verification fairly between weights that exceed the combined budget. Preserve per-parameter evidence across steps.
+- [x] Discount stale gradient peaks during convergence and replay controlled faults after the calibration.
 - [x] Rank suggested checks using optimizer and gradient evidence.
 
 ## Engineering
@@ -31,6 +33,8 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 - [x] Measure first alerts, false alarms, delivery time, overhead and extra GPU memory on seven [workloads beyond MNIST](../research/results/monitor_workloads/README.md).
 - [x] Replay the measured training losses through a pinned log watcher.
 - [x] Compare monitoring profiles, randomized internal incidents and native/manual baselines. [Results](../research/results/monitor_profiles/README.md)
+- [x] Test 100,000 optimizer calls on one GPU with memory and hook checkpoints, a plain control and a late incident. [Endurance report](../research/results/monitor_endurance/README.md)
+- [ ] Repeat endurance testing on other accelerators and larger workloads.
 - [ ] Reduce overhead toward 5% with expected layers enabled. Repeat timings on multiple architectures and rerun the same fault and control cases after each change.
 - [ ] Publish a verified PyPI distribution using [the SDK release workflow](SDK_RELEASE.md). The distribution name is modeldoctor-client.
 

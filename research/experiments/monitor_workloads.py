@@ -217,7 +217,7 @@ def compare_watchdog(name, directory, steps, batch_size, options, faults, base, 
     return rows
 
 
-def measure(name, directory, rounds, steps, batch_size, buffer, faults, watchdog=None, focus_head=False, profile="balanced"):
+def measure(name, directory, rounds, steps, batch_size, buffer, faults, watchdog=None, focus_head=False, profile="balanced", seed_start=101):
     with TemporaryDirectory() as work:
         path = Path(work, "healthy.json")
         base = train_adapter_base(directory, batch_size) if name == "lora" else None
@@ -232,7 +232,7 @@ def measure(name, directory, rounds, steps, batch_size, buffer, faults, watchdog
         options = dict(reference=path, loss_batch_size=16, gradient_batch_size=buffer, profile=profile)
         run(name, directory, 13, 8, batch_size, options, base_weights=base)
         trial = {"plain": [], "monitor": []}
-        for seed in range(101, 101 + rounds):
+        for seed in range(seed_start, seed_start + rounds):
             for mode in ("plain", "monitor") if seed % 2 else ("monitor", "plain"):
                 trial[mode].append(run(name, directory, seed, steps, batch_size,
                                        options if mode == "monitor" else None, base_weights=base))
@@ -258,6 +258,7 @@ def main():
     parser.add_argument("--models", nargs="+", choices=WORKLOADS, default=WORKLOADS)
     parser.add_argument("--steps", type=int, default=56)
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--seed-start", type=int, default=101, help="First seed for the paired healthy runs")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--gradient-batch-size", type=int, default=8)
     parser.add_argument("--profile", choices=("light", "balanced", "deep"), default="balanced")
@@ -283,7 +284,7 @@ def main():
     report = dict(gpu=torch.cuda.get_device_name(), torch=torch.__version__, sdk=md.__version__, workloads=[])
     for name in args.models:
         row = measure(name, args.data, args.rounds, args.steps, args.batch_size, args.gradient_batch_size,
-                      () if args.skip_faults else ("missing", "zero", "zero_lr"), watchdog=watchdog, focus_head=args.focus_head, profile=args.profile)
+                      () if args.skip_faults else ("missing", "zero", "zero_lr"), watchdog=watchdog, focus_head=args.focus_head, profile=args.profile, seed_start=args.seed_start)
         report["workloads"].append(row)
         args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print({k: v for k, v in row.items() if k not in ("healthy", "injected")}, flush=True)
