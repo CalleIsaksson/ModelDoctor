@@ -14,6 +14,43 @@ from tempfile import NamedTemporaryFile
 _WEIGHT_VERIFY_BUDGET = 1_048_576
 _WEIGHT_BLOCK = 65_536
 
+# Order checks by how directly the observed symptom supports them.
+_INCIDENT_CHECKS = {
+    "partial_missing_gradients": (
+        "Check whether this parameter is detached or disabled with requires_grad.",
+        "Check whether this branch runs under no_grad.",
+        "Check whether the layer output contributes to the training loss.",
+    ),
+    "missing_gradients": (
+        "Check whether backward ran before the optimizer update.",
+        "Check for detach, no_grad or a branch that does not reach the loss.",
+    ),
+    "partial_vanishing_gradients": (
+        "Check for gradient masks, saturation or an inactive path.",
+        "Compare the gradient before and after clipping or unscaling.",
+    ),
+    "missing_optimizer_params": (
+        "Check how optimizer parameter groups were built.",
+        "Check whether the parameters intentionally belong to another optimizer.",
+    ),
+    "partial_zero_lr": (
+        "Check the affected optimizer group's scheduler, warmup and configured rate.",
+        "Confirm whether the zero rate is intentional.",
+    ),
+    "suspected_weight_stall": (
+        "Check for sparse or localized updates outside the measured positions.",
+        "Compare exact weights before and after an update to verify a stall.",
+    ),
+    "non_finite_grad_norm": (
+        "Check where non-finite backward values first appear.",
+        "Replay the affected batch in FP32 and compare loss scaling and clipping.",
+    ),
+    "accumulation_mismatch": (
+        "Check optimizer.step() placement relative to microbatch backward calls.",
+        "Confirm the declared length of the final accumulation window.",
+    ),
+}
+
 
 def _terminal(event):
     where = f"step {event['step']}" if event["step"] is not None else f"loss observation {event['observation']}"
@@ -262,6 +299,14 @@ class TrainingMonitor:
             event["step"] = event.pop("measured_step")
         if "recorded" in event:
             event["epoch"], event["observation"] = event.pop("recorded")
+        candidates = _INCIDENT_CHECKS.get(code)
+        if code == "unchanged_weights":
+            candidates = _INCIDENT_CHECKS["partial_zero_lr"] if event.get("zero_learning_rate") else (
+                "Check whether the optimizer applies an update to these parameters.",
+                "Check whether the update is too small to change the stored precision.",
+            )
+        if candidates:
+            event["ranked_checks"] = list(candidates)
         self._last_alert = event
         try:
             self._notify(deepcopy(event))
@@ -632,7 +677,8 @@ class TrainingMonitor:
                     name = self._names[i]
                     self._check(code, True, f"{symptom} for {name} at three checks while a peer has gradients.",
                                 "Check detach(), requires_grad and whether this parameter is meant to train.",
-                                layer=layer, parameter=name, grad_norm=norm,
+                                layer=layer, parameter=name, grad_norm=norm, optimizer_member=True,
+                                peer_gradient_present=True,
                                 measured_step=step, recorded=(epoch, observation), dedupe=name)
         for i in required:
             for code in ("partial_missing_gradients", "partial_vanishing_gradients"):
@@ -993,6 +1039,9 @@ class TrainingMonitor:
             lines.append("Warnings: " + ", ".join(f"{key} ({n})" for key, n in sorted(info["alerts"].items())))
             lines.append(f"Latest{position}" + (f" in {where}." if where else ".") + f" {alert['message']}")
             lines.append(f"Suggested check: {alert['check']}")
+            if alert.get("ranked_checks"):
+                lines.append("Checks in order of relevance:")
+                lines.extend(f"  {n}. {check}" for n, check in enumerate(alert["ranked_checks"], 1))
         lines.append(info["guidance"])
         return "\n".join(lines)
 

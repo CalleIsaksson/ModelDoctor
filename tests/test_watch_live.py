@@ -386,3 +386,15 @@ class LiveTests(unittest.TestCase):
             self.steps(25)
         self.assertEqual(monitor.summary()["sampled_steps"], 25)
         self.assertEqual(monitor.learned_layers, ("<root>",))
+
+    def test_partial_gradient_alert_reports_evidence_and_ranked_checks(self):
+        with self.start(expected_layers="<root>") as monitor:
+            for _ in range(3):
+                self.opt.zero_grad(set_to_none=True)
+                self.model.bias.sum().backward()
+                self.opt.step()
+        event, = self.events
+        self.assertTrue(event["optimizer_member"])
+        self.assertTrue(event["peer_gradient_present"])
+        self.assertIn("detached", event["ranked_checks"][0])
+        self.assertIn("Checks in order of relevance", monitor.report())
