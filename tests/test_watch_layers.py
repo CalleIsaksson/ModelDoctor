@@ -333,3 +333,17 @@ class LayerTests(unittest.TestCase):
             self.steps(200)
             self.steps(4, 1.e-5)
         self.assertEqual(self.events, [])
+
+    def test_relative_collapse_is_independent_of_previous_bucket_boundary(self):
+        for peak_step in (20, 31, 32, 63, 64):
+            for buffered in (1, 8):
+                with self.subTest(peak_step=peak_step, buffered=buffered):
+                    self.events.clear()
+                    self.opt.zero_grad(set_to_none=True)
+                    with watch(self.model, self.opt, expected_layers="encoder", gradient_batch_size=buffered,
+                               on_alert=self.events.append):
+                        self.steps(peak_step - 1, 0.2)
+                        self.steps(1, 1.)
+                        self.steps(3, 0.75e-6)
+                    alerts = [e for e in self.events if e["code"] == "vanishing_gradients"]
+                    self.assertEqual([e["step"] for e in alerts], [peak_step + 3])

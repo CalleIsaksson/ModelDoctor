@@ -17,9 +17,16 @@ _WEIGHT_BLOCK = 65_536
 _GRADIENT_PEAK_HALFLIFE = 32
 
 
-def _recent_peak(value, previous_window, window):
-    """Discount old gradient peaks so healthy convergence can lower the reference scale."""
-    return math.ldexp(value, previous_window - window) if window > previous_window else value
+_PEAK_DECAY = tuple(2.0 ** (-age / _GRADIENT_PEAK_HALFLIFE)
+                    for age in range(_GRADIENT_PEAK_HALFLIFE))
+
+
+def _recent_peak(value, previous_step, step):
+    """Discount each peak by its age in optimizer steps."""
+    if step <= previous_step:
+        return value
+    halves, remainder = divmod(step - previous_step, _GRADIENT_PEAK_HALFLIFE)
+    return math.ldexp(value * _PEAK_DECAY[remainder], -halves)
 
 # Order checks by how directly the observed symptom supports them.
 _INCIDENT_CHECKS = {
@@ -657,18 +664,17 @@ class TrainingMonitor:
         if not required:
             return
         peaks = self._parameter_peaks
-        window = step // _GRADIENT_PEAK_HALFLIFE
         weak = []
         found_peer = False
         for i in required:
             norm = norms.get(i)
-            previous, previous_window = peaks.get(i, (0., window))
-            peak = _recent_peak(previous, previous_window, window)
+            previous, previous_step = peaks.get(i, (0., step))
+            peak = _recent_peak(previous, previous_step, step)
             if norm is None:
                 weak.append((i, "partial_missing_gradients", "No gradient", None))
             elif math.isfinite(norm):
-                if norm > peak or previous_window != window:
-                    peaks[i] = (max(peak, norm), window)
+                if norm > peak:
+                    peaks[i] = (norm, step)
                 if norm == 0 or norm < peak * 1e-6:
                     weak.append((i, "partial_vanishing_gradients", "Zero or very small gradient", norm))
                 else:
@@ -1120,21 +1126,21 @@ class LayerState:
     def __init__(self):
         self.last_update = None
         self.peak = 0.
-        self.peak_window = 0
+        self.peak_step = 0
         self.streaks = Counter()
         self.pending = False
         self.partial_zero = Counter()
         self.exact_checks = {}
 
     def peak_at(self, step):
-        return _recent_peak(self.peak, self.peak_window, step // _GRADIENT_PEAK_HALFLIFE)
+        return _recent_peak(self.peak, self.peak_step, step)
 
     def tiny(self, norm, step):
         return norm == 0 or norm < self.peak_at(step) * 1e-6
 
     def observe_peak(self, norm, step):
-        self.peak = max(self.peak_at(step), norm)
-        self.peak_window = step // _GRADIENT_PEAK_HALFLIFE
+        if norm > self.peak_at(step):
+            self.peak, self.peak_step = norm, step
 
     def inspect_norm(self, monitor, layer, norm, step, epoch, observation):
         """Replay a gradient-only check without inventing a weight measurement."""
@@ -1219,11 +1225,10 @@ class LayerState:
         # Retain exact observations even when a different parameter is verified
         # on the following step. Observed movement or ineligible gradients reset them.
         candidates = set()
-        window = step // _GRADIENT_PEAK_HALFLIFE
         for i in active:
             if eligible and not counts[i][1]:
-                peak, previous_window = monitor._parameter_peaks.get(i, (0., window))
-                recent = _recent_peak(peak, previous_window, window)
+                peak, previous_step = monitor._parameter_peaks.get(i, (0., step))
+                recent = _recent_peak(peak, previous_step, step)
                 if monitor._norms[i] >= max(1e-12, recent * 1e-6) and float(monitor._groups[i]["lr"]) > 0:
                     candidates.add(i)
         history = {}
