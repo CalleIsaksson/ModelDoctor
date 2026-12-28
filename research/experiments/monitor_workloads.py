@@ -131,7 +131,7 @@ def workload(name, directory, rows, base_weights=None):
     return model, (x.reshape(-1, 784),), lambda model, x: F.mse_loss(model(x), x), "decoder.2.weight"
 
 
-def run(name, directory, seed, steps, batch_size, settings, fault=None, save=None, onset=24, base_weights=None, log=None):
+def run(name, directory, seed, steps, batch_size, settings, fault=None, save=None, onset=24, base_weights=None, log=None, monitor_factory=md.watch):
     torch.manual_seed(seed)
     model, arrays, objective, target = workload(name, directory, 4096, base_weights=base_weights)
     model.cuda()
@@ -150,7 +150,7 @@ def run(name, directory, seed, steps, batch_size, settings, fault=None, save=Non
     torch.cuda.reset_peak_memory_stats()
     torch.cuda.synchronize()
     start = perf_counter()
-    scope = md.watch(model, optimizer, on_alert=warn, **settings) if settings is not None else nullcontext()
+    scope = monitor_factory(model, optimizer, on_alert=warn, **settings) if settings is not None else nullcontext()
     with scope as monitor:
         for step in range(1, steps + 1):
             start_index = ((step - 1) * batch_size) % (len(arrays[0]) - batch_size + 1)

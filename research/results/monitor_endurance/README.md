@@ -29,6 +29,14 @@ The first longer BERT run triggered small-gradient warnings in two of three unmo
 
 The second and third rows use the calibration from SDK 0.10.2. The raw files identify the development build as 0.10.1 because they were collected before the version bump. These are small groups and the measured overhead varied across the groups. We replayed the same [randomized internal faults](../monitor_profiles/README.md) after the change. Balanced and Deep each still matched 36/36 expected findings. Light still matched 33/36. [BERT runs and replay summary](bert_1024.json)
 
+## Shared CUDA buffer reads
+
+ModelDoctor can transfer pending loss and gradient scalars together when both buffers are ready on the same CUDA device. A CUDA regression test verifies that mixed buffered events retain their measured steps and observations.
+
+We interleaved plain training, separate reads and shared reads on the same RTX 4060 Ti, rotating order within each of four seeds. Both monitors used the same reference, 1,024 optimizer steps, batch size 32 and the Balanced profile. Median BERT times were **5.39 s plain**, **6.41 s with separate reads (+18.8%)** and **5.91 s with shared reads (+9.6%)**. Shared reads combined 16–16 transfers per run. Both variants preserved final loss and produced zero warnings on these healthy runs.
+
+Earlier sequential BERT batches moved in the opposite direction and sequential Transformer batches improved. The interleaved runs reduce order bias. More trials and GPUs are needed to establish a stronger performance estimate. The 5% Balanced target remains open. [Raw timing, coverage and loss data](buffer_reads.json)
+
 ## Reproduce
 
 Install PyTorch, the SDK and `psutil`, then run:
@@ -37,4 +45,6 @@ Install PyTorch, the SDK and `psutil`, then run:
 python -m research.experiments.monitor_endurance report.json --device cuda --steps 100000
 python -m research.experiments.monitor_workloads data/monitor_workloads bert.json --models bert --steps 1024 --rounds 3 --profile balanced --skip-faults
 python -m research.experiments.monitor_workloads data/monitor_workloads bert-new.json --models bert --steps 1024 --rounds 3 --profile balanced --skip-faults --seed-start 181
+git show 328ee29:sdk/modeldoctor_client/monitor.py | Set-Content -Encoding utf8 baseline_monitor.py
+python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py reads.json
 ~~~
