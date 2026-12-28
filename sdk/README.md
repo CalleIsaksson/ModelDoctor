@@ -5,7 +5,7 @@
 Use an existing Python 3.10+ environment with PyTorch installed. This beta targets standard eager training on one CPU or CUDA device. From any directory, install the pinned SDK from GitHub and run two tiny offline training loops.
 
 ~~~sh
-python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/595472104e5e092f32dd6d0fdd7f481d435da10c.zip#subdirectory=sdk"
+python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/35524be9ce85b001e0df97d02606ee0d8d5fa872.zip#subdirectory=sdk"
 python -m modeldoctor_client.demo --reference
 ~~~
 
@@ -38,7 +38,7 @@ Conditional branches and intentional freezes can affect expectations. Compare ru
 | `profile="light"` | Check expected gradient values approximately every eight steps when stable. Check sooner when expected gradients disappear, a rate changes to zero or a sampled check finds trouble. Brief numerical changes can be missed. |
 | `profile="deep"` | Check expected gradients and take weight samples at every optimizer call. Use for short reproductions where overhead is acceptable. |
 
-Set `gradient_batch_size=1` in balanced mode for immediate gradient warnings. CUDA buffering can delay a warning by up to seven optimizer steps. Call `monitor.flush()` at epoch boundaries or use the context manager to drain pending measurements. `loss_batch_size=16` is separate and applies to losses you pass via `monitor.observe(loss)`. [Measured overhead and missed alerts](../research/results/monitor_profiles/README.md)
+Set `gradient_batch_size=1` in balanced mode for immediate gradient warnings. CUDA buffering can delay a warning by up to seven optimizer steps. Call `monitor.flush()` at epoch boundaries or use the context manager to drain pending measurements. `loss_batch_size=16` sets the loss buffer. On CUDA, flushes can read both sets of pending scalars in one transfer. `shared_buffer_reads` counts combined transfers. [Measured overhead and missed alerts](../research/results/monitor_profiles/README.md)
 
 After cloning, install with `python -m pip install ./sdk`. Try `python -m modeldoctor_client.demo --split` to verify a learning-rate fix.
 
@@ -56,6 +56,20 @@ with md.watch(model_b, optimizer_b, reference="healthy.json", report=True):
 ~~~
 
 The JSON contains parameter names and shapes. ModelDoctor verifies both at load time. Use a known-good reference with the same training policy. A learning run that already contains the fault can omit a broken parameter. Saving flushes pending gradients and losses. It requires a completed learning window, an active monitor and no warnings or unfinished step checks. Saving after the context exits also checks the final accumulation window.
+
+## Read and export a training report
+
+Use `report=True` to print the report when training finishes. The report lists weight checks, numbers of fully compared and sampled-only tensors, gradient checks and recent incidents. It groups overlapping findings for the same layer. For example, a zero-rate weight and a still bias with a positive rate can appear under one incident.
+
+~~~python
+with md.watch(model, optimizer, mode="auto", report=True) as monitor:
+    train(model, optimizer)
+
+history = monitor.incident_history()
+monitor.export_incidents("training-incidents.json")
+~~~
+
+The export is local and includes coverage counts and the latest 32 findings. Older findings are counted as omitted. `cleared_at` marks when a monitored condition stopped triggering. Open findings have no later observation that cleared them. Weight coverage counts tensors compared at least once over the run. Review the export before sharing because it contains layer and parameter names.
 
 ## Choose the layers you expect to train
 
@@ -92,7 +106,7 @@ For an existing loop, assign `monitor = md.watch(model, optimizer)` before train
 - **Loss.** By default each call to `observe` checks one scalar immediately. For lower CUDA overhead, pass `loss_batch_size=16` to watch. Tensor losses are checked together with up to 15 subsequent observations of delay. They retain their original positions. Use `monitor.flush()` at epoch boundaries. Closing also flushes the tail. Passing a CUDA tensor synchronizes with the device. If you already log a scalar, pass that value. Without this line the monitor only checks optimizer steps and cannot determine the epoch.
 - **Missing calls.** If every observed loss should lead to one optimizer step, set `expect_step=True` in `observe`. The next observation or close checks that a step occurred. Leave this off for gradient accumulation and intentional skips. AMP may legitimately skip an update.
 - **Sampling.** Automatic mode checks steps 1–16 and one position per subsequent block of 50 (51–100, 101–150, etc.). Declared and learned layers receive a separate gradient check even between weight checks. A change to or from zero in a Python numeric learning rate triggers an extra optimizer check. Tensor rates are inspected only during a sampled stall. The expanded verification budget is shared across parameters. When several tensors compete for it, the monitor rotates which ones receive exact checks. A parameter needs three exhaustive observations without measured change. A layer warning may combine that evidence from different optimizer steps, listed in `evidence_steps`. A sampled update clears the corresponding parameter's history. Additional block and gradient-coordinate samples can support a **suspected weight stall**. The report shows positions checked across different updates. Block evidence alone cannot confirm a stall. Changes in whether a declared layer is trainable or receives gradients can also trigger a check. These triggers occur at optimizer time and cannot recover earlier forwards. An explicit integer interval disables these extra triggers and replaces automatic mode with step 1 and one sample per subsequent block of that size. If a sampled layer shows signs of a stall, missing gradients or vanishing gradients, the monitor samples the next steps immediately to confirm. Use `every_n_steps=1` for short runs or debugging. The monitor inspects up to 32 rotating entries per monitored tensor and can expand to a full comparison within a fixed budget. The same indices are used before and after each update. An inconclusive sample counts toward `unverified_weight_checks`. A stalled-weight warning requires full coverage or measured zero learning rate. The last update is the last observed change. Brief or localized problems may be missed.
-- **Alerts.** Expected layers additionally flag three consecutive samples with zero gradient norm or a norm below one millionth of the recent peak. Older peaks are discounted by half every 32 optimizer steps so a warmup spike does not set a permanent threshold. A frozen expected layer can be reported immediately. The monitor warns on a non-finite loss, non-finite gradient norm or sampled weight, three sampled steps with missing gradients or three with nonzero gradients but unchanged sampled weights. A gradient spike means at least 100 times the previous positive sampled norm and a norm of at least 10. These are inspection prompts. Learning rate schedules and clipping affect the observations.
+- **Alerts.** Expected layers additionally flag three consecutive samples with zero gradient norm or a norm below one millionth of the recent peak. Each peak decays continuously with a half-life of 32 optimizer steps from when it was observed. A frozen expected layer can be reported immediately. The monitor warns on a non-finite loss, non-finite gradient norm or sampled weight, three sampled steps with missing gradients or three with nonzero gradients but unchanged sampled weights. A gradient spike means at least 100 times the previous positive sampled norm and a norm of at least 10. These are inspection prompts. Learning rate schedules and clipping affect the observations.
 - **Privacy.** The monitor prints to stderr, keeps counters and the latest alert in memory, and never starts the SDK uploader. Pass `on_alert=events.append` for a local list of event dictionaries. A custom callback runs synchronously and controls its own data handling. Repeated alerts for an ongoing condition are suppressed. The training code decides whether to stop.
 - **Scope.** Fixed optimizer parameter groups, floating-point parameters in eager execution. The gradient norm supports dense and sparse COO gradients. Reset checks sample dense gradients. Closure-based optimizers, distributed training, compiled graphs and CUDA graph capture are outside this pilot. The live checks use measured values and thresholds. The separate [paired diagnosis](../web/README.md) can investigate runs after training.
 

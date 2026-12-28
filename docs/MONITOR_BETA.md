@@ -1,4 +1,4 @@
-# Live monitoring beta · SDK 0.10.2
+# Live monitoring beta · SDK 0.11.0
 
 The goal is to help a PyTorch developer identify the first correct check faster on their own training loop. The live monitor uses local measurements and rules. Paired CSV analysis is a separate workflow.
 
@@ -19,7 +19,10 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 - [x] Reject saving a reference when a buffered loss or gradient warning is pending.
 - [x] Probe large weights with rotating blocks and report provisional evidence.
 - [x] Share exact verification fairly between weights that exceed the combined budget. Preserve per-parameter evidence across steps.
-- [x] Discount stale gradient peaks during convergence and replay controlled faults after the calibration.
+- [x] Discount stale gradient peaks based on elapsed optimizer steps and test collapses across step 32 and 64.
+- [x] Report zero-rate and positive-rate stalls together when they affect the same layer.
+- [x] Export bounded incident histories and show exact versus sampled weight coverage.
+- [x] Publish a [30-second demo](media/README.md) using measurements from an actual local run.
 - [x] Rank suggested checks using optimizer and gradient evidence.
 
 ## Engineering
@@ -35,6 +38,7 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 - [x] Compare monitoring profiles, randomized internal incidents and native/manual baselines. [Results](../research/results/monitor_profiles/README.md)
 - [x] Test 100,000 optimizer calls on one GPU with memory and hook checkpoints, a plain control and a late incident. [Endurance report](../research/results/monitor_endurance/README.md)
 - [ ] Repeat endurance testing on other accelerators and larger workloads.
+- [x] Measure combined CUDA buffer reads on BERT with interleaved timing pairs.
 - [ ] Reduce overhead toward 5% with expected layers enabled. Repeat timings on multiple architectures and rerun the same fault and control cases after each change.
 - [ ] Publish a verified PyPI distribution using [the SDK release workflow](SDK_RELEASE.md). The distribution name is modeldoctor-client.
 
