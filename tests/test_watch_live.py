@@ -477,3 +477,40 @@ class LiveTests(unittest.TestCase):
         self.assertEqual([(e["code"], e["parameters"], e["step"]) for e in self.events],
                          [("partial_zero_lr", ["weight"], 3),
                           ("partial_unchanged_weights", ["bias"], 3)])
+        incident, = monitor.incident_history()["incidents"]
+        self.assertEqual(incident["layer"], "<root>")
+        self.assertEqual(incident["status"], "open")
+        self.assertEqual(len(incident["findings"]), 2)
+
+    def test_incident_export_records_recovery_for_local_review(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with self.start(mode="debug") as monitor:
+            self.opt.param_groups[0]["lr"] = 0.
+            self.steps(3)
+            self.opt.param_groups[0]["lr"] = .01
+            self.steps(1)
+        with TemporaryDirectory() as work:
+            path = Path(work, "incidents.json")
+            monitor.export_incidents(path)
+            exported = json.loads(path.read_text(encoding="utf-8"))
+        incident, = exported["incidents"]
+        finding, = incident["findings"]
+        self.assertEqual(incident["status"], "cleared")
+        self.assertEqual(finding["event"]["step"], 3)
+        self.assertEqual(finding["cleared_at"]["step"], 4)
+        self.assertEqual(exported["coverage"]["fully_checked_tensors"], 2)
+        self.assertEqual(exported["coverage"]["sampled_only_tensors"], 0)
+
+    def test_incident_history_has_a_fixed_size(self):
+        with self.start() as monitor:
+            for _ in range(50):
+                monitor.observe(float("nan"))
+                monitor.observe(1.)
+        history = monitor.incident_history()
+        self.assertEqual(history["dropped_findings"], 18)
+        self.assertEqual(len(history["incidents"]), 32)
+        self.assertTrue(all(i["status"] == "cleared" for i in history["incidents"]))
+        self.assertEqual(monitor.feedback()["alerts"]["non_finite_loss"], 50)

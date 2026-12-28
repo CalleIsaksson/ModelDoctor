@@ -4,12 +4,12 @@ from bisect import bisect_left
 from collections import Counter
 from contextlib import contextmanager
 from copy import deepcopy
-import json
 import math
-from pathlib import Path
 from random import Random
 import sys
-from tempfile import NamedTemporaryFile
+
+from .reference import _read_reference
+from .reporting import _INCIDENT_CHECKS, _terminal, IncidentHistory, render_report, write_json
 
 
 _WEIGHT_VERIFY_BUDGET = 1_048_576
@@ -27,75 +27,6 @@ def _recent_peak(value, previous_step, step):
         return value
     halves, remainder = divmod(step - previous_step, _GRADIENT_PEAK_HALFLIFE)
     return math.ldexp(value * _PEAK_DECAY[remainder], -halves)
-
-# Order checks by how directly the observed symptom supports them.
-_INCIDENT_CHECKS = {
-    "partial_missing_gradients": (
-        "Check whether this parameter is detached or disabled with requires_grad.",
-        "Check whether this branch runs under no_grad.",
-        "Check whether the layer output contributes to the training loss.",
-    ),
-    "missing_gradients": (
-        "Check whether backward ran before the optimizer update.",
-        "Check for detach, no_grad or a branch that does not reach the loss.",
-    ),
-    "partial_vanishing_gradients": (
-        "Check for gradient masks, saturation or an inactive path.",
-        "Compare the gradient before and after clipping or unscaling.",
-    ),
-    "missing_optimizer_params": (
-        "Check how optimizer parameter groups were built.",
-        "Check whether the parameters intentionally belong to another optimizer.",
-    ),
-    "partial_zero_lr": (
-        "Check the affected optimizer group's scheduler, warmup and configured rate.",
-        "Confirm whether the zero rate is intentional.",
-    ),
-    "suspected_weight_stall": (
-        "Check for sparse or localized updates outside the measured positions.",
-        "Compare exact weights before and after an update to verify a stall.",
-    ),
-    "non_finite_grad_norm": (
-        "Check where non-finite backward values first appear.",
-        "Replay the affected batch in FP32 and compare loss scaling and clipping.",
-    ),
-    "accumulation_mismatch": (
-        "Check optimizer.step() placement relative to microbatch backward calls.",
-        "Confirm the declared length of the final accumulation window.",
-    ),
-}
-
-
-def _terminal(event):
-    where = f"step {event['step']}" if event["step"] is not None else f"loss observation {event['observation']}"
-    if event["epoch"] is not None:
-        where = f"epoch {event['epoch']}, {where}"
-    if "next_step" in event:
-        where = f"before optimizer step {event['next_step']}"
-    if event.get("delivered_step", event["step"]) != event["step"]:
-        where += f", delivered at step {event['delivered_step']}"
-    if event.get("layer"):
-        where += f", layer {event['layer']}"
-    print(f"[ModelDoctor | {where}] {event['message']}\nNext: {event['check']}",
-          file=sys.stderr, flush=True)
-
-
-def _read_reference(path, named):
-    try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
-        raise ValueError("Could not read the healthy reference") from error
-    if not isinstance(data, dict) or type(data.get("format")) is not int or data["format"] != 1:
-        raise ValueError("Unsupported healthy reference format")
-    params = data.get("parameters")
-    if not isinstance(params, dict) or not params:
-        raise ValueError("The reference must contain active parameters")
-    for name, shape in params.items():
-        if (name not in named or not isinstance(shape, list) or any(type(n) is not int for n in shape)
-                or list(named[name].shape) != shape):
-            raise ValueError(f"Reference parameter does not match this model: {name}")
-    return set(params)
-
 
 def watch(model, optimizer, *, every_n_steps=None, on_alert=None, expected_layers=(), ignore_layers=(),
           loss_batch_size=1, activation_layers=(), learn_steps=None, relu_channel_dims=None,
@@ -266,8 +197,11 @@ class TrainingMonitor:
         self._expecting = False
         self._steps = self._observations = self._samples = 0
         self._active = set()
+        self._incidents = IncidentHistory()
+        self._fully_checked = set()
         self._counts = Counter()
         self._last_alert = None
+        self._weight_tensor_count = 0
         self._closed = False
         self._step_running = False
         self._interrupted = False
@@ -298,7 +232,10 @@ class TrainingMonitor:
     def _check(self, code, triggered, message, check, *, loss_event=False, layer=None, dedupe=None, **details):
         key = (code, layer) if dedupe is None else (code, layer, dedupe)
         if not triggered:
-            self._active.discard(key)
+            if key in self._active:
+                step = details.get("measured_step", details.get("next_step", self._steps))
+                observation = details.get("recorded", (None, self._observations))[1]
+                self._clear_alert(key, step, observation)
             return
         if key in self._active:
             return
@@ -323,6 +260,7 @@ class TrainingMonitor:
         if candidates:
             event["ranked_checks"] = list(candidates)
         self._last_alert = event
+        self._incidents.add(key, event)
         try:
             self._notify(deepcopy(event))
         except Exception:
@@ -334,6 +272,10 @@ class TrainingMonitor:
                     _terminal(event)
                 except Exception:
                     pass
+
+    def _clear_alert(self, key, step, observation):
+        self._active.discard(key)
+        self._incidents.clear(key, step, observation)
 
     def _check_expected(self):
         self._check("missing_step", self._expecting,
@@ -401,7 +343,7 @@ class TrainingMonitor:
                 valid = False
             if not valid:
                 streak = None
-                self._active.discard(("inactive_relu_channels", name))
+                self._clear_alert(("inactive_relu_channels", name), self._steps + 1, self._observations)
                 return
             rows = values.movedim(channel_dim, 0).reshape(values.size(channel_dim), -1)
             live = rows.ne(0).any(dim=1)
@@ -579,17 +521,7 @@ class TrainingMonitor:
             raise ValueError("Finish pending training checks before saving a reference")
         if self._disabled or self._interrupted or not self._learned_parameters or any(self._counts.values()):
             raise ValueError("A completed learning window with active parameters and no warnings is required")
-        destination = Path(path)
-        temp = None
-        try:
-            with NamedTemporaryFile("w", dir=destination.parent, encoding="utf-8", delete=False) as file:
-                temp = Path(file.name)
-                json.dump({"format": 1, "parameters": self._learned_parameters}, file, indent=2, sort_keys=True)
-                file.write("\n")
-            temp.replace(destination)
-        finally:
-            if temp is not None:
-                temp.unlink(missing_ok=True)
+        write_json(path, {"format": 1, "parameters": self._learned_parameters})
 
     def _learn(self):
         for name in tuple(self._candidates):
@@ -700,7 +632,7 @@ class TrainingMonitor:
             for code in ("partial_missing_gradients", "partial_vanishing_gradients"):
                 key = (i, code)
                 if key not in current and self._partial_gradient_streaks.pop(key, None) is not None:
-                    self._active.discard((code, layer, self._names[i]))
+                    self._clear_alert((code, layer, self._names[i]), step, observation)
         self._partial_gradient_streaks.update(current)
 
     def _defer_gradients(self):
@@ -937,6 +869,8 @@ class TrainingMonitor:
                     end = start + size
                     counts.append((all(finite[start:end]), sum(changed[start:end]), size))
                     start = end
+            self._fully_checked.update(i for i, size in enumerate(sizes) if size == self._params[i][0].numel())
+            self._weight_tensor_count = len(sizes)
             previous_verify = self._verify_weights
             self._verify_weights = {
                 i for i, (ok, updates, _) in enumerate(counts)
@@ -1038,6 +972,8 @@ class TrainingMonitor:
                     learn_steps=self._learn_steps, learned_layers=len(self._learned_layers),
                     block_weight_checks=self._weight_block_checks,
                     expanded_weight_checks=self._expanded_checks, unverified_weight_checks=self._unverified_checks,
+                    fully_checked_tensors=len(self._fully_checked),
+                    sampled_only_tensors=self._weight_tensor_count - len(self._fully_checked),
                     expected_layers=len(self._expected), expected_gradient_checks=self._gradient_steps,
                     optimizer_steps=self._steps,
                     sampled_steps=self._samples, last_sampled_step=self._last_sample,
@@ -1048,35 +984,17 @@ class TrainingMonitor:
                     losses_checked=self._observations - len(self._pending),
                     pending_losses=len(self._pending), alerts=dict(self._counts))
 
+    def incident_history(self):
+        """Return recent local incidents grouped by layer while findings remain open."""
+        return self._incidents.snapshot()
+
+    def export_incidents(self, path):
+        """Write local incident details and coverage to JSON."""
+        write_json(path, {"format": 1, "coverage": self.feedback(), **self.incident_history()})
+
     def report(self):
-        """Format a local report. Latest alert details can contain private layer names."""
-        info = self.feedback()
-        lines = ["ModelDoctor training report",
-                 f"Optimizer calls: {info['optimizer_steps']} | Weight checks: {info['sampled_steps']}",
-                 f"Profile: {info['profile']} | Expected layers: {info['expected_layers']} | "
-                 f"Gradient checks: {info['expected_gradient_checks']}",
-                 f"Loss checks: {info['losses_checked']} | Forward checks: {info['forward_checks']}",
-                 f"Reset checks: {info['reset_checks']} | AMP checks: {info['amp_checks']} | "
-                 f"CUDA allocation checks: {info['memory_checks']}"]
-        if info["pending_losses"] or info["pending_gradient_steps"]:
-            lines.append("Some measurements are buffered. Use flush() or close() to process them.")
-        if info["unverified_weight_checks"]:
-            lines.append(f"Weight samples without conclusive movement evidence: {info['unverified_weight_checks']}")
-        if self._last_alert is None:
-            lines.append("No warnings in the checks performed.")
-        else:
-            alert = self._last_alert
-            where = alert.get("parameter") or alert["layer"]
-            step = alert.get("step") or alert.get("next_step")
-            position = f" at step {step}" if step is not None else f" at loss observation {alert['observation']}"
-            lines.append("Warnings: " + ", ".join(f"{key} ({n})" for key, n in sorted(info["alerts"].items())))
-            lines.append(f"Latest{position}" + (f" in {where}." if where else ".") + f" {alert['message']}")
-            lines.append(f"Suggested check: {alert['check']}")
-            if alert.get("ranked_checks"):
-                lines.append("Checks in order of relevance:")
-                lines.extend(f"  {n}. {check}" for n, check in enumerate(alert["ranked_checks"], 1))
-        lines.append(info["guidance"])
-        return "\n".join(lines)
+        """Format a local report. Incident details can contain private layer names."""
+        return render_report(self.feedback(), self._last_alert, self.incident_history())
 
     def summary(self):
         """Return bounded, JSON-safe counters and the latest notification."""
