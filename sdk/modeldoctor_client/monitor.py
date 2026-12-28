@@ -1211,13 +1211,15 @@ class LayerState:
             self.observe_peak(norm, step)
         stalled = eligible and norm > 0 and not changes
         zero = stalled and all(float(monitor._groups[i]["lr"]) == 0 for i in active)
-        # A moving bias can hide a zero-rate weight in the same module.
-        blocked = {i for i in active if eligible and changes and monitor._norms[i] > 0
-                   and not counts[i][1] and float(monitor._groups[i]["lr"]) == 0}
+        # A configured zero rate is useful evidence even if every peer is stalled.
+        blocked = {i for i in active if monitor._groups[i] is not None and counts[i][0]
+                   and not counts[i][1] and 0 < monitor._norms[i] < math.inf
+                   and float(monitor._groups[i]["lr"]) == 0}
         self.partial_zero = Counter({i: self.partial_zero[i] + 1 for i in blocked})
         self.pending |= any(n < 3 for n in self.partial_zero.values())
         affected = [monitor._names[i] for i in indices if self.partial_zero[i] >= 3]
-        alert("partial_zero_lr", bool(affected),
+        # Keep the existing single layer warning when every active group is at zero.
+        alert("partial_zero_lr", bool(affected) and not zero,
               "Learning rate zero with nonzero gradients and no sampled change for three checks: "
               + ", ".join(affected),
               "Check these parameters' optimizer groups and scheduler. Confirm any intentional freeze.",

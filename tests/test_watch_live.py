@@ -464,3 +464,16 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(event["code"], "partial_unchanged_weights")
         self.assertEqual(event["parameters"], ["w1"])
         self.assertEqual(list(event["evidence_steps"]), ["w1"])
+
+    def test_zero_rate_and_no_update_in_the_same_layer(self):
+        class NoUpdate(torch.optim.SGD):
+            def step(self, closure=None):
+                pass
+
+        self.opt = NoUpdate([{"params": [self.model.weight], "lr": 0.},
+                             {"params": [self.model.bias], "lr": .01}], lr=.01)
+        with self.start() as monitor:
+            self.steps(6)
+        self.assertEqual([(e["code"], e["parameters"], e["step"]) for e in self.events],
+                         [("partial_zero_lr", ["weight"], 3),
+                          ("partial_unchanged_weights", ["bias"], 3)])
