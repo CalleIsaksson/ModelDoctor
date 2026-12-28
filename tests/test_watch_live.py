@@ -514,3 +514,24 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(len(history["incidents"]), 32)
         self.assertTrue(all(i["status"] == "cleared" for i in history["incidents"]))
         self.assertEqual(monitor.feedback()["alerts"]["non_finite_loss"], 50)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is optional")
+    def test_cuda_flush_preserves_positions_when_buffers_share_a_read(self):
+        self.model.cuda()
+        self.opt = torch.optim.SGD(self.model.parameters(), lr=.01)
+        with self.start(expected_layers="<root>", gradient_batch_size=8, loss_batch_size=16) as monitor:
+            for step in range(1, 21):
+                self.opt.zero_grad(set_to_none=True)
+                output = self.model(torch.ones(1, 2, device="cuda"))
+                loss = output.sum()
+                monitor.observe(loss, epoch=step)
+                loss.backward()
+                if step >= 18:
+                    self.model.weight.grad = None
+                self.opt.step()
+            monitor.observe(torch.tensor(float("nan"), device="cuda"), epoch=21)
+            monitor.flush()
+        self.assertEqual([(e["code"], e["epoch"]) for e in self.events],
+                         [("partial_missing_gradients", 20), ("non_finite_loss", 21)])
+        self.assertEqual(self.events[0]["step"], 20)
+        self.assertGreater(monitor.feedback()["shared_buffer_reads"], 0)

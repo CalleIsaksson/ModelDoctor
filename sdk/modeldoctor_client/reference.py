@@ -19,5 +19,3 @@ def _read_reference(path, named):
                 or list(named[name].shape) != shape):
             raise ValueError(f"Reference parameter does not match this model: {name}")
     return set(params)
-
-

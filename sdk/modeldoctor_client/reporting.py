@@ -154,4 +154,3 @@ def render_report(info, last_alert, history):
             lines.append(f"  {position}, {location}, {incident['status']}: {summary}")
     lines.append(info["guidance"])
     return "\n".join(lines)
-

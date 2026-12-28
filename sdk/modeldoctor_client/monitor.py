@@ -150,6 +150,7 @@ class TrainingMonitor:
         self._parameter_peaks = {}
         self._partial_gradient_streaks = {}
         self._gradient_steps = 0
+        self._shared_buffer_reads = 0
         self._verify_weights = set()
         self._verification_cursor = 0
         self._block_checks = {}
@@ -309,6 +310,27 @@ class TrainingMonitor:
 
     def flush(self):
         """Check pending gradient and loss measurements at their original positions."""
+        if (self._device_type == "cuda" and self._deferred and self._pending
+                and all(loss.device == self._device and loss.is_floating_point()
+                        for loss, _, _ in self._pending)):
+            # One device read when both buffers are ready at the same boundary.
+            gradients = self._buffered_norms()
+            losses = self._pending
+            try:
+                values = self._torch.stack(gradients + [loss for loss, _, _ in losses]).tolist()
+            except RuntimeError:
+                # The separate reads still handle a backend or memory limitation.
+                pass
+            else:
+                self._pending = []
+                self._shared_buffer_reads += 1
+                try:
+                    self._drain_gradients(values[:len(gradients)])
+                except Exception as error:
+                    self._disable(error)
+                for value, (_, epoch, index) in zip(values[len(gradients):], losses):
+                    self._loss(value, epoch, index)
+                return
         if self._deferred:
             try:
                 self._drain_gradients()
@@ -644,11 +666,15 @@ class TrainingMonitor:
         if len(self._deferred) >= self._gradient_batch_size:
             self._drain_gradients()
 
-    def _drain_gradients(self):
+    def _buffered_norms(self):
+        return [v for _, _, _, _, row in self._deferred for v in row]
+
+    def _drain_gradients(self, values=None):
         if not self._deferred:
             return
+        if values is None:
+            values = self._torch.stack(self._buffered_norms()).tolist()
         batch, self._deferred = self._deferred, []
-        values = self._torch.stack([v for _, _, _, _, row in batch for v in row]).tolist()
         offset = 0
         for step, epoch, obs, spans, row in batch:
             for name, start, active in spans:
@@ -969,6 +995,7 @@ class TrainingMonitor:
         return dict(sdk=__version__, torch=str(self._torch.__version__).split("+")[0],
                     device=self._device_type, profile=self._profile, reference=self._reference_mode, interval="auto" if self._auto else self._interval,
                     gradient_batch_size=self._gradient_batch_size, pending_gradient_steps=len(self._deferred),
+                    shared_buffer_reads=self._shared_buffer_reads,
                     learn_steps=self._learn_steps, learned_layers=len(self._learned_layers),
                     block_weight_checks=self._weight_block_checks,
                     expanded_weight_checks=self._expanded_checks, unverified_weight_checks=self._unverified_checks,
