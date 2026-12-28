@@ -9,6 +9,10 @@ python -m modeldoctor_client.demo --reference
 
 Run A saves a healthy parameter reference. Run B disconnects the encoder weight while the bias and head keep learning. Look for **step 3, layer encoder**. Check the encoder output for an accidental `detach()`.
 
+[![Two terminal views showing falling loss and a disconnected encoder weight](docs/media/modeldoctor-live-demo.png)](https://raw.githubusercontent.com/CalleIsaksson/ModelDoctor/main/docs/media/modeldoctor-live-demo.mp4)
+
+[Watch the 30-second PyTorch demo](https://raw.githubusercontent.com/CalleIsaksson/ModelDoctor/main/docs/media/modeldoctor-live-demo.mp4) · [Join the developer pilot](docs/developer-trial.md)
+
 **On your own code**, wrap training in `md.watch(model, optimizer, report=True)`. The monitor learns which parameters get gradients during a healthy start. For faults that may exist from step one, save and reuse a healthy reference.
 
 **Try a hidden failure.** Run `python -m modeldoctor_client.demo --split`. The bias still moves while the weight stops. The demo identifies the affected parameter, restores its learning rate and verifies the next three updates.
