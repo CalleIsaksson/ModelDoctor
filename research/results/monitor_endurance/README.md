@@ -48,11 +48,24 @@ We interleaved plain training, SDK 0.11.0 and the patch on an RTX 4060 Ti with P
 | BERT · IMDb | 5.865 s | 6.706 s (+14.3%) | 6.383 s (+8.8%) |
 | Transformer · WikiText-2 | 7.231 s | 7.714 s (+6.7%) | 7.384 s (+2.1%) |
 
-The patch ran faster in two of the three BERT pairs and one of the three Transformer pairs. All healthy runs had identical final loss within each seed and zero warnings. On each workload, missing gradients, zero gradients and zero learning rate each produced the correct first warning at the same layer and step in both builds. Delivery was also unchanged. These are three timing pairs per workload on a single GPU. BERT remains above the 5% overhead target. [Raw timing, fault and coverage records](gradient_layouts.json)
+The patch ran faster in two of the three BERT pairs and one of the three Transformer pairs. This table divides the median monitored runtime by the median plain runtime. Computing the overhead within each seed first gives a median of 8.8% for BERT and 5.4% for Transformer. All healthy runs had identical final loss within each seed and zero warnings. On each workload, missing gradients, zero gradients and zero learning rate each produced the correct first warning at the same layer and step in both builds. Delivery was also unchanged. These are three timing pairs per workload on a single GPU. BERT remains above the 5% overhead target. [Raw timing, fault and coverage records](gradient_layouts.json)
+
+## Matched timings for the pilot
+
+For SDK 0.11.2, we ran 10 new seeds (301–310) per model on the same RTX 4060 Ti, alternating which configuration ran first. Both workloads used a batch size of 32 for 1,024 optimizer steps, with a healthy reference in Balanced mode. We computed the percentage overhead against plain PyTorch within each seed before taking the median. The approximate 95% intervals resample complete pairs with replacement.
+
+| Workload | Median matched overhead | Observed range | Bootstrap interval |
+|---|---:|---:|---:|
+| BERT · IMDb | 9.4% | 4.6–14.3% | 7.5–11.9% |
+| Transformer · WikiText-2 | 7.3% | 5.4–10.2% | 6.5–8.5% |
+
+All 20 monitored runs matched the final loss of their controls and produced zero warnings. Separate 72-step tests verified that each monitor reported the correct first warning for missing gradients, zero gradients and zero learning rate. A separate 10,000-step pair per workload also preserved the final loss and produced zero warnings. On seed 411 the overhead was **8.3%** for BERT and **6.9%** for Transformer. Both models remain above the 5% target in these runs.
+
+These measurements cover one GPU. The short BERT run started before the patch version was bumped, so its coverage reports 0.11.1 while using the 0.11.2 monitor changes. [Raw timing, fault and coverage records](pilot_timings.json)
 
 ## Reproduce
 
-Install PyTorch, the SDK and `psutil`, then run:
+Install PyTorch, the SDK and `psutil`. For the workload comparisons, follow the [dataset and dependency setup](../monitor_workloads/README.md#reproduce). Run the commands below from the repository root.
 
 ~~~sh
 python -m research.experiments.monitor_endurance report.json --device cuda --steps 100000
@@ -63,4 +76,8 @@ python -m research.experiments.compare_buffer_reads data/monitor_workloads basel
 git show 19e6498:sdk/modeldoctor_client/monitor.py | Set-Content -Encoding utf8 baseline_monitor.py
 python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py bert-layouts.json --model bert --label grouped_norms --rounds 3 --check-faults
 python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py transformer-layouts.json --model transformer --label grouped_norms --rounds 3 --check-faults
+python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py pilot-bert.json --model bert --label sdk --rounds 10 --seed-start 301 --check-faults --skip-baseline
+python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py pilot-transformer.json --model transformer --label sdk --rounds 10 --seed-start 301 --check-faults --skip-baseline
+python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py pilot-bert-long.json --model bert --label sdk --rounds 1 --steps 10000 --seed-start 411 --check-faults --skip-baseline
+python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py pilot-transformer-long.json --model transformer --label sdk --rounds 1 --steps 10000 --seed-start 411 --check-faults --skip-baseline
 ~~~

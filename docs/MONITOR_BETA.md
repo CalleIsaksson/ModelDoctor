@@ -40,6 +40,7 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 - [ ] Repeat endurance testing on other accelerators and larger workloads.
 - [x] Measure combined CUDA buffer reads on BERT with interleaved timing pairs.
 - [x] Group dense transposed CUDA gradients and compare BERT and Transformer fault timing. [Measurements](../research/results/monitor_endurance/README.md#grouped-cuda-norms-for-transposed-gradients)
+- [x] Measure paired overhead across 10 seeds and repeat both workloads for 10,000 steps. [Results](../research/results/monitor_endurance/README.md#matched-timings-for-the-pilot)
 - [ ] Reduce overhead toward 5% with expected layers enabled. Repeat timings on multiple architectures and rerun the same fault and control cases after each change.
 - [ ] Publish a verified PyPI distribution using [the SDK release workflow](SDK_RELEASE.md). The distribution name is modeldoctor-client.
 
