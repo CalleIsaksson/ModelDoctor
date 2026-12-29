@@ -37,6 +37,19 @@ We interleaved plain training, separate reads and shared reads on the same RTX 4
 
 Earlier sequential BERT batches moved in the opposite direction and sequential Transformer batches improved. The interleaved runs reduce order bias. More trials and GPUs are needed to establish a stronger performance estimate. The 5% Balanced target remains open. [Raw timing, coverage and loss data](buffer_reads.json)
 
+## Grouped CUDA norms for transposed gradients
+
+A profile of the IMDb BERT run found seven dense transposed gradients among its 20 trainable tensors. Their layout sent the entire group through individual norm reductions. SDK 0.11.1 passes contiguous views of those transposed gradients to the grouped CUDA reduction without copying data. The WikiText-2 Transformer had contiguous gradients throughout and used grouped norms in both builds.
+
+We interleaved plain training, SDK 0.11.0 and the patch on an RTX 4060 Ti with PyTorch 2.13.0+cu130. Each configuration ran for 1,024 optimizer steps with seeds 181–183 and batch size 32. Both monitors used the same healthy reference and the Balanced preset.
+
+| Workload | Plain median | SDK 0.11.0 median | SDK 0.11.1 median |
+|---|---:|---:|---:|
+| BERT · IMDb | 5.865 s | 6.706 s (+14.3%) | 6.383 s (+8.8%) |
+| Transformer · WikiText-2 | 7.231 s | 7.714 s (+6.7%) | 7.384 s (+2.1%) |
+
+The patch ran faster in two of the three BERT pairs and one of the three Transformer pairs. All healthy runs had identical final loss within each seed and zero warnings. On each workload, missing gradients, zero gradients and zero learning rate each produced the correct first warning at the same layer and step in both builds. Delivery was also unchanged. These are three timing pairs per workload on a single GPU. BERT remains above the 5% overhead target. [Raw timing, fault and coverage records](gradient_layouts.json)
+
 ## Reproduce
 
 Install PyTorch, the SDK and `psutil`, then run:
@@ -47,4 +60,7 @@ python -m research.experiments.monitor_workloads data/monitor_workloads bert.jso
 python -m research.experiments.monitor_workloads data/monitor_workloads bert-new.json --models bert --steps 1024 --rounds 3 --profile balanced --skip-faults --seed-start 181
 git show 328ee29:sdk/modeldoctor_client/monitor.py | Set-Content -Encoding utf8 baseline_monitor.py
 python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py reads.json
+git show 19e6498:sdk/modeldoctor_client/monitor.py | Set-Content -Encoding utf8 baseline_monitor.py
+python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py bert-layouts.json --model bert --label grouped_norms --rounds 3 --check-faults
+python -m research.experiments.compare_buffer_reads data/monitor_workloads baseline_monitor.py transformer-layouts.json --model transformer --label grouped_norms --rounds 3 --check-faults
 ~~~
