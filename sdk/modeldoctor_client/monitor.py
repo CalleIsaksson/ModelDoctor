@@ -584,17 +584,34 @@ class TrainingMonitor:
     def _device_norms(self, gradients):
         # Keep scalar reductions on device. Never keep .grad storage across steps.
         torch = self._torch
-        gradients = [g.coalesce().values() if g.layout == torch.sparse_coo else g for g in gradients]
-        if any(g.layout != torch.strided for g in gradients):
-            raise ValueError("Unsupported gradient layout")
-        if (self._device_type == "cuda" and hasattr(torch, "_foreach_norm")
-                and all(g.dtype == torch.float32 and g.is_contiguous() for g in gradients)):
+        foreach_norm = getattr(torch, "_foreach_norm", None) if self._device_type == "cuda" else None
+        batch = [] if foreach_norm is not None else None
+        normalized = []
+        for grad in gradients:
+            if grad.layout == torch.sparse_coo:
+                grad = grad.coalesce().values()
+            if grad.layout != torch.strided:
+                raise ValueError("Unsupported gradient layout")
+            normalized.append(grad)
+            if batch is None:
+                continue
+            if grad.dtype != torch.float32:
+                batch = None
+            elif grad.is_contiguous():
+                batch.append(grad)
+            elif grad.ndim == 2 and grad.stride() == (1, grad.size(0)):
+                # Linear kernels can return a dense transposed gradient.
+                # A contiguous view of the same entries has the same norm.
+                batch.append(grad.transpose(0, 1))
+            else:
+                batch = None
+        if batch is not None:
             try:
-                return torch._foreach_norm(gradients)
+                return foreach_norm(batch)
             except (TypeError, NotImplementedError):
                 pass  # Some builds expose the helper without this kernel.
         return [torch.linalg.vector_norm(g, dtype=torch.float64 if g.dtype == torch.float64 else torch.float32)
-                for g in gradients]
+                for g in normalized]
 
     def _gradient_norms(self, gradients):
         return self._torch.stack(self._device_norms(gradients)).tolist()

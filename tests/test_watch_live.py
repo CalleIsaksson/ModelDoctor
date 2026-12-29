@@ -535,3 +535,22 @@ class LiveTests(unittest.TestCase):
                          [("partial_missing_gradients", 20), ("non_finite_loss", 21)])
         self.assertEqual(self.events[0]["step"], 20)
         self.assertGreater(monitor.feedback()["shared_buffer_reads"], 0)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is optional")
+    def test_dense_transposes_keep_cuda_norms_grouped(self):
+        from unittest.mock import patch
+
+        model = nn.Linear(3, 2).cuda()
+        opt = torch.optim.SGD(model.parameters(), lr=.01)
+        first = torch.arange(24, device="cuda", dtype=torch.float32).reshape(4, 6)
+        transposed = first.transpose(0, 1)
+        zero = torch.zeros_like(first)
+        non_finite = torch.full_like(first, float("inf"))
+        gradients = [first, transposed, zero.transpose(0, 1), non_finite.transpose(0, 1)]
+        with watch(model, opt) as monitor, patch.object(torch, "_foreach_norm", wraps=torch._foreach_norm) as group:
+            actual = monitor._gradient_norms(gradients)
+        expected = [torch.linalg.vector_norm(grad).item() for grad in gradients]
+        self.assertEqual(group.call_count, 1)
+        self.assertTrue(all(grad.is_contiguous() for grad in group.call_args.args[0]))
+        torch.testing.assert_close(torch.tensor(actual), torch.tensor(expected))
+        self.assertFalse(transposed.is_contiguous())
