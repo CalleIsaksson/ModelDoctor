@@ -550,7 +550,28 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(exported["coverage"]["fully_checked_tensors"], 2)
         self.assertEqual(exported["coverage"]["sampled_only_tensors"], 0)
 
-    def test_incident_history_has_a_fixed_size(self):
+    def test_cleared_findings_do_not_evict_an_open_incident(self):
+        with self.start(every_n_steps=1) as monitor:
+            self.opt.param_groups[0]["lr"] = 0.
+            self.steps(3)
+            for _ in range(35):
+                monitor.observe(float("nan"))
+                monitor.observe(1.)
+            history = monitor.incident_history()
+            active, = [incident for incident in history["incidents"] if incident["status"] == "open"]
+            self.assertEqual(active["findings"][0]["event"]["code"], "partial_zero_lr")
+            self.assertEqual(len(history["incidents"]), 33)
+            self.assertEqual(history["dropped_findings"], 3)
+            self.opt.param_groups[0]["lr"] = .01
+            self.steps(1)
+            history = monitor.incident_history()
+            cleared, = [incident for incident in history["incidents"] if incident["layer"] == "<root>"]
+            self.assertEqual(cleared["status"], "cleared")
+            self.assertEqual(cleared["findings"][0]["cleared_at"]["step"], 4)
+            self.assertEqual(len(history["incidents"]), 32)
+            self.assertEqual(history["dropped_findings"], 4)
+
+    def test_cleared_incident_history_has_a_fixed_size(self):
         with self.start() as monitor:
             for _ in range(50):
                 monitor.observe(float("nan"))

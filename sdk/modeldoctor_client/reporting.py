@@ -22,12 +22,12 @@ def write_json(path, data):
 
 
 class IncidentHistory:
-    """Retain a bounded number of findings and record when a check clears."""
+    """Keep all open findings and a bounded history after checks clear."""
 
     def __init__(self, limit=32):
         self._limit = limit
         self._next_id = 0
-        self._records = {}
+        self._resolved = {}
         self._open = {}
         self._dropped = 0
 
@@ -38,14 +38,8 @@ class IncidentHistory:
         identifier = self._next_id
         group = next((record["group"] for record in self._open.values()
                       if record["group_type"] == group_type), identifier)
-        if len(self._records) == self._limit:
-            oldest = next(iter(self._records))
-            old_key, record = self._records.pop(oldest)
-            if self._open.get(old_key) is record:
-                del self._open[old_key]
-            self._dropped += 1
-        record = {"group": group, "group_type": group_type, "event": event, "cleared_at": None}
-        self._records[identifier] = (key, record)
+        record = {"id": identifier, "group": group, "group_type": group_type,
+                  "event": event, "cleared_at": None}
         self._open[key] = record
         if "parameters" in event:
             record["parameter_status"] = {}
@@ -71,10 +65,15 @@ class IncidentHistory:
                 self.update_parameters(key, (), step, observation)
             record["cleared_at"] = {"step": step, "observation": observation}
             del self._open[key]
+            self._resolved[record["id"]] = record
+            if len(self._resolved) > self._limit:
+                del self._resolved[next(iter(self._resolved))]
+                self._dropped += 1
 
     def snapshot(self):
         groups = {}
-        for _, record in self._records.values():
+        records = (*self._open.values(), *self._resolved.values())
+        for record in sorted(records, key=lambda record: record["id"]):
             event = record["event"]
             group = groups.setdefault(record["group"], {"layer": event["layer"], "status": "cleared", "findings": []})
             finding = {"event": event, "cleared_at": record["cleared_at"]}
@@ -166,7 +165,7 @@ def render_report(info, last_alert, history):
             lines.append("Checks in order of relevance:")
             lines.extend(f"  {n}. {check}" for n, check in enumerate(alert["ranked_checks"], 1))
     if history["incidents"]:
-        lines.append(f"Retained incidents: {len(history['incidents'])} | Earlier findings omitted: {history['dropped_findings']}")
+        lines.append(f"Retained incidents: {len(history['incidents'])} | Earlier cleared findings omitted: {history['dropped_findings']}")
         for incident in history["incidents"]:
             first = incident["findings"][0]["event"]
             location = incident["layer"] or "training"

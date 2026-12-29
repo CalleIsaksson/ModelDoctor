@@ -69,7 +69,7 @@ history = monitor.incident_history()
 monitor.export_incidents("training-incidents.json")
 ~~~
 
-The export is local and includes coverage counts and the latest 32 findings. Older findings are counted as omitted. `cleared_at` marks when a monitored condition stopped triggering. Open findings have no later observation that cleared them. Weight coverage counts tensors compared at least once over the run. Review the export before sharing because it contains layer and parameter names.
+The export is local and includes coverage counts, all open findings and the 32 most recently cleared findings. Older cleared findings are counted as omitted. `cleared_at` marks when a monitored condition stopped triggering. For findings that name multiple parameters, `event` holds the original alert and `parameter_status` shows when each parameter was last confirmed or cleared. A parameter with no `cleared_at` value is still flagged. Weight coverage counts tensors compared at least once over the run. Review the export before sharing because it contains layer and parameter names.
 
 ## Choose the layers you expect to train
 
