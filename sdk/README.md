@@ -5,7 +5,7 @@
 Use an existing Python 3.10+ environment with PyTorch installed. This beta targets standard eager training on one CPU or CUDA device. From any directory, install the pinned SDK from GitHub and run two tiny offline training loops.
 
 ~~~sh
-python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/35524be9ce85b001e0df97d02606ee0d8d5fa872.zip#subdirectory=sdk"
+python -m pip install "https://github.com/CalleIsaksson/ModelDoctor/archive/081742cdf539ab1d50e9c3001291210afd398325.zip#subdirectory=sdk"
 python -m modeldoctor_client.demo --reference
 ~~~
 
