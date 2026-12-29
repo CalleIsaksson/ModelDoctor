@@ -1,6 +1,6 @@
 # ModelDoctor
 
-**Open-source PyTorch beta.** ModelDoctor warns when a layer stops learning while the rest of the model keeps training. The warning names the parameter when the measurements support it and suggests what to check first. It runs locally on one CPU or CUDA GPU. Your training data stays on your machine, and setup requires no account.
+**Public beta for PyTorch.** ModelDoctor warns when a layer stops learning while the rest of the model keeps training. The warning names the parameter when the measurements support it and suggests what to check first. It runs locally on one CPU or CUDA GPU. Your training data stays on your machine, and setup requires no account.
 
 [Install and run the offline demo](sdk/README.md#first-diagnosis) · [Test on your own PyTorch loop](docs/developer-trial.md)
 
