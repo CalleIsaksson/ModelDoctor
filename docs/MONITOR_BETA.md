@@ -1,4 +1,4 @@
-# Live monitoring beta · SDK 0.11.1
+# Live monitoring beta · SDK 0.11.2
 
 The goal is to help a PyTorch developer identify the first correct check faster on their own training loop. The live monitor uses local measurements and rules. Paired CSV analysis is a separate workflow.
 
@@ -21,7 +21,7 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 - [x] Share exact verification fairly between weights that exceed the combined budget. Preserve per-parameter evidence across steps.
 - [x] Discount stale gradient peaks based on elapsed optimizer steps and test collapses across step 32 and 64.
 - [x] Report zero-rate and positive-rate stalls together when they affect the same layer.
-- [x] Export bounded incident histories and show exact versus sampled weight coverage.
+- [x] Export incident histories with parameter recovery, all open findings and bounded cleared history. Show exact versus sampled weight coverage.
 - [x] Publish a [30-second demo](media/README.md) using measurements from an actual local run.
 - [x] Rank suggested checks using optimizer and gradient evidence.
 

@@ -1,17 +1,14 @@
 # ModelDoctor
 
-**PyTorch beta.** Find a layer that stopped updating while the rest of the model keeps training. Get a terminal warning with the layer name, last observed weight change and a suggested check. No server, uploads or account. Use an existing PyTorch environment. [Install without cloning](sdk/README.md) or run these commands from the repository root.
+**Open-source PyTorch beta.** ModelDoctor warns when a layer stops learning while the rest of the model keeps training. The warning names the parameter when the measurements support it and suggests what to check first. It runs locally on one CPU or CUDA GPU. Your training data stays on your machine, and setup requires no account.
 
-~~~sh
-python -m pip install ./sdk
-python -m modeldoctor_client.demo --reference
-~~~
+[Install and run the offline demo](sdk/README.md#first-diagnosis) · [Test on your own PyTorch loop](docs/developer-trial.md)
 
-Run A saves a healthy parameter reference. Run B disconnects the encoder weight while the bias and head keep learning. Look for **step 3, layer encoder**. Check the encoder output for an accidental `detach()`.
+The demo saves a healthy run as a reference, then deliberately disconnects the encoder weight. At optimizer step 3, ModelDoctor points to `encoder.weight` and suggests checking `detach()`. The bias and head keep updating.
 
 [![Two terminal views showing falling loss and a disconnected encoder weight](docs/media/modeldoctor-live-demo.png)](https://raw.githubusercontent.com/CalleIsaksson/ModelDoctor/main/docs/media/modeldoctor-live-demo.mp4)
 
-[Watch the 30-second PyTorch demo](https://raw.githubusercontent.com/CalleIsaksson/ModelDoctor/main/docs/media/modeldoctor-live-demo.mp4) · [Join the developer pilot](docs/developer-trial.md)
+[Watch the 30-second demo](https://raw.githubusercontent.com/CalleIsaksson/ModelDoctor/main/docs/media/modeldoctor-live-demo.mp4) · [Checks and limits](sdk/README.md#extra-checks-for-debugging)
 
 **On your own code**, wrap training in `md.watch(model, optimizer, report=True)`. The monitor learns which parameters get gradients during a healthy start. For faults that may exist from step one, save and reuse a healthy reference.
 
