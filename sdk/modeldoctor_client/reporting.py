@@ -47,18 +47,40 @@ class IncidentHistory:
         record = {"group": group, "group_type": group_type, "event": event, "cleared_at": None}
         self._records[identifier] = (key, record)
         self._open[key] = record
+        if "parameters" in event:
+            record["parameter_status"] = {}
+            self.update_parameters(key, event["parameters"], event["step"], event["observation"])
+
+    def update_parameters(self, key, names, step, observation):
+        record = self._open.get(key)
+        if record is None:
+            return
+        states = record["parameter_status"]
+        names_present = set(names)
+        for name, state in states.items():
+            if name not in names_present and state["cleared_at"] is None:
+                state["cleared_at"] = {"step": step, "observation": observation}
+        for name in names:
+            if name not in states or states[name]["cleared_at"] is not None:
+                states[name] = {"confirmed_at": {"step": step, "observation": observation}, "cleared_at": None}
 
     def clear(self, key, step, observation):
-        record = self._open.pop(key, None)
+        record = self._open.get(key)
         if record is not None:
+            if "parameter_status" in record:
+                self.update_parameters(key, (), step, observation)
             record["cleared_at"] = {"step": step, "observation": observation}
+            del self._open[key]
 
     def snapshot(self):
         groups = {}
         for _, record in self._records.values():
             event = record["event"]
             group = groups.setdefault(record["group"], {"layer": event["layer"], "status": "cleared", "findings": []})
-            group["findings"].append({"event": event, "cleared_at": record["cleared_at"]})
+            finding = {"event": event, "cleared_at": record["cleared_at"]}
+            if "parameter_status" in record:
+                finding["parameter_status"] = record["parameter_status"]
+            group["findings"].append(finding)
             if record["cleared_at"] is None:
                 group["status"] = "open"
         return deepcopy({"dropped_findings": self._dropped, "incidents": list(groups.values())})
@@ -152,5 +174,10 @@ def render_report(info, last_alert, history):
             position = f"step {position}" if position is not None else f"loss observation {first['observation']}"
             summary = ", ".join(sorted({entry["event"]["code"] for entry in incident["findings"]}))
             lines.append(f"  {position}, {location}, {incident['status']}: {summary}")
+            for finding in incident["findings"]:
+                current = [name for name, state in finding.get("parameter_status", {}).items()
+                           if state["cleared_at"] is None]
+                if current:
+                    lines.append(f"    {finding['event']['code']} currently affects " + ", ".join(current))
     lines.append(info["guidance"])
     return "\n".join(lines)

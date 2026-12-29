@@ -482,6 +482,52 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(incident["status"], "open")
         self.assertEqual(len(incident["findings"]), 2)
 
+    def test_active_incident_tracks_parameter_changes_without_duplicate_alerts(self):
+        class Weights(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.w1 = nn.Parameter(torch.ones(1))
+                self.w2 = nn.Parameter(torch.ones(1))
+                self.w3 = nn.Parameter(torch.ones(1))
+
+            def forward(self, tensor):
+                return tensor * (self.w1 + self.w2 + self.w3)
+
+        self.model = Weights()
+        self.opt = torch.optim.SGD([{"params": [p]} for p in self.model.parameters()], lr=.01)
+        first, second, _ = self.opt.param_groups
+
+        def finding(monitor):
+            incident, = monitor.incident_history()["incidents"]
+            result, = incident["findings"]
+            self.assertEqual(result["event"]["parameters"], ["w1"])
+            self.assertEqual(result["event"]["step"], 3)
+            return result
+
+        with self.start(every_n_steps=1) as monitor:
+            first["lr"] = 0.
+            self.steps(3)
+            self.assertEqual(list(finding(monitor)["parameter_status"]), ["w1"])
+            second["lr"] = 0.
+            self.steps(4)
+            states = finding(monitor)["parameter_status"]
+            self.assertEqual({name: state["confirmed_at"]["step"] for name, state in states.items()},
+                             {"w1": 3, "w2": 6})
+            self.assertTrue(all(state["cleared_at"] is None for state in states.values()))
+            first["lr"] = .01
+            self.steps(3)
+            states = finding(monitor)["parameter_status"]
+            self.assertEqual(states["w1"]["cleared_at"]["step"], 8)
+            self.assertIsNone(states["w2"]["cleared_at"])
+            self.assertIn("partial_zero_lr currently affects w2", monitor.report())
+            second["lr"] = .01
+            self.steps(1)
+            final = finding(monitor)
+            self.assertEqual(final["cleared_at"]["step"], 11)
+            self.assertEqual(final["parameter_status"]["w2"]["cleared_at"]["step"], 11)
+        self.assertEqual(len(self.events), 1)
+        self.assertEqual(self.events[0]["parameters"], ["w1"])
+
     def test_incident_export_records_recovery_for_local_review(self):
         import json
         from pathlib import Path

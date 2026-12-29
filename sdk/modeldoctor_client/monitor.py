@@ -239,6 +239,8 @@ class TrainingMonitor:
                 self._clear_alert(key, step, observation)
             return
         if key in self._active:
+            if "parameters" in details:
+                self._incidents.update_parameters(key, details["parameters"], self._steps, self._observations)
             return
         self._active.add(key)
         self._counts[code] += 1
