@@ -1,6 +1,6 @@
 # Try ModelDoctor on your own PyTorch loop
 
-I'm looking for five developers who train PyTorch models on one CPU or CUDA GPU. If you have a training loop you already know, try ModelDoctor and tell me where it helps or gets in the way. A blocked install, a missed issue or a false alarm is useful feedback.
+I'm looking for a couple of PyTorch developers to try ModelDoctor on a single CPU or CUDA GPU. If you have a training loop you already know, try ModelDoctor and tell me where it helps or gets in the way. A blocked install, a missed issue or a false alarm is useful feedback.
 
 [Watch the 30-second demo](https://raw.githubusercontent.com/CalleIsaksson/ModelDoctor/main/docs/media/modeldoctor-live-demo.mp4) · [Install from GitHub and run it locally](../sdk/README.md#first-diagnosis)
 
@@ -11,7 +11,9 @@ I'm looking for five developers who train PyTorch models on one CPU or CUDA GPU.
 
 Reply to the pilot invitation or use the [GitHub feedback form](https://github.com/CalleIsaksson/ModelDoctor/issues/new?template=live-monitor.yml). Setup time, false alarms and what you tried are enough. Review `monitor.feedback()` before sharing. Keep the reference file, reports, project names, logs and code private.
 
-## Pilot goals
+## Overall pilot goals
+
+These targets cover the whole pilot, including future invitations.
 
 | Metric | Target |
 |---|---:|
