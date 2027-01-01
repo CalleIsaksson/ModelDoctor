@@ -293,22 +293,27 @@ class TrainingMonitor:
         if epoch is not None and (type(epoch) is not int or epoch < 0):
             raise ValueError("epoch must be a nonnegative integer")
         tensor = self._torch.is_tensor(loss)
-        if tensor and loss.numel() != 1:
-            raise ValueError("Pass a scalar loss")
+        if tensor and (loss.numel() != 1 or loss.is_complex()):
+            raise ValueError("Pass a real scalar loss")
+        buffered = tensor and self._batch_size > 1
+        if buffered:
+            value = loss.detach().reshape(()).clone()
+        else:
+            value = float(loss.detach().item() if tensor else loss)
         self._check_expected()
         self._epoch = epoch
         self._observations += 1
         self._expecting = expect_step and not self._disabled
-        if tensor and self._batch_size > 1:
-            if self._pending and loss.device != self._pending[0][0].device:
+        if buffered:
+            if self._pending and value.device != self._pending[0][0].device:
                 self.flush()
-            self._pending.append((loss.detach().reshape(()).clone(), epoch, self._observations))
+            self._pending.append((value, epoch, self._observations))
             if len(self._pending) >= self._batch_size:
                 self.flush()
         else:
             if self._pending:
                 self.flush()
-            self._loss(float(loss.detach().item() if tensor else loss), epoch, self._observations)
+            self._loss(value, epoch, self._observations)
 
     def flush(self):
         """Check pending gradient and loss measurements at their original positions."""

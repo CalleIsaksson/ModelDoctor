@@ -41,6 +41,26 @@ class WatchTests(unittest.TestCase):
             json.dumps(m.summary(), allow_nan=False)
             send.assert_not_called()
 
+    def test_rejected_loss_leaves_expectations_and_observation_count_intact(self):
+        for batch_size in (1, 4):
+            with self.subTest(batch_size=batch_size):
+                self.events.clear()
+                with md.watch(self.model, self.opt, loss_batch_size=batch_size,
+                              on_alert=self.events.append) as monitor:
+                    monitor.observe(torch.tensor(1.), epoch=4, expect_step=True)
+                    for invalid in ("invalid", torch.tensor(1 + 1j), torch.ones(2)):
+                        with self.assertRaises(ValueError):
+                            monitor.observe(invalid, epoch=5)
+                    self.assertEqual(monitor.summary()["loss_observations"], 1)
+                    self.assertEqual(monitor.feedback()["pending_losses"], int(batch_size > 1))
+                    self.assertFalse(self.events)
+                    self.step()
+                    monitor.observe(torch.tensor(float("nan")), epoch=6)
+                    monitor.flush()
+                event, = self.events
+                self.assertEqual((event["code"], event["observation"], event["epoch"]),
+                                 ("non_finite_loss", 2, 6))
+
     def test_steps_and_closing(self):
         m = self.monitor()
         for _ in range(5):
