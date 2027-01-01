@@ -89,6 +89,25 @@ class WatchTests(unittest.TestCase):
             m.observe(.5, epoch=4, expect_step=True)
         self.assertEqual(self.codes(), ["missing_step", "missing_step"])
 
+    def test_missing_step_incident_clears_on_completed_unsampled_step(self):
+        with self.monitor(50) as monitor:
+            self.step()
+            monitor.observe(1., expect_step=True)
+            monitor.observe(1., expect_step=True)
+            incident, = monitor.incident_history()["incidents"]
+            self.assertEqual(incident["status"], "open")
+            with patch("torch.optim.sgd.sgd", side_effect=RuntimeError("failed update")):
+                with self.assertRaisesRegex(RuntimeError, "failed update"):
+                    self.step()
+            self.assertEqual(monitor.incident_history()["incidents"][0]["status"], "open")
+            self.step()
+            incident, = monitor.incident_history()["incidents"]
+            finding, = incident["findings"]
+            self.assertEqual(incident["status"], "cleared")
+            self.assertEqual(finding["cleared_at"], {"step": 3, "observation": 2})
+            self.assertEqual(monitor.summary()["sampled_steps"], 1)
+        self.assertEqual(self.codes(), ["missing_step"])
+
     def test_terminal_and_callback_failure(self):
         out = io.StringIO()
         with contextlib.redirect_stderr(out), md.watch(self.model, self.opt, on_alert=lambda _: 1 / 0) as m:

@@ -768,7 +768,6 @@ class TrainingMonitor:
             self._check_memory()
         if self._window is not None:
             self._window["at_update"] = self._observations - self._window["start"]
-        self._expecting = False
         self._before = None
         if self._disabled:
             return
@@ -891,6 +890,10 @@ class TrainingMonitor:
         self._before = self._snapshot()
 
     def _post(self, optimizer, args, kwargs):
+        self._expecting = False
+        key = ("missing_step", None)
+        if key in self._active:
+            self._clear_alert(key, self._steps, self._observations)
         before, self._before = self._before, None
         if before is None:
             self._step_running = False
