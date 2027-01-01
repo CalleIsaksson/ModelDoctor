@@ -1,4 +1,4 @@
-# Live monitoring beta · SDK 0.11.2
+# Live monitoring beta · SDK 0.11.3
 
 The goal is to help a PyTorch developer identify the first correct check faster on their own training loop. The live monitor uses local measurements and rules. Paired CSV analysis is a separate workflow.
 
@@ -15,7 +15,8 @@ See the [opt-in checks and limits](../sdk/README.md#extra-checks-for-debugging) 
 
 - [x] Detect a stopped parameter within an otherwise active layer and verify weight-sampling misses.
 - [x] Save and reload a healthy parameter reference and show a terminal report.
-- [x] Exercise optional Trainer and Lightning callbacks on real optimizer steps, with timing parity against eager PyTorch.
+- [x] Exercise optional Trainer and Lightning callbacks on real optimizer steps and interrupted jobs. Verify timing parity against eager PyTorch.
+- [x] Report residual gradients for sparse embeddings on CPU and CUDA. Clear a missing-step incident when a subsequent optimizer call completes.
 - [x] Reject saving a reference when a buffered loss or gradient warning is pending.
 - [x] Probe large weights with rotating blocks and report provisional evidence.
 - [x] Share exact verification fairly between weights that exceed the combined budget. Preserve per-parameter evidence across steps.
