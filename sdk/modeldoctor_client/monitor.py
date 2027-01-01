@@ -477,11 +477,17 @@ class TrainingMonitor:
     def _check_reset(self):
         flags, owners = [], []
         for i, ((p, offsets), group) in enumerate(zip(self._params, self._groups)):
-            if group is None or p.grad is None or p.grad.layout != self._torch.strided:
+            if group is None or p.grad is None:
                 continue
             grad = p.grad.detach()
-            sample = (grad.view(-1).index_select(0, offsets) if grad.is_contiguous()
-                      else grad[self._torch.unravel_index(offsets, grad.shape)])
+            if grad.layout == self._torch.sparse_coo:
+                # Duplicate sparse entries can sum to zero. Check their combined gradient.
+                sample = grad.coalesce().values()
+            elif grad.layout == self._torch.strided:
+                sample = (grad.view(-1).index_select(0, offsets) if grad.is_contiguous()
+                          else grad[self._torch.unravel_index(offsets, grad.shape)])
+            else:
+                continue
             flags.append(sample.ne(0).any())
             owners.append(self._names[i].rpartition(".")[0] or "<root>")
         dirty = set()

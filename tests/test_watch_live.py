@@ -119,6 +119,37 @@ class LiveTests(unittest.TestCase):
                 self.assertEqual(monitor.feedback()["amp_checks"], 7)
                 self.assertEqual(monitor.summary()["optimizer_steps"], 1)
 
+    def test_sparse_embedding_carryover_checks_coalesced_gradients(self):
+        devices = ["cpu", "cuda"] if torch.cuda.is_available() else ["cpu"]
+        for device in devices:
+            with self.subTest(device=device):
+                model = nn.ModuleDict({"embedding": nn.Embedding(8, 2, sparse=True)}).to(device)
+                embedding = model["embedding"]
+                optimizer = torch.optim.SGD(model.parameters(), lr=.01)
+                ids = torch.tensor([2, 2], device=device)
+                signs = torch.tensor([[1.], [-1.]], device=device)
+                events = []
+                with watch(model, optimizer, on_alert=events.append) as monitor:
+                    (embedding(ids) * signs).sum().backward()
+                    gradient = embedding.weight.grad
+                    self.assertEqual(gradient._nnz(), 2)
+                    for _ in range(3):
+                        monitor.begin_window()
+                    self.assertEqual(events, [])
+                    optimizer.zero_grad(set_to_none=True)
+                    embedding(ids).sum().backward()
+                    gradient = embedding.weight.grad
+                    for _ in range(3):
+                        monitor.begin_window()
+                    event, = events
+                    self.assertEqual((event["code"], event["layers"]),
+                                     ("gradient_carryover", ["embedding"]))
+                    self.assertIs(embedding.weight.grad, gradient)
+                    optimizer.zero_grad(set_to_none=True)
+                    monitor.begin_window()
+                    incident, = monitor.incident_history()["incidents"]
+                    self.assertEqual(incident["status"], "cleared")
+
     def test_partial_relu_channels_with_recovery_and_moving_sparsity(self):
         self.model.add_module("relu", nn.ReLU())
         self.start(relu_channel_dims={"relu": 1})
