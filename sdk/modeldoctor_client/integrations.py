@@ -12,15 +12,15 @@ class _MonitorLifecycle:
         self.close()
         self.monitor = watch(model, optimizer, **self.options)
 
-    def close(self):
+    def close(self, *, interrupted=False):
         if self.monitor is not None:
-            self.monitor.close()
+            self.monitor.close(interrupted=interrupted)
 
     def __enter__(self):
         return self
 
-    def __exit__(self, *exc):
-        self.close()
+    def __exit__(self, kind, value, traceback):
+        self.close(interrupted=kind is not None)
 
 
 def trainer_callback(**options):
@@ -56,6 +56,6 @@ def lightning_callback(**options):
             self.close()
 
         def on_exception(self, trainer, pl_module, exception):
-            self.close()
+            self.close(interrupted=True)
 
     return ModelDoctorLightning(options)

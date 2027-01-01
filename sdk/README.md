@@ -101,7 +101,7 @@ with md.watch(model, optimizer, expected_layers=["encoder"]) as monitor:
 print(monitor.feedback())
 ~~~
 
-For an existing loop, assign `monitor = md.watch(model, optimizer)` before training and call `monitor.close()` in a finally block. Both forms remove the hooks on exit. Attach one monitor per optimizer after moving the model to its final device.
+For an existing loop, assign `monitor = md.watch(model, optimizer)` before training and call `monitor.close()` after it finishes. If you catch a training exception, use `monitor.close(interrupted=True)` so an unfinished batch cannot be treated as a completed check. The context manager handles both paths and removes the hooks on exit. Attach one monitor per optimizer after moving the model to its final device.
 
 - **Loss.** By default each call to `observe` checks one scalar immediately. For lower CUDA overhead, pass `loss_batch_size=16` to watch. Tensor losses are checked together with up to 15 subsequent observations of delay. They retain their original positions. Use `monitor.flush()` at epoch boundaries. Closing also flushes the tail. Passing a CUDA tensor synchronizes with the device. If you already log a scalar, pass that value. Without this line the monitor only checks optimizer steps and cannot determine the epoch.
 - **Missing calls.** If every observed loss should lead to one optimizer step, set `expect_step=True` in `observe`. The next observation or close checks that a step occurred. Leave this off for gradient accumulation and intentional skips. AMP may legitimately skip an update.
@@ -131,7 +131,7 @@ with trainer_callback(reference="healthy.json", report=True) as monitor_callback
     trainer.train()
 ~~~
 
-For [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/optional-api/api/lightning.pytorch.callbacks.Callback), add `lightning_callback(...)` to `Trainer(callbacks=[...])`. Refer to names relative to the `LightningModule`. The callback detaches after fit or an exception.
+For [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/optional-api/api/lightning.pytorch.callbacks.Callback), add `lightning_callback(...)` to `Trainer(callbacks=[...])`. Refer to names relative to the `LightningModule`. The callback detaches after fit or an exception. Interrupted runs still report buffered measurements and cannot produce a healthy reference.
 
 ## Extra checks for debugging
 

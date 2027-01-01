@@ -1064,8 +1064,13 @@ class TrainingMonitor:
                 "loss_observations": self._observations, "alerts": dict(self._counts),
                 "last_alert": deepcopy(self._last_alert)}
 
-    def close(self):
+    def close(self, *, interrupted=False):
+        """Detach hooks and finish the report. Mark a failed training run as interrupted."""
         if not self._closed:
+            if interrupted:
+                self._interrupted = True
+                self._window = None
+                self._expecting = False
             self._closed = True
             for handle in self._hooks:
                 handle.remove()
@@ -1091,11 +1096,7 @@ class TrainingMonitor:
         return self
 
     def __exit__(self, kind, value, traceback):
-        if kind is not None:
-            self._interrupted = True
-            self._window = None
-            self._expecting = False
-        self.close()
+        self.close(interrupted=kind is not None)
 
 
 class LayerState:

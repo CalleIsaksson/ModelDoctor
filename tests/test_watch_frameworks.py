@@ -1,5 +1,6 @@
 """Optional end-to-end checks for framework-managed optimizer steps."""
 import importlib.util
+from pathlib import Path
 import tempfile
 import unittest
 
@@ -29,6 +30,71 @@ class WrappedModel(nn.Module):
 
 
 class FrameworkTests(unittest.TestCase):
+    def assert_interrupted_run(self, monitor, events):
+        self.assertEqual(monitor.summary()["optimizer_steps"], 16)
+        self.assertEqual(monitor.learned_layers, ("encoder",))
+        self.assertEqual(events, [])
+        with tempfile.TemporaryDirectory() as output:
+            path = Path(output, "healthy.json")
+            with self.assertRaises(ValueError):
+                monitor.save_reference(path)
+            self.assertFalse(path.exists())
+
+    @unittest.skipUnless(importlib.util.find_spec("transformers") and importlib.util.find_spec("accelerate"),
+                         "Transformers and Accelerate are optional")
+    def test_trainer_exception_does_not_finish_pending_checks_or_save_reference(self):
+        from transformers import Trainer, TrainingArguments
+
+        events = []
+        hook = trainer_callback(on_alert=events.append)
+
+        class Model(WrappedModel):
+            def forward(self, features, labels):
+                logits = self.encoder(features)
+                loss = nn.functional.mse_loss(logits, labels)
+                hook.monitor.observe(loss, expect_step=True)
+                if hook.monitor.summary()["optimizer_steps"] == 16:
+                    raise RuntimeError("interrupted run")
+                return {"logits": logits, "loss": loss}
+
+        with tempfile.TemporaryDirectory() as output, self.assertRaisesRegex(RuntimeError, "interrupted run"), hook:
+            trainer = Trainer(model=Model(), train_dataset=Items(), callbacks=[hook],
+                              args=TrainingArguments(output_dir=output, report_to="none", use_cpu=True,
+                                                     max_steps=17, per_device_train_batch_size=2,
+                                                     save_strategy="no", disable_tqdm=True))
+            trainer.train()
+        self.assert_interrupted_run(hook.monitor, events)
+
+    @unittest.skipUnless(importlib.util.find_spec("lightning"), "Lightning is optional")
+    def test_lightning_exception_does_not_finish_pending_checks_or_save_reference(self):
+        from lightning.pytorch import LightningModule, Trainer
+
+        events = []
+        hook = lightning_callback(on_alert=events.append)
+
+        class Model(LightningModule):
+            def __init__(self):
+                super().__init__()
+                self.encoder = nn.Linear(2, 1)
+
+            def training_step(self, batch, batch_idx):
+                loss = self.encoder(batch[0]).sum()
+                hook.monitor.observe(loss, expect_step=True)
+                if self.global_step == 16:
+                    raise RuntimeError("interrupted run")
+                return loss
+
+            def configure_optimizers(self):
+                return torch.optim.SGD(self.parameters(), lr=.01)
+
+        trainer = Trainer(accelerator="cpu", devices=1, max_steps=17,
+                          enable_progress_bar=False, enable_checkpointing=False,
+                          logger=False, enable_model_summary=False, callbacks=[hook])
+        loader = DataLoader(TensorDataset(torch.ones(17, 2)), batch_size=1)
+        with self.assertRaisesRegex(RuntimeError, "interrupted run"):
+            trainer.fit(Model(), train_dataloaders=loader)
+        self.assert_interrupted_run(hook.monitor, events)
+
     @unittest.skipUnless(importlib.util.find_spec("transformers") and importlib.util.find_spec("accelerate"),
                          "Transformers and Accelerate are optional")
     def test_trainer_checks_real_steps_and_releases_hooks(self):
